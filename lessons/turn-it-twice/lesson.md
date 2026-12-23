@@ -45,13 +45,17 @@ Hardly. The mismatch is only 1.7째. Small turns nearly forget their order, but n
 
 ## The physics
 
-**Shifts add. Turns do not.** Step right then forward, or forward then right: same place. For turns the second one acts on a thing the first one has already moved. So a robot arm or a spacecraft that makes the right turns in the wrong order ends up pointing the wrong way.
+**Shifts add. Turns do not.** Step right then forward, or forward then right: same place. For turns the second one acts on a thing the first one has already moved.
 
 **The mismatch is itself a turn.** Compare the two results of small turns about the $x$ and $y$ axes. They differ by a tiny turn about $z$, the third axis.
 
+### Act it out
+
+Hold your flat hand like an aeroplane, the fingers as its nose, pointing away from you. Make two turns of 90째 about lines fixed in the room. **Swing** about an upright line, nose to the right. **Tip** about a line running left to right, so that a nose pointing away rises. Swing, then tip: the tip only rolls your hand, and the nose ends pointing right. Tip, then swing: it ends pointing at the ceiling. A robot wrist must get this order right.
+
 ### From the box to spin
 
-The box is a picture you can hold. The step to an electron rests on a rule of quantum physics, stated here and not proved. A spin has a sure answer about an axis only if turning it about that axis, by any angle, leaves it the same, apart from a phase that no measurement sees. "Up" stays "up" when turned about the upright axis. Turned about a sideways axis, it becomes something else.
+The step to an electron rests on a rule of quantum physics, stated here and not proved. A spin has a sure answer about an axis only if turning it about that axis, by any angle, leaves it the same. Only its *phase* may change, the clock hand of its wave, and no measurement of the spin shows that. "Up" stays "up" when turned about the upright axis. Turned about a sideways axis, it becomes something else.
 
 For an electron's spin no state stays the same under both, so none has a sure answer to both. You can know the spin along one direction, never along two.
 
@@ -67,7 +71,7 @@ Halve both turns and the mismatch becomes four times smaller. It follows angle �
 
 ### Turn twice to get home
 
-There is one more surprise. Turn an electron by a full 360째 and its wave comes back with a **minus sign**. Only after 720째 is it the same again. One electron alone does not show this. But split a beam, turn the spin in one half only, and bring the halves together: stripes become gaps. In 1975 this was seen with neutrons.
+Turn an electron by a full 360째 and its wave comes back with a **minus sign**. Only after 720째 is it the same again. One electron alone does not show this. But split a beam, turn the spin in one half only, and bring the halves together: stripes become gaps. In 1975 this was seen with neutrons.
 :::
 :::::
 

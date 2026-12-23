@@ -135,6 +135,10 @@ say("soap film, best share", 4 * (0.333 / 2.333) ** 2, 0.08, 0.03); say("coated 
 say("24 filters", math.cos(pi / 48) ** 48, 0.90); say("glare angle", math.atan(1.333) / deg, 53.1); say("half-wave quartz (um)", 0.2945 / 0.0091, 32); say("images apart (mm)", 10 * math.tan(6.2 * deg), 1.1, 0.03); say("waves in a 100 um ball", 2 * pi * 100 * 1.45 / 1.55, 588); say("layer moves a line (pm)", 1.55e6 * 0.1 / 5e4, 3.1)
 say("5 mW pull (pN)", 0.1 * 1.33 * 0.005 / c * 1e12, 2.2); say("stiffness (pN/um)", kB * 293 / 1e-16 * 1e6, 40)
 
+# turn-it-twice, the aeroplane: swing = about the upright, nose to the right; tip = about the line to the right; x right, y away, z up
+swing, tip = [[0, 1, 0], [-1, 0, 0], [0, 0, 1]], [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+turn = lambda M, v: [sum(M[i][k] * v[k] for k in range(3)) for i in range(3)]
+say("swing then tip, nose to the right", turn(tip, turn(swing, [0, 1, 0]))[0], 1); say("tip then swing, nose up", turn(swing, turn(tip, [0, 1, 0]))[2], 1)
 # why-atoms-hold-together, the fire: average bond energies (kJ/mol) from OpenStax Chemistry 2e, section 7.5
 perbond = 1000 / 6.02214e23 / 1.602177e-19
 say("break 2 H2 and 1 O2 (eV)", (2 * 436 + 498) * perbond, 14); say("make 4 O-H (eV)", 4 * 464 * perbond, 19); say("heat left over (eV)", (4 * 464 - 2 * 436 - 498) * perbond, 5)

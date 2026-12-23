@@ -198,6 +198,21 @@ say("width at 99% (MHz)", c / 2 / 5e-3 / fin(0.99) / 1e6, 96); say("width at 99%
 say("half a wavelength (nm)", 633 / 2, 316); say("lossy mirrors, best", (0.9 / 1.0)**2, 0.81)
 say("problem 1, spacing (GHz)", c / (2 * 1.5 * 1e-3) / 1e9, 100); say("problem 1, spacing (nm)", 633e-9**2 / (2 * 1.5 * 1e-3) * 1e9, 0.13, 0.03); say("problem 2, share reflected", 0.99686, 0.997, 0.001); say("problem 2, finesse", fin(0.99686), 1000)
 
+# getting-light-into-a-ring
+ki = 2 * pi * 1.934e6
+def ring(gap, mhz=0.0):
+    ke = 100 * ki * math.exp(-gap / 117.5e-9); d = 2 * pi * mhz * 1e6
+    return 100 * math.exp(-gap / 117.5e-9), abs(1 - ke / complex((ki + ke) / 2, d))**2, ke / (((ki + ke) / 2)**2 + d * d)     # leak/own, left in the fibre, energy per watt arriving
+best = 117.5e-9 * math.log(100)
+say("power reach (nm)", 1550 / (2 * pi * math.sqrt(1.45**2 - 1)) / 2, 117.5, 0.01); say("Q of the ring", 2 * pi * c / 1550e-9 / ki, 1e8); say("best gap (nm)", best * 1e9, 541, 0.002)
+for gap, T, held in [(0, 0.96, 0.04), (200e-9, 0.80, 0.20), (900e-9, 0.83, 0.17)]:
+    say(f"left in the fibre at {gap * 1e9:.0f} nm", ring(gap)[1], T); say(f"held at {gap * 1e9:.0f} nm", ring(gap)[2] * ki, held, 0.03)
+say("left in the fibre at the best gap, plus one", 1 + ring(best)[1], 1, 1e-9); say("width at the best gap (MHz)", 2 * ki / 2 / pi / 1e6, 3.9); 
+say("going round, best gap", ring(best)[2] * 658e9, 54000); say("watts from 1 mW", 1e-3 * ring(best)[2] * 658e9, 54); say("saved up (ns)", ring(best)[2] * 1e9, 82)
+for gap, mhz in [(200e-9, 0), (best, 0), (900e-9, 0), (best, 3.0)]:     # nothing is lost: arriving = left in the fibre + lost in the ring
+    say(f"left + lost, {gap * 1e9:.0f} nm, {mhz} MHz", ring(gap, mhz)[1] + ki * ring(gap, mhz)[2], 1, 1e-9)
+say("problem 1, left when leaking 3 times as fast", ((1 - 3) / (1 + 3))**2, 0.25); say("problem 2, closer (nm)", 117.5 * math.log(3), 129)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

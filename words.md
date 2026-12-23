@@ -19,6 +19,7 @@
 - Brewster's angle | a-filter-that-lets-more-through | The angle at which one kind of polarised light is not reflected at all. | find: one angle
 - Circular polarisation | one-crystal-two-speeds | Light whose direction of vibration turns round like a screw. | find: light that goes round
 - Critical angle | light-that-cannot-get-out | The slant beyond which light inside glass cannot leave it.
+- Critical coupling | getting-light-into-a-ring | The ring leaks back to the fibre as fast as it loses light by itself. Then it holds the most.
 - Cross section | why-the-sky-is-blue | An area that says how much light or how many particles something catches.
 - Curie temperature | why-iron-remembers | The temperature above which iron loses its order. For iron it is 770 °C.
 - Current | a-current-is-a-magnet | Charge on the move.
@@ -81,6 +82,7 @@
 - Node | the-shape-of-an-atom | A place where a standing wave is always zero.
 - Open-circuit voltage | a-current-from-light | The voltage of a cell with nothing connected, when no current leaves it.
 - Orbital | the-shape-of-an-atom | The shape of the cloud that one electron makes in an atom.
+- Overcoupled | getting-light-into-a-ring | A fibre so close that the ring leaks to it faster than it loses light by itself.
 - Overlap | why-atoms-hold-together | How much two waves cover the same place. Without overlap there is no bond.
 - Paramagnetism | pulled-in-or-pushed-out | The pull towards a magnet of materials with unpaired electrons.
 - Phase | two-ways-at-once | Where a wave is in its cycle, like the direction of a clock hand.
@@ -119,6 +121,7 @@
 - Total internal reflection | light-that-cannot-get-out | Light inside glass that hits the surface at a flat slant and all turns back.
 - Tunnelling | through-the-wall | A particle turns up behind a wall that it does not have the energy to climb.
 - Uncertainty rule | you-cannot-pin-it-down | The sharper the place, the wider the spread of momentum. Their product is never below $\hbar/2$. | find: smaller the spot
+- Undercoupled | getting-light-into-a-ring | A fibre so far that the ring leaks to it more slowly than it loses light by itself.
 - Wave function | two-ways-at-once | The wave that describes a quantum particle. Its square gives the chance of finding it.
 - Wave packet | how-still-waves-move | A short lump of waves that moves along like a particle.
 - Wave plate | one-crystal-two-speeds | A slice of crystal that delays one part of the light and so changes its polarisation. | find: such sheets

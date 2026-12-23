@@ -65,7 +65,7 @@ In a very good glass sphere the light goes round for almost a hundred billionths
 
 **What if** a single layer of molecules settles on the bead? The way round gets a tiny bit longer and every tooth moves. With teeth this sharp, you can see it. Such beads are used as very fine sensors.
 
-Light also reaches a little outside the glass. So a thin fibre held close by, without touching, can pass light in and out. That is the gap from [Light that cannot get out](../light-that-cannot-get-out/index.html), put to work.
+Light also reaches a little outside the glass. So a thin fibre held close by, without touching, can pass light in and out. That is the gap from [Light that cannot get out](../light-that-cannot-get-out/index.html), put to work. [Getting light into a ring](../getting-light-into-a-ring/index.html) shows why closest is not best.
 :::
 :::::
 

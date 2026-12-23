@@ -107,5 +107,7 @@ PATHS = [
    f'<path d="M52 24V126M148 24V126" stroke="{I}" stroke-width="7"/>' + wave("M55 75q8 -46 15 0t15 0 15 0 15 0 15 0 15 0", V, 3) + wave("M8 75q7 -12 14 0t14 0 14 0", R, 3) + wave("M150 75q7 -12 14 0t14 0 14 0", R, 3)),
   ("light-in-circles", "Send light round a glass ball and only some colours fit.",
    f'<circle cx="100" cy="75" r="50" fill="{C}" opacity=".18"/><path d="' + "M" + " ".join(f"{100+(54+7*math.cos(12*a*3.14159265/90))*math.cos(a*3.14159265/90):.1f},{75+(54+7*math.cos(12*a*3.14159265/90))*math.sin(a*3.14159265/90):.1f}" for a in range(181)) + f'" fill="none" stroke="{R}" stroke-width="3"/>'),
+  ("getting-light-into-a-ring", "A thin fibre passes light in without touching. Closest is not best.",
+   f'<circle cx="100" cy="62" r="44" fill="{C}" opacity=".18"/><circle cx="100" cy="62" r="34" fill="none" stroke="{V}" stroke-width="5"/><path d="M10 122H190" stroke="{I}" stroke-width="3"/>' + wave("M14 122q7 -12 14 0t14 0 14 0 14 0", R, 3)),
  ]),
 ]

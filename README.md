@@ -4,7 +4,7 @@
 
 Short lessons on quantum physics, magnetism and light, with pictures you can move. Free, with nothing to install and nothing collected about you.
 
-There are 44 lessons on six paths:
+There are 45 lessons on six paths:
 
 - **Follow the electron:** from a flash of light on metal to a wave that leaks through a wall.
 - **Follow the atom:** from one electron cloud to lamps, chips and lasers.

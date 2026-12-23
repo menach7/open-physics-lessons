@@ -1,5 +1,6 @@
 # One line for each word: - word | lesson folder | meaning
 - Absorption | how-atoms-make-light | An atom or crystal takes in light and goes up in energy.
+- Air mass | why-the-sky-is-blue | How much air light crosses, compared with coming straight down.
 - Amplitude | two-ways-at-once | The height of a wave. In quantum physics it can also turn, like a clock hand. Its square gives the chance.
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
 - Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel.
@@ -13,6 +14,7 @@
 - Brewster's angle | a-filter-that-lets-more-through | The angle at which one kind of polarised light is not reflected at all.
 - Circular polarisation | one-crystal-two-speeds | Light whose direction of vibration turns round like a screw.
 - Critical angle | light-that-cannot-get-out | The slant beyond which light inside glass cannot leave it.
+- Cross section | why-the-sky-is-blue | An area that says how much light or how many particles something catches.
 - Curie temperature | why-iron-remembers | The temperature above which iron loses its order. For iron it is 770 °C.
 - Current | a-current-is-a-magnet | Charge on the move.
 - Decay length | through-the-wall | The distance over which a wave in a wall falls to about a third.
@@ -74,6 +76,7 @@
 - Refraction | why-glass-splits-colours | Light bends when it goes from one material into another.
 - Refractive index | why-glass-splits-colours | How many times slower light is in a material than in empty space.
 - Resonance | light-in-circles | A small push at just the right rhythm builds up to something large.
+- Scattering | why-the-sky-is-blue | Light that hits something small and goes off in other directions.
 - Selection rule | which-jumps-shine | A rule that says which jumps in an atom can give light.
 - Semiconductor | why-metal-conducts | A crystal with a small gap. It conducts a little, and more when warm.
 - Spectrum | how-atoms-make-light | The light from something, sorted by colour.

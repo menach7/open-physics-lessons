@@ -65,7 +65,7 @@ The electrons in glass have their own rhythm far in the ultraviolet, near 100 nm
 
 Slide from red towards the ultraviolet. The electron swings wider as you get closer to its own rhythm, and the index climbs.
 
-**What if** the light has just the right rhythm? Then the electrons take its energy, and the glass is no longer transparent. Ordinary glass begins to soak up light well before that, just beyond violet. It stops most of the light that burns your skin.
+**What if** the light has just the right rhythm? Then the electrons take its energy, and the glass is no longer transparent. Ordinary glass begins to soak up light well before that, just beyond violet. It stops most of the light that burns your skin. The same shaken electron, in a molecule of air, explains [why the sky is blue](../why-the-sky-is-blue/index.html).
 :::
 :::::
 

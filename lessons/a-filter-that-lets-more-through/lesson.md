@@ -45,7 +45,7 @@ Black again. The middle filter then changes nothing, and the last one stops ever
 
 ## The physics
 
-**Light vibrates sideways.** It can vibrate up and down, left and right, or along any slant in between. In ordinary light all directions are mixed.
+**Light vibrates sideways.** It can vibrate up and down, left and right, or along any slant in between. In ordinary light all directions are mixed. Light from the blue sky is partly sorted: see [Why the sky is blue](../why-the-sky-is-blue/index.html).
 
 **A filter asks a question.** "Do you vibrate my way?" Light that vibrates partly this way is let through partly. And what comes out now vibrates *exactly* along the filter. The filter has changed it.
 

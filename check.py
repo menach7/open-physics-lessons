@@ -152,6 +152,16 @@ say("10 kV (nm)", h / math.sqrt(2 * me * 1e4 * e) * 1e9, 0.0123); trap = lambda 
 say("blue out (W)", 0.8 * 0.33 * 2.7, 0.71); say("surplus spins", math.tanh(h * 63.9e6 / 2 / kB / 310), 4.9e-6); say("1 mm apart (Hz)", 42.577e6 * 1e-5, 426); say("Eve unnoticed", 0.75**20, 0.003, 0.07); pr = e * 1.5 * 0.6; say("cyclotron (MeV)", pr**2 / 2 / 1.67262e-27 / e / 1e6, 39); say("cyclotron (MHz)", e * 1.5 / 2 / pi / 1.67262e-27 / 1e6, 22.9)
 say("0.5 T (kPa)", 0.25 / 2 / mu0 / 1e3, 99, 0.01); say("larger magnet (mm)", 25.5 * 8**0.25, 43); say("mirror push (uN)", 2 * 1361 / c * 1e6, 9.1); say("one day (m/s)", 9.08e-4 * 86400, 78); say("balance (kg/m2)", 9.08e-6 / 0.0059, 1.5e-3, 0.03); say("ball, time (ns)", 1e8 * 1.55e-6 / 2 / pi / c * 1e9, 82); say("ball, way (m)", 82.3e-9 * c / 1.45, 17)
 
+# why-the-sky-is-blue
+air = lambda h: 1 / (math.sin(h * deg) + 0.50572 * (h + 6.07995) ** -1.6364); depth = lambda l: 0.097 * (550 / l) ** 4
+N = 101325 / (kB * 273.15); column = 101325 / (28.965 * 1.66054e-27 * 9.80665); cross = 8 * pi**3 * (1.000293**2 - 1) ** 2 / (3 * N**2 * 550e-9**4)
+say("molecules per m3", N, 2.69e25); say("molecules above 1 m2", column, 2.15e29); say("cross section at 550 nm (m2)", cross, 4.3e-31); say("depth from one molecule", cross * column, 0.092)
+say("450 over 650", (650 / 450) ** 4, 4.35); say("450 over 650, in words", (650 / 450) ** 4, 4.4); say("400 over 700", (700 / 400) ** 4, 9.4)
+say("swing, 450 over 650 nm", (1 - (100 / 650) ** 2) / (1 - (100 / 450) ** 2), 1.03, 0.005)
+say("depth at 450", depth(450), 0.216); say("depth at 650", depth(650), 0.050); say("air mass at the horizon", air(0), 38)
+say("problem 2, left at 450", math.exp(-depth(450) * 38), 2.7e-4); say("problem 2, left at 650", math.exp(-depth(650) * 38), 0.15); say("problem 2, red over blue", math.exp((depth(450) - depth(650)) * 38), 560)
+say("blue left, high Sun", math.exp(-depth(450)), 0.80); say("half the blue, air mass at 18 degrees", math.exp(-depth(450) * air(18)), 0.5); say("1% of blue, height (degrees)", next(h / 10 for h in range(900, -1, -1) if math.exp(-depth(450) * air(h / 10)) < 0.01), 1.7, 0.1)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

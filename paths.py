@@ -81,6 +81,8 @@ PATHS = [
    f'<path d="M8 80H190" stroke="{I}" stroke-width="2"/>' + wave("M12 80C28 14 48 14 62 80S98 146 112 80S148 14 162 80", V) + wave("M12 80C28 58 60 60 62 80S96 102 112 80S156 60 162 80", C, 3) + f'<path d="M24 80V46M36 80V32M50 80V46M74 80V114M87 80V128M100 80V114M124 80V46M137 80V32M150 80V46" stroke="{V}" stroke-width="2"/>'),
   ("why-glass-splits-colours", "Charges in the glass answer blue more strongly than red.",
    f'<path d="M100 22L160 126H40Z" fill="none" stroke="{I}" stroke-width="4"/><path d="M8 100L70 74" stroke="{I}" stroke-width="4"/><path d="M70 74L130 72L192 92" fill="none" stroke="{R}" stroke-width="4"/><path d="M70 74L132 78L190 120" fill="none" stroke="{V}" stroke-width="4"/>'),
+  ("why-the-sky-is-blue", "Air sends blue sideways four times more than red.",
+   f'<path d="M14 128Q100 100 186 128" fill="none" stroke="{I}" stroke-width="3"/><circle cx="30" cy="92" r="15" fill="{R}"/>' + wave("M48 86q8 -10 16 0t16 0", I, 3) + f'<circle cx="112" cy="70" r="9" fill="{I}"/><path d="M112 52V18M103 27l9-11 9 11M126 60l26-24M142 33l13-1-2 13M126 79l26 14M141 96l13-2-6-12" fill="none" stroke="{V}" stroke-width="5"/><path d="M123 72H192" stroke="{R}" stroke-width="3"/>'),
   ("light-that-cannot-get-out", "At a shallow angle, glass is a perfect mirror. Almost.",
    f'<rect x="8" y="70" width="184" height="66" fill="{C}" opacity=".18"/><path d="M8 70H192" stroke="{I}" stroke-width="3"/><path d="M26 132L100 70L174 132M160 129l15 4 -3-15" fill="none" stroke="{R}" stroke-width="5"/>' + wave("M72 58q14 -10 28 0t28 0", R, 2)),
   ("how-a-lens-makes-a-picture", "Cover half of the lens. The picture is still whole.",

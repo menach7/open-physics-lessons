@@ -45,11 +45,15 @@ Hardly. The mismatch is only 1.7°. Small turns nearly forget their order, but n
 
 ## The physics
 
-**Shifts add. Turns do not.** Step right then forward, or forward then right: same place. For turns the second one acts on a thing the first one has already moved.
+**Shifts add. Turns do not.** Step right then forward, or forward then right: same place. For turns the second one acts on a thing the first one has already moved. So a robot arm or a spacecraft that makes the right turns in the wrong order ends up pointing the wrong way.
 
 **The mismatch is itself a turn.** Compare the two results of small turns about the $x$ and $y$ axes. They differ by a tiny turn about $z$, the third axis.
 
-**That is why spin is strange.** In quantum mechanics, asking for the angular momentum about an axis is tied to turning about that axis. Turns about different axes disturb each other. So the answers do too. You can know the spin along one direction, never along two.
+### From the box to spin
+
+The box is a picture you can hold. The step to an electron rests on a rule of quantum physics, stated here and not proved. A spin has a sure answer about an axis only if turning it about that axis, by any angle, leaves it the same, apart from a phase that no measurement sees. "Up" stays "up" when turned about the upright axis. Turned about a sideways axis, it becomes something else.
+
+For an electron's spin no state stays the same under both, so none has a sure answer to both. You can know the spin along one direction, never along two.
 
 ### The leftover shrinks as the square
 
@@ -183,6 +187,7 @@ The difference is $2i\sigma_z$. Swap the order of the first two and what is left
 - *The Feynman Lectures on Physics*, volume III, [chapter 6](https://www.feynmanlectures.caltech.edu/III_06.html) (turning spin one-half) and [chapter 18](https://www.feynmanlectures.caltech.edu/III_18.html) (angular momentum).
 - R. P. Feynman, *The Theory of Fundamental Processes* (1961), the part on rotations and angular momentum.
 - Wikipedia, [Rotation matrix](https://en.wikipedia.org/wiki/Rotation_matrix) and [Spinor](https://en.wikipedia.org/wiki/Spinor).
+- Wikipedia, [3D rotation group](https://en.wikipedia.org/wiki/3D_rotation_group), [Euler angles](https://en.wikipedia.org/wiki/Euler_angles) and [Rotation operator](https://en.wikipedia.org/wiki/Rotation_operator_(quantum_mechanics)). The order of turns, in machines and in quantum physics.
 - @BOOK Angular momentum (from p. 53).
 
 ## Go further

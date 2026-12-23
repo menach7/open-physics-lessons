@@ -20,7 +20,7 @@ Send electrons at a wall with two narrow slits, one electron at a time. Each lan
 ::: fig
 <div id="fig1"></div>
 
-[The dots are drawn at random from the calculated chances (the line). Sizes: slit width 62 nm, slit spacing 272 nm, electron wavelength 0.050 nm, as in a real experiment of 2013.]{.soft}
+[The set-up is not to scale: the slits are 62 nm wide and 272 nm apart. The panel is the screen turned to face you, its upper end on the left. Dots are drawn at random from the calculated chances (the line), for electrons of wavelength 0.050 nm, as in a real experiment of 2013. At most one electron a second is shown setting off.]{.soft}
 :::
 
 ::: txt

@@ -1,7 +1,7 @@
 # About these lessons
 
 ::: lead
-Made by Menachem Guttmann, a doctoral student in physics, for anyone who wants to see how light, atoms and magnets work. Free to use, share and change.
+Made by Menachem Guttmann, a Ph.D. student in electrical engineering, for anyone who wants to see how light, atoms and magnets work. Free to use, share and change.
 :::
 
 ## How a lesson is built

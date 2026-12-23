@@ -22,10 +22,10 @@
   const circle = (x, y, r, a = 0, b = 2 * Math.PI, n = 24) => Array.from({ length: n + 1 }, (_, i) => [x + r * Math.cos(a + (b - a) * i / n), y + r * Math.sin(a + (b - a) * i / n)]);
 
   const random = (s) => (s.seed = s.seed * 16807 % 2147483647) / 2147483647;                // the same still picture every time
-  const clear = (s) => { s.ph = []; s.el = []; s.hit = []; s.due = 0; s.seed = 12345; };     // photons and electrons in flight, and photons that hit
+  const clear = (s) => { s.ph = []; s.el = []; s.hit = []; s.due = 0; s.seed = 12345; s.at = 0; };     // photons and electrons in flight, and photons that hit
   function move(s, dt) {
     const K = fastest(s); s.due += dt * s.b * 1.3;
-    while (s.due > 1) { s.due--; s.ph.push({ q: 0, o: 2 * random(s) - 1 }); }
+    while (s.due > 1) { s.due--; s.at = (s.at + 0.618034) % 1; s.ph.push({ q: 0, o: 2 * s.at - 1 }); }      // landing places spread evenly
     for (const p of s.ph) {
       p.q += dt / 1.25; if (p.q < 1) continue;
       p.gone = true; s.hit.push({ t: 0, o: p.o });
@@ -74,7 +74,7 @@
       k.dot(u, v, 5, k.paper); k.dot(u, v, 3.5, k.ink);
     } });
     k.line([[sx, cy - h], [sx, cy + h]], k.ink, 2.5);
-    if (K <= 0) for (const q of s.hit) { const u = q.t / 0.7, x = sx + 16 + 26 * u, y = cy + h * 0.6 * q.o + 10 * u; k.ring(x, y, 6 + 5 * u, c, 4 * (1 - u) + 0.5); k.dot(x, y, 5, k.ink); }   // too weak: an electron is stirred and stays
+    if (K <= 0) for (const q of s.hit) { const u = q.t / 0.7, x = sx + 16 + 26 * u, y = cy + h * 0.6 * q.o + 10 * u; k.ring(x, y, 6 + 5 * u, k.ink, 4 * (1 - u) + 0.5); k.dot(x, y, 5, k.ink); }   // too weak: an electron is stirred and stays (ink, since red means turned back)
     for (const p of s.ph) { const u = (1 - p.q) * 2.6; if (u < 1.7) k.line(wiggle(sx + DIR[0] * 330 * u, cy + h * 0.6 * p.o - DIR[1] * 330 * u, s.nm, 40), c, 4); }
     for (const e of s.el) { const x = sx - 1.25 * SPEED * Math.sqrt(e.E) * e.t; if (x > left - 20) k.dot(x, cy + h * 0.6 * e.o + 1.25 * e.vy * e.t, 7.5, k.ink); }
   }

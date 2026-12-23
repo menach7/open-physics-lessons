@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-Light lifts electrons everywhere in the crystal. A lifted electron has no reason to go left or right. So what makes them all leave by the same door, and how much can you take out?
+Light lifts electrons inside a crystal. A lifted electron has no reason to go one way or the other. So what makes them all leave by the same door, and how much can you take out?
 :::
 
 ## See it
@@ -20,7 +20,7 @@ Light lifts electrons everywhere in the crystal. A lifted electron has no reason
 ::: fig
 <div id="fig1"></div>
 
-[A junction in silicon. Filled dots are electrons, rings are holes. Every colour sends the same number of photons. Far fewer of everything are drawn than there are. The meters are for one square centimetre.]{.soft}
+[A silicon cell cut open, and the energy inside it from back to front. Filled dots are electrons, rings are holes; far fewer are drawn than there are. Every colour sends the same number of photons, and none is reflected. The meters are for one square centimetre of a cell 0.18 mm thick. The strip under the energy picture shows how much light is left. Depth is not to scale.]{.soft}
 :::
 
 ::: txt
@@ -35,6 +35,8 @@ No. The sorted charges pile up, and the pile flattens the slope. Then electrons 
 </details>
 
 **Join the wire.** The charges now go round outside. The slope stays steep, a steady current flows, and there is no voltage.
+
+**Change the colour.** Violet is taken in close to the front. Red goes deeper, and infrared deeper still.
 
 **Try infrared light.** Beyond 1107 nm a photon has less energy than the gap. What happens to it?
 

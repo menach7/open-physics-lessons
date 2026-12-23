@@ -205,6 +205,12 @@ P, V = best(0.004); say("tenth: open voltage", voc(0.004), 0.572, 0.002); say("t
 say("40 mA, electrons a second", 0.040 / e, 2.5e17); say("gap of silicon as a wavelength (nm)", hc / 1.12, 1107)
 say("problem 1, fall of the logarithm", math.log(100), 4.61); say("problem 1, fall in voltage", voc(0.040) - voc(0.0004), 0.119, 0.005); say("problem 1, open voltage at a hundredth", voc(0.0004), 0.512, 0.002)
 say("panel volts", 60 * 0.55, 33); say("panel amperes", 243 * 0.038, 9.2); say("panel watts", 60 * 0.55 * 243 * 0.038, 305)
+# For pilot/check.py, under "# a-current-from-light". Green 2008, silicon at 300 K: alpha = 4 pi k / wavelength.
+sik = re.search(r"const KSI = \[([^\]]+)\]", (pathlib.Path(__file__).parent / "lessons/a-current-from-light/figure.js").read_text(encoding="utf-8"))[1].split(",")
+assert len(sik) == 71, "a-current-from-light/figure.js: 71 values of k expected, 400 to 1100 nm"
+sihalf = lambda nm: math.log(2) / (4 * pi * float(sik[(nm - 400) // 10]) / (nm * 1e-3))      # micrometres
+say("silicon, half taken in at 400 nm (um)", sihalf(400), 0.075); say("at 600 nm (um)", sihalf(600), 1.66); say("at 1050 nm (um)", sihalf(1050), 425)
+say("share taken in by 0.18 mm at 1050 nm", 1 - 2 ** (-180 / sihalf(1050)), 0.25)
 
 # light-between-two-mirrors
 fin = lambda R: pi * math.sqrt(R) / (1 - R)

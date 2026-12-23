@@ -21,14 +21,15 @@
     } });
 
   const N = 160, buf = Object.assign(document.createElement("canvas"), { width: N, height: N }), bg = buf.getContext("2d"), img = bg.createImageData(N, N), kinds = ["Two different particles", "Electrons, same spin", "Like photons"], far = [0.32, 0.41, 0.2];
+  function paint(s) { const f = (n, x) => Math.SQRT2 * Math.sin(n * Math.PI * x), d = img.data, sg = [0, -1, 1][s.q];
+      for (let j = 0, i = 0; j < N; j++) for (let m = 0; m < N; m++, i++) { const x = (m + 0.5) / N, y = 1 - (j + 0.5) / N, a = f(1, x) * f(2, y), b = f(2, x) * f(1, y), P = sg ? (a + sg * b) ** 2 / 2 : (a * a + b * b) / 2, u = Math.min(1, Math.sqrt(P / 5)); Lab.tone(d, 4 * i, u, 0); } bg.putImageData(img, 0, 0); }
   Lab("fig2", { h: 470, label: "Where two particles are found together",
     say: (s) => kinds[s.q] + ". Their typical distance is " + far[s.q] + " of the width of the box. " + ["They can be at the same place.", "They are never at the same place.", "They are found together more often than chance alone would give."][s.q],
     find: [["Find the kind that is never at the same place.", (s) => s.q === 1]],
     controls: [{ name: "q", options: kinds, value: 0 }],
-    change(s) { const f = (n, x) => Math.SQRT2 * Math.sin(n * Math.PI * x), d = img.data, sg = [0, -1, 1][s.q];
-      for (let j = 0, i = 0; j < N; j++) for (let m = 0; m < N; m++, i++) { const x = (m + 0.5) / N, y = 1 - (j + 0.5) / N, a = f(1, x) * f(2, y), b = f(2, x) * f(1, y), P = sg ? (a + sg * b) ** 2 / 2 : (a * a + b * b) / 2, u = Math.min(1, Math.sqrt(P / 5)); d[4 * i] = 14 + 200 * u * u; d[4 * i + 1] = 16 + 214 * u; d[4 * i + 2] = 34 + 221 * u ** 0.8; d[4 * i + 3] = 255; } bg.putImageData(img, 0, 0); },
+    change: paint, paint,
     draw(k, s) {
-      k.g.drawImage(buf, 70, 30, 380, 380); k.line([[70, 410], [450, 30]], "#ffffff", 2, [8, 8]); k.text("place of the first", 450, 436, { align: "right", c: k.soft, size: 18 }); k.g.save(); k.g.translate(56, 30); k.g.rotate(-Math.PI / 2); k.text("place of the second", 0, 0, { align: "right", c: k.soft, size: 18 }); k.g.restore();
+      k.g.drawImage(buf, 70, 30, 380, 380); k.line([[70, 30], [450, 30], [450, 410], [70, 410], [70, 30]], k.line_, 1.5); k.line([[70, 410], [450, 30]], k.paper, 5, [8, 8]); k.line([[70, 410], [450, 30]], k.ink, 2, [8, 8]); k.text("place of the first", 450, 436, { align: "right", c: k.soft, size: 18 }); k.g.save(); k.g.translate(56, 30); k.g.rotate(-Math.PI / 2); k.text("place of the second", 0, 0, { align: "right", c: k.soft, size: 18 }); k.g.restore();
       k.text("typical distance apart", 520, 130, { c: k.soft }); k.text(far[s.q].toFixed(2) + " of the box", 520, 166, { bold: true, size: 28 }); k.line([[520, 230], [860, 230]], k.ink, 4); k.dot(690 - 170 * far[s.q], 230, 12, k.violet); k.dot(690 + 170 * far[s.q], 230, 12, s.q ? k.violet : k.cyan);
       k.text(["No rule between them", "The wave changes sign when they swap", "The wave stays the same when they swap"][s.q], 520, 300, { size: 19 });
     } });

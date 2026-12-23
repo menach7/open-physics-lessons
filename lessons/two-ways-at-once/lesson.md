@@ -4,7 +4,7 @@ time: 25
 needs: light-comes-in-lumps
 colour: ψ=violet P=violet
 goals:
-- Say why two open slits give dark places that one slit does not.
+- Say why two open slits give empty places that one slit does not.
 - Predict what happens to the stripes when something records the way taken.
 - Work out how far apart the stripes are.
 ---
@@ -29,7 +29,7 @@ Start with **Slit 1**. The dots make one broad patch. **Slit 2** makes nearly th
 
 <details><summary>Check your guess</summary>
 
-No. Stripes appear. At the dark places *fewer* electrons arrive than with one slit open. Opening a second door stopped them from getting there.
+No. Stripes appear. At the empty places *fewer* electrons arrive than with one slit open. Opening a second door stopped them from getting there.
 
 </details>
 
@@ -53,7 +53,7 @@ Nothing. The two patches simply add. In between, the stripes fade little by litt
 
 **A record kills the stripes.** If the two ways leave different marks anywhere in the world, they no longer cancel. It does not matter whether a person reads the mark.
 
-This is what "two states at once" means. It is not one or the other with us not knowing which. If it were, the patches would add and there would be no dark stripes.
+This is what "two states at once" means. It is not one or the other with us not knowing which. If it were, the patches would add and there would be no empty stripes.
 
 ### Where the ways cancel
 
@@ -65,7 +65,7 @@ This is what "two states at once" means. It is not one or the other with us not 
 :::
 
 ::: txt
-Each slit sends out rings. **Look for the still lines** between the bright beams. Along them, the crest from one slit always meets the valley from the other.
+Each slit sends out rings. **Look for the still lines** between the strong beams. Along them, the crest from one slit always meets the valley from the other.
 
 **Guess first.** Make the wave longer. Do the stripes on the screen move apart or together?
 
@@ -83,7 +83,7 @@ Apart. With a longer wave you must go further to the side before one way is half
 ::: fig
 <div id="fig2"></div>
 
-[Drawn for the same slits, 62 nm wide. A brighter band means more electrons land there.]{.soft}
+[Drawn for the same slits, 62 nm wide. A stronger colour means more electrons land there.]{.soft}
 :::
 
 ::: txt
@@ -111,7 +111,7 @@ The last term can be negative. It is the only one that knows about both slits.
 
 Let the slits be $d$ apart and look in the direction $\theta$. One path is longer by $d\sin\theta$, so the phases differ by
 $$\delta=\frac{2\pi}{\lambda}\,d\sin\theta .$$
-For equal sizes, $P\propto1+\cos\delta$. Bright stripes need $\delta=2\pi n$, so
+For equal sizes, $P\propto1+\cos\delta$. Full stripes need $\delta=2\pi n$, so
 $$d\sin\theta_n=n\lambda .$$
 
 ### 3. The wavelength of an electron
@@ -126,7 +126,7 @@ For 600 V this is 0.050 nm. With $d=272$ nm the stripes are $\lambda/d=0.18$ tho
 
 One slit of width $a$ is many ways at once. Add the amplitudes across it:
 $$\psi(\theta)\propto\int_{-a/2}^{a/2}e^{2\pi i x\sin\theta/\lambda}\,dx\;\propto\;\frac{\sin\beta}{\beta},\qquad \beta=\frac{\pi a\sin\theta}{\lambda}.$$
-The first dark place is at $\sin\theta=\lambda/a$. A narrower slit gives a *wider* patch. This is the uncertainty rule at work: pin down where, and you lose which way.
+The first empty place is at $\sin\theta=\lambda/a$. A narrower slit gives a *wider* patch. This is the uncertainty rule at work: pin down where, and you lose which way.
 
 ### 5. What a record does
 
@@ -144,15 +144,15 @@ More knowledge about the way means less stripe. (The sum is exactly 1 when the r
 
 ### What this picture leaves out
 
-The beam here is perfect: one speed, one direction. In a real beam the electrons differ a little, and the dark stripes are never quite dark.
+The beam here is perfect: one speed, one direction. In a real beam the electrons differ a little, and the empty stripes are never quite empty.
 
 ## Say it back
 
-How do the dark stripes show that the electron does not simply go through one slit or the other?
+How do the empty stripes show that the electron does not simply go through one slit or the other?
 
 <details><summary>One possible answer</summary>
 
-If each electron used one slit, opening the second could only add electrons everywhere. At a dark stripe it takes them away. So both ways count for each electron, and there they cancel.
+If each electron used one slit, opening the second could only add electrons everywhere. At an empty stripe it takes them away. So both ways count for each electron, and there they cancel.
 
 </details>
 

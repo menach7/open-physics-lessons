@@ -5,7 +5,7 @@ needs: why-a-small-box-has-steps
 colour: ψ=violet u=violet
 goals:
 - Read n, ℓ and m from the shape of a cloud.
-- Count the dark shells and dark cones of any hydrogen state.
+- Count the empty shells and empty cones of any hydrogen state.
 - Say what the cloud does and does not show.
 ---
 
@@ -19,7 +19,7 @@ Pictures of atoms show balls, dumb-bells and rings. These are not orbits, and no
 ::: fig
 <div id="fig1"></div>
 
-[*In 3D*: 16,000 places where the electron could be found, drawn at random from the calculated chances. The colour shows the wave there: violet where it is positive, blue where it is negative. The *slices* cut through the middle with the axis pointing up; faint parts are made brighter. The small circle looks down the axis.]{.soft}
+[*In 3D*: 16,000 places where the electron could be found, drawn at random from the calculated chances. The colour shows the wave there: violet where it is positive, blue where it is negative. The *slices* cut through the middle with the axis pointing up; faint parts are made stronger. The small circle looks down the axis.]{.soft}
 :::
 
 ::: txt
@@ -29,11 +29,11 @@ Three whole numbers name each picture. Change them one at a time.
 - **ℓ** counts the cuts through the middle, flat or cone-shaped, where the wave changes sign.
 - **m** says how many times the wave repeats on the way round the axis. That many of the cuts turn with the wave, so the still cloud does not show them.
 
-**Guess first.** Choose n = 3, ℓ = 0. How many dark shells will there be inside?
+**Guess first.** Choose n = 3, ℓ = 0. How many empty shells will there be inside?
 
 <details><summary>Check your guess</summary>
 
-Two. The number of round dark shells is always $n-\ell-1$. All cuts together, shells and flat ones, make $n-1$.
+Two. The number of round empty shells is always $n-\ell-1$. All cuts together, shells and flat ones, make $n-1$.
 
 </details>
 
@@ -101,7 +101,7 @@ Both the size and the energy of hydrogen come out of one line.
 
 Far away $u\sim e^{-r/na}$ and close in $u\sim r^{\ell+1}$. In between comes a polynomial with $n-\ell-1$ zeros. It has to stop, or $u$ would blow up, and that fixes
 $$E_n=-\frac{13.6\ \text{eV}}{n^2},\qquad n\ge\ell+1 .$$
-Zeros of the polynomial are the dark shells. Zeros of $\Theta$ between the poles are the dark cones, and there are $\ell-|m|$ of them. (A flat cut is a cone opened all the way.)
+Zeros of the polynomial are the empty shells. Zeros of $\Theta$ between the poles are the empty cones, and there are $\ell-|m|$ of them. (A flat cut is a cone opened all the way.)
 
 ### 6. The crossing points
 

@@ -162,7 +162,7 @@
     draw(); cv.setAttribute("aria-label", words()); labs.push(lab);
     addEventListener("resize", draw);
     new IntersectionObserver(([e]) => { looked = e.isIntersecting; last = null; if (looked) draw(); }, { threshold: 0.15 }).observe(cv);
-    lab.repaint = () => { from = ghost = null; p = 1; if (o.change) o.change(s, ""); draw(); };
+    lab.repaint = () => { from = ghost = null; p = 1; if (o.paint) o.paint(s); draw(); };
     lab.show = () => { seen = 1; draw(); };
     return lab;
   };
@@ -208,7 +208,8 @@
     };
   };
 
-  addEventListener("beforeprint", () => { colours = PRINT; labs.forEach((l) => l.show()); });
-  new MutationObserver(() => { colours = page(); labs.forEach((l) => l.repaint()); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  addEventListener("afterprint", () => { colours = page(); labs.forEach((l) => l.show()); });
+  const recolour = (c) => { colours = c; labs.forEach((l) => l.repaint()); };
+  addEventListener("beforeprint", () => { labs.forEach((l) => l.show()); recolour(PRINT); });
+  new MutationObserver(() => recolour(page())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  addEventListener("afterprint", () => recolour(page()));
 })();

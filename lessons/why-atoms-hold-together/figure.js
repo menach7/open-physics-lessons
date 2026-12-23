@@ -8,7 +8,7 @@
     const S = parts(R, sg, 1).S, N = 1 / Math.sqrt(2 * (1 + sg * S)), d = img.data;
     for (let j = 0, o = 0; j < hh; j++) for (let i = 0; i < w; i++, o += 4) {
       const x = (i + 0.5 - w / 2) / 15, y = (j + 0.5 - hh / 2) / 15, f = N * (Math.exp(-Math.hypot(x + R / 2, y)) + sg * Math.exp(-Math.hypot(x - R / 2, y))), u = Math.min(1, 1.25 * Math.abs(f));
-      if (f > 0) { d[o] = 12 + 160 * u; d[o + 1] = 15 + 145 * u; d[o + 2] = 31 + 224 * u; } else { d[o] = 12 + 60 * u; d[o + 1] = 15 + 195 * u; d[o + 2] = 31 + 205 * u; } d[o + 3] = 255;
+      Lab.tone(d, o, f > 0 ? u : 0, f > 0 ? 0 : u);
     }
     g.putImageData(img, 0, 0); return N;
   }

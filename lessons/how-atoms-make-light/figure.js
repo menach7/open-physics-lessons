@@ -34,16 +34,16 @@
         const a = Math.sqrt(1 - share(s)), b = Math.sqrt(share(s)), C = Math.cos(W * t), D = Math.sin(W * t), d = img.data, S = 560, mid = S / 2;
         for (let q = 0; q < A.length; q++) {
           const u = a * A[q], v = b * B[q], w = Math.sqrt(Math.min(1, Math.max(0, u * u + v * v + 2 * u * v * (C * cosA[q] + D * sinA[q])) / c.top));
-          d[4 * q] = 14 + 200 * w * w; d[4 * q + 1] = 16 + 214 * w; d[4 * q + 2] = 34 + 221 * Math.pow(w, 0.8); d[4 * q + 3] = 255;
+          Lab.tone(d, 4 * q, w, 0);
         }
         bg.putImageData(img, 0, 0); k.g.drawImage(buf, 0, 0, S, S);
         const px = swing(s) * S / (2 * c.half), high = (time) => mid - px * (c.round ? Math.sin(W * time) : Math.cos(W * time)), x = mid + (c.round ? px * C : 0), y = high(t), x0 = S + 40, x1 = 876;
         k.line([[x0, mid], [x1, mid]], k.line_, 1.5);
-        if (c.round) k.ring(mid, mid, px, "#ff6b7d", 2);
+        if (c.round) k.ring(mid, mid, px, k.red, 2);
         k.line(Array.from({ length: x1 - x0 + 1 }, (_, i) => [x0 + i, high(t - i / (x1 - x0) * 2 * PERIOD)]), k.red, 3);
-        k.line([[x, y], [S, y]], "#ff6b7d", 1, [3, 5]); k.line([[S, y], [x0, y]], k.red, 1, [3, 5]);
-        k.dot(x, y, 9, "#fff"); k.dot(x, y, 7, "#ff3b52");
-        k.text(c.round ? "Seen from above" : "Seen from the side", 20, 34, { c: "#eceefa", size: 19 }); k.text(c.round ? "Centre, up the screen" : "Height of the centre", x0, 34, { size: 19 });
+        k.line([[x, y], [S, y]], k.red, 1.5, [3, 5]); k.line([[S, y], [x0, y]], k.red, 1, [3, 5]);
+        k.dot(x, y, 9, k.paper); k.dot(x, y, 7, k.red);
+        k.text(c.round ? "Seen from above" : "Seen from the side", 20, 34, { size: 19 }); k.text(c.round ? "Centre, up the screen" : "Height of the centre", x0, 34, { size: 19 });
         k.text("now", x0, S - 24, { c: k.soft, size: 18 }); k.text("earlier", x1, S - 24, { c: k.soft, size: 18, align: "right" });
       } });
   }

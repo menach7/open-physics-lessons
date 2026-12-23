@@ -67,7 +67,7 @@ Yes, for one photon in four. Closing a road lets photons arrive where none came 
 ::: fig
 <div id="fig2"></div>
 
-[Violet: the arrow of the upper road. Blue: the lower road. White: the two added. The square of the white arrow is the chance.]{.soft}
+[Violet: the arrow of the upper road. Blue: the lower road. The third arrow is the two added. The square of its length is the chance.]{.soft}
 :::
 
 ::: txt

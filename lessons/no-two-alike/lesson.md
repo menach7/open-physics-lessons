@@ -59,13 +59,13 @@ A place in an atom is a cloud shape together with a spin, "up" or "down". So eac
 ::: fig
 <div id="fig2"></div>
 
-[Two particles in a box, one on step 1 and one on step 2. They do not push each other at all. Bright means likely. On the dashed line both would be at the same place.]{.soft}
+[Two particles in a box, one on step 1 and one on step 2. They do not push each other at all. Stronger colour means likely. On the dashed line both would be at the same place.]{.soft}
 :::
 
 ::: txt
 Two *different* particles do not care about each other: they can be anywhere.
 
-Two electrons with the **same spin** are never at the same place. The dashed line is dark. Yet there is no force between them here. The rule alone keeps them apart.
+Two electrons with the **same spin** are never at the same place. Along the dashed line the picture is empty. Yet there is no force between them here. The rule alone keeps them apart.
 
 Other particles do the opposite. Photons, and helium atoms, have a **plus** sign. They like to be together. That is what makes a laser possible.
 

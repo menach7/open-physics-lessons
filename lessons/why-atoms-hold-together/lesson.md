@@ -19,7 +19,7 @@ Two hydrogen nuclei push each other away. Give them one electron to share and th
 ::: fig
 <div id="fig1"></div>
 
-[Two hydrogen nuclei and one electron, cut through the middle. Brighter means the electron is more likely to be there. Violet and blue are the two signs of the wave. The gold arrows show which way the nuclei are driven.]{.soft}
+[Two hydrogen nuclei and one electron, cut through the middle. Stronger colour means the electron is more likely to be there. Violet and blue are the two signs of the wave. The gold arrows show which way the nuclei are driven.]{.soft}
 :::
 
 ::: txt

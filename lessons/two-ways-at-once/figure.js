@@ -7,8 +7,8 @@
     return s.m < 2 ? one / 4 : one / 2 * (1 + V * Math.cos(2 * Math.PI * d * th / lam));
   }
   Lab("fig1", { h: 540, animate: true, warm: 2, label: "Electrons land one by one behind two slits",
-    say: (s) => ["Only slit 1 is open", "Only slit 2 is open", "Both slits are open"][s.m] + ". " + s.dots.length + " electrons have landed. " + (s.m < 2 ? "They make one broad patch without stripes." : s.D > 95 ? "The way is known, and there are no stripes." : s.D > 40 ? "The way is partly known, and the stripes are faint." : "They gather in bright stripes with dark gaps between."),
-    find: [["Make a dark place where one slit alone would give light.", (s) => s.m === 2 && s.D < 30 && s.dots.length > 200], ["Open both slits and remove the stripes completely.", (s) => s.m === 2 && s.D === 100]],
+    say: (s) => ["Only slit 1 is open", "Only slit 2 is open", "Both slits are open"][s.m] + ". " + s.dots.length + " electrons have landed. " + (s.m < 2 ? "They make one broad patch without stripes." : s.D > 95 ? "The way is known, and there are no stripes." : s.D > 40 ? "The way is partly known, and the stripes are faint." : "They gather in full stripes with empty gaps between."),
+    find: [["Make an empty place where one slit alone would send electrons.", (s) => s.m === 2 && s.D < 30 && s.dots.length > 200], ["Open both slits and remove the stripes completely.", (s) => s.m === 2 && s.D === 100]],
    
     controls: [{ name: "m", options: ["Slit 1", "Slit 2", "Both"], value: 0 },
       { name: "D", label: "How well we watch the slits", min: 0, max: 100, step: 1, value: 0, show: (v) => v + "%", when: (s) => s.m === 2 },
@@ -55,7 +55,7 @@
   const RW = 300, RH = 220, sea = Lab.ripples(RW, RH), PX = 2.5;       // the waves behind the slits, seen from above; not to scale
   const at = (s, x, y) => { let a = 0, b = 0; for (const q of [-1, 1]) { if (s.m < 2 && (q < 0) !== (s.m === 0)) continue; const r = Math.hypot(x - 40, y - RH / 2 - q * s.d / 2), f = 2 * Math.PI * r / s.l, h = 4.2 / Math.sqrt(r + 14); a += h * Math.cos(f); b += h * Math.sin(f); } return [a, b]; };
   Lab("fig3", { h: 560, animate: true, label: "Waves spreading from two slits, seen from above",
-    say: (s) => ["Slit 1 is open. Rings spread evenly.", "Slit 2 is open. Rings spread evenly.", "Both slits are open. Where crests meet crests the wave is strong. Between them run still lines, where crests meet valleys. " + ((k) => k + (k === 1 ? " dark place" : " dark places"))(Math.floor(s.d / s.l + 0.5)) + " on each side at most."][s.m],
+    say: (s) => ["Slit 1 is open. Rings spread evenly.", "Slit 2 is open. Rings spread evenly.", "Both slits are open. Where crests meet crests the wave is strong. Between them run still lines, where crests meet valleys. " + ((k) => k + (k === 1 ? " still line" : " still lines"))(Math.floor(s.d / s.l + 0.5)) + " on each side at most."][s.m],
     find: [["Get exactly one still line on each side of the middle.", (s) => s.m === 2 && s.d / s.l > 0.6 && s.d / s.l < 1.4]],
     controls: [{ name: "m", options: ["Slit 1", "Slit 2", "Both"], value: 2 }, { name: "l", label: "Wavelength", min: 10, max: 40, step: 1, value: 16, show: (v) => (v / 10).toFixed(1) }, { name: "d", label: "Slits apart", min: 10, max: 90, step: 1, value: 50, show: (v) => (v / 10).toFixed(1) }],
     change(s) { const hole = (y) => [-1, 1].some((q) => Math.abs(y - RH / 2 - q * s.d / 2) < 3.5 && (s.m === 2 || (q < 0) === (s.m === 0)));

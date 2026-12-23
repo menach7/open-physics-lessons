@@ -19,7 +19,7 @@ A hydrogen atom has one electron. When the atom sits at one energy, nothing abou
 ::: fig
 <div id="fig1"></div>
 
-[A slice through the atom, 14 Bohr radii wide. Brighter means the electron is more likely to be there (brightness is the square root of the probability, so faint parts show). The red dot is the centre of the cloud. The curve is its height. The *1s + 2p* swing really takes 0.41 femtoseconds; here it takes 4 seconds.]{.soft}
+[A slice through the atom, 14 Bohr radii wide. Stronger colour means the electron is more likely to be there (the strength of the colour is the square root of the probability, so faint parts show). The red dot is the centre of the cloud. The curve is its height. The *1s + 2p* swing really takes 0.41 femtoseconds; here it takes 4 seconds.]{.soft}
 :::
 
 ::: txt

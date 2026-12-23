@@ -5,25 +5,29 @@
   const tidy = (s) => { s.l = Math.min(s.l, s.n - 1); if ("m" in s) s.m = Math.min(s.m, s.l); };
 
   const many = (k, one, more = one + "s") => (k || "no") + " " + (k === 1 ? one : more);
+  function paint(s) {                                            // the slice as a picture, in the colours of the page
+    const d = img.data;
+    s.v.forEach((u, i) => {
+      const b = Math.pow(Math.abs(u) / s.max, s.wave > 1 ? 0.6 : 0.7);
+      Lab.tone(d, 4 * i, s.wave < 2 || u > 0 ? b : 0, s.wave < 2 || u > 0 ? 0 : b);
+    });
+    bg.putImageData(img, 0, 0);
+  }
   Lab("fig1", { h: 560, animate: true, turn: true, label: "A state of the hydrogen atom",
-    say: (s) => "State n = " + s.n + ", l = " + s.l + ", m = " + s.m + ". It has " + many(s.n - s.l - 1, "dark shell") + " and " + many(s.l - s.m, "dark cone or plane", "dark cones or planes") + " across the axis. " + (s.m ? "The wave makes " + many(s.m, "full turn") + " round the axis." : "It is the same all the way round."),
-    find: [["Find a state with two dark shells.", (s) => s.n - s.l - 1 === 2], ["Find the flattest ring with n = 4.", (s) => s.n === 4 && s.m === 3]],
+    say: (s) => "State n = " + s.n + ", l = " + s.l + ", m = " + s.m + ". It has " + many(s.n - s.l - 1, "empty shell") + " and " + many(s.l - s.m, "empty cone or plane", "empty cones or planes") + " across the axis. " + (s.m ? "The wave makes " + many(s.m, "full turn") + " round the axis." : "It is the same all the way round."),
+    find: [["Find a state with two empty shells.", (s) => s.n - s.l - 1 === 2], ["Find the flattest ring with n = 4.", (s) => s.n === 4 && s.m === 3]],
    
     controls: [{ name: "wave", options: ["In 3D", "A slice, chance", "A slice, wave"], value: 0 },
       { name: "n", label: "n", min: 1, max: 4, step: 1, value: 2 }, { name: "l", label: "ℓ", min: 0, max: 3, step: 1, value: 1 }, { name: "m", label: "m", min: 0, max: 3, step: 1, value: 0 }],
     step(s, dt) { if (!s.held) s.yaw += 0.25 * dt; },
+    paint,
     change(s) {
       tidy(s); s.half = Lab.atom.half(s.n); const R = radial(s.n, s.l), A = angle[s.l + "," + s.m], v = new Float32Array(N * N); let max = 0;
       for (let j = 0, i = 0; j < N; j++) for (let q = 0; q < N; q++, i++) {
         const x = ((q + 0.5) / N * 2 - 1) * s.half, z = (1 - (j + 0.5) / N * 2) * s.half, r = Math.hypot(x, z);
         v[i] = R(r) * A(z / r, Math.abs(x) / r) * (x < 0 && s.m % 2 ? -1 : 1); max = Math.max(max, Math.abs(v[i]));
       }
-      const d = img.data;
-      v.forEach((u, i) => {
-        const b = Math.pow(Math.abs(u) / max, s.wave > 1 ? 0.6 : 0.7);
-        Lab.tone(d, 4 * i, s.wave < 2 || u > 0 ? b : 0, s.wave < 2 || u > 0 ? 0 : b);
-      });
-      bg.putImageData(img, 0, 0); s.pts = scatter(s.n, s.l, s.m, 16000);
+      s.v = v; s.max = max; paint(s); s.pts = scatter(s.n, s.l, s.m, 16000);
     },
     draw(k, s, t) {
       if (s.wave) k.g.drawImage(buf, 0, 0, 560, 560);

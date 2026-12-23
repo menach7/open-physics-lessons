@@ -39,17 +39,23 @@ It rises by itself and floats. At 92 K the plate throws the field out, and the s
 
 ## The physics
 
+### Floating, and no resistance
+
 **Gone, not small.** In ordinary metal, electrons lose energy to the shaking crystal. In a superconductor a current has been watched for years without any loss that could be measured.
 
 **The field is thrown out.** A metal that only had zero resistance would *keep* whatever field it had when it got cold. A superconductor pushes the field out, also a field that was there before. This is the *Meissner effect*. It shows that we have a new state of matter, and not just a very good wire.
 
 **Currents at the surface do it.** They flow in a skin much thinner than a hair and cancel the field inside. It is the push you met in [Pulled in or pushed out](../pulled-in-or-pushed-out/index.html), about a hundred thousand times stronger.
 
+**In a hospital scanner.** The strong field of a scanner comes from a coil of superconducting wire. Once the current is started, the supply can be switched off, and the field stays for years. The price is cold: the coil usually sits in liquid helium, about 4 degrees above absolute zero.
+
+Why does the current never fade? The same answer explains why a ring holds field only in equal lumps.
+
+### A wave that must fit round a ring
+
 **Electrons pair up.** In many metals an electron pulls the crystal together a little as it passes, and this attracts a second one. A pair has whole spin, so pairs may all [share one state](../no-two-alike/index.html). Billions of pairs follow a single wave.
 
 **One wave cannot be stopped bit by bit.** To slow the current, a bump in the crystal would have to break a pair or turn the wave of all pairs at once. When it is cold there is not enough energy for that.
-
-### A wave that must fit round a ring
 
 ::::: two
 ::: fig
@@ -184,6 +190,7 @@ A current in a coil falls as $e^{-Rt/L}$. So $R\times3600/50=10^{-7}$, and $R=1.
 - OpenStax, *University Physics*, volume 3, [section 9.8](https://openstax.org/books/university-physics-volume-3/pages/9-8-superconductivity).
 - Wikipedia, [Meissner effect](https://en.wikipedia.org/wiki/Meissner_effect), [London equations](https://en.wikipedia.org/wiki/London_equations) and [Magnetic flux quantum](https://en.wikipedia.org/wiki/Magnetic_flux_quantum).
 - Nobel Prize, [Physics 2003](https://www.nobelprize.org/prizes/physics/2003/popular-information/). Superconductors that let threads of field in.
+- Wikipedia, [Superconducting magnet](https://en.wikipedia.org/wiki/Superconducting_magnet) and [Persistent current](https://en.wikipedia.org/wiki/Persistent_current). The scanner coil.
 
 ## Go further
 

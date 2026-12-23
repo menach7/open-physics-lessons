@@ -41,6 +41,8 @@ PATHS = [
    f'<g fill="{C}"><rect x="20" y="96" width="70" height="36"/><rect x="20" y="66" width="70" height="15"/><rect x="112" y="96" width="70" height="36"/></g><g fill="none" stroke="{I}" stroke-width="3"><rect x="20" y="40" width="70" height="41"/><rect x="112" y="16" width="70" height="36"/></g>'),
   ("light-from-a-junction", "An electron falls into an empty place, and the gap picks the colour.",
    wave("M14 40H78Q94 40 104 62T130 84H188", I) + wave("M14 96H78Q94 96 104 118T130 140H188", I) + f'<circle cx="60" cy="30" r="9" fill="{V}"/><circle cx="60" cy="106" r="8" fill="none" stroke="{V}" stroke-width="3"/><path d="M60 44V92M54 84l6 9 6-9" fill="none" stroke="{V}" stroke-width="3"/>' + wave("M84 74q8 -12 16 0t16 0 16 0 16 0", R)),
+  ("a-current-from-light", "A slope sorts what light lifts, and a current flows.",
+   wave("M10 24q9 -12 17 2t17 2 17 2 17 2", R, 3) + wave("M14 52H78Q94 52 104 74T130 96H188", I) + wave("M14 92H78Q94 92 104 114T130 136H188", I) + f'<circle cx="152" cy="84" r="9" fill="{V}"/><circle cx="50" cy="104" r="8" fill="none" stroke="{V}" stroke-width="3"/><path d="M118 66h40M150 58l10 8-10 8M86 124H46M54 116l-10 8 10 8" fill="none" stroke="{C}" stroke-width="3"/>'),
   ("why-hot-things-glow", "Red, orange, white, but never green. The glow is a thermometer.",
    f'<path d="M16 128H188" stroke="{I}" stroke-width="3"/><path d="M58 128V52Q66 40 78 34V128Z" fill="{V}" opacity=".5"/><path d="M78 128V34Q88 32 98 40V128Z" fill="{R}" opacity=".6"/>' + wave("M20 127C46 126 50 34 80 34S118 112 188 122", I)),
   ("light-that-copies-itself", "One photon goes in, two the same come out. Repeat between mirrors.",

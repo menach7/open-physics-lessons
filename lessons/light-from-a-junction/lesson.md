@@ -62,7 +62,7 @@ Blue. A blue photon carries more energy, so the gap must be wider, and the slope
 :::
 
 ::: txt
-Shine light *on* a junction. A photon lifts an electron over the gap, the slope sends it to one side and the hole to the other, and a current flows. That is a solar cell.
+Shine light *on* a junction. A photon lifts an electron over the gap, the slope sends it to one side and the hole to the other, and a current flows. That is a solar cell. [A current from light](../a-current-from-light/index.html) shows how much you can take out of it.
 
 **Too wide a gap** and most photons are too weak to lift anything. **Too narrow** and each electron is lifted too high, and the extra turns into heat.
 

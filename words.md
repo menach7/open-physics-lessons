@@ -53,6 +53,7 @@
 - Larmor frequency | why-a-spin-goes-round | How often a spin goes round in a magnetic field each second.
 - Laser | light-that-copies-itself | A source in which light makes copies of itself between two mirrors.
 - Lenz's rule | a-magnet-that-falls-slowly | A current driven by a changing field always works against the change.
+- Load | a-current-from-light | Whatever takes the power from a cell or a battery, such as a resistor or a lamp.
 - Magnetic field | a-current-is-a-magnet | What fills the space round a magnet or current. It turns compass needles. Measured in tesla (T).
 - Magnetic moment | a-current-is-a-magnet | The strength and direction of a small magnet or current loop.
 - Magnetic resonance | why-a-spin-goes-round | Turning spins over with a weak field that repeats at just the right rate. Hospitals use it to see inside the body.
@@ -61,6 +62,7 @@
 - Momentum | you-cannot-pin-it-down | Mass times speed. For light it is Planck's constant divided by the wavelength.
 - Nanometre (nm) | why-a-small-box-has-steps | A millionth of a millimetre. An atom is a few tenths of that wide.
 - Node | the-shape-of-an-atom | A place where a standing wave is always zero.
+- Open-circuit voltage | a-current-from-light | The voltage of a cell with nothing connected, when no current leaves it.
 - Orbital | the-shape-of-an-atom | The shape of the cloud that one electron makes in an atom.
 - Paramagnetism | pulled-in-or-pushed-out | The pull towards a magnet of materials with unpaired electrons.
 - Phase | how-atoms-make-light | Where a wave is in its cycle, like the direction of a clock hand.
@@ -81,6 +83,7 @@
 - Scattering | why-the-sky-is-blue | Light that hits something small and goes off in other directions.
 - Selection rule | which-jumps-shine | A rule that says which jumps in an atom can give light.
 - Semiconductor | why-metal-conducts | A crystal with a small gap. It conducts a little, and more when warm.
+- Solar cell | a-current-from-light | A junction that turns light into electric power.
 - Spectrum | how-atoms-make-light | The light from something, sorted by colour.
 - Spin | spin-has-two-answers | A turning that belongs to a particle and never stops. An electron's spin has two answers: up or down.
 - Split ring | one-machine-two-jobs | A ring in two halves that reverses the current in a motor's coil twice a turn. Also called a commutator.

@@ -176,6 +176,17 @@ w, I = motor(0.03); say("pushed: speed", w, 450); say("pushed: back voltage", 0.
 say("hand at 300: current", 0.02 * 300 / 12, 0.50); say("hand: torque", 0.02 * 0.5, 0.010); say("hand: put in", 0.02 * 300 * 0.5, 3.0); say("hand: in lamp", 0.5**2 * 10, 2.5)
 say("problem 2, back voltage", 12 - 2 * 1.5, 9.0); say("problem 2, heat", 2**2 * 1.5, 6); say("problem 2, work", 9 * 2, 18); say("problem 2, useful share", 18 / 24, 0.75); say("problem 2, held: current", 12 / 1.5, 8); say("problem 2, held: watts", 12 * 8, 96)
 
+# a-current-from-light
+VT, J0 = kB * 300 / e, 1e-12
+say("kT/e at 300 K (V)", VT, 0.02585); VT = 0.02585
+voc = lambda j: VT * math.log(j / J0 + 1)
+def best(j): return max((V * (j - J0 * math.expm1(V / VT)), V) for V in (i / 1e5 for i in range(70000)))
+say("open voltage, full sun", voc(0.040), 0.631, 0.002); say("open voltage, half", voc(0.020), 0.613, 0.002); say("less at half", voc(0.040) - voc(0.020), 0.018, 0.05)
+P, V = best(0.040); say("best voltage", V, 0.551, 0.002); say("best current (mA)", 1e3 * P / V, 38.2); say("best power (mW)", 1e3 * P, 21.0); say("best load (ohm)", V * V / P, 14.4); say("share of 100 mW", P / 0.1, 0.21)
+P, V = best(0.004); say("tenth: open voltage", voc(0.004), 0.572, 0.002); say("tenth: best power (mW)", 1e3 * P, 1.88); say("tenth: best load (ohm)", V * V / P, 130)
+say("40 mA, electrons a second", 0.040 / e, 2.5e17); say("gap of silicon as a wavelength (nm)", hc / 1.12, 1107)
+say("panel volts", 60 * 0.55, 33); say("panel amperes", 243 * 0.038, 9.2); say("panel watts", 60 * 0.55 * 243 * 0.038, 305)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

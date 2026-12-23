@@ -16,7 +16,7 @@
       const th = s.a * D, y = 270, x = 450, d = s.d / 633, T = s.two ? gap(th, d) : one(th), sin = n * Math.sin(th), past = sin > 1, G = 0.09 * s.d, L = 420, w = (p) => 1.5 + 9 * Math.sqrt(p);
       const g = k.g; g.save(); g.beginPath(); g.rect(0, 0, 900, 460); g.clip();
       k.box(0, y, 900, 190, k.cyan, 0.16); k.text("glass", 20, 440, { c: k.soft }); if (s.two) { k.box(0, 0, 900, y - G, k.cyan, 0.16); k.text("glass", 20, 30, { c: k.soft }); } else k.text("air", 20, 30, { c: k.soft });
-      if (past) { const depth = 0.09 * 633 / (2 * Math.PI * Math.sqrt(sin * sin - 1)); for (let z = 0; z < (s.two ? G : 260); z += 2) k.box(x - 130, y - z - 2, 260, 2.3, k.red, 0.75 * Math.exp(-2 * z / depth)); }
+      if (past) { const depth = 0.09 * 633 / (2 * Math.PI * Math.sqrt(sin * sin - 1)); const H = s.two ? G : 260; k.shade(x - 130, y - H, 260, H, k.red, (u) => 0.75 * Math.exp(-2 * H * (1 - u) / depth), 260, { down: true }); }
       const ray = (x0, y0, ang, up, p, into) => { if (p < 0.001) return; const e = [x0 + L * Math.sin(ang), y0 + up * L * Math.cos(ang)]; g.globalAlpha = 0.25 + 0.75 * Math.sqrt(p); if (into) k.line([[x0 - L * Math.sin(ang), y0 + L * Math.cos(ang)], [x0, y0]], k.red, w(p)); else k.line([[x0, y0], e], k.red, w(p)); g.globalAlpha = 1; };
       ray(x, y, th, 1, 1, true); ray(x, y, th, 1, 1 - T);
       if (s.two) ray(x + (past ? 0 : G * Math.tan(Math.asin(Math.min(1, sin)))), y - G, th, -1, T); else if (!past) ray(x, y, Math.asin(sin), -1, T);

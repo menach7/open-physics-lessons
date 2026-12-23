@@ -55,7 +55,7 @@
     // the screen, edge on: it darkens where electrons have landed, as the panel does
     const top = Math.max(4, ...s.bins);
     k.box(SCREEN - 5, CY - HALF, 10, 2 * HALF, k.wash);
-    s.bins.forEach((b, i) => k.box(SCREEN - 5, CY - HALF + i * HALF / 50, 10, HALF / 50 + 0.3, k.cyan, 0.9 * b / top));
+    k.shade(SCREEN - 5, CY - HALF, 10, s.bins.length * HALF / 50, k.cyan, (u) => 0.9 * s.bins[Math.floor(u * s.bins.length)] / top, s.bins.length, { down: true, on: k.wash });
     k.line([[SCREEN + 5, CY - HALF], [SCREEN + 5, CY + HALF]], k.ink, 2.5);
     name("screen", SCREEN - 14, 470, { c: k.ink });
   }
@@ -114,7 +114,7 @@
       const w = gapmm(s), lam = 1.22643 / Math.sqrt(s.V), X = (x) => 450 + x * 105;            // x in mm, from -4 to 4
       k.text("wavelength " + (1000 * lam).toFixed(0) + " pm", 30, 34, { bold: true }); k.text("stripes " + w.toFixed(2) + " mm apart", 870, 34, { bold: true, align: "right" });
       k.box(30, 60, 840, 150, k.wash);
-      for (let x = -4; x < 4; x += 0.01) k.box(X(x), 60, 1.6, 150, k.violet, sinc(Math.PI * a * x * 1e-3 / lam) ** 2 * (1 + Math.cos(2 * Math.PI * x / w)) / 2);
+      k.shade(X(-4), 60, X(4) - X(-4), 150, k.violet, (u) => { const x = 8 * u - 4; return sinc(Math.PI * a * x * 1e-3 / lam) ** 2 * (1 + Math.cos(2 * Math.PI * x / w)) / 2; }, 840, { on: k.wash });
       k.line([[30, 250], [870, 250]], k.soft, 1.5); for (let v = -4; v <= 4; v++) { k.line([[X(v), 244], [X(v), 256]], k.soft, 1.5); k.text(String(v), X(v), 280, { c: k.soft, size: 17, align: "center" }); }
       k.text("place on the screen (mm)", 870, 308, { c: k.soft, size: 18, align: "right" });
     } });

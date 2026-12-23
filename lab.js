@@ -34,6 +34,11 @@
     k.line = (p, c = k.ink, w = 2, dash = []) => { list.push({ t: "line", p, c, w, dash, a: ga }); };
     k.area = (p, c, a = 1) => { list.push({ t: "area", p, c, a }); };
     k.box = (x, y, w, h, c, a = 1) => { list.push({ t: "box", p: [[x, y], [w, h]], c, a }); };
+    /* A band of colour whose strength changes along it (down: from top to bottom, else from left to right), in n steps. of(u),
+       u from 0 to 1 along the band, is the strength there, 0 to 1. The colour is see-through, or mixed with the solid colour
+       `on`. It is painted as one picture one pixel thick, stretched to size: bars side by side or overlapping leave false lines,
+       and in these figures a line means something. */
+    k.shade = (x, y, w, h, c, of, n, { down = false, on = "" } = {}) => { list.push({ t: "shade", p: [[x, y], [w, h]], c, a: 1, f: Array.from({ length: n }, (_, i) => Math.max(0, Math.min(1, of((i + 0.5) / n)))), down, on }); };
     k.dot = (x, y, r = 6, c = k.red, a = 1) => { list.push({ t: "dot", p: [[x, y]], w: r, c, a }); };
     k.ring = (x, y, r, c = k.ink, w = 2, dash = []) => { list.push({ t: "ring", p: [[x, y], [r, 0]], c, w, dash, a: ga }); };
     k.arrow = (x0, y0, x1, y1, c = k.ink, w = 3) => { list.push({ t: "arrow", p: [[x0, y0], [x1, y1]], c, w, a: ga }); };
@@ -62,12 +67,19 @@
     return B.map((b, i) => { const a = A[i];
       if (!b.p) return b.v && b.v.every && b.v.length === a.v.length ? { ...b, was: a.keep, v: b.v.map((v, j) => (typeof v === "number" && typeof a.v[j] === "number" ? mix(a.v[j], v) : v)) } : b;
       const n = b.p.length, m = a.p.length; if (!n || !m) return b;
-      return { ...b, c: tint(a.c, b.c), w: mix(a.w || 0, b.w || 0), a: mix(a.a, b.a), p: b.p.map((q, j) => { const r = n === m ? a.p[j] : a.p[Math.round(j * (m - 1) / Math.max(1, n - 1))]; return [mix(r[0], q[0]), mix(r[1], q[1])]; }) }; });
+      return { ...b, c: tint(a.c, b.c), w: mix(a.w || 0, b.w || 0), a: mix(a.a, b.a), ...(b.f && a.f && { f: b.f.map((v, j) => mix(a.f[Math.min(j, a.f.length - 1)], v)) }), p: b.p.map((q, j) => { const r = n === m ? a.p[j] : a.p[Math.round(j * (m - 1) / Math.max(1, n - 1))]; return [mix(r[0], q[0]), mix(r[1], q[1])]; }) }; });
   }
   /* How light a colour looks, 0 to 1: a ray or dot of real light can be almost the colour of the stage, and then gets an edge. */
   const seenAs = new Map(), light = (c) => { if (!seenAs.has(c)) { const v = rgb(c); seenAs.set(c, v ? v.reduce((sum, u, i) => sum + [0.2126, 0.7152, 0.0722][i] * (u <= 10 ? u / 3294.6 : ((u / 255 + 0.055) / 1.055) ** 2.4), 0) : null); } return seenAs.get(c); };
   const alike = (A, B) => A.length === B.length && B.every((b, i) => b.t === A[i].t);
 
+  const bands = new WeakMap();                  // the picture of a band, made once for each place in a list
+  function band(q) {
+    if (!bands.has(q)) { const c = document.createElement("canvas"), n = q.f.length, full = rgb(q.c); c.width = q.down ? 1 : n; c.height = q.down ? n : 1;
+      const g = c.getContext("2d"), img = g.createImageData(c.width, c.height), base = q.on && rgb(q.on);
+      q.f.forEach((v, i) => img.data.set(base ? [...base.map((b, j) => Math.round(b + (full[j] - b) * v)), 255] : [full[0], full[1], full[2], Math.round(255 * v)], 4 * i)); g.putImageData(img, 0, 0); bands.set(q, c); }
+    return bands.get(q);
+  }
   /* Paint a list. shown: 0 to 1 while a figure draws itself in, line by line. */
   function paint(g, list, shown, old) {
     const N = list.length; let near = 1; const quiet = new Set([colours.ink, colours.soft, colours.line, colours.paper, colours.wash]), glow = colours === STAGE;
@@ -82,6 +94,7 @@
         if (p.length > 40) { let lo = 1e9, hi = -1e9; for (const [, y] of p) { lo = Math.min(lo, y); hi = Math.max(hi, y); } const c = rgb(q.c); if (c && hi - lo > 4) { const f = g.createLinearGradient(0, lo, 0, hi); f.addColorStop(0, `rgba(${c},1)`); f.addColorStop(1, `rgba(${c},.45)`); g.fillStyle = f; } else g.fillStyle = q.c; } else g.fillStyle = q.c;
         g.fill(); }
       else if (q.t === "box") { g.fillStyle = q.c; g.fillRect(p[0][0], p[0][1], p[1][0], p[1][1]); }
+      else if (q.t === "shade") g.drawImage(band(q), p[0][0], p[0][1], p[1][0], p[1][1]);
       else if (q.t === "dot") { const [x, y] = p[0], r = Math.max(0, q.w); g.fillStyle = q.c; if (glow && r >= 6 && !quiet.has(q.c)) { g.globalAlpha *= 0.16; g.beginPath(); g.arc(x, y, Math.min(r * 1.9, r + 9), 0, 7); g.fill(); g.globalAlpha = q.a * near; } g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); if (faint(q.c)) { g.globalAlpha = q.a * near * 0.45; g.strokeStyle = colours.ink; g.lineWidth = 1.5; g.setLineDash([]); g.stroke(); } }
       else if (q.t === "ring") { const go = () => g.stroke(); g.beginPath(); g.arc(p[0][0], p[0][1], Math.max(0, p[1][0]), 0, 7); halo(q, go); g.globalAlpha = q.a * near; ink(q); go(); }
       else if (q.t === "arrow") { const [[x0, y0], [xe, ye]] = p, x1 = x0 + (xe - x0) * near, y1 = y0 + (ye - y0) * near, L = Math.hypot(x1 - x0, y1 - y0); if (L < 1) return; const u = (x1 - x0) / L, v = (y1 - y0) / L, h = Math.min(4.2 * q.w, 0.6 * L), go = () => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 - u * h * 0.8, y1 - v * h * 0.8); g.stroke(); };

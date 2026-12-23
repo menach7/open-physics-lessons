@@ -8,14 +8,8 @@
   const onScreen = (x) => FAR * Math.tan(FAN * Math.atan(x * 1e-3 / L));       // where a place x mm from the middle is drawn
   const framed = onScreen(SEEN);
 
-  /* Light on a dark ground, as one picture one pixel thick, stretched to size. Bars side by side would leave false lines, and here a
-     dark line means cancelling. bright(u), u from 0 to 1 along the picture: the brightness there. */
-  function lit(k, colour, x, y, w, h, n, bright, down) {
-    const pic = document.createElement("canvas"); pic.width = down ? 1 : n; pic.height = down ? n : 1;
-    const g = pic.getContext("2d"), img = g.createImageData(pic.width, pic.height), full = colour.match(/[\d.]+/g).map(Number), dark = [11, 13, 28];      // dark: #0b0d1c
-    for (let i = 0; i < n; i++) { const a = Math.min(1, bright((i + 0.5) / n) ** 0.5); for (let j = 0; j < 3; j++) img.data[4 * i + j] = Math.round(dark[j] + (full[j] - dark[j]) * a); img.data[4 * i + 3] = 255; }
-    g.putImageData(img, 0, 0); k.g.drawImage(pic, x, y, w, h);
-  }
+  /* Light on a dark ground: n steps. bright(u), u from 0 to 1 along the band: the brightness there. */
+  function lit(k, colour, x, y, w, h, n, bright, down) { k.shade(x, y, w, h, colour, (u) => bright(u) ** 0.5, n, { down, on: "#0b0d1c" }); }
 
   function setup(k, s) {
     const c = Lab.colour(s.l), end = GX + FAR, g = 2 + 0.07 * s.w;             // g: the gap as drawn, not to scale

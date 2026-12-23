@@ -10,7 +10,7 @@
     controls: [{ name: "n", options: kinds.map((q) => q[0]), value: 0 }, { name: "x", label: "Bead moved by", min: -1.8, max: 1.8, step: 0.1, value: 0.8, show: (v) => v.toFixed(1) + " radii" }],
     draw(k, s) {
       const nb = kinds[s.n][1], R = 85, cx = 450 + R * s.x, cy = 250, g = k.g;
-      for (let x = 0; x < 900; x += 6) k.box(x, 0, 6.5, 460, k.violet, 0.28 * beam((x + 3 - 450) / R));
+      k.shade(0, 0, 900, 460, k.violet, (u) => 0.28 * beam((900 * u - 450) / R), 450);
       k.dot(cx, cy, R, k.wash, 0.9); k.ring(cx, cy, R, k.soft, 3);
       g.save(); g.beginPath(); g.rect(0, 0, 900, 460); g.clip();
       for (let u = -2.4; u <= 2.41; u += 0.24) {

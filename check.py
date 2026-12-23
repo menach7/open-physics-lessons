@@ -85,7 +85,7 @@ say("hc (eV nm)", hc, 1239.8); say("sodium limit (nm)", hc / 2.46, 504); say("zi
 say("pointer photons", 1e-3 / (hc / 650 * e), 3.3e15); say("violet photons", 0.005 / (hc / 405 * e), 1.0e16); say("fastest electrons (m/s)", math.sqrt(2 * (hc / 405 - 2.46) * e / me), 4.6e5)
 say("sodium at 400 nm, fastest electrons (eV)", 1239.84 / 400 - 2.46, 0.64); say("voltage that stops them, on the slider's 0.05 V steps", math.ceil((1239.84 / 400 - 2.46) / 0.05) * 0.05, 0.65)
 # the enlarged surface in figure 1: each atom's nearest neighbour in the drawn cut, from the row, layer and shift in figure.js (angstrom)
-cuts = re.findall(r"row: ([\d.]+), layer: ([\d.]+), shift: ([\d.]+)", (pathlib.Path(__file__).parent / "lessons/light-comes-in-lumps/figure.js").read_text(encoding="utf-8"))
+cuts = re.findall(r"row: ([\d.]+), layer: ([\d.]+), shift: ([\d.]+)", "".join((pathlib.Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("lessons/light-comes-in-lumps/figure.js", "parts.js")))
 assert len(cuts) == 3, "light-comes-in-lumps/figure.js: three crystals expected"
 for metal, (row, layer, shift), want in zip(["sodium", "zinc", "copper"], [map(float, x) for x in cuts], [3.72, 2.91, 2.56]):
     say(metal + " nearest neighbours", min(math.hypot(i * row + (j % 2) * shift, j * layer) for i in range(-3, 4) for j in range(3) if i or j), want)
@@ -205,6 +205,22 @@ P, V = best(0.004); say("tenth: open voltage", voc(0.004), 0.572, 0.002); say("t
 say("40 mA, electrons a second", 0.040 / e, 2.5e17); say("gap of silicon as a wavelength (nm)", hc / 1.12, 1107)
 say("problem 1, fall of the logarithm", math.log(100), 4.61); say("problem 1, fall in voltage", voc(0.040) - voc(0.0004), 0.119, 0.005); say("problem 1, open voltage at a hundredth", voc(0.0004), 0.512, 0.002)
 say("panel volts", 60 * 0.55, 33); say("panel amperes", 243 * 0.038, 9.2); say("panel watts", 60 * 0.55 * 243 * 0.038, 305)
+# For pilot/check.py, under "# why-metal-conducts". The rod figure's numbers, worked out again from its own constants.
+metal = (pathlib.Path(__file__).parent / "lessons/why-metal-conducts/figure.js").read_text(encoding="utf-8")
+ni, eg, kb = [float(re.search(name + r" = ([\d.e+-]+)", metal)[1]) for name in ("NI", "EG", "KB")]
+mu, fall = [[float(x) for x in re.search(name + r" = \[([^\]]+)\]", metal)[1].split(",")] for name in ("MU", "FALL")]
+def heated(celsius):      # current through pure silicon and the lamp, mA
+    T = celsius + 273; n = ni * T**1.5 * math.exp(-eg / (2 * kb * T))
+    rod = 0.01 / (1.602e-19 * n * (mu[0] * (T / 300) ** -fall[0] + mu[1] * (T / 300) ** -fall[1]))
+    return 6000 / (60 + rod * 0.05 / (pi * 0.005 ** 2 / 4))
+say("Morin and Maita: n at 300 K (per cm3)", ni * 300**1.5 * math.exp(-eg / (2 * kb * 300)), 1.38e10)
+say("silicon rod at 227 C (mA)", heated(227), 6.2); say("silicon rod at 427 C (mA)", heated(427), 72)
+say("current where the lamp starts to glow, reached before 300 C", float(heated(267) > 10), 1)
+rho = [float(x) for x in re.search(r"RHO = \[([^\]]+)\]", metal)[1].split(",")]
+cold = lambda m: 6 / (60 + rho[m] * 0.05 / (pi * 0.005 ** 2 / 4))
+say("lamp current with copper (A)", cold(0), 0.10); say("with glass, under 1e-12 A", float(cold(1) < 1e-12), 1)
+say("silicon at 27 C: times too small for the lamp", 100 / heated(27), 1e5, 0.1)
+say("atoms of silicon for each free electron at 427 C, over a million", float(8 / 5.431e-8 ** 3 / (ni * 700**1.5 * math.exp(-eg / (2 * kb * 700))) > 1e6), 1)
 # For pilot/check.py, under "# a-current-from-light". Green 2008, silicon at 300 K: alpha = 4 pi k / wavelength.
 sik = re.search(r"const KSI = \[([^\]]+)\]", (pathlib.Path(__file__).parent / "lessons/a-current-from-light/figure.js").read_text(encoding="utf-8"))[1].split(",")
 assert len(sik) == 71, "a-current-from-light/figure.js: 71 values of k expected, 400 to 1100 nm"

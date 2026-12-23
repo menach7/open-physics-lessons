@@ -10,8 +10,8 @@
      atoms along the surface; layer: distance between layers; shift: how far every second layer is moved along the surface;
      r: radius of an atom; free: free electrons for each atom; c: the metal's colour.
      Sodium: body-centred cubic, a = 4.29, surface (110), cut (110). Zinc: hexagonal, a = 2.665, c = 4.947, surface (0001),
-     cut (11-20). Copper: face-centred cubic, a = 3.615, surface (100), cut (001). */
-  const crystal = [{ row: 4.29, layer: 3.03, shift: 2.145, r: 1.86, free: 1, c: "#c9ced8" }, { row: 4.616, layer: 2.473, shift: 1.539, r: 1.33, free: 2, c: "#8299b8" }, { row: 3.615, layer: 1.808, shift: 1.808, r: 1.28, free: 1, c: "#d07a45" }];
+     cut (11-20). Copper: from parts.js, which the metals lesson draws too. */
+  const crystal = [{ row: 4.29, layer: 3.03, shift: 2.145, r: 1.86, free: 1, c: "#c9ced8" }, { row: 4.616, layer: 2.473, shift: 1.539, r: 1.33, free: 2, c: "#8299b8" }, Lab.parts.copper];
   const DIR = [-0.872, 0.490], EX = 240, EY = 220, GAP = 424, SPEED = 210, LOW = 0.15;      // the light's direction; the middle of the plate's face; plate to collector
   const fastest = (s) => HC / s.nm - metals[s.m][1];                                        // energy of the fastest electrons, eV
   /* Share of the freed electrons that reach the collector. Their energies are spread evenly from LOW to 1 of the fastest. */
@@ -65,14 +65,12 @@
   /* The metal's surface: metal from x = sx to the right, no air to the left. U: stage units for one ångström. */
   function surface(k, s, t, sx, cy, left, right, h, U) {
     const c = hue(s.nm), K = fastest(s), m = crystal[s.m], r = m.r * U;
-    const atoms = (each) => { for (let j = 0, x = sx + r; x < right + r; x += m.layer * U, j++) for (let i = -Math.ceil(h / (m.row * U)) - 1; i * m.row * U < h + r; i++) each(x, cy + (i * m.row + (j % 2) * m.shift) * U); };
-    k.box(sx, cy - h, right - sx, 2 * h, m.c, 0.28);
-    atoms((x, y) => { const ball = circle(x, y, r * 0.92, 0, 2 * Math.PI, 20); k.area(ball, m.c, 1); k.g.globalAlpha = 0.5; k.line(ball, k.ink, 1.2); k.g.globalAlpha = 1; });
+    const at = Lab.parts.atoms(k, m, sx, right, cy, h, U);
     let n = 0;
-    atoms((x, y) => { for (let e = 0; e < m.free; e++, n++) {      // free electrons wander between the atoms
+    for (const [x, y] of at) for (let e = 0; e < m.free; e++, n++) {      // free electrons wander between the atoms
       const a = 2.4 * n, b = 0.5 + 0.23 * (n % 5), u = Math.max(sx + 6, x + m.layer * U * (0.5 + 0.5 * Math.sin(b * t + a))), v = y + m.row * (0.5 + 0.45 * Math.sin(1.3 * b * t + 2 * a)) * U;
-      k.dot(u, v, 5, k.paper); k.dot(u, v, 3.5, k.ink);
-    } });
+      Lab.parts.electron(k, u, v);
+    }
     k.line([[sx, cy - h], [sx, cy + h]], k.ink, 2.5);
     if (K <= 0) for (const q of s.hit) { const u = q.t / 0.7, x = sx + 16 + 26 * u, y = cy + h * 0.6 * q.o + 10 * u; k.ring(x, y, 6 + 5 * u, k.ink, 4 * (1 - u) + 0.5); k.dot(x, y, 5, k.ink); }   // too weak: an electron is stirred and stays (ink, since red means turned back)
     for (const p of s.ph) { const u = (1 - p.q) * 2.6; if (u < 1.7) k.line(wiggle(sx + DIR[0] * 330 * u, cy + h * 0.6 * p.o - DIR[1] * 330 * u, s.nm, 40), c, 4); }

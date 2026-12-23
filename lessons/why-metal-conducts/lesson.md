@@ -20,6 +20,36 @@ Copper and glass are both packed with electrons. Copper lets them run. Glass hol
 ::: fig
 <div id="fig1"></div>
 
+[A rod 5 cm long and 5 mm thick, in the circuit of a 6 V lamp. Only outer electrons are shown, not to scale. In copper the drift is really tiny beside the jiggling. Glass is drawn flat, with one bond of each silicon left out. Gaps on the ladder are to scale, bands are not.]{.soft}
+:::
+
+::: txt
+The rod is copper, and the lamp is bright. All three rods are full of electrons. What counts is whether any are free to move.
+
+**Guess first.** Change the rod to pure silicon, the stuff of computer chips. Will the lamp light?
+
+<details><summary>Check your guess</summary>
+
+No. A current does flow, but it is about a hundred thousand times too small.
+
+</details>
+
+Now **heat** the silicon rod.
+
+**One more guess.** What will the lamp do?
+
+<details><summary>Check your guess</summary>
+
+At about 300 °C it starts to glow. Heat has lifted some electrons over the gap, and each of them can move. The ladder beside the atoms shows the gap. In glass it is eight times wider, and heat like this does nothing.
+
+</details>
+:::
+:::::
+
+::::: two
+::: fig
+<div id="fig2"></div>
+
 [A simple model: atoms in a row, each with two energy levels, −5 eV and +2 eV. The left side shows how the levels spread as the atoms come closer. The right side shows the levels at the chosen spacing, filled from the bottom.]{.soft}
 :::
 
@@ -58,7 +88,7 @@ No. The lower band is exactly full. The next free place is across the gap, far o
 
 ::::: two
 ::: fig
-<div id="fig2"></div>
+<div id="fig3"></div>
 :::
 
 ::: txt

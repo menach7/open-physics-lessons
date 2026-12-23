@@ -3,6 +3,26 @@
 (function () {
   "use strict";
   Lab.parts = {
+    /* Copper, cut along a face of its cube: face-centred cubic, a = 3.615 Å, surface (100), cut (001). In ångström: row, between
+       atoms in a column; layer, between columns; shift, how far every second column is moved; r, an atom's radius. free: free
+       electrons for each atom. */
+    copper: { row: 3.615, layer: 1.808, shift: 1.808, r: 1.28, free: 1, c: "#d07a45" },
+    /* One atom: a ball of radius r, in the colour c. */
+    atom(k, x, y, r, c) {
+      const ball = Array.from({ length: 21 }, (_, i) => [x + r * Math.cos(2 * Math.PI * i / 20), y + r * Math.sin(2 * Math.PI * i / 20)]);
+      k.area(ball, c, 1); k.g.globalAlpha = 0.5; k.line(ball, k.ink, 1.2); k.g.globalAlpha = 1;
+    },
+    /* The atoms of a crystal m (as copper above), from x = left to right and h above and below cy, U units for one ångström.
+       Draws them, on a pale ground of their own colour, and gives back their middles. */
+    atoms(k, m, left, right, cy, h, U) {
+      const r = m.r * U, at = [];
+      k.box(left, cy - h, right - left, 2 * h, m.c, 0.28);
+      for (let j = 0, x = left + r; x < right + r; x += m.layer * U, j++) for (let i = -Math.ceil(h / (m.row * U)) - 1; i * m.row * U < h + r; i++) at.push([x, cy + (i * m.row + (j % 2) * m.shift) * U]);
+      for (const [x, y] of at) this.atom(k, x, y, r * 0.92, m.c);
+      return at;
+    },
+    /* A free electron. */
+    electron(k, x, y) { k.dot(x, y, 5, k.paper); k.dot(x, y, 3.5, k.ink); },
     /* A battery whose voltage can be set: a box centred on x, y with the voltage written in it. 94 wide, 40 high. */
     battery(k, x, y, label) {
       const box = [[x - 47, y - 20], [x + 47, y - 20], [x + 47, y + 20], [x - 47, y + 20]];

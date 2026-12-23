@@ -52,7 +52,7 @@ No. Exactly in the middle the waves cancel, and the electron is never found ther
 
 **Too close is no good either.** The two nuclei push each other away. The bond has the length at which the pushes and pulls balance: the bottom of the valley in the next picture.
 
-**A bond is a valley, not a loaded spring.** The pair has *less* energy than two separate atoms. Breaking a bond always *costs* energy. A fire gives heat because the new bonds, made afterwards, are deeper than the old ones.
+**A bond is a valley, not a loaded spring.** The pair has *less* energy than two separate atoms. Breaking a bond always *costs* energy.
 
 **Two electrons fill the lower state.** One spin up, one spin down: that is H~2~, held by a *pair*. Helium would bring four. Two must go to the out-of-step state, which costs more than the other two gain. So helium atoms stay alone. The pair rule comes from here. Nothing in an atom "wants" a full shell.
 
@@ -66,7 +66,7 @@ No. Exactly in the middle the waves cancel, and the electron is never found ther
 :::
 
 ::: txt
-The first picture used the cloud of a lone atom. But near two nuclei the cloud may shrink or swell. **Move the slider** and look for the deepest valley.
+Near two nuclei the cloud may shrink or swell. **Move the slider** and look for the deepest valley.
 
 **Guess first.** Does the bond make the cloud tighter or looser?
 
@@ -75,10 +75,12 @@ The first picture used the cloud of a lone atom. But near two nuclei the cloud m
 Tighter, by about 24%. The electron moves in closer to both nuclei. The valley gets deeper, and the bond gets shorter, very near the measured length.
 
 </details>
-
-**Look at the bars.** At tightness 1.00 the energy of motion goes *down*: more room, as said above. This saving lets the cloud shrink. At the best tightness the motion has gone *up* after all, and the attraction more than pays for it. In a real bond, that is always the final balance.
 :::
 :::::
+
+### Why a fire is hot
+
+Burn hydrogen in oxygen: two H~2~ and one O~2~ make two H~2~O. Imagine taking those three molecules apart first. That costs about 14 eV. Joining the atoms again as water makes four O–H bonds and gives back about 19 eV. Taken together, the new valleys are deeper than the old ones. The 5 eV left over is the heat of the flame.
 
 ## The maths
 
@@ -123,6 +125,8 @@ $$E=\zeta^2\,T(\zeta R)+\zeta\,V(\zeta R).$$
 The best is $\zeta=1.24$, $R=2.00$ (0.106 nm), with a depth of 2.35 eV. Measured: 0.106 nm and 2.79 eV. A trial wave can never go below the true energy, so we know we are still too high.
 
 ### 6. Why the motion goes up
+
+**Look at the bars** under the second figure. At tightness 1.00 the energy of motion goes *down*: the wave has more room. This saving lets the cloud shrink. At the best tightness the motion has gone *up* after all, and the attraction more than pays for it. In a real bond, that is always the final balance.
 
 At the best $\zeta$ and $R$ the energy does not change to first order when all lengths are scaled together. That gives $2T+V=0$, so $E=-T$. If the bond lowers $E$ by 2.35 eV, then $T$ must *rise* by 2.35 eV and $V$ must fall by twice as much.
 :::
@@ -199,6 +203,7 @@ In step: $0.500-0.879/1.586=-0.054$, times 27.2 eV: 1.5 eV *below* a lone atom. 
 ## Sources
 
 - OpenStax, *University Physics*, volume 3, [section 9.1](https://openstax.org/books/university-physics-volume-3/pages/9-1-types-of-molecular-bonds). Kinds of bonds.
+- OpenStax, *Chemistry 2e*, [section 7.5](https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds). Average bond energies for H–H, O=O and O–H.
 - Wikipedia, [Dihydrogen cation](https://en.wikipedia.org/wiki/Dihydrogen_cation). The exact solution and the measured numbers.
 - B. Dreyfus and others, [Students' reasoning about "high-energy bonds"](https://arxiv.org/abs/1402.5408). Why "energy stored in bonds" misleads. It shaped the first question.
 - @BOOK Identical particles (from p. 79) and atoms (from p. 81).

@@ -113,5 +113,7 @@ PATHS = [
    f'<circle cx="100" cy="75" r="56" fill="{C}" opacity=".18"/><circle cx="100" cy="75" r="56" fill="none" stroke="{I}" stroke-width="2"/><ellipse cx="100" cy="75" rx="56" ry="15" fill="none" stroke="{V}" stroke-width="11" opacity=".75"/>'),
   ("a-ring-that-warms-itself", "Strong light warms the ring, and the line leans over.",
    f'<path d="M20 126H184" stroke="{I}" stroke-width="2"/><path d="M20 120C70 116 112 46 152 30L156 122C166 124 176 125 182 125" fill="none" stroke="{V}" stroke-width="5" stroke-linejoin="round"/><path d="M152 30C128 42 112 92 104 110" fill="none" stroke="{R}" stroke-width="4" stroke-dasharray="7 7"/>'),
+  ("a-ruler-made-of-light", "One colour goes into a ring and many come out, evenly spaced.",
+   f'<path d="M14 118H186" stroke="{I}" stroke-width="2"/><path d="M28 118V96" stroke="{V}" stroke-width="5"/><path d="M52 118V82" stroke="{V}" stroke-width="5"/><path d="M76 118V66" stroke="{V}" stroke-width="5"/><path d="M100 118V26" stroke="{R}" stroke-width="6"/><path d="M124 118V66" stroke="{V}" stroke-width="5"/><path d="M148 118V82" stroke="{V}" stroke-width="5"/><path d="M172 118V96" stroke="{V}" stroke-width="5"/>'),
  ]),
 ]

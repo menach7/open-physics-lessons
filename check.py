@@ -274,6 +274,15 @@ say("nudge the middle crossing up: runs to the highest", nudged(3.5, mid + 0.1),
 say("Kerr: watts going round for one width", 1.45 / (2.6e-20 * 1e7) * 7.5e-12, 42, 0.01)
 say("problem 1, shift (pm)", 0.10 * rel * 1550e3, 1.15, 0.01); say("problem 1, widths", 0.10 * rel * f_ / wide, 7.4, 0.01); say("problem 2, degrees", f_ / 1e8 / 100 / (rel * f_), 1.3e-5, 0.04)
 
+# a-ruler-made-of-light
+ring_f = c / (pi * 1.0e-3 * 1.45); wide = 193.4e12 / 1e8
+say("comb spacing (GHz)", ring_f / 1e9, 65.8, 0.002); say("one flash every (ps)", 1e12 / ring_f, 15.2, 0.002); say("width at Q = 1e8 (MHz)", wide / 1e6, 1.93, 0.005); say("tooth number near 193.4 THz", round(193.4e12 / ring_f), 2939, 0)
+for d2, m in [(1e3, 43), (5e3, 19), (20e3, 9)]:
+    far = int(math.sqrt(wide / d2)); say(f"reach at D2 = {d2 / 1e3:.0f} kHz", far, m, 0); say(f"lines at D2 = {d2 / 1e3:.0f} kHz", 2 * far + 1, 2 * m + 1, 0)
+say("every pair adds to twice the pump (largest miss, plus one)", 1 + max(abs((193400 + 65.8 * m) + (193400 - 65.8 * m) - 2 * 193400) for m in range(1, 44)), 1, 1e-9)
+say("figure: tooth 2939 (GHz)", 13.8 + 2939 * 65.8, 193400, 1e-9)
+say("problem 1, spacing (GHz)", c / (pi * 2.0e-3 * 1.45) / 1e9, 32.9, 0.002); say("problem 2, frequency (THz)", (2.000 + 19341 * 10.000 + 1.500) / 1000, 193.4135, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

@@ -52,6 +52,7 @@
 - Flux quantum | metal-without-resistance | The smallest lump of magnetic field that a superconducting ring can hold, $h/2e$. | find: lumps
 - Flux | a-magnet-that-falls-slowly | How much of a field goes through a loop.
 - Focal length | how-a-lens-makes-a-picture | The distance behind a lens at which light from far away comes together.
+- Frequency comb | a-ruler-made-of-light | Light made of many colours at exactly even steps in frequency, like the marks on a ruler. | find: comb
 - Frequency | light-comes-in-lumps | How many times something repeats in one second. Measured in hertz (Hz).
 - Gate | the-quantum-bit | One step that turns a quantum bit in a fixed way.
 - Generator | one-machine-two-jobs | A machine that turns motion into electricity.
@@ -110,6 +111,7 @@
 - Selection rule | which-jumps-shine | A rule that says which jumps in an atom can give light.
 - Semiconductor | why-metal-conducts | A crystal with a small gap. It conducts a little, and more when warm.
 - Solar cell | a-current-from-light | A junction that turns light into electric power. | find: cell
+- Soliton | a-ruler-made-of-light | A pulse that keeps its shape as it travels, because two effects that would spread and squeeze it balance.
 - Spectrum | how-atoms-make-light | The light from something, sorted by colour.
 - Spin | spin-has-two-answers | A turning that belongs to a particle and never stops. An electron's spin has two answers: up or down.
 - Split ring | one-machine-two-jobs | A ring in two halves that reverses the current in a motor's coil twice a turn. Also called a commutator.

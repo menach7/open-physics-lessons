@@ -45,7 +45,7 @@ Sweep both ways. Then turn **Power** down and do it again.
 
 **It can hold itself on the laser.** On the pushing side, a small drift corrects itself. If the laser creeps towards the line, more light gets in, the ring warms, and the line moves away again. On the other side the same drift runs away.
 
-**Another effect, much faster.** Bright light also changes the glass directly: the *Kerr effect*. It gives the same leaning line, but at once. Heat takes microseconds to milliseconds, so in a slow sweep the heat usually wins.
+**Another effect, much faster.** Bright light also changes the glass directly: the *Kerr effect*. It gives the same leaning line, but at once. Heat takes microseconds to milliseconds, so in a slow sweep the heat usually wins. The Kerr effect also lets a ring make new colours: [A ruler made of light](../a-ruler-made-of-light/index.html).
 
 ### Why it holds or slips
 

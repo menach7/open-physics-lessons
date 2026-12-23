@@ -59,7 +59,7 @@ It falls further below the peak. More laps means more chances to fall out of ste
 :::
 
 ::: txt
-The colours that fit form a comb. The less light is lost in each lap, the sharper its teeth.
+The colours that fit form a comb. The less light is lost in each lap, the sharper its teeth. A bright ring can even make a comb of new colours itself: [A ruler made of light](../a-ruler-made-of-light/index.html).
 
 In a very good glass sphere the light goes round for almost a hundred billionths of a second. That sounds short, but in this time it travels 17 metres inside something you can hardly see.
 

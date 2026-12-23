@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Hang an iron rod on a thread and reverse its magnetism. Nothing touches it, yet it starts to turn. The spin of the electrons is real turning, and here you can see it with your own eyes.
+Hang an iron rod on a thread and reverse its magnetism. Nothing touches it, yet it starts to turn. What set it turning?
 :::
 
 ## See it
@@ -48,6 +48,8 @@ More. It has fewer spins, but it is much easier to turn. Half the radius gives f
 ## The physics
 
 **Angular momentum is never lost.** Sit on a swivel chair holding a spinning wheel, and turn the wheel over: the chair starts to turn. Here the wheel is the electrons' spins, and the chair is the rod.
+
+**A satellite turns the same way.** A motor inside speeds up an ordinary wheel one way, and the satellite turns the other way, with no fuel burned. Electron spins play no part.
 
 **Magnetism and turning are tied together.** An electron is a small magnet *because* it carries angular momentum. You cannot turn one over without the other. This is the promise made in [A current is a magnet](../a-current-is-a-magnet/index.html).
 
@@ -194,6 +196,7 @@ For a given magnetism the kick goes as $1/g'$, so it would be $1.92/1=1.92$ time
 
 - Wikipedia, [Einstein–de Haas effect](https://en.wikipedia.org/wiki/Einstein%E2%80%93de_Haas_effect). History, and the measured values of $g'$.
 - *The Feynman Lectures on Physics*, volume II, [chapter 34](https://www.feynmanlectures.caltech.edu/II_34.html) and [chapter 37](https://www.feynmanlectures.caltech.edu/II_37.html).
+- Wikipedia, [Reaction wheel](https://en.wikipedia.org/wiki/Reaction_wheel). How a satellite turns itself.
 - OpenStax, *University Physics*, volume 3, [section 8.3](https://openstax.org/books/university-physics-volume-3/pages/8-3-electron-spin).
 
 ## Go further

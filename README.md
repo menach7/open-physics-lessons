@@ -2,9 +2,9 @@
 
 **Read the lessons: <https://menach7.github.io/waving-at-photons/>**
 
-Short lessons on quantum physics, magnetism and light, with pictures you can move. Free, with nothing to install and nothing collected about you.
+Short lessons on quantum physics, magnetism, light and sound, with pictures you can move. Free, with nothing to install and nothing collected about you.
 
-There are 49 lessons on six paths:
+There are 50 lessons on seven paths:
 
 - **Follow the electron:** from a flash of light on metal to a wave that leaks through a wall.
 - **Follow the atom:** from one electron cloud to lamps, chips and lasers.
@@ -12,6 +12,7 @@ There are 49 lessons on six paths:
 - **Follow the magnet:** from a copper pipe to floating magnets and the hidden turning inside iron.
 - **Follow the light:** from what light is to tweezers made of it.
 - **Follow the ring:** from two mirrors to light that circles in a bead.
+- **Follow the sound:** from squeezed glass to a fibre that hears footsteps.
 
 Each lesson has figures with small tasks, the physics, the full maths, three questions that explain every answer, two worked problems and open sources.
 There is also a word list, a practice page with mixed questions, ten longer problems, six projects to do with things from home, and a page for teachers.

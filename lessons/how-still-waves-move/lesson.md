@@ -48,7 +48,7 @@ It moves, but it does not swing. The chance flows from the middle to both sides 
 
 **Each energy is a clock.** A wave of energy $E$ has a hand that turns $E/h$ times a second. A single hand turning cannot be seen: it does not change the chance anywhere.
 
-**Two clocks can be compared.** Mix two states (a *superposition*) and their hands turn at different rates, so sometimes they point the same way and sometimes opposite ways. *That* changes where the waves add and where they cancel. The pattern repeats at the **difference** of the two rates. You can hear the same thing: two notes that are nearly alike make a slow throb.
+**Two clocks can be compared.** Mix two states (a *superposition*) and their hands turn at different rates, so sometimes they point the same way and sometimes opposite ways. *That* changes where the waves add and where they cancel. The pattern repeats at the **difference** of the two rates. You can hear the same thing: two notes that are nearly alike make a slow throb. (What a note travels as: [What waves in sound?](../what-waves-in-sound/index.html))
 
 **Nothing is lost.** The swing does not die down. Left alone, it goes on for ever. The chance of finding each of the two energies stays the same all the time.
 

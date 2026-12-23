@@ -561,3 +561,8 @@ def t():      # seen from above: light both ways round stands still as lumps, an
     x, y = at(q0, r + 15)
     return s + f'<circle cx="{f(x)}" cy="{f(y)}" r="11" fill="{I}"/>'
 PICTURES["a-ring-that-feels-a-speck"] = t()
+def t():      # a quake under the ground sends rings out, and they reach a house
+    rings = "".join(stroke(f"M{f(62 + r * math.cos(math.radians(-88)))} {f(122 + r * math.sin(math.radians(-88)))}A{r} {r} 0 0 1 {f(62 + r * math.cos(math.radians(8)))} {f(122 + r * math.sin(math.radians(8)))}", P, 6, o) for r, o in ((30, 1), (58, .75), (86, .5)))
+    star = "M" + " ".join(f"{f(62 + (7 if i % 2 else 17) * math.cos(i * pi / 8))} {f(122 + (7 if i % 2 else 17) * math.sin(i * pi / 8))}" for i in range(16)) + "Z"
+    return stroke("M12 62H228", I, 6) + stroke("M158 62V36L184 16L210 36V62", I, 6) + rings + f'<path d="{star}" fill="{R}"/>'
+PICTURES["what-waves-in-sound"] = t()

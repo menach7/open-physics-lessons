@@ -19,6 +19,7 @@
 - Bond | why-atoms-hold-together | Two atoms that have less energy together than apart, usually because they share electrons.
 - Boson | no-two-alike | A particle whose wave stays the same when two of them swap. Photons are bosons, and like to be together.
 - Brewster's angle | a-filter-that-lets-more-through | The angle at which one kind of polarised light is not reflected at all. | find: one angle
+- Bulk modulus | what-waves-in-sound | How hard a stuff resists a change of size.
 - Circular polarisation | one-crystal-two-speeds | Light whose direction of vibration turns round like a screw. | find: light that goes round
 - Critical angle | light-that-cannot-get-out | The slant beyond which light inside glass cannot leave it.
 - Critical coupling | getting-light-into-a-ring | The ring leaks back to the fibre as fast as it loses light by itself. Then it holds the most.
@@ -66,14 +67,15 @@
 - Interference | two-ways-at-once | Waves that meet add up in some places and cancel in others.
 - Interferometer | one-photon-two-roads | A device that sends light along two roads and brings it together again, to compare the roads.
 - Junction | light-from-a-junction | The place where a crystal with extra electrons meets one with holes.
-- Line | a-ring-that-warms-itself | A narrow range of colour that a ring, or another resonator, takes in. | find: line
 - Kerr effect | a-ring-that-warms-itself | Bright light raises the refractive index of the material it is in, at once.
 - Larmor frequency | why-a-spin-goes-round | How often a spin goes round in a magnetic field each second. | find: rate set by the field alone
 - Laser | light-that-copies-itself | A source in which light makes copies of itself between two mirrors.
 - Lens | how-a-lens-makes-a-picture | Curved glass that brings all the light from one point together again in one point.
 - Lenz's rule | a-magnet-that-falls-slowly | A current driven by a changing field always works against the change.
 - Lifetime | how-atoms-make-light | The average time an atom stays up before it drops and gives light. | find: lasts
+- Line | a-ring-that-warms-itself | A narrow range of colour that a ring, or another resonator, takes in. | find: line
 - Load | a-current-from-light | Whatever takes the power from a cell or a battery, such as a resistor or a lamp.
+- Longitudinal wave | what-waves-in-sound | A wave in which each bit moves to and fro along the way the wave goes. | find: longitudinal wave, along wave
 - Magnetic bottle | a-force-that-only-turns | A field that is weak in the middle and strong at both ends, and so holds charged particles.
 - Magnetic field | a-current-is-a-magnet | What fills the space round a magnet or current. It turns compass needles. Measured in tesla (T). | find: field
 - Magnetic force (Lorentz force) | a-force-that-only-turns | The push of a magnetic field on a moving charge. It points sideways and never changes the speed.
@@ -112,6 +114,7 @@
 - Scattering | why-the-sky-is-blue | Light that hits something small and goes off in other directions.
 - Selection rule | which-jumps-shine | A rule that says which jumps in an atom can give light.
 - Semiconductor | why-metal-conducts | A crystal with a small gap. It conducts a little, and more when warm.
+- Shear modulus | what-waves-in-sound | How hard a stuff resists a change of shape.
 - Solar cell | a-current-from-light | A junction that turns light into electric power. | find: cell
 - Soliton | a-ruler-made-of-light | A pulse that keeps its shape as it travels, because two effects that would spread and squeeze it balance.
 - Spectrum | how-atoms-make-light | The light from something, sorted by colour.
@@ -126,6 +129,7 @@
 - Susceptibility | pulled-in-or-pushed-out | How strongly a material answers a magnetic field. Negative means it is pushed out.
 - Torque | turned-or-pulled | A twist. It turns things instead of moving them along.
 - Total internal reflection | light-that-cannot-get-out | Light inside glass that hits the surface at a flat slant and all turns back.
+- Transverse wave | what-waves-in-sound | A wave in which each bit moves sideways to the way the wave goes. | find: transverse wave, across wave
 - Tunnelling | through-the-wall | A particle turns up behind a wall that it does not have the energy to climb.
 - Uncertainty rule | you-cannot-pin-it-down | The sharper the place, the wider the spread of momentum. Their product is never below $\hbar/2$. | find: smaller the spot
 - Undercoupled | getting-light-into-a-ring | A fibre so far that the ring leaks to it more slowly than it loses light by itself.

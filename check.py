@@ -354,6 +354,15 @@ for name, a0, b0, moves in [("a + b", 1, 1, 2 * g), ("a - b", 1, -1, 0.0)]:
     say(f"the wave {name} turns at (rad/s), plus one", 1 + (da / a0).imag, 1 + moves, 1e-9); say(f"the wave {name} stays itself, plus one", 1 + abs(da / a0 - db / b0), 1, 1e-9)
 say("problem 1, twice as wide", 2**3, 8, 0); say("problem 2, radius (nm)", 50 * (5.0 / 2.03)**(1 / 3), 67.5, 0.002)
 
+# what-waves-in-sound
+lam, mu, rho = 15.87e9, 31.26e9, 2203                                                   # silica glass
+vl, vt = math.sqrt((lam + 2 * mu) / rho), math.sqrt(mu / rho)
+say("silica bulk modulus (GPa)", (lam + 2 * mu / 3) / 1e9, 36.7, 0.005); say("silica along wave (km/s)", vl / 1e3, 5.97, 0.003); say("silica across wave (km/s)", vt / 1e3, 3.77, 0.003)
+nu = lam / (2 * (lam + mu)); say("ratio from Poisson's ratio", math.sqrt(2 * (1 - nu) / (1 - 2 * nu)), vl / vt, 1e-6)
+say("sound in air (m/s)", math.sqrt(1.4 * 101325 / 1.204), 343, 0.003); say("sound in water (km/s)", math.sqrt(2.19e9 / 998) / 1e3, 1.48, 0.003)
+say("distance for each second of wait (km)", 1 / (1 / 3.5 - 1 / 6), 8.4, 0.001); say("distance for a wait of 25 s (km)", 25 / (1 / 3.5 - 1 / 6), 210, 0.001)
+say("problem 1, distance (km)", 10 / (1 / 3.5 - 1 / 6), 84, 0.001); say("problem 2, speed ratio", math.sqrt(2 * 0.75 / 0.5), 1.73, 0.002)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

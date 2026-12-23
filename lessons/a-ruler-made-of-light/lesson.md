@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Send one colour into a ring. How do dozens of others come out, evenly spaced, and what can you do with them?
+Send one colour into a ring and dozens of others can come out, evenly spaced. How does one colour become many?
 :::
 
 ## See it
@@ -57,6 +57,8 @@ Turn **Power** up past 1. Then make the ring more even.
 :::
 
 ::: txt
+**Why measure a colour so well?** The best clocks tick with light, and a comb is what counts their ticks. A planet tugs its star, so the star's colours shift very slightly to and fro, and the teeth of a comb are marks to see that against. Mostly these combs come from pulsed lasers.
+
 Light swings far too fast for electronics to count. But shine a laser and one tooth on the same detector, and the signal throbs at the difference of their frequencies: the *beat*. That is slow enough to count.
 
 **Guess first.** You know the beat and the number of the nearest tooth. What else do you need?
@@ -184,6 +186,7 @@ $2.000+19\,341\times10.000+1.500$ GHz $=193.4135$ THz.
 
 - P. Del'Haye and others, [Optical frequency comb generation from a monolithic microresonator](https://arxiv.org/abs/0708.0611) (2007). Evenly spaced colours from one pump in a small glass ring.
 - T. Herr and others, [Temporal solitons in optical microresonators](https://arxiv.org/abs/1211.0733) (2012). Pulses held together in such a ring.
+- Wikipedia, [Optical clock](https://en.wikipedia.org/wiki/Optical_clock) and [Astro-comb](https://en.wikipedia.org/wiki/Astro-comb). Counting a clock's ticks, and watching stars.
 - Nobel Prize outreach, [The Nobel Prize in Physics 2005](https://www.nobelprize.org/prizes/physics/2005/summary/).
 
 ## Go further

@@ -10,7 +10,7 @@
       const X = (x) => 450 + 68 * x, Y = (E) => 330 - 19 * E, e = Math.sqrt(2 * s.n + 1), xs = Array.from({ length: 701 }, (_, i) => -6.4 + i * 12.8 / 700);
       k.g.save(); k.g.beginPath(); k.g.rect(0, 40, 900, 300); k.g.clip(); k.line(xs.map((x) => [X(x), Y(x * x / 2)]), k.soft, 2.5); k.g.restore();
       for (let n = 0; n < 15; n++) { const w = Math.sqrt(2 * n + 1); k.line([[X(-w), Y(n + 0.5)], [X(w), Y(n + 0.5)]], n === s.n ? k.violet : k.line_, n === s.n ? 4 : 2); }
-      k.text("energy", 12, 40, { c: k.soft, size: 18 }); k.text("step " + s.n, X(e) + 12, Y(s.n + 0.5) + 6, { bold: true });
+      k.text("energy", 12, 40, { c: k.soft, size: 18 }); k.text("step " + s.n, Math.min(X(e) + 12, 810), Y(s.n + 0.5) + (X(e) + 12 > 810 ? -8 : 6), { bold: true });
       const b = 470, h = 200, pts = xs.map((x) => [X(x), b - Math.min(118, h * psi(s.n, x) ** 2)]);
       for (const [d, c] of [[-1, k.red], [0, k.violet], [1, k.red]]) { const q = pts.filter((_, i) => (d ? d * xs[i] > e : Math.abs(xs[i]) <= e + 0.02)); if (q.length > 1) k.area([[q[0][0], b], ...q, [q[q.length - 1][0], b]], c, d ? 0.7 : 0.35); }
       k.line(pts, k.violet, 3); k.line([[X(-6.4), b], [X(6.4), b]], k.soft, 1.5);

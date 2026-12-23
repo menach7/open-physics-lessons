@@ -31,6 +31,6 @@
     draw(k, s) {
       k.g.drawImage(buf, 70, 30, 380, 380); k.line([[70, 30], [450, 30], [450, 410], [70, 410], [70, 30]], k.line_, 1.5); k.line([[70, 410], [450, 30]], k.paper, 5, [8, 8]); k.line([[70, 410], [450, 30]], k.ink, 2, [8, 8]); k.text("place of the first", 450, 436, { align: "right", c: k.soft, size: 18 }); k.g.save(); k.g.translate(56, 30); k.g.rotate(-Math.PI / 2); k.text("place of the second", 0, 0, { align: "right", c: k.soft, size: 18 }); k.g.restore();
       k.text("typical distance apart", 520, 130, { c: k.soft }); k.text(far[s.q].toFixed(2) + " of the box", 520, 166, { bold: true, size: 28 }); k.line([[520, 230], [860, 230]], k.ink, 4); k.dot(690 - 170 * far[s.q], 230, 12, k.violet); k.dot(690 + 170 * far[s.q], 230, 12, s.q ? k.violet : k.cyan);
-      k.text(["No rule between them", "The wave changes sign when they swap", "The wave stays the same when they swap"][s.q], 520, 300, { size: 19 });
+      [["No rule between them"], ["The wave changes sign", "when they swap"], ["The wave stays the same", "when they swap"]][s.q].forEach((l, i) => k.text(l, 520, 300 + 28 * i, { size: 19 }));
     } });
 })();

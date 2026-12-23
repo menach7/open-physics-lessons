@@ -28,7 +28,7 @@
     draw(k, s) {
       const p = k.plot({ x: 50, y: 50, w: 500, h: 290, xr: [0, 90], yr: [0, 3], xl: "angle between neighbouring directions (degrees)", yl: "S", xt: [0, 30, 45, 60, 90], yt: [0, 1, 2, 3] });
       k.box(50, p.Y(3), 500, p.Y(2) - p.Y(3), k.red, 0.12); k.line([[50, p.Y(2)], [550, p.Y(2)]], k.red, 2.5); k.text("no plan gets above this line", 300, p.Y(2) + 24, { size: 18, align: "center" }); p.curve(S); k.dot(p.X(s.f), p.Y(S(s.f)), 9, k.violet); k.text("S = " + S(s.f).toFixed(2), 725, 50, { bold: true, size: 28, align: "center" });
-      [["first, a", 0, k.violet], ["second, b", 1, k.cyan], ["first, a′", 2, k.violet], ["second, b′", 3, k.cyan]].forEach(([n, i, c]) => { const a = i * s.f * D, x = 725 + 95 * Math.sin(a), y = 215 - 95 * Math.cos(a); k.arrow(725, 215, x, y, c, 4); k.text(n.split(", ")[1], 725 + 118 * Math.sin(a), 221 - 118 * Math.cos(a), { align: "center", bold: true }); });
+      [["first, a", 0, k.violet], ["second, b", 1, k.cyan], ["first, a′", 2, k.violet], ["second, b′", 3, k.cyan]].forEach(([n, i, c]) => { const a = i * s.f * D, x = 725 + 95 * Math.sin(a), y = 215 - 95 * Math.cos(a); k.arrow(725, 215, x, y, c, 4); if (s.f >= 16) k.text(n.split(", ")[1], 725 + 118 * Math.sin(a), 221 - 118 * Math.cos(a), { align: "center", bold: true }); }); if (s.f < 16) k.text("a, b, a′, b′", 725, 103, { align: "center", bold: true });
       k.dot(640, 372, 7, k.violet); k.text("first side", 654, 378, { size: 18 }); k.dot(760, 372, 7, k.cyan); k.text("second side", 774, 378, { size: 18 });
     } });
 })();

@@ -37,7 +37,7 @@
    
     draw(k) {
       const x0 = 150, y0 = 60, c = 78;
-      names.forEach((n, i) => { k.text(n, x0 - 14, y0 + c * (i + 0.5) + 6, { align: "right", size: 18 }); k.text(n, x0 + c * (i + 0.5), y0 - 14, { align: "center", size: 17 }); });
+      names.forEach((n, i) => { k.text(n, x0 - 14, y0 + c * (i + 0.5) + 6, { align: "right", size: 18 }); k.text(n, x0 + c * (i + 0.5), y0 - (i % 2 ? 36 : 12), { align: "center", size: 17 }); });
       for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) {
         const p = pair(a, b), v = Math.abs(p.z || p.r), x = x0 + c * b, y = y0 + c * a;
         k.box(x + 1, y + 1, c - 2, c - 2, k.wash);

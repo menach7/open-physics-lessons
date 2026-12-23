@@ -16,9 +16,9 @@
       for (let j = -2; j <= 2; j++) if (out > 0.05) { k.g.globalAlpha = Math.min(1, 1.3 * out); k.line(Array.from({ length: 90 }, (_, i) => [x1 + 18 + i * 2.1, y + 22 * j + 9 * Math.sin(i * 0.44 - 7 * t)]), k.red, 1 + 4 * out); k.g.globalAlpha = 1; }
       k.dot(x0 + 6, 222, 6, k.violet); k.text("lifted atom", x0 + 20, 228, { c: k.soft, size: 18 }); k.dot(x0 + 166, 222, 6, k.line_); k.text("low atom", x0 + 180, 228, { c: k.soft, size: 18 });
       const T = need(s), p = k.plot({ x: 60, y: 300, w: 470, h: 190, xr: [0, 3], yr: [0, 3], xl: "pump", yl: "light coming out", xt: [0, 1, 2, 3] }), f = (v) => steady(v, T) * T;
-      p.curve(f, k.violet); k.dot(p.X(s.p), p.Y(Math.min(3, f(s.p))), 8, k.red); if (T <= 3) { k.line([[p.X(T), 300], [p.X(T), 490]], k.soft, 1.5, [6, 6]); k.text("threshold " + T.toFixed(2), p.X(T) + 8, 316, { size: 18 }); }
+      p.curve(f, k.violet); k.dot(p.X(s.p), p.Y(Math.min(3, f(s.p))), 8, k.red); if (T <= 3) { k.line([[p.X(T), 300], [p.X(T), 490]], k.soft, 1.5, [6, 6]); k.text("threshold " + T.toFixed(2), p.X(T) + (T > 1.8 ? -8 : 8), 316, { size: 18, align: T > 1.8 ? "right" : "left" }); }
       k.text("lifted atoms", 600, 330, { c: k.soft }); k.box(600, 344, 260, 26, k.wash); k.box(600, 344, 260 * Math.min(1, s.n / 3), 26, k.violet); k.line([[600 + 260 * T / 3, 338], [600 + 260 * T / 3, 376]], k.ink, 3);
-      k.text("the mark: enough to beat the losses", 600, 402, { c: k.soft, size: 18 }); k.text(s.p < T ? "Only a faint glow" : "A laser beam", 600, 460, { bold: true, size: 24 });
+      k.text("the mark: enough", 600, 402, { c: k.soft, size: 18 }); k.text("to beat the losses", 600, 426, { c: k.soft, size: 18 }); k.text(s.p < T ? "Only a faint glow" : "A laser beam", 600, 460, { bold: true, size: 24 });
     } });
 
   const G = 3, grow = (f, z) => Math.exp(G * (2 * f - 1) * z);

@@ -23,7 +23,7 @@
       const half = Math.max(1.4 * apart(s), 2.2 * limit(s)), q = Math.PI * s.D * 1e-3 / 550e-9, h = apart(s) / 2, one = (x, y) => airy(q * Math.hypot(x - h, y)) + airy(q * Math.hypot(x + h, y)), d = img.data, top = Math.max(one(h, 0), one(0, 0));
       for (let j = 0, i = 0; j < H; j++) for (let n = 0; n < N; n++, i++) { const v = Math.min(1, one((n + 0.5 - N / 2) / (N / 2) * half, (j + 0.5 - H / 2) / (N / 2) * half) / top) ** 0.6; d[4 * i] = 11 + 244 * v * v; d[4 * i + 1] = 13 + 236 * v; d[4 * i + 2] = 28 + 130 * v; d[4 * i + 3] = 255; }
       bg.putImageData(img, 0, 0); k.g.drawImage(buf, 125, 20, 650, 260); const p = k.plot({ x: 125, y: 300, w: 650, h: 130, xr: [-half, half], yr: [0, 1.05] }); p.curve((x) => airy(q * (x - h)) / top, k.cyan, 1.5, [5, 5]); p.curve((x) => airy(q * (x + h)) / top, k.cyan, 1.5, [5, 5]); p.curve((x) => one(x, 0) / top, k.violet);
-      k.text(apart(s) >= limit(s) ? "Two lights" : apart(s) > 0.8 * limit(s) ? "Only just one" : "One light", 450, 476, { bold: true, align: "center", size: 24 }); k.text("each picture is scaled to fit", 775, 454, { c: k.soft, size: 17, align: "right" });
+      k.text(apart(s) >= limit(s) ? "Two lights" : apart(s) > 0.8 * limit(s) ? "Only just one" : "One light", 450, 476, { bold: true, align: "center", size: 24 }); k.text("each picture is scaled to fit", 880, 454, { c: k.soft, size: 17, align: "right" });
     } });
 
   const RW = 300, RH = 220, sea = Lab.ripples(RW, RH), PX = 2.9, LW = 14;    // seen from above; the wave is LW pixels long

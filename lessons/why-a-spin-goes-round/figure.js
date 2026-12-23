@@ -32,7 +32,7 @@
       if (s.on) { const a = P([0.45 * Math.cos(s.ph), 0.45 * Math.sin(s.ph), 0]); k.arrow(cx, cy, a[0], a[1], k.red, 4); }
       const tip = P(s.v); k.arrow(cx, cy, tip[0], tip[1], k.violet, 7);
       const down = (1 - s.v[2]) / 2;
-      k.text("goes round " + (28.025 * s.B).toFixed(1) + " billion times a second", 540, 90, { size: 19 });
+      k.text("goes round " + (28.025 * s.B).toFixed(1) + " billion", 540, 90, { size: 19 }); k.text("times a second", 540, 118, { size: 19 });
       k.text("chance of each answer", 540, 170, { c: k.soft });
       [["up", 1 - down, k.violet], ["down", down, k.cyan]].forEach(([n, p, c], i) => { k.text(n, 540, 212 + 44 * i); k.box(610, 194 + 44 * i, 200, 24, k.wash); k.box(610, 194 + 44 * i, 200 * p, 24, c); k.text((100 * p).toFixed(0) + "%", 820, 212 + 44 * i); });
       if (s.on) { k.dot(552, 320, 8, k.red); k.text("the turning push", 572, 327); }

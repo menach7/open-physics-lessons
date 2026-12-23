@@ -37,6 +37,6 @@
       for (let i = 0; i <= M; i++) { const x = i / M; let re = 0, im = 0; s.c.forEach((g, j) => { if (g < 1e-3) return; const n = j + 1, a = -w1 * n * n * s.time - n * Math.PI * 0.2, q = g * psi(n, x); re += q * Math.cos(a); im += q * Math.sin(a); }); P.push(re * re + im * im); }
       top = 4.4 * Math.max(0.6, s.n) + 0.6; const pts = P.map((p, i) => [X(i / M), y - 240 * Math.min(1.05, p / top)]);
       k.area([[X(0), y], ...pts, [X(1), y]], k.violet, 0.4); k.line(pts, k.violet, 2.5); k.line([[X(0), 40], [X(0), y], [X(1), y], [X(1), 40]], k.ink, 5);
-      k.text("trips there and back: " + (s.time / 4).toFixed(1), 60, 350, { bold: true }); k.text("the whole pattern returns after 30, and a mirror image after 15", 840, 350, { c: k.soft, size: 18, align: "right" });
+      k.text("trips there and back: " + (s.time / 4).toFixed(1), 60, 338, { bold: true }); k.text("the whole pattern returns after 30, and a mirror image after 15", 60, 370, { c: k.soft, size: 18 });
     } });
 })();

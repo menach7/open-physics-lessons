@@ -15,10 +15,10 @@
       const top = planck(peak(s.T), s.T), f = (l) => planck(l, s.T) / top, p = k.plot({ x: 60, y: 50, w: 570, h: 370, xr: [0, 3000], yr: [0, 1.15], xl: "wavelength (nm)", yl: "light (always drawn to the same height)", xt: [0, 500, 1000, 1500, 2000, 2500, 3000] });
       for (let l = 400; l < 700; l += 5) k.area([[p.X(l), p.Y(0)], [p.X(l), p.Y(f(l))], [p.X(l + 5.6), p.Y(f(l + 5))], [p.X(l + 5.6), p.Y(0)]], Lab.colour(l), 0.85);
       p.curve((l) => (s.old ? Math.min(9, old(Math.max(l, 30), s.T) / top) : 9), k.gold, s.old ? 3 : 0.01, [9, 7]); p.curve(f, k.ink, 3); const m = peak(s.T); k.line([[p.X(m), p.Y(1)], [p.X(m), p.Y(1.1)]], k.red, 3); k.text(Math.round(m) + " nm", Math.min(560, Math.max(100, p.X(m))), p.Y(1.115), { align: "center", size: 18 });
-      k.text("ultraviolet", p.X(200), 408, { align: "center", size: 15, c: k.soft }); k.text("infrared", p.X(850), 408, { align: "center", size: 15, c: k.soft });
+      k.text("ultraviolet", p.X(190), 408, { align: "center", size: 15, c: k.soft }); k.text("infrared", p.X(900), 408, { align: "center", size: 15, c: k.soft });
       if (s.old) k.text("old theory", 520, 100, { c: k.gold, size: 18 });
       const c = look(s.T); k.dot(765, 160, 74, c); k.text("its colour", 765, 268, { align: "center", c: k.soft, size: 18 });
-      k.text("you can see " + part(seen(s.T)), 765, 330, { align: "center" }); k.text("each square metre", 765, 376, { align: "center", c: k.soft, size: 18 }); k.text("sends out " + power(s.T), 765, 402, { align: "center" });
+      k.text("you can see", 765, 314, { align: "center" }); k.text(part(seen(s.T)), 765, 340, { align: "center" }); k.text("each square metre", 765, 376, { align: "center", c: k.soft, size: 18 }); k.text("sends out " + power(s.T), 765, 402, { align: "center" });
     } });
 
   const g = (x) => (x < 1e-6 ? 1 : x / Math.expm1(x));

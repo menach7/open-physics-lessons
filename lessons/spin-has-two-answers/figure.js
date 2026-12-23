@@ -49,6 +49,6 @@
       p.curve((a) => Math.cos(a * Math.PI / 180)); k.dot(p.X(s.th), p.Y(c), 8, k.violet);
       k.text("what 100 atoms say", 650, 80, { c: k.soft });
       for (let i = 0; i < 100; i++) k.dot(660 + 22 * (i % 10), 110 + 22 * Math.floor(i / 10), 8, i < Math.round(100 * u) ? k.red : k.cyan);
-      k.dot(660, 352, 8, k.red); k.text("up " + (100 * u).toFixed(0), 676, 358); k.dot(780, 352, 8, k.cyan); k.text("down " + (100 - 100 * u).toFixed(0), 796, 358);
+      k.dot(660, 352, 8, k.red); k.text("up " + (100 * u).toFixed(0), 676, 358); k.dot(766, 352, 8, k.cyan); k.text("down " + (100 - 100 * u).toFixed(0), 780, 358);
     } });
 })();

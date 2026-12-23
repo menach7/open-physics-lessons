@@ -58,6 +58,8 @@
       const n = b.p.length, m = a.p.length; if (!n || !m) return b;
       return { ...b, c: tint(a.c, b.c), w: mix(a.w || 0, b.w || 0), a: mix(a.a, b.a), p: b.p.map((q, j) => { const r = n === m ? a.p[j] : a.p[Math.round(j * (m - 1) / Math.max(1, n - 1))]; return [mix(r[0], q[0]), mix(r[1], q[1])]; }) }; });
   }
+  /* How light a colour looks, 0 to 1: a ray or dot of real light can be almost the colour of the stage, and then gets an edge. */
+  const seenAs = new Map(), light = (c) => { if (!seenAs.has(c)) { const v = rgb(c); seenAs.set(c, v ? v.reduce((sum, u, i) => sum + [0.2126, 0.7152, 0.0722][i] * (u <= 10 ? u / 3294.6 : ((u / 255 + 0.055) / 1.055) ** 2.4), 0) : null); } return seenAs.get(c); };
   const alike = (A, B) => A.length === B.length && B.every((b, i) => b.t === A[i].t);
 
   /* Paint a list. shown: 0 to 1 while a figure draws itself in, line by line. */
@@ -65,19 +67,20 @@
     const N = list.length; let near = 1; const quiet = new Set([colours.ink, colours.soft, colours.line, colours.paper, colours.wash]), glow = colours === STAGE;
     const trace = (p, part = 1) => { const n = p.length, end = (n - 1) * part, whole = Math.floor(end); g.beginPath(); for (let i = 0; i <= whole; i++) i ? g.lineTo(p[i][0], p[i][1]) : g.moveTo(p[i][0], p[i][1]); if (whole < n - 1 && end > whole) { const a = p[whole], b = p[whole + 1], f = end - whole; g.lineTo(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f); } };
     const ink = (q, w = q.w) => { g.strokeStyle = q.c; g.lineWidth = w; g.setLineDash(q.dash || []); g.lineJoin = "round"; g.lineCap = q.dash && q.dash.length ? "butt" : "round"; };
+    const stage = light(colours.paper), faint = (c) => { const v = quiet.has(c) ? null : light(c); return v !== null && (Math.max(v, stage) + 0.05) / (Math.min(v, stage) + 0.05) < 1.8; };
     const halo = (q, go) => { if (!glow || q.w < 2.5 || quiet.has(q.c) || (q.dash && q.dash.length)) return; g.globalAlpha = q.a * near * 0.13; ink(q, q.w + 11); go(); ink(q, q.w + 5); go(); };
     list.forEach((q, i) => {
       if (shown < 1) near = flow(clamp((shown - 0.55 * i / N) / 0.45)); if (near <= 0 && q.p) return; const p = q.p; if (q.a !== undefined) g.globalAlpha = q.a * near;
-      if (q.t === "line") { if (p.length < 2) return; trace(p, near); halo(q, () => g.stroke()); g.globalAlpha = q.a; ink(q); g.stroke(); }
+      if (q.t === "line") { if (p.length < 2) return; trace(p, near); halo(q, () => g.stroke()); if (faint(q.c)) { g.globalAlpha = q.a * 0.45; ink(q, q.w + 2.5); g.strokeStyle = colours.ink; g.stroke(); } g.globalAlpha = q.a; ink(q); g.stroke(); }
       else if (q.t === "area") { if (!p.length) return; g.beginPath(); for (const [x, y] of p) g.lineTo(x, y);
         if (p.length > 40) { let lo = 1e9, hi = -1e9; for (const [, y] of p) { lo = Math.min(lo, y); hi = Math.max(hi, y); } const c = rgb(q.c); if (c && hi - lo > 4) { const f = g.createLinearGradient(0, lo, 0, hi); f.addColorStop(0, `rgba(${c},1)`); f.addColorStop(1, `rgba(${c},.45)`); g.fillStyle = f; } else g.fillStyle = q.c; } else g.fillStyle = q.c;
         g.fill(); }
       else if (q.t === "box") { g.fillStyle = q.c; g.fillRect(p[0][0], p[0][1], p[1][0], p[1][1]); }
-      else if (q.t === "dot") { const [x, y] = p[0], r = Math.max(0, q.w); g.fillStyle = q.c; if (glow && r >= 6 && !quiet.has(q.c)) { g.globalAlpha *= 0.16; g.beginPath(); g.arc(x, y, Math.min(r * 1.9, r + 9), 0, 7); g.fill(); g.globalAlpha = q.a * near; } g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+      else if (q.t === "dot") { const [x, y] = p[0], r = Math.max(0, q.w); g.fillStyle = q.c; if (glow && r >= 6 && !quiet.has(q.c)) { g.globalAlpha *= 0.16; g.beginPath(); g.arc(x, y, Math.min(r * 1.9, r + 9), 0, 7); g.fill(); g.globalAlpha = q.a * near; } g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); if (faint(q.c)) { g.globalAlpha = q.a * near * 0.45; g.strokeStyle = colours.ink; g.lineWidth = 1.5; g.setLineDash([]); g.stroke(); } }
       else if (q.t === "ring") { const go = () => g.stroke(); g.beginPath(); g.arc(p[0][0], p[0][1], Math.max(0, p[1][0]), 0, 7); halo(q, go); g.globalAlpha = q.a * near; ink(q); go(); }
       else if (q.t === "arrow") { const [[x0, y0], [xe, ye]] = p, x1 = x0 + (xe - x0) * near, y1 = y0 + (ye - y0) * near, L = Math.hypot(x1 - x0, y1 - y0); if (L < 1) return; const u = (x1 - x0) / L, v = (y1 - y0) / L, h = Math.min(4.2 * q.w, 0.6 * L), go = () => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 - u * h * 0.8, y1 - v * h * 0.8); g.stroke(); };
         halo(q, go); g.globalAlpha = q.a * near; ink(q); go(); g.fillStyle = q.c; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - u * h - v * h * 0.45, y1 - v * h + u * h * 0.45); g.lineTo(x1 - u * h * 0.78, y1 - v * h * 0.78); g.lineTo(x1 - u * h + v * h * 0.45, y1 - v * h - u * h * 0.45); g.fill(); }
-      else if (q.t === "text") { g.fillStyle = q.c; g.font = q.font + q.w.toFixed(1) + "px " + q.face; g.textAlign = q.align; g.fillText(q.s, p[0][0], p[0][1]); g.textAlign = "left"; }
+      else if (q.t === "text") { g.fillStyle = q.c; g.font = q.font + q.w.toFixed(1) + "px " + q.face; g.textAlign = q.align; let x = p[0][0]; const t = g.getTransform(); if (!t.b && !t.e) { const wide = g.measureText(q.s).width, left = x - wide * ({ right: 1, center: 0.5 }[q.align] || 0); x += Math.max(2, Math.min(left, W - 2 - wide)) - left; } g.fillText(q.s, x, p[0][1]); g.textAlign = "left"; }
       else if (q.t === "set") { g[q.n] = q.n === "globalAlpha" ? q.v * near : q.v; return; }
       else { if (shown < 1 && !/save|restore|clip|Path|rect$/.test(q.t)) g.globalAlpha = near; g[q.t](...q.v); if (q.t === "drawImage" && q.was && old < 1) { g.globalAlpha = 1 - old; g.drawImage(q.was, ...q.v.slice(1)); } if (/^(drawImage|fill|stroke)/.test(q.t)) g.globalAlpha = 1; return; }
       g.globalAlpha = 1; g.setLineDash([]);

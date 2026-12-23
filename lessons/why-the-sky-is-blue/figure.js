@@ -22,10 +22,10 @@
       const ground = ring(R), top = ring(R + H), up = [-Math.cos(s.h * D), -Math.sin(s.h * D)], L = Math.sqrt((R * Math.sin(s.h * D)) ** 2 + 2 * R * H + H * H) - R * Math.sin(s.h * D);
       const at = (d) => [O[0] + up[0] * d, O[1] + up[1] * d], direct = hue((l) => left(l, s.h)), side = hue((l) => (550 / l) ** 4), P = at(L + 30);
       k.area([...top, ...ground.slice().reverse()], k.cyan, 0.16); k.line(top, k.cyan, 1.5, [6, 8]); k.line(ground, k.soft, 3); k.text("air", 596, 168, { c: k.cyan, align: "right" });
-      k.line([P, at(L)], k.ink, 5); k.line([at(L), O], direct, 7); k.dot(P[0], P[1], 16, direct); k.dot(O[0], O[1], 7, k.ink); k.text("you", O[0], O[1] + 28, { align: "center" });
+      k.line([P, at(L)], k.ink, 5); k.line([at(L), O], k.soft, 10); k.line([at(L), O], direct, 7); k.dot(P[0], P[1], 16, direct); k.ring(P[0], P[1], 16, k.soft, 1.5); k.dot(O[0], O[1], 7, k.ink); k.text("you", O[0], O[1] + 28, { align: "center" });
       k.text("Air on the way: " + air(s.h).toFixed(1) + " × as much as straight up", 30, 350, { bold: true });
-      [[direct, "the Sun,", "seen straight"], [side, "one molecule,", "seen from the side"]].forEach(([c, a, b], i) => { const y = 50 + 120 * i; k.box(630, y, 80, 80, c); k.text(a, 724, y + 34, { size: 19 }); k.text(b, 724, y + 60, { size: 19 }); });
-      k.text("hue only, not brightness", 630, 290, { c: k.soft, size: 17 });
+      [[direct, "the Sun,", "seen straight"], [side, "one molecule,", "seen from the side"]].forEach(([c, a, b], i) => { const y = 50 + 120 * i; k.box(616, y, 70, 70, c); k.line([[616, y], [686, y], [686, y + 70], [616, y + 70], [616, y]], k.soft, 1.5); k.text(a, 696, y + 30, { size: 19 }); k.text(b, 696, y + 56, { size: 19 }); });
+      k.text("hue only, not brightness", 616, 290, { c: k.soft, size: 17 });
       k.text("Still straight:  450 nm " + pct(left(450, s.h)) + ",  650 nm " + pct(left(650, s.h)), 450, 392, { align: "center", bold: true, size: 22 });
       const p = k.plot({ x: 80, y: 440, w: 780, h: 140, xr: [393, 707], yr: [0, 1], xl: "wavelength (nm)", xt: [400, 450, 500, 550, 600, 650, 700] }), w = p.X(9) - p.X(0);
       for (let l = 400; l <= 700; l += 10) { const v = left(l, s.h), x = p.X(l) - w / 2; k.box(x, p.Y(1), w, p.Y(v) - p.Y(1), k.soft, 0.28); k.box(x, p.Y(v), w, p.Y(0) - p.Y(v), Lab.colour(l)); }
@@ -41,12 +41,12 @@
     draw(k, s, t) {
       const C = [250, 200], w = t * 1300 / s.l, wl = s.l / 11, c = Lab.colour(s.l), u = [Math.cos(s.a * D), -Math.sin(s.a * D)], share = Math.cos(s.a * D) ** 2;
       for (let x = 20 + ((w / (2 * Math.PI)) % 1) * wl; x < 190; x += wl) k.line([[x, 150], [x, 250]], c, 2.5);
-      k.arrow(30, 272, 180, 272, k.soft, 3); k.text("sunlight", 105, 300, { c: k.soft, align: "center" });
+      k.arrow(30, 272, 180, 272, k.soft, 3); k.text("sunlight", 30, 304, { c: k.soft });
       k.line(Array.from({ length: 121 }, (_, i) => { const q = i * Math.PI / 60, r = 95 * (1 + Math.cos(q) ** 2) / 2; return [C[0] + r * Math.cos(q), C[1] - r * Math.sin(q)]; }), k.soft, 1.5, [5, 6]);
       const amp = 6 * power(s.l) ** 0.5 * ((1 + share) / 2) ** 0.5;
       k.line(Array.from({ length: 91 }, (_, i) => { const d = 36 + 1.5 * i, q = amp * Math.sin(2 * Math.PI * d / wl - w); return [C[0] + u[0] * d - u[1] * q, C[1] + u[1] * d + u[0] * q]; }), c, 3);
       const E = [C[0] + 187 * u[0], C[1] + 187 * u[1]]; k.ring(E[0], E[1], 11, k.ink, 3); k.dot(E[0], E[1], 4, k.ink); k.text("you", E[0] + (E[1] < 45 ? 20 : 0), E[1] + (E[1] < 45 ? 6 : -20), { align: E[1] < 45 ? "left" : "center" });
-      k.ring(C[0], C[1], 30, k.soft, 2); k.dot(C[0], C[1] - swing(s.l) * Math.cos(w), 10, k.violet); k.text("one molecule, one electron", C[0], 328, { align: "center" }); k.text("dashed: how much goes each way", C[0], 352, { c: k.soft, size: 17, align: "center" });
+      k.ring(C[0], C[1], 30, k.soft, 2); k.dot(C[0], C[1] - swing(s.l) * Math.cos(w), 10, k.violet); k.text("one molecule, one electron", 290, 328, { align: "center" }); k.text("dashed: how much goes each way", 290, 352, { c: k.soft, size: 17, align: "center" });
       const p = k.plot({ x: 540, y: 55, w: 320, h: 220, xr: [400, 700], yr: [0, 10], xl: "wavelength (nm)", yl: "scattered power (700 nm = 1)", xt: [400, 500, 600, 700], yt: [1, 5, 10] });
       p.curve(power, k.gold); k.dot(p.X(s.l), p.Y(power(s.l)), 9, c); k.text(power(s.l).toFixed(1) + " × as much as 700 nm", 850, 90, { align: "right", bold: true });
       k.text("Light that reaches you, from the electron swinging", 30, 380, { bold: true });

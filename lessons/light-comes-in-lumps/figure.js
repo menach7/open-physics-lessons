@@ -44,7 +44,7 @@
         p.curve((f) => (K(f) < 0 ? NaN : K(f)), cs[i]);
         k.text(n, 706, Math.max(70, p.Y(K(1500))) + [0, 0, 14][i], { bold: true });
         if (K(s.f) > 0) { k.dot(p.X(s.f), p.Y(K(s.f)), 7, cs[i]); }
-        k.text(K(s.f) > 0 ? K(s.f).toFixed(2) + " eV" : "nothing", 790, Math.max(70, p.Y(K(1500))) + [0, 0, 14][i], { c: k.soft });
+        k.text(K(s.f) > 0 ? K(s.f).toFixed(2) + " eV" : "nothing", 808, Math.max(70, p.Y(K(1500))) + [0, 0, 14][i], { c: k.soft });
       });
     } });
 })();

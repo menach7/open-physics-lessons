@@ -43,6 +43,6 @@
     draw(k, s) {
       const r = Math.PI / 180, p = k.plot({ x: 70, y: 50, w: 560, h: 270, xr: [0, 90], yr: [0, 150], xl: "each turn (degrees)", yl: "mismatch (degrees)", xt: [0, 30, 60, 90], yt: [0, 50, 100, 150] }), f = (a) => apart(a * r) / r, g = (a) => (a * r) ** 2 / r;
       p.curve(g, k.red, 2, [8, 6]); p.curve(f); k.dot(p.X(s.a), p.Y(f(s.a)), 8, k.violet);
-      k.line([[660, 100], [700, 100]], k.violet, 3); k.text("mismatch: " + f(s.a).toFixed(1) + "°", 712, 107); k.line([[660, 140], [700, 140]], k.red, 2, [8, 6]); k.text("angle²: " + g(s.a).toFixed(1) + "°", 712, 147);
+      k.line([[648, 100], [688, 100]], k.violet, 3); k.text("mismatch: " + f(s.a).toFixed(1) + "°", 698, 107); k.line([[648, 140], [688, 140]], k.red, 2, [8, 6]); k.text("angle²: " + g(s.a).toFixed(1) + "°", 698, 147);
     } });
 })();

@@ -26,7 +26,7 @@
       const p = k.plot({ x: 640, y: 40, w: 230, h: 290, xr: [-1.25, 1.25], yr: [-1.05, 1.05], xl: "field", yl: "magnetism", xt: [-1, 0, 1], yt: [-1, 0, 1] });
       k.line([[p.X(0), 40], [p.X(0), 330]], k.line_, 1.5); if (s.path.length > 1) k.line(s.path.map(([h, m]) => [p.X(h), p.Y(m)]), k.violet, 2.5);
       k.dot(p.X(field(s)), p.Y(s.m), 8, k.red);
-      k.text("Average: " + (100 * Math.abs(s.m)).toFixed(0) + "% " + (Math.abs(s.m) < 0.005 ? "" : s.m > 0 ? "up" : "down"), 0, 402, { bold: true, size: 22 }); k.text(s.T < 100 ? "below the Curie temperature: patches hold together" : s.T > 100 ? "above it: no lasting order" : "right at the Curie temperature", 235, 402, { c: k.soft });
+      k.text("Average: " + (100 * Math.abs(s.m)).toFixed(0) + "% " + (Math.abs(s.m) < 0.005 ? "" : s.m > 0 ? "up" : "down"), 0, 402, { bold: true, size: 22 }); k.text(s.T < 100 ? "below the Curie temperature: patches hold together" : s.T > 100 ? "above it: no lasting order" : "right at the Curie temperature", 896, 402, { c: k.soft, align: "right" });
     } });
 
   const exact = (t) => (t >= 1 ? 0 : (1 - Math.sinh(2 / (t * Tc)) ** -4) ** 0.125), mean = (t) => { if (t >= 1) return 0; let lo = 1e-6, hi = 1; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (Math.tanh(m / t) > m) lo = m; else hi = m; } return lo; };

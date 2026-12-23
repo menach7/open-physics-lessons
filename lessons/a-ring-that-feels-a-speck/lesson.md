@@ -178,6 +178,7 @@ $r=50\times(5.0/2.03)^{1/3}=67.5$ nm in radius.
 
 - J. Zhu and others, [On-chip single nanoparticle detection and sizing by mode splitting](https://arxiv.org/abs/0912.0078) (2009). The two standing waves, the splitting, the widening, and bumps that split a line by themselves.
 - Wikipedia, [Polarizability](https://en.wikipedia.org/wiki/Polarizability). How easily a field makes a dipole.
+- Wikipedia, [Orthomyxoviridae](https://en.wikipedia.org/wiki/Orthomyxoviridae). The size of a flu virus: 80 to 120 nanometres across.
 
 ## Go further
 

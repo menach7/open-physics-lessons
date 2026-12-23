@@ -1,10 +1,8 @@
 (function () {
   "use strict";
   const C2 = 1.438777e7, kB = 8.617333e-5, HC = 1239.84;             // nm K, eV per K, eV nm
-  const lob = (l, m, a, b) => Math.exp(-0.5 * ((l - m) * (l < m ? a : b)) ** 2);                          // fits of the eye's response, see Sources
-  const eye = Array.from({ length: 81 }, (_, i) => { const l = 380 + 5 * i; return [l, 0.362 * lob(l, 442, 0.0624, 0.0374) + 1.056 * lob(l, 599.8, 0.0264, 0.0323) - 0.065 * lob(l, 501.1, 0.049, 0.0382), 0.821 * lob(l, 568.8, 0.0213, 0.0247) + 0.286 * lob(l, 530.9, 0.0613, 0.0322), 1.217 * lob(l, 437, 0.0845, 0.0278) + 0.681 * lob(l, 459, 0.0385, 0.0725)]; });
   const planck = (l, T) => (l < 20 ? 0 : (1000 / l) ** 5 / Math.expm1(C2 / (l * T))), old = (l, T) => (1000 / l) ** 5 * l * T / C2;
-  function look(T) { const s = eye.reduce((q, [l, x, y, z]) => { const r = planck(l, T); return [q[0] + r * x, q[1] + r * y, q[2] + r * z]; }, [0, 0, 0]), [X, Y, Z] = s, m = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.204 * Y + 1.057 * Z].map((v) => Math.max(0, v)), top = Math.max(...m); return "rgb(" + m.map((v) => { v /= top; return Math.round(255 * (v < 0.0031 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)); }).join(",") + ")"; }
+  const look = (T) => Lab.parts.blackbody(T);      // its colour, as the eye sees it
   const seen = (T) => { let q = 0; for (let l = 400.5; l < 700; l++) q += planck(l, T); return q / ((T / C2) ** 4 * 1e15 * Math.PI ** 4 / 15); }, peak = (T) => 2.89777e6 / T;
   const power = (T) => { const P = 5.670374e-8 * T ** 4; const mw = P / 1e6; return P > 9.95e8 ? (P / 1e9).toFixed(1) + " GW" : P > 1e6 ? (mw < 99.5 ? mw.toPrecision(2) : Math.round(mw / 10) * 10) + " MW" : (P / 1e3).toFixed(0) + " kW"; }, part = (v) => (v < 0.001 ? "less than 0.1%" : v < 0.1 ? (100 * v).toFixed(1) + "%" : Math.round(100 * v) + "%");
   /* Figure 1: the hot thing, a slit, a prism and detectors (left), and the light it sends out against wavelength (right).

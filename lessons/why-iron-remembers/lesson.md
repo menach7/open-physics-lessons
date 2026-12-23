@@ -20,7 +20,7 @@ Stroke a needle with a magnet and it stays magnetic for years. Heat it red hot a
 ::: fig
 <div id="fig1"></div>
 
-[A sheet of 5760 tiny magnets, each up (violet) or down (background). They prefer to match their four neighbours, and heat shakes them. Temperature is given as a share of the *Curie temperature*, where the order breaks down.]{.soft}
+[A sheet of 5760 tiny magnets, each up (violet) or down (background). They prefer to match their four neighbours, and heat shakes them. Temperature is given as a share of the *Curie temperature*, where the order breaks down, 1043 K for iron. The field comes from the current in the coil; a minus sign turns it round. The set-up is a drawing, and the sheet is a model, not a picture of the bar's atoms.]{.soft}
 :::
 
 ::: txt

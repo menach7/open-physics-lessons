@@ -2,6 +2,7 @@
    uses Lab.parts. Everything is in the figure's own 900-wide units. */
 (function () {
   "use strict";
+  let eyes = null;
   Lab.parts = {
     /* Copper, cut along a face of its cube: face-centred cubic, a = 3.615 Å, surface (100), cut (001). In ångström: row, between
        atoms in a column; layer, between columns; shift, how far every second column is moved; r, an atom's radius. free: free
@@ -57,6 +58,13 @@
       k.area(Array.from({ length: 17 }, (_, i) => { const u = Math.PI * (0.5 + i / 16); return [b + 30 + 15 * Math.cos(u), mid + 15 * Math.sin(u)]; }), k.ink, 1); k.line([[b + 30, mid], [b + 48, mid]], k.ink, 2.5);      // a light sensor, facing the fibre
       k.text("fibre", x, mid + 34, { align: "center", c: k.soft, size: 18 }); k.text("glass ring", x, y - R - 14, { align: "center", c: k.soft, size: 18 });
       return mid;
+    },
+    /* The colour of a black body at T kelvin, as bright as the screen allows. From fits of the eye's response (Wyman, Sloan
+       and Shirley 2013). */
+    blackbody(T) {
+      const lob = (l, m, a, b) => Math.exp(-0.5 * ((l - m) * (l < m ? a : b)) ** 2);
+      eyes = eyes || Array.from({ length: 81 }, (_, i) => { const l = 380 + 5 * i; return [l, 0.362 * lob(l, 442, 0.0624, 0.0374) + 1.056 * lob(l, 599.8, 0.0264, 0.0323) - 0.065 * lob(l, 501.1, 0.049, 0.0382), 0.821 * lob(l, 568.8, 0.0213, 0.0247) + 0.286 * lob(l, 530.9, 0.0613, 0.0322), 1.217 * lob(l, 437, 0.0845, 0.0278) + 0.681 * lob(l, 459, 0.0385, 0.0725)]; });
+      const s = eyes.reduce((q, [l, x, y, z]) => { const r = (1000 / l) ** 5 / Math.expm1(1.438777e7 / (l * T)); return [q[0] + r * x, q[1] + r * y, q[2] + r * z]; }, [0, 0, 0]), [X, Y, Z] = s, m = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.204 * Y + 1.057 * Z].map((v) => Math.max(0, v)), top = Math.max(...m); return "rgb(" + m.map((v) => { v /= top; return Math.round(255 * (v < 0.0031 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)); }).join(",") + ")";
     },
     /* Where an enlarged view comes from: a frame from (l, t) to (r, b), and a line from its right corners to the points a and z. */
     frame(k, [l, t, r, b], a, z) {

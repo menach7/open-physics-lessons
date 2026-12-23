@@ -29,6 +29,7 @@ def facts(slug):
     return {"topic": one("topic"), "title": one("title"), "time": one("time"), "colour": dict(c.split("=") for c in one("colour").split()), "needs": [n for n in one("needs").split() if n in ORDER], "goals": re.findall(r"^- (.+)$", head, re.M)}
 FACTS = {s: facts(s) for s in ORDER}
 title = lambda s: FACTS[s]["title"]
+topic = lambda s: FACTS[s]["topic"][0].upper() + FACTS[s]["topic"][1:]      # the physics term, as shown under the title
 
 def pandoc(text, *more):
     return subprocess.run(["pandoc", "-f", "markdown", "--mathml", "--wrap=preserve", *more], input=text, encoding="utf-8", check=True, capture_output=True).stdout
@@ -103,8 +104,8 @@ def lesson(slug):
     cut = body.index("</div>", body.index('class="lead"')) + 6
     at = body.index('<h2 id="see-it">'); end = body.index("<h2", at + 5); see = body[at:end].strip(); wrap = '<h2 id="see-it">See it</h2>\n<div class="two">'
     assert see.startswith(wrap) and see.endswith("</div>"), slug
-    (folder / "index.html").write_text(head(root, f"{f['title']}: {f['topic']}", f"{f['topic'][0].upper()}{f['topic'][1:]}: {LINE[slug]} A free lesson with pictures you can move.", f"lessons/{slug}/index.html", f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
-        + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<div class="name"><h1>{f["title"]}</h1>{when}</div>\n<div class="open">{body[:cut]}\n<h2 id="see-it">See it</h2>\n{see[len(wrap):-6]}\n{box}</div>\n{body[end:]}\n{leads}'
+    (folder / "index.html").write_text(head(root, f"{f['title']}: {f['topic']}", f"{topic(slug)}: {LINE[slug]} A free lesson with pictures you can move.", f"lessons/{slug}/index.html", f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
+        + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<div class="name"><div><h1>{f["title"]}</h1><p class="topic">{topic(slug)}</p></div>{when}</div>\n<div class="open">{body[:cut]}\n<h2 id="see-it">See it</h2>\n{see[len(wrap):-6]}\n{box}</div>\n{body[end:]}\n{leads}'
         + f'<nav class="next" aria-label="Before and next">{link(i - 1, "Before: ")}{link(i + 1, "Next: ")}</nav>\n</main>\n{foot(root)}\n<script src="{root}lab.js"></script>\n<script src="figure.js"></script>\n</body>\n</html>\n', encoding="utf-8")
     return "".join(re.findall(r'<div class="quiz".*?</details></div>', body, re.S))
 
@@ -134,9 +135,9 @@ def said(slug):
     return set(re.findall(r"[^\W\d_]{3,}", text.lower()))
 
 def home(rows):
-    find = lambda s, line: html.escape(" ".join([title(s), line, *FACTS[s]["goals"], *(w for w, q, _ in rows if q == s), *sorted(said(s))]).lower(), quote=True)
+    find = lambda s, line: html.escape(" ".join([title(s), topic(s), line, *FACTS[s]["goals"], *(w for w, q, _ in rows if q == s), *sorted(said(s))]).lower(), quote=True)
     body = "".join(f'<section><h2>{p}</h2>\n<p>{d}</p>\n<ol class="path">\n' + "\n".join(
-        f'<li data-find="{find(s, line)}" data-lesson="{s}"><svg viewBox="0 0 200 150" aria-hidden="true">{svg}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p>{line}</p></li>' for s, line, svg in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
+        f'<li data-find="{find(s, line)}" data-lesson="{s}"><svg viewBox="0 0 200 150" aria-hidden="true">{svg}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p class="topic">{topic(s)}</p><p>{line}</p></li>' for s, line, svg in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
     page(FULL, "Free short lessons on quantum physics, magnetism and light, with pictures you can move.", f'''<div class="hero"><div class="welcome"><h1>Follow the physics</h1><p class="sub">An open source lesson</p>
 <p class="lead">Short lessons on quantum physics, magnetism and light, with pictures you can move. Each one starts with what you see, then the physics, then the maths.</p>
 <p><a class="go" href="lessons/{ORDER[0]}/index.html">Start with the first lesson</a></p></div><div id="hero"></div></div>

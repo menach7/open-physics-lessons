@@ -61,6 +61,7 @@ th, td { text-align: left; padding: 6px 22px 6px 0; border-bottom: 1px solid var
 @media screen { :root[data-theme="dark"] .path svg { --paper: #161a33; --ink: #f4f5ff; --red: #ff6177; --cyan: #39c5e3; --violet: #a093ff; } }
 .path a { display: block; border-top: 5px solid var(--violet); margin-top: 12px; padding-top: 12px; font-size: 18px; line-height: 1.25; font-weight: 600; color: var(--ink); text-decoration-color: var(--violet); }
 .path p { font-size: 16px; line-height: 1.45; margin: 6px 0; }
+.path .topic { font-size: 14px; line-height: 1.35; margin: 4px 0 0; color: var(--soft); }     /* the physics term, under a lesson's name */
 .hero { position: relative; display: grid; margin: 20px 0 20px; }
 .hero > * { grid-area: 1 / 1; min-width: 0; }
 .hero #hero { margin: 0; }
@@ -73,7 +74,7 @@ th, td { text-align: left; padding: 6px 22px 6px 0; border-bottom: 1px solid var
 .go:hover { background: #ffe09a; }
 .hero .knobs { position: absolute; right: 16px; top: 12px; margin: 0; }
 .home h2 { margin: 40px 0 4px; }
-.path li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+.path li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
 .path li.done a::before { content: "✓ "; color: var(--violet); }
 [hidden] { display: none !important; }
 .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -111,9 +112,10 @@ main > ul.tries { columns: 2 440px; column-gap: 56px; max-width: none; }
 footer { padding: 20px 4vw 40px; border-top: 1px solid var(--line); font-size: 16px; color: var(--soft); }
 footer p { max-width: none; }
 /* The first screen of a lesson: the figure on the left, the opening words beside it. On a phone they follow each other. */
-.name { display: flex; flex-wrap: wrap; gap: 0 28px; align-items: baseline; margin: 26px 0 16px; }
+.name { display: flex; flex-wrap: wrap; gap: 0 28px; align-items: baseline; margin: 16px 0 10px; }
 .name h1 { font-size: 44px; margin: 0; }
 .name p { margin: 0; }
+.name .topic { color: var(--soft); font-size: 16px; line-height: 1.35; margin-top: 2px; }
 .open { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: 0 48px; align-items: start; }
 .open > * { grid-column: 2; }
 .open > .fig { grid-column: 1; grid-row: 1 / span 4; }

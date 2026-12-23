@@ -36,6 +36,12 @@ No. The sorted charges pile up, and the pile flattens the slope. Then electrons 
 **Join the wire.** The charges now go round outside. The slope stays steep, a steady current flows, and there is no voltage.
 
 **Try infrared light.** Beyond 1107 nm a photon has less energy than the gap. What happens to it?
+
+<details><summary>Check your guess</summary>
+
+It passes straight through and lifts nothing, so the cell gives no current.
+
+</details>
 :::
 :::::
 
@@ -113,11 +119,11 @@ In a panel the cells are joined one after another. The same current goes through
 
 ### What this picture leaves out
 
-In a real cell most pairs are made away from the slope and wander to it. How well the metal contacts let only one kind through matters as much as the slope. The wires have resistance, which loses power. A hot cell gives less voltage.
+In a real cell most pairs are made away from the slope and wander to it. How well the metal contacts let only one kind through matters as much as the slope. The wires have resistance, which loses power. A hot cell gives less voltage. The best silicon cells reach about 0.75 V.
 
 ## Say it back
 
-Why does a solar cell give no more than about 0.6 V, however long the light shines?
+Why does the voltage of this silicon cell stop near 0.6 V, however long the light shines?
 
 <details><summary>One possible answer</summary>
 
@@ -159,11 +165,11 @@ A cell has been in the sun all day. You then take it into a dark room. What can 
 
 ::::: two
 ::: txt
-**1.** A cell gives 40 mA. How many electrons pass each second?
+**1.** In full sun the open voltage of the cell is 0.631 V. What is it at a hundredth of the light?
 
 <details><summary>Worked answer</summary>
 
-$0.040/1.60\times10^{-19}=2.5\times10^{17}$ each second.
+The current $J_L$ falls a hundred times. The logarithm falls by $\ln100=4.61$, so the voltage falls by $0.02585\times4.61=0.119$ V, to 0.512 V.
 
 </details>
 :::

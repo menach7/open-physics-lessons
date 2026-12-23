@@ -7,11 +7,11 @@
      Returns the current in that side (positive along +y) and the force on it, worked out from the vectors. */
   const side = (s) => {
     const th = s.th, v = [-Math.sin(th), 0, Math.cos(th)], B = [1, 0, 0], emf = cross(v, B)[1];          // v × B, along the wire
-    const I = s.m === 0 ? (s.lamp ? peak(s) / RL * emf : 0) : -Math.sign(emf) * (s.V - K * s.w) / R;       // the split ring reverses the battery's current
+    const I = s.m === 0 ? (s.lamp ? peak(s) / (R + RL) * emf : 0) : -Math.sign(emf) * (s.V - K * s.w) / R;       // the split ring reverses the battery's current
     return { I, F: cross([0, I, 0], B), emf };                                                              // I L × B
   };
   Lab("fig1", { h: 650, animate: true, turn: true, label: "A coil turning between the poles of a magnet",
-    say: (s) => { if (s.m === 0) return "Turned by hand at " + s.n + " turns a second. The coil makes up to " + peak(s).toFixed(1) + " volts, forwards and back. " + (s.lamp ? "The lamp takes up to " + (peak(s) / RL).toFixed(2) + " amperes, and the force on the coil works against your hand." : "The lamp is not connected, so no current flows and there is no force.");
+    say: (s) => { if (s.m === 0) return "Turned by hand at " + s.n + " turns a second. The coil makes up to " + peak(s).toFixed(1) + " volts, forwards and back. " + (s.lamp ? "The lamp takes up to " + (peak(s) / (R + RL)).toFixed(2) + " amperes, and the force on the coil works against your hand." : "The lamp is not connected, so no current flows and there is no force.");
       return "A battery of " + s.V + " volts. The coil turns " + (s.w / TAU).toFixed(0) + " times a second and makes " + (K * s.w).toFixed(1) + " volts against the battery. The current is " + ((s.V - K * s.w) / R).toFixed(2) + " amperes."; },
     find: [["Connect the lamp and light it brightly.", (s) => s.m === 0 && s.lamp === 1 && s.n >= 40], ["Run the motor until its current is below 0.5 A.", (s) => s.m === 1 && s.V >= 3 && (s.V - K * s.w) / R < 0.5]],
     controls: [{ name: "m", options: ["Turn it by hand", "Connect a battery"], value: 0 }, { name: "lamp", label: "Lamp", options: ["Not connected", "Connected"], value: 0, when: (s) => s.m === 0 },
@@ -52,17 +52,17 @@
         k.line([[X - 26, Y - 16], [X + 26, Y - 16]], k.ink, 4); k.line([[X - 13, Y + 16], [X + 13, Y + 16]], k.ink, 8); k.text("+", X - 46, Y - 9, { bold: true, size: 24 }); k.text("battery", X, Y + 82, { align: "center" });
       } else {
         wire(b1, 215, Y - 14, [[on ? X + 26 : X + 66, Y - 14]]); wire(b2, 195, Y + 14, [[on ? X + 26 : X + 66, Y + 14]]);
-        const glow = s.lamp ? (q.I * RL / 6.3) ** 2 : 0; k.dot(X, Y, 44, k.gold, 0.45 * Math.min(1, glow)); k.dot(X, Y, 26, k.gold, Math.min(1, glow)); k.ring(X, Y, 28, k.ink, 3); k.line([[X - 18, Y - 18], [X + 18, Y + 18]], k.ink, 2); k.line([[X - 18, Y + 18], [X + 18, Y - 18]], k.ink, 2); k.text("lamp", X, Y - 44, { align: "center" });
+        const glow = s.lamp ? (q.I * RL / 5.2) ** 2 : 0; k.dot(X, Y, 44, k.gold, 0.45 * Math.min(1, glow)); k.dot(X, Y, 26, k.gold, Math.min(1, glow)); k.ring(X, Y, 28, k.ink, 3); k.line([[X - 18, Y - 18], [X + 18, Y + 18]], k.ink, 2); k.line([[X - 18, Y + 18], [X + 18, Y - 18]], k.ink, 2); k.text("lamp", X, Y - 44, { align: "center" });
       }
       k.text("gold: current.  red: force on the coil.", 880, 30, { align: "right", c: k.soft, size: 18 });
       if (s.m === 0) {
         const p = k.plot({ x: 90, y: 460, w: 790, h: 130, xr: [-6, 0], yr: [-7, 7], xl: "time (s), slowed down", yl: "voltage of the coil (V)", xt: [-6, -4, -2, 0], yt: [-6, 0, 6] });
         p.curve((u) => peak(s) * Math.cos(s.th + u * TAU * s.n / SLOW), k.violet); k.dot(p.X(0), p.Y(peak(s) * q.emf), 8, k.violet);
-        k.text(s.lamp ? "you must push: up to " + (K * peak(s) / RL * 1000).toFixed(1) + " mN m" : "no current: the coil turns freely", 30, 415, { bold: true });
+        k.text(s.lamp ? "you must push: up to " + (K * peak(s) / (R + RL) * 1000).toFixed(1) + " mN m" : "no current: the coil turns freely", 30, 415, { bold: true });
       } else {
         const p = k.plot({ x: 90, y: 460, w: 790, h: 130, xr: [-6, 0], yr: [0, 7], xl: "time (s), slowed down", yl: "volts (dashed: battery)", xt: [-6, -4, -2, 0], yt: [0, 2, 4, 6] }), I = (s.V - K * s.w) / R;
         k.line([[p.X(-6), p.Y(s.V)], [p.X(0), p.Y(s.V)]], k.ink, 2, [9, 7]); if (s.h.length > 1) k.line(s.h.map(([t, v]) => [p.X(t - s.t), p.Y(v)]), k.violet, 3.5); k.dot(p.X(0), p.Y(K * s.w), 8, k.violet);
-        k.text("back voltage " + (K * s.w).toFixed(1) + " V,  current " + I.toFixed(2) + " A", 30, 415, { bold: true });
+        k.text("back voltage " + (K * s.w).toFixed(1) + " V,  current " + I.toFixed(2).replace("-", "−") + " A", 30, 415, { bold: true });
       }
     } });
 
@@ -70,7 +70,7 @@
   Lab("fig2", { h: 500, animate: true, label: "A motor on a battery, with a push on its axle",
     say: (s) => { const w = speed(s), I = amps(s); return "Push on the axle " + s.p.toFixed(3) + " newton metres. It turns at " + w.toFixed(0) + " radians a second and takes " + I.toFixed(2) + " amperes. " + (I > 0 ? "The battery gives " + (BV * I).toFixed(1) + " watts, " + (I * I * R).toFixed(1) + " become heat and the axle gives " + (K * w * I).toFixed(1) + "." : I < 0 ? "You put in " + (-K * w * I).toFixed(1) + " watts, " + (-BV * I).toFixed(1) + " charge the battery and " + (I * I * R).toFixed(1) + " become heat." : "No current flows."); },
     find: [["Charge the battery.", (s) => amps(s) < 0], ["Get the most work out of the axle.", (s) => Math.abs(s.p + 0.03) < 0.001]],
-    controls: [{ name: "p", label: "Push on the axle", min: -0.06, max: 0.06, step: 0.005, value: -0.015, show: (v) => (v > 0.0001 ? "+" : "") + v.toFixed(3) + " N m" }],
+    controls: [{ name: "p", label: "Push on the axle", min: -0.06, max: 0.06, step: 0.005, value: -0.015, show: (v) => (v > 0.0001 ? "+" : "") + v.toFixed(3).replace("-", "−") + " N m" }],
     init(s) { s.a = 0; }, step(s, dt) { s.a += dt * speed(s) / SLOW; },
     draw(k, s) {
       const w = speed(s), I = amps(s), flows = Math.abs(I) > 0.01;

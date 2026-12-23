@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: If you use these lessons, please name them like this.
-title: "Follow the physics: an open source lesson"
+title: "Waving at Photons: an open source lesson"
 type: software
-url: "https://menach7.github.io/follow-the-physics/"
+url: "https://menach7.github.io/waving-at-photons/"
 authors:
   - family-names: Guttmann
     given-names: Menachem

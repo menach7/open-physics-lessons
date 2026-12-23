@@ -45,7 +45,7 @@ Then choose how many lumps of light the belt has, going inward and going up and 
 
 **Three whole numbers.** One counts the lumps going inward. One counts the lumps up and down. The third counts the waves round the ball, a few hundred here.
 
-**Why the place matters.** A little of the light reaches just outside the glass. A thin fibre beside the belt can [pass light in](../getting-light-into-a-ring/index.html). A speck on the belt [changes the light's colour](../a-ring-that-feels-a-speck/index.html) a little, and that is how such a ball detects a single tiny particle. Near a pole there is hardly any light to feed or disturb.
+**Why the place matters.** A little of the light reaches just outside the glass. A thin fibre beside the belt can [pass light in](../getting-light-into-a-ring/index.html). A speck on the belt [gives itself away](../a-ring-that-feels-a-speck/index.html): one colour splits into two, because a standing wave with a crest on the speck is slowed and one with a gap there is not. The distance between the two colours tells the speck's size. Near a pole there is hardly any light to feed or disturb.
 
 ### Many belts, many combs
 
@@ -57,17 +57,17 @@ Then choose how many lumps of light the belt has, going inward and going up and 
 :::
 
 ::: txt
-In a perfectly round ball, these six belts have the same colour. No ball is perfectly round.
+In a perfectly round ball, these six belts have the same colour.
 
 **Guess first.** Stretch the ball a little towards its poles. Which of the six belts has the highest frequency?
 
 <details><summary>Check your guess</summary>
 
-The one with a single lump, on the equator. Stretching the ball makes its equator shorter. A shorter path means a shorter wave, so a higher frequency. The belts with more lumps also reach above and below the equator, so they gain less.
+The one with a single lump. Stretching makes the equator shorter, so its wave is shorter and its frequency higher. The others reach away from the equator and gain less.
 
 </details>
 
-So each belt gets its own [comb of colours](../light-in-circles/index.html). A real bead shows many dips, not one tidy row.
+No real ball is perfectly round, so a real bead shows many [combs of colours](../light-in-circles/index.html), not one tidy row.
 :::
 :::::
 

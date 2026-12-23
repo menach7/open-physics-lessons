@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-Send electrons at a wall with two narrow slits, one electron at a time. Each lands as a single dot. After a few thousand dots, stripes appear. What did each electron know about the other slit?
+Send electrons at a wall with two narrow slits, one electron at a time. Each lands as a single dot. After a few thousand dots, stripes appear. What did each electron know about the other slit? The same effect shows where the atoms sit in a crystal.
 :::
 
 ## See it
@@ -93,10 +93,12 @@ Two things set the distance between stripes: the wavelength of the electron and 
 Push the electrons harder and they go faster. A faster electron has a **shorter** wave, and the stripes close up. Four times the voltage halves the distance.
 
 Move the slits closer together and the stripes spread out. That is why the slits must be so small: with slits a millimetre apart, the stripes would be thousands of times too fine to see.
-
-**What if** you sent a grain of sand? Its wave is so short that no slit could ever show it. The rule is the same, but the stripes are gone.
 :::
 :::::
+
+### Atoms as slits
+
+A crystal is atoms in even rows. Send X-rays or electrons at it, and each atom sends out a wave, as a slit does. With so many, only sharp spots are left. Atoms closer together put the spots farther apart, as you have just seen with slits. So the spots show where the atoms sit. Patterns like these showed the shapes of DNA and of many medicines.
 
 ## The maths
 
@@ -217,10 +219,13 @@ That is hundreds of times smaller than the molecule itself. The stripes are $1.2
 - R. Bach, D. Pope, S.-H. Liou and H. Batelaan, [Controlled double-slit electron diffraction](https://iopscience.iop.org/article/10.1088/1367-2630/15/3/033018), *New Journal of Physics* 15, 033018 (2013). The slit sizes, 600 eV beam and one-by-one dots.
 - OpenStax, *University Physics*, volume 3, [section 6.5](https://openstax.org/books/university-physics-volume-3/pages/6-5-de-broglies-matter-waves) (the wavelength) and [section 6.6](https://openstax.org/books/university-physics-volume-3/pages/6-6-wave-particle-duality) (the slits).
 - *The Feynman Lectures on Physics*, volume III, [chapter 1](https://www.feynmanlectures.caltech.edu/III_01.html). The same thought experiment, with watching.
+- OpenStax, *University Physics*, volume 3, [section 4.6](https://openstax.org/books/university-physics-volume-3/pages/4-6-x-ray-diffraction). Spots from crystals, and DNA.
+- Wikipedia, [X-ray crystallography](https://en.wikipedia.org/wiki/X-ray_crystallography) (medicines) and [Diffraction grating](https://en.wikipedia.org/wiki/Diffraction_grating) (many slits, and the CD).
 - @BOOK Superposition and measurement (from p. 25).
 
 ## Go further
 
+- **Do:** tilt the shiny side of a CD under a lamp and see the colours. Its fine tracks act as many slits for light, and each wavelength leaves at its own angle. A laser pointer bounced off it onto a wall makes several spots. Never let the beam reach an eye.
 - **Play:** [Quantum wave interference](https://phet.colorado.edu/en/simulations/quantum-wave-interference), by PhET. The same with light, electrons and atoms.
 - **Play:** [Ripple tank](https://www.falstad.com/ripple/), by Paul Falstad. Two slits with water waves.
 - **Watch:** [Quantum Physics I](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/), by Barton Zwiebach, MIT.

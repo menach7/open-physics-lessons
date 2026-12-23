@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-A half-mirror, or *beam splitter*, sends half of the light one way and half the other. Send it a single photon. Which road does the photon take? The answer decides where it can end up.
+A half-mirror, or *beam splitter*, sends half of the light one way and half the other. Send it a single photon. Which road does the photon take?
 :::
 
 ## See it
@@ -81,10 +81,12 @@ Glass in the upper road turns the violet arrow. At one detector the two arrows s
 No. A short arrow cannot cancel a long one. The pattern gets weaker, but it is stronger than you may think: the chance still swings between 20% and 80%.
 
 </details>
-
-**What if** the roads are 4 km long? Then the device feels very tiny changes in length. This is how gravitational waves are caught.
 :::
 :::::
+
+### Roads 4 km long
+
+LIGO, which catches gravitational waves, is a close relative: two roads of 4 km at right angles, there and back, brought together again. It is set so that the arrows at one exit cancel, and that exit is almost dark. A passing wave makes one road longer and the other shorter, by as little as a thousandth of a proton's width. The arrows no longer cancel, and light appears. [Light between two mirrors](../light-between-two-mirrors/index.html) tells how mirrors in each road help.
 
 ## The maths
 
@@ -201,6 +203,7 @@ Glass of thickness $t$ holds $(n-1)\,t/\lambda$ more waves than air. This must b
 - P. Grangier, G. Roger and A. Aspect, [Experimental evidence for a photon anticorrelation effect on a beam splitter](https://doi.org/10.1209/0295-5075/1/4/004), *Europhysics Letters* 1, 173 (1986). One photon at a time.
 - E. Marshman and C. Singh, [Single photons in a Mach-Zehnder interferometer](https://arxiv.org/abs/1510.01319). What students find hard here. It shaped the questions above.
 - OpenStax, *University Physics*, volume 3, [section 3.5](https://openstax.org/books/university-physics-volume-3/pages/3-5-the-michelson-interferometer). A close relative with one half-mirror.
+- LIGO, [What is an interferometer?](https://www.ligo.caltech.edu/page/what-is-interferometer). The dark exit and the size of the change.
 - @BOOK Superposition and measurement (from p. 25).
 
 ## Go further

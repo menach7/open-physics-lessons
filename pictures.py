@@ -608,3 +608,7 @@ def t():      # a fibre with uneven spots and a flash coming back
     s += "".join(stroke(f"M{x} {y}h2", P, 9) for x, y in ((52, 164), (88, 170), (120, 160), (150, 168), (196, 163)))
     return s + stroke("M150 118H62", R, 8) + stroke("M84 100L58 118L84 136", R, 8) + stroke("M170 40v40M150 92l20-14 20 14", I, 6)
 PICTURES["a-fibre-that-listens"] = t()
+def t():      # two peaks along a noisy line, one strong and one weak
+    s = stroke("M16 170L34 166L46 174L58 168L64 60H96L102 170L116 164L130 175L142 168L150 120H174L180 172L194 166L208 174L224 168", P, 7)
+    return s + stroke("M16 200H224", I, 4) + stroke("M70 214H92", R, 10)
+PICTURES["how-well-a-fibre-hears"] = t()

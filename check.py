@@ -497,6 +497,20 @@ say("quiz: distance for 20 us, km", c8 * 20e-6 / (2 * n8) / 1000, 2, 0.03)
 say("problem 1: place for 30 us, km", c8 * 30e-6 / (2 * n8) / 1000, 3.06)
 say("problem 2: stretch for 0.50 rad, nm", 1e9 * 0.50 / rad, 54)
 
+# how-well-a-fibre-hears: piece heard cT/2n, highest pitch c/4nL, the signal between two marks, n = 1.468
+c9, n9 = 299792458, 1.468
+say("piece of fibre for 100 ns, m", c9 * 100e-9 / (2 * n9), 10.2)
+say("highest pitch for 10 km, Hz", c9 / (4 * n9 * 1e4), 5100)
+say("highest pitch for 50 km, Hz", c9 / (4 * n9 * 5e4), 1020)
+say("highest pitch for 40 km, Hz (below 3400)", c9 / (4 * n9 * 4e4), 1280)
+say("smallest strain for 0.01 rad over 10 m, 1e-10", 1e10 * 0.01 / (4 * math.pi * n9 * 0.78 / 1550e-9) / 10, 1.1, 0.03)
+# the sum of a cosine strain over G against the formula G sin(pi G / L)/(pi G / L), at its largest phase
+G9, L9 = 8.0, 10.0
+quad = abs(sum(math.cos(2 * math.pi * ((i + 0.5) / 4000 * G9 - G9 / 2) / L9) for i in range(4000)) * G9 / 4000)
+say("signal for G = 8 m, wave 10 m", quad, (L9 / math.pi) * abs(math.sin(math.pi * G9 / L9)), 1e-4)
+say("problem 1: flash for 2.0 m, ns", 1e9 * 2 * n9 * 2.0 / c9, 19.6)
+say("problem 2: highest pitch for 25 km, kHz", c9 / (4 * n9 * 2.5e4) / 1000, 2.04)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

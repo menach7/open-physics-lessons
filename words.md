@@ -60,6 +60,7 @@
 - Frequency | light-comes-in-lumps | How many times something repeats in one second. Measured in hertz (Hz).
 - Frequency comb | a-ruler-made-of-light | Light made of many colours at exactly even steps in frequency, like the marks on a ruler. | find: comb
 - Gate | the-quantum-bit | One step that turns a quantum bit in a fixed way.
+- Gauge length | how-well-a-fibre-hears | The length of fibre between the two marks whose echoes are compared. | find: gauge length
 - Generator | one-machine-two-jobs | A machine that turns motion into electricity.
 - Gradient force | holding-a-bead | The pull of light on a small bead towards the brightest place. | find: pulled to it
 - Ground state | why-a-small-box-has-steps | The lowest energy a system can have.

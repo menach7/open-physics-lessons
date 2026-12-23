@@ -86,5 +86,6 @@ PATHS = [
   ("sound-that-bends-light", "Stripes of sound send a laser beam a new way."),
   ("light-switched-by-sound", "Moving stripes change the colour a little, and switch the beam."),
   ("a-fibre-that-listens", "A bare glass fibre hears a footstep and says where."),
+  ("how-well-a-fibre-hears", "How close, how high and how faint a fibre can hear."),
  ]),
 ]

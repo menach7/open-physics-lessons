@@ -474,6 +474,16 @@ say("glass couples this many times less", 34.5 / 1.5, 23)
 say("problem 1: angle at 200 MHz, degrees", math.degrees(lam6 * 200e6 / ws), 1.73)
 say("problem 2: share at a tenth of the full power", math.sin(math.pi / 2 * math.sqrt(0.1))**2, 0.23)
 
+# light-switched-by-sound: rise time of a Gaussian beam of 1/e^2 width d crossed by a sharp front, and the colour change
+from statistics import NormalDist
+rf = 2 * NormalDist().inv_cdf(0.9) / 4          # 10% to 90% in units of d / v
+say("rise time over d/v", rf, 0.64)
+say("change of wavelength at 80 MHz, pm", 1e12 * (633e-9)**2 * 80e6 / 299792458, 0.11, 0.03)
+say("rise, 0.1 mm beam, ns", 1e9 * rf * 1e-4 / 4200, 15)
+say("rise, 1 mm beam, ns", 1e9 * rf * 1e-3 / 4200, 153)
+say("problem 1: beam width for 5.0 ns, um", 1e6 * 5.0e-9 * 4200 / rf, 33)
+say("problem 2: twice through, MHz", 2 * 80, 160)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

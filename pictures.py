@@ -599,3 +599,7 @@ def t():      # stripes of sound, a beam in, a straight beam and a bent one out
     s = "".join(stroke(f"M84 {y}H156", P, 7) for y in (26, 50, 74, 98, 122))
     return s + stroke("M14 44L120 74L226 104", R, 6) + stroke("M120 74L226 40", R, 6)
 PICTURES["sound-that-bends-light"] = t()
+def t():      # a front of sound half way across a beam
+    s = "".join(stroke(f"M70 {y}H170", P, 7) for y in (84, 104, 124))
+    return s + stroke("M70 70H170", I, 4) + stroke("M14 62H226", R, 26)
+PICTURES["light-switched-by-sound"] = t()

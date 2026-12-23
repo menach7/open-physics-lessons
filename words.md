@@ -37,6 +37,7 @@
 - Dispersion | why-glass-splits-colours | Different colours travel at different speeds in a material.
 - Domain | why-iron-remembers | A region in iron in which all the small magnets point the same way.
 - Doping | light-from-a-junction | Putting a few other atoms into a crystal to give it extra electrons or holes.
+- Doppler shift | light-switched-by-sound | The change of pitch of a wave when what sends it, or sends it back, is moving. | find: Doppler shift
 - Eddy current | a-magnet-that-falls-slowly | Current that runs in circles inside a piece of metal when the field through it changes.
 - Electric field | what-waves-in-light | How hard, and which way, a charge would be pushed at each place.
 - Electromagnetic wave | what-waves-in-light | An electric and a magnetic field that keep each other going through space. Radio, light and X-rays are such waves. | find: two fields keep each other going

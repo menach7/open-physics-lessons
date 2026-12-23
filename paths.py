@@ -6,6 +6,18 @@ V, C, R, I = ("var(--%s)" % n for n in ("violet", "cyan", "red", "ink"))
 def wave(d, c=C, w=4):
     return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}"/>'
 
+# Each path's mark, one line: colour on the light page, on the dark page, panel behind it on the light page, on the dark page,
+# and its sign (the inside of a 32 x 32 <svg>; lines take the path's colour, add fill="currentColor" stroke="none" for a solid part).
+# Text in the colour must have a contrast of 4.5 on the panel. The dark panels are chosen by eye: mixing them from the colour turns brown.
+MARKS = {
+ "Follow the electron": ("#4b3cc9", "#a093ff", "#efedfb", "#1d1a48", '<path d="M2 17q3-13 6 0t6 0"/><circle cx="23.5" cy="16" r="6" fill="currentColor" stroke="none"/>'),
+ "Follow the atom": ("#00756a", "#35c9b4", "#e4f3f1", "#0b3034", '<ellipse cx="16" cy="16" rx="14" ry="5.6" transform="rotate(35 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.6" transform="rotate(-35 16 16)"/><circle cx="16" cy="16" r="3.2" fill="currentColor" stroke="none"/>'),
+ "Follow the spin": ("#ad1f78", "#f583c4", "#f9e9f3", "#3a1538", '<path d="M16 30V4M9.5 10.5 16 3.5l6.5 7"/><path d="M12.5 16.6C7 17.2 3 18.8 3 20.8c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5c0-2-4-3.6-9.5-4.2"/>'),
+ "Follow the magnet": ("#b23a0e", "#ff9166", "#fcebe4", "#431b1c", '<path d="M8 20v-5.5a8 8 0 0 1 16 0V20" stroke-width="6.5" stroke-linecap="butt"/><path d="M8 23v5.5M24 23v5.5" stroke-width="6.5" stroke-linecap="butt"/>'),
+ "Follow the light": ("#7d5a00", "#ffd166", "#faf1d8", "#352a0c", '<path d="M16 5 28 26H4Z"/><path d="M1 19.5 10 15.5M22 15.5l9 2M22.5 17l8 5.5"/>'),
+ "Follow the ring": ("#0063ad", "#66b8ff", "#e4f0fa", "#0c2a4d", '<circle cx="16" cy="13.5" r="10"/><path d="M2 28h28"/><circle cx="23.5" cy="7" r="4" fill="currentColor" stroke="none"/>'),
+}
+
 # Path title, one line about it, then its lessons in order: folder, one line, picture (200 x 150).
 PATHS = [
  ("Follow the electron", "From a flash of light on metal to a wave that leaks through a wall.", [

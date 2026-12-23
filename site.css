@@ -6,11 +6,16 @@
   --red: #c4122f; --cyan: #007a9e; --violet: #4b3cc9; --gold: #8a6100; color-scheme: light; }
 @media screen { :root[data-theme="dark"] { --paper: #0e1022; --ink: #eceefa; --soft: #a9aec8; --line: #333858; --wash: #181b33;
   --red: #f0566a; --cyan: #15a5c4; --violet: #8f83f0; --gold: #ffd166; color-scheme: dark; } }    /* a dark page still prints dark on white */
+/* Each path has a colour, a panel colour and a sign (paths.py). build.py puts the four colours on every element of a path. */
+[data-path] { --p: var(--p-light); --panel: var(--panel-light); }
+@media screen { :root[data-theme="dark"] [data-path] { --p: var(--p-dark); --panel: var(--panel-dark); } }
+.sign { width: 32px; height: 32px; flex: none; fill: none; color: var(--p); stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink);
   font: 18px/1.55 "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
 a { color: var(--violet); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+[data-path] :focus-visible { outline-color: var(--p); }
 .bar { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 14px 4vw; border-bottom: 1px solid var(--line); }
 .bar a { color: var(--ink); text-decoration: none; }
 .bar a:hover { text-decoration: underline; }
@@ -54,16 +59,18 @@ th, td { text-align: left; padding: 6px 22px 6px 0; border-bottom: 1px solid var
 .menu { position: relative; background: none; padding: 0; margin: 0; }
 .menu summary { font-weight: 400; }
 .menu .cols { position: absolute; z-index: 2; top: 36px; left: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(86vw, 1320px); gap: 28px; padding: 20px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
-.menu p { margin: 0 0 8px; font-weight: 600; }
+.menu p { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: 600; }
+.menu .sign { width: 22px; height: 22px; }
+h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .menu a { display: block; padding: 4px 0; font-size: 16px; }
 .bar a[aria-current] { color: var(--violet); text-decoration: underline; text-decoration-thickness: 2px; }
 .next { display: flex; justify-content: space-between; gap: 40px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 21px; }
 .path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 24px; max-width: none; margin: 12px 0 24px; padding: 0; list-style: none; }
-.path svg { display: block; width: 100%; aspect-ratio: 8 / 5; padding: 12px; background: var(--stage); border: 1px solid var(--edge); border-radius: 10px; }
-@media screen { :root[data-theme="dark"] .path svg { --paper: #161a33; --ink: #f4f5ff; --red: #ff6177; --cyan: #39c5e3; --violet: #a093ff; } }
-.path a { display: block; border-top: 5px solid var(--violet); margin-top: 12px; padding-top: 12px; font-size: 18px; line-height: 1.25; font-weight: 600; color: var(--ink); text-decoration-color: var(--violet); }
+.path svg { display: block; width: 100%; aspect-ratio: 8 / 5; padding: 12px; background: var(--stage); border: 1px solid color-mix(in srgb, var(--p) 30%, var(--panel)); border-radius: 10px; }
+@media screen { :root[data-theme="dark"] .path li svg { --paper: #161a33; --ink: #f4f5ff; --red: #ff6177; --cyan: #39c5e3; --violet: #a093ff; } }
+.path a { display: block; border-top: 5px solid var(--p); margin-top: 12px; padding-top: 12px; font-size: 18px; line-height: 1.25; font-weight: 600; color: var(--ink); text-decoration-color: var(--p); }
 .path p { font-size: 16px; line-height: 1.45; margin: 6px 0; }
-.path .topic { font-size: 16px; font-weight: 600; line-height: 1.35; margin: 4px 0 0; color: var(--violet); }     /* the physics term, under a lesson's name */
+.path .topic { font-size: 16px; font-weight: 600; line-height: 1.35; margin: 4px 0 0; color: var(--p); }     /* the physics term, under a lesson's name */
 .hero { position: relative; display: grid; margin: 20px 0 20px; }
 .hero > * { grid-area: 1 / 1; min-width: 0; }
 .hero #hero { margin: 0; }
@@ -75,9 +82,12 @@ th, td { text-align: left; padding: 6px 22px 6px 0; border-bottom: 1px solid var
 .go { pointer-events: auto; display: inline-block; padding: 10px 20px; border-radius: 6px; background: #ffd166; color: #14162b; font-weight: 600; text-decoration: none; }
 .go:hover { background: #ffe09a; }
 .hero .knobs { position: absolute; right: 16px; top: 12px; margin: 0; }
-.home h2 { margin: 40px 0 4px; }
+.home section[data-path] { position: relative; background: var(--panel); border-radius: 14px; padding: 26px min(28px, 4vw) 12px; margin: 28px max(-28px, -4vw) 0; }
+.home section > .sign { position: absolute; left: min(28px, 4vw); top: 30px; width: 40px; height: 40px; }
+.home section h2 { margin: 0 0 4px; }
+.home section h2, .home section > p { padding-left: 54px; }
 .path li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
-.path li.done a::before { content: "✓ "; color: var(--violet); }
+.path li.done a::before { content: "✓ "; color: var(--p); }
 [hidden] { display: none !important; }
 .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 4vw; top: -60px; z-index: 3; padding: 8px 14px; background: var(--ink); color: var(--paper); border-radius: 6px; }
@@ -127,7 +137,7 @@ footer p { max-width: none; }
 .name { display: flex; flex-wrap: wrap; gap: 0 28px; align-items: baseline; margin: 14px 0 8px; }
 .name h1 { font-size: 44px; margin: 0; }
 .name p { margin: 0; }
-.name .topic { flex-basis: 100%; order: 1; color: var(--violet); font-size: 21px; font-weight: 600; line-height: 1.35; }     /* on a computer the minutes stay on the title's line */
+.name .topic { display: flex; align-items: center; gap: 9px; flex-basis: 100%; order: 1; color: var(--p); font-size: 21px; font-weight: 600; line-height: 1.35; }     /* on a computer the minutes stay on the title's line */
 .open { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: 0 48px; align-items: start; }
 .open > * { grid-column: 2; }
 .open > .fig { grid-column: 1; grid-row: 1 / span 4; }
@@ -136,6 +146,8 @@ footer p { max-width: none; }
 .open h2 { font-size: 24px; margin: 14px 0 10px; }
 .open .goals { margin-top: 16px; align-self: start; }
 .two:has(> .fig) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; }
+.name .topic .sign { width: 22px; height: 22px; }
+@media (max-width: 640px) { .home section[data-path] { margin-top: 24px; border-radius: 0; } }
 @media (max-width: 1100px) { .path { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 1100px) { .menu .cols { grid-template-columns: 1fr 1fr; } }
 /* A short window, as on a small laptop: less blank space above and inside the figure, so that it and its sliders fit on one screen. */

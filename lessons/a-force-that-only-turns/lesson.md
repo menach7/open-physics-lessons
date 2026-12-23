@@ -20,7 +20,7 @@ A magnetic field never makes an electron faster and never makes it slower. It on
 ::: fig
 <div id="fig1"></div>
 
-[The coils make a field that points up. The violet arrow is the speed, the red arrow the force. One real turn takes about 36 billionths of a second at 1 mT. The bulb is drawn wide enough for every setting; a school one is smaller. The positron is a thought experiment in this bulb, with its gun turned round. Drag to look from another side.]{.soft}
+[The coils make a field that points up. The violet arrow is the speed, the red arrow the force; their lengths are not to scale. One real turn takes about 36 billionths of a second at 1 mT. The bulb is drawn wide enough for every setting; a school one is smaller. The positron is a thought experiment. Drag to look from another side.]{.soft}
 :::
 
 ::: txt

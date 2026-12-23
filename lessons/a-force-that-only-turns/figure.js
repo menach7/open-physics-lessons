@@ -88,7 +88,8 @@
     }
     k.dot(X, Y, 19, k.ink); k.text(s.pos ? "+" : "−", X, Y + 9, { align: "center", bold: true, size: 26, c: k.paper });
     if (s.a === 0) { k.text("flying towards you:", X, Y + 56, { align: "center", size: 18 }); k.text("no force", X, Y + 80, { align: "center", size: 18, bold: true }); }
-    k.text("speed", X - 62, 400, { c: k.violet, bold: true, align: "center", size: 19 }); k.text("force", X + 62, 400, { c: k.red, bold: true, align: "center", size: 19 });
+    const slant = s.a > 0 && s.a < 90;      // seen from above, the violet arrow is then only the sideways part of the speed
+    k.text(slant ? "speed, the sideways part" : "speed", X - (slant ? 40 : 62), 400, { c: k.violet, bold: true, align: "center", size: 19 }); k.text("force", X + (slant ? 112 : 62), 400, { c: k.red, bold: true, align: "center", size: 19 });
     // the field points out of this picture, towards the reader
     k.ring(X - 82, 432, 10, k.soft, 2); k.dot(X - 82, 432, 3.5, k.soft); k.text("field, towards you", X - 62, 438, { c: k.soft, size: 18 });
   }

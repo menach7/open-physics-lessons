@@ -7,7 +7,7 @@ from urllib.parse import quote
 from paths import PATHS
 
 ROOT = pathlib.Path(__file__).resolve().parent
-REPO = "https://github.com/menach7/open-physics-lessons"  # adds "Report a mistake" to every page
+REPO = "https://github.com/menach7/follow-the-physics"  # adds "Report a mistake" to every page
 AUTHOR = "Menachem Guttmann"
 SITE = "Follow the physics"
 FULL = SITE + ": an open source lesson"

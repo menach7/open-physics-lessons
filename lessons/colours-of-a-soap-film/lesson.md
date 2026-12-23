@@ -19,7 +19,7 @@ Soap water has no colour. Neither has air. Yet a soap bubble shines in pink, gol
 ::: fig
 <div id="fig1"></div>
 
-[Colours worked out from the light reflected by a film of water (index 1.33) in white light, using the response of the human eye. Very faint colours are drawn brighter than they are.]{.soft}
+[Colours worked out from the light reflected by a film of water (index 1.33) in white light, using the response of the human eye. Very faint colours are drawn brighter than they are. A real film, held upright, is thicker at the bottom, so it shows bands; here it is even. At 0° the lamp and the eye are drawn a little apart.]{.soft}
 :::
 
 ::: txt
@@ -49,6 +49,10 @@ In a thick film many colours are strong at the same time, spread all over the ra
 
 **Each colour has its own answer.** For one thickness, green may add up while red and blue cancel. The film then looks green. No dye is needed.
 
+::: fig
+<div id="fig2"></div>
+:::
+
 **One of them is flipped.** Light going from air into water is reflected upside down. Light going from water into air is not. So a film of almost no thickness gives two waves that cancel: black.
 
 **Where does the light go?** Nothing is lost. What is not reflected goes through.
@@ -57,7 +61,7 @@ In a thick film many colours are strong at the same time, spread all over the ra
 
 ::::: two
 ::: fig
-<div id="fig2"></div>
+<div id="fig3"></div>
 
 [How much light a coated piece of glass (index 1.52) reflects. The dashed line is bare glass.]{.soft}
 :::

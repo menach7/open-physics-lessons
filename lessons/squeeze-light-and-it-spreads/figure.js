@@ -1,15 +1,57 @@
 (function () {
   "use strict";
   const L = 2, I = (s, x) => { const b = Math.PI * s.w * 1e-6 * x * 1e-3 / Math.hypot(L, x * 1e-3) / (s.l * 1e-9); return Math.abs(b) < 1e-6 ? 1 : (Math.sin(b) / b) ** 2; }, band = (s) => 2 * s.l * 1e-9 * L / (s.w * 1e-6) * 1000;      // x and band in mm
-  Lab("fig1", { h: 500, label: "Light on a screen behind a gap",
+  /* Figure 1: the set-up seen from above (left), and the framed part of its screen turned to face the reader (the panel).
+     FAN: every angle in the set-up is drawn this many times too wide. The fan is the bright middle, out to the first dark band
+     on each side, from the middle of the gap; the fainter wedges are the first side bands, out to the second dark band. */
+  const FAN = 10, CY = 260, GX = 150, FAR = 190, HALF = 190, SEEN = 80.6;      // middle line; the gap's x; from gap to screen as drawn; half the screen as drawn; mm shown to each side in the panel
+  const onScreen = (x) => FAR * Math.tan(FAN * Math.atan(x * 1e-3 / L));       // where a place x mm from the middle is drawn
+  const framed = onScreen(SEEN);
+
+  function setup(k, s) {
+    const c = Lab.colour(s.l), end = GX + FAR, g = 2 + 0.07 * s.w;             // g: the gap as drawn, not to scale
+    const name = (str, x, y, o) => k.text(str, x, y, { c: k.soft, size: 18, align: "center", ...o });
+    name("seen from above", 12, 26, { align: "left" });
+    // the light: from the laser to the plate, then the fan
+    k.box(78, CY - 14, GX - 78, 28, c, 0.55); k.line([[78, CY - 14], [GX, CY - 14]], c, 1.5); k.line([[78, CY + 14], [GX, CY + 14]], c, 1.5);
+    k.g.save(); k.g.beginPath(); k.g.rect(GX, CY - HALF, FAR, 2 * HALF); k.g.clip();
+    const at = (x) => [end, CY + onScreen(x)], dark = [band(s) / 2, band(s)];  // mm: the first and second dark bands
+    for (const q of [-1, 1]) { k.area([[GX, CY], at(q * dark[0]), at(q * dark[1])], c, 0.16); k.line([[GX, CY], at(q * dark[1])], c, 1); }
+    k.area([[GX, CY], at(-dark[0]), at(dark[0])], c, 0.5);
+    for (const q of [-1, 1]) k.line([[GX, CY], at(q * dark[0])], c, 2);
+    const shadow = onScreen(s.w / 2000) + 2.5;                                 // where light would go in straight lines
+    for (const q of [-1, 1]) k.line([[GX, CY + q * shadow], [end, CY + q * shadow]], k.ink, 1.2, [6, 5]);
+    k.g.restore();
+    // the screen is far away: a break in the drawing
+    const zig = (x) => [[x, CY - HALF - 8], [x, CY - 14], [x - 7, CY - 5], [x + 7, CY + 5], [x, CY + 14], [x, CY + HALF + 8]];
+    k.area([...zig(246), ...zig(258).reverse()], k.paper); k.line(zig(246), k.soft, 1.5); k.line(zig(258), k.soft, 1.5);
+    name("2 m, cut short", 252, CY + HALF + 34);
+    // the laser and the plate with its gap
+    k.area([[12, CY - 22], [78, CY - 22], [78, CY + 22], [12, CY + 22]], k.ink, 0.85); k.box(68, CY - 14, 10, 28, c, 1);
+    name("laser", 45, CY + 46);
+    k.box(GX - 5, CY - HALF, 10, HALF - g / 2, k.ink, 1); k.box(GX - 5, CY + g / 2, 10, HALF - g / 2, k.ink, 1);
+    name("plate with", GX - 12, CY + HALF - 30, { align: "right" }); name("a gap", GX - 12, CY + HALF - 8, { align: "right" });
+    // the screen, edge on, lit as the panel says
+    k.box(end - 1, CY - HALF, 14, 2 * HALF, "#0b0d1c");
+    for (let y = -HALF; y < HALF; y += 1.5) { const x = L * 1000 * Math.tan(Math.atan(y / FAR) / FAN); k.box(end + 1, CY + y, 10, 1.9, c, Math.min(1, I(s, x) ** 0.5)); }
+    name("screen", end - 4, CY + HALF + 56, { c: k.ink, align: "center" });
+  }
+
+  Lab("fig1", { h: 540, label: "Light on a screen behind a gap: the set-up seen from above, and the screen seen from the front",
     say: (s) => "Gap " + s.w + " micrometres, light of " + s.l + " nanometres. The bright middle is " + band(s).toFixed(0) + " millimetres wide on the screen. Straight lines would give " + (s.w / 1000).toFixed(2) + " millimetres.",
     find: [["Make the bright middle 5 cm wide.", (s) => Math.abs(band(s) - 50) < 1.5], ["With a 40 µm gap, find the colour that spreads least.", (s) => s.w === 40 && s.l <= 405]],
     controls: [{ name: "w", label: "Gap", min: 10, max: 300, step: 2, value: 200, show: (v) => v + " µm" }, { name: "l", label: "Wavelength", min: 400, max: 700, step: 5, value: 630, show: (v) => v + " nm" }],
     draw(k, s) {
-      const X = (x) => 450 + 5.2 * x, c = Lab.colour(s.l); k.box(30, 60, 840, 120, "#0b0d1c"); for (let x = -80.6; x < 80.6; x += 0.2) k.box(X(x), 60, 1.6, 120, c, Math.min(1, I(s, x) ** 0.5));
-      k.line([[X(-s.w / 2000) - 1, 50], [X(-s.w / 2000) - 1, 190]], k.soft, 1.5); k.line([[X(s.w / 2000) + 1, 50], [X(s.w / 2000) + 1, 190]], k.soft, 1.5); k.text("what you see on the screen", 30, 40, { c: k.soft }); k.text("straight lines would stay in here", 462, 40, { c: k.soft, size: 18 });
-      const p = k.plot({ x: 30.9, y: 230, w: 838.2, h: 170, xr: [-80.6, 80.6], yr: [0, 1.05], yl: "brightness", xl: "place on the screen (mm)", xt: [-80, -60, -40, -20, 0, 20, 40, 60, 80] }); p.curve((x) => I(s, x), k.violet, 3, [], 1200);
-      const b = Math.min(80, band(s) / 2); k.text("bright middle: " + band(s).toFixed(0) + " mm wide", 450, 490, { bold: true, align: "center", size: 22 });
+      const X = (x) => 640 + x * 232 / SEEN, c = Lab.colour(s.l), sh = s.w / 2000;
+      setup(k, s);
+      Lab.parts.frame(k, [GX + FAR - 4, CY - framed, GX + FAR + 16, CY + framed], [392, 6], [392, 534]);
+      k.line([[392, 6], [888, 6], [888, 534], [392, 534], [392, 6]], k.soft, 1.5);
+      k.text("the screen, seen from the front", 408, 36, { bold: true, size: 19 });
+      k.box(408, 80, 464, 110, "#0b0d1c"); for (let x = -SEEN; x < SEEN; x += 0.35) k.box(X(x), 80, 1.5, 110, c, Math.min(1, I(s, x) ** 0.5));
+      for (const q of [-1, 1]) for (const y of [68, 190]) k.line([[X(q * sh) + 2 * q, y], [X(q * sh) + 2 * q, y + 12]], k.ink, 2);      // above and below, not over the light
+      k.text("straight lines would stay in here", 640, 64, { c: k.soft, size: 18, align: "center" });
+      const p = k.plot({ x: 408, y: 250, w: 464, h: 170, xr: [-SEEN, SEEN], yr: [0, 1.05], yl: "brightness", xl: "place on the screen (mm)", xt: [-80, -40, 0, 40, 80] }); p.curve((x) => I(s, x), k.violet, 3, [], 1200);
+      k.text("bright middle: " + band(s).toFixed(0) + " mm wide", 640, 510, { bold: true, align: "center", size: 21 });
     } });
 
   const J = []; for (let i = 0; i <= 600; i++) { const u = i / 20; let v = 0; for (let j = 0; j < 80; j++) { const t = (j + 0.5) * Math.PI / 80; v += Math.cos(t - u * Math.sin(t)); } J.push(i ? (2 * v / 80 / u) ** 2 : 1); }

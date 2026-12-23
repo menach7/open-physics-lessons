@@ -20,7 +20,7 @@ Send light through a gap and make the gap narrower. You would expect a thinner a
 ::: fig
 <div id="fig1"></div>
 
-[Light of one colour on a screen 2 m behind the gap. The outline shows where light would go in straight lines. Bright parts are drawn a little too bright, so that the faint side bands show.]{.soft}
+[Light of one colour on a screen 2 m behind the gap. The set-up, seen from above, is not to scale: its angles are drawn 10 times too wide. The panel is the framed part of the screen, turned to face you. Lines show where light would go in straight lines, dashed in the set-up. Bright parts are drawn a little too bright, so that the faint side bands show.]{.soft}
 :::
 
 ::: txt

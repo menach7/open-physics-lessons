@@ -99,6 +99,15 @@ dv = hbar / 2 / me / 5e-11; say("held electron (m/s)", dv, 1.2e6, 0.04); say("it
 E1 = h * h / 8 / me / 1e-18 / e; say("step 1 in 1 nm (eV)", E1, 0.376); say("box, spread x times p", pi * math.sqrt(1 / 12 - 1 / 2 / pi**2), 0.568); say("0.5 nm box (nm)", hc / (3 * E1 / 0.25), 275); say("dye (nm)", hc / 7 / E1, 471)
 say("swing of 1 and 2 (fs)", h / e * 1e15 / 3 / E1, 3.7); say("swing of 1 and 3 (fs)", h / e * 1e15 / 8 / E1, 1.4, 0.03); say("swing of 2 and 3 (fs)", h / e * 1e15 / 5 / E1, 2.2); say("wave returns (fs)", h / e * 1e15 / E1, 11); say("x12 (box widths)", 16 / 9 / pi**2, 0.18)
 say("round trip at step 15 (fs)", h / e * 1e15 / 30 / E1, 1 / 3, 0.15); say("ammonia (GHz)", 9.87e-5 * e / h / 1e9, 23.9)
+# squeeze-light-and-it-spreads
+# the fan in figure 1 against the panel
+fan = (pathlib.Path(__file__).parent / "lessons/squeeze-light-and-it-spreads/figure.js").read_text(encoding="utf-8")
+F, CY, GX, FAR, HALF, SEEN = [float(re.search(name + r" = ([\d.]+)", fan)[1]) for name in ("FAN", "CY", "GX", "FAR", "HALF", "SEEN")]
+def drawn(w, l):      # half angle of the drawn fan, degrees: from band(s), as the figure has it
+    return F * math.degrees(math.atan(2 * l * 1e-9 * 2 / (w * 1e-6) * 1000 / 2 * 1e-3 / 2))
+for w, l in ((10, 700), (40, 630), (300, 400)):
+    say(f"fan, gap {w} um, {l} nm: drawn over true half angle", drawn(w, l) / math.degrees(math.asin(l * 1e-9 / (w * 1e-6))), 10, 0.005)
+say("widest fan fits the drawn screen", float(FAR * math.tan(math.radians(drawn(10, 700))) < HALF), 1)
 # a-spring-that-never-rests
 mco = 12 * 15.995 / 27.995 * 1.6605e-27; wco = 0.266 * e / hbar
 say("CO mass (kg)", mco, 1.14e-26); say("CO rate (1/s)", wco, 4.04e14); say("CO tremble (pm)", math.sqrt(hbar / 2 / mco / wco) * 1e12, 3.4); say("CO on step 2", math.exp(-0.266 * e / kB / 300), 3e-5, 0.15); say("CO stiffness (N/m)", mco * (2 * pi * c / 4.67e-6) ** 2, 1.9e3, 0.03)
@@ -160,6 +169,13 @@ say("peak x", x, 4.965); say("peak (mm K)", h * c / x / kB * 1e3, 2.90); say("si
 say("blue step at 1000 K", h * c / 450e-9 / kB / 1000, 32); say("red step at 1000 K", h * c / 650e-9 / kB / 1000, 22); say("red over blue", (450 / 650) ** 5 * math.exp(h * c / kB / 1000 * (1 / 450e-9 - 1 / 650e-9)), 3000)
 # a-force-that-only-turns, metal-without-resistance, the-quantum-bit
 v = math.sqrt(200 * e / me); say("100 V (m/s)", v, 5.9e6); say("circle (cm)", me * v / e / 1e-3 * 100, 3.4); say("one turn (ns)", 2 * pi * me / e / 1e-3 * 1e9, 36); say("proton at 1 T (MHz)", e / 2 / pi / 1.67262e-27 / 1e6, 15); say("polar light circle (m)", me * 5.8e7 / e / 5e-5, 6.6)
+# the tube in figure 1: every path stays inside the bulb
+tube = (pathlib.Path(__file__).parent / "lessons/a-force-that-only-turns/figure.js").read_text(encoding="utf-8")
+RB, G, H = [float(re.search(name + r" = ([\d.]+)", tube)[1]) for name in ("RB", "G", "H")]
+widest = 2 * me * math.sqrt(2 * e * 300 / me) / (e * 0.5e-3) * 100      # cm, at 300 V and 0.5 mT
+say("widest circle, 300 V and 0.5 mT (cm)", widest, 23.4)
+say("widest circle fits between the gun and the far side", float(widest / 2 <= G), 1)
+say("farthest a path gets from the middle is inside the bulb", float(math.hypot(G, H) < RB), 1)
 say("float height (mm)", 1e3 * (3 * mu0 * 0.81**2 / (32 * pi * 5.9e-3 * 9.81)) ** 0.25, 26); say("one lump", h / 2 / e, 2.07e-15); say("lump over ring (uT)", h / 2 / e / (pi * 25e-12) * 1e6, 26); say("lumps at 50 uT", 50 / 26.33, 1.9); say("skin (nm)", 1e9 * math.sqrt(me / (mu0 * 2e28 * e * e)), 38); say("pair, niobium (meV)", 3.53 * kB * 9.25 / e * 1e3, 2.8); say("pair (GHz)", 3.53 * kB * 9.25 / h / 1e9, 680); say("scanner (ohm)", 1e-7 * 50 / 3600, 1.4e-9)
 grow = lambda n, j: math.sin((2 * j + 1) * math.asin(n**-0.5)) ** 2; say("8 boxes, 2 steps", grow(8, 2), 0.95); say("8 boxes, 3 steps", grow(8, 3), 0.33); say("1024, 25 steps", grow(1024, 25), 0.999); say("a million", pi / 4 * 1000, 800)
 # what-waves-in-light, how-a-lens-makes-a-picture

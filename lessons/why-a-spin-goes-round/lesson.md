@@ -20,7 +20,7 @@ Push the top of a spinning toy and it does not fall over. It goes sideways. An e
 ::: fig
 <div id="fig1"></div>
 
-[The arrow is the average spin of an electron. The field points up. On screen it is slowed down about 100 billion times. The line is the path of its tip.]{.soft}
+[The arrow is the average spin of one electron or proton in the sample, the line the path of its tip. The field points up. On screen the electron is slowed down about 125 billion times, the proton about 190 million. Nothing is to scale, and the turning push is drawn far too strong. The coil's field swings to and fro; only the half that turns with the spin is drawn, as only that half does the work.]{.soft}
 :::
 
 ::: txt

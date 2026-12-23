@@ -78,6 +78,13 @@ say("stays for (ns)", tau * 1e9, 82); say("path (m)", c / 1.45 * tau, 17); say("
 say("mirror, 1 W (nN)", 2 / c * 1e9, 6.7); say("pull at 1 mW (pN)", 0.1 * 1.33e-3 / c * 1e12, 0.44); say("jitter (nm)", math.sqrt(kB * 293 / 1e-5) * 1e9, 20)
 gam = 6 * pi * 1e-3 * 0.5e-6; say("corner (Hz)", 1e-5 / (2 * pi * gam), 169); say("weight in water (pN)", 4 / 3 * pi * 0.5e-6**3 * 1000 * 9.81 * 1e12, 0.005, 0.05)
 i = 1 / 1.4864**2 - 1 / 1.6584**2; n2 = 2 / (1 / 1.4864**2 + 1 / 1.6584**2); say("walks off (degrees)", math.atan(n2 / 2 * i) / deg, 6.2); say("quarter-wave calcite (nm)", 589 / 4 / 0.172, 856); say("quarter-wave quartz (um)", 0.589 / 4 / 0.0091, 16)
+# the two particles of figure 1 of the spin lesson
+top = (pathlib.Path(__file__).parent / "lessons/why-a-spin-goes-round/figure.js").read_text(encoding="utf-8")
+slow = float(re.search(r"slow = ([\d.]+)", top)[1]); eGHz, pGHz = [float(v) for v in re.findall(r"GHz: ([\d.]+)", top)]
+say("electron, billion turns a second at 1 T", eGHz, 1.76085962784e11 / (2 * math.pi) / 1e9, 0.0002)
+say("proton, million turns a second at 1 T", pGHz * 1000, 2.6752218708e8 / (2 * math.pi) / 1e6, 0.0002)
+say("electron slowed down, thousand million times", 2 * math.pi * eGHz * 1e9 / slow / 1e9, 125, 0.01)
+say("proton slowed down, million times", 2 * math.pi * pGHz * 1e9 / slow / 1e6, 190, 0.01)
 
 # light-comes-in-lumps
 hc = h * c / e * 1e9                                             # eV nm

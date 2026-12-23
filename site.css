@@ -162,6 +162,10 @@ footer p { max-width: none; }
 .open > * { grid-column: 2; }
 .open > .fig { grid-column: 1; grid-row: 1 / span 4; }
 .open > .fig .row:first-child { margin-top: 0; }
+/* Groups of buttons share the top line at one height. The spin figure's two groups get more room between them. */
+.open > .fig .row .pick { margin-block: 0; }
+[data-lesson="why-a-spin-goes-round"] #fig1 .row .pick { margin: 0; }
+[data-lesson="why-a-spin-goes-round"] #fig1 .row .pick + .pick { margin-left: 40px; }
 .open .lead { font-size: 21px; }
 .open h2 { font-size: 24px; margin: 14px 0 10px; }
 .open .goals { margin-top: 16px; align-self: start; }

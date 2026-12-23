@@ -20,9 +20,8 @@
       }
       const d = img.data;
       v.forEach((u, i) => {
-        const b = Math.pow(Math.abs(u) / max, s.wave > 1 ? 0.6 : 0.7), c = s.wave < 2 ? [214, 230, 255] : u > 0 ? [160, 148, 255] : [40, 190, 220];
-        for (let q = 0; q < 3; q++) d[4 * i + q] = [12, 15, 31][q] + (c[q] - [12, 15, 31][q]) * b;
-        d[4 * i + 3] = 255;
+        const b = Math.pow(Math.abs(u) / max, s.wave > 1 ? 0.6 : 0.7);
+        Lab.tone(d, 4 * i, s.wave < 2 || u > 0 ? b : 0, s.wave < 2 || u > 0 ? 0 : b);
       });
       bg.putImageData(img, 0, 0); s.pts = scatter(s.n, s.l, s.m, 16000);
     },
@@ -31,7 +30,7 @@
       else { const cam = k.camera(260, 260, 255, s.yaw, s.pitch); k.g.drawImage(sky(s.pts, cam, t), 0, 0, 560, 560); const e = 560 / 520, [a, b] = cam(0, 0, 0.93), [c, d] = cam(0, 0, -0.93); k.g.globalAlpha = 0.5; k.arrow(c * e, d * e, a * e, b * e, k.soft, 1.5); k.g.globalAlpha = 1; k.text("drag, or use the arrow keys", 8, 550, { c: k.soft, size: 17 }); }
       k.text(s.n + "spdf"[s.l] + (s.l ? ", m = " + s.m : ""), 600, 48, { size: 30, bold: true });
       k.text("energy " + (-13.6057 / s.n ** 2).toFixed(2) + " eV", 600, 88);
-      k.text("dark shells: " + (s.n - s.l - 1), 600, 128); k.text("cuts through the middle: " + s.l, 600, 156);
+      k.text("empty shells: " + (s.n - s.l - 1), 600, 128); k.text("cuts through the middle: " + s.l, 600, 156);
       k.text("picture is " + Math.round(2 * s.half * 0.0529 * 10) / 10 + " nm wide", 600, 196, { c: k.soft, size: 18 });
       for (let i = 0; i < 120; i++) {                              // the wave on a circle round the axis
         const a = i / 120 * 2 * Math.PI, v = Math.cos(s.m * a - 1.2 * t), g = k.g;

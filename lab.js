@@ -9,16 +9,20 @@
    figure can draw itself in when it first appears, and can flow from the old picture to the new one when a control changes. */
 (function () {
   "use strict";
+  function Lab_tone(d, j, a, b) { const [P, V, C] = [colours.paper, colours.violet, colours.cyan].map(rgb), u = Math.min(1, a), v = Math.min(1, b); for (let i = 0; i < 3; i++) d[j + i] = (P[i] * (1 - u) + V[i] * u) * (1 - v) + C[i] * v; d[j + 3] = 255; }
   const W = 900, FONT = '"Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif', MATH = '"STIX Two Text", "Latin Modern Roman", "Cambria Math", Cambria, Georgia, serif', labs = window.Labs = [];
   const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  const STAGE = { paper: "#0c0f1f", ink: "#f4f5ff", soft: "#b3b9d6", line: "#333a60", wash: "#1b2040", red: "#ff6177", cyan: "#39c5e3", violet: "#a093ff", gold: "#ffd166", green: "#5fd99a" };
+  const STAGE = { paper: "#161a33", ink: "#f4f5ff", soft: "#bcc2de", line: "#3d4570", wash: "#242a4e", red: "#ff6177", cyan: "#39c5e3", violet: "#a093ff", gold: "#ffd166", green: "#5fd99a" };
   const PRINT = { paper: "#ffffff", ink: "#14162b", soft: "#565b73", line: "#d5d9e6", wash: "#f2f4fa", red: "#c4122f", cyan: "#007a9e", violet: "#4b3cc9", gold: "#8a6100", green: "#1d7a46" };
   const still = matchMedia("(prefers-reduced-motion: reduce)"), clamp = (v) => Math.max(0, Math.min(1, v)), flow = (p) => p * p * p * (p * (6 * p - 15) + 10), out = (p) => 1 - (1 - p) ** 3;
-  let colours = STAGE;
+  const LIGHT = { ...PRINT, paper: "#f4f6fc", wash: "#e6eaf6", line: "#ccd3e6" }, page = () => (document.documentElement.dataset.theme === "dark" ? STAGE : LIGHT);
+  let colours = page();
+  /* A pixel for painted pictures: the page's own stage colour, tinted by a (violet) and b (cyan), each 0 to 1. */
+  const tone = Lab_tone;
 
   /* A list of shapes, filled by draw(). k.g is a stand-in for the canvas: whatever a figure does with it is written down in order too. */
-  function kit(H) {
-    const list = [], k = { W, H, list, ...colours, line_: colours.line }; let ga = 1; const ask = document.createElement("canvas").getContext("2d");
+  function kit(H, px = 1) {
+    const list = [], k = { W, H, px, list, ...colours, line_: colours.line }; let ga = 1; const ask = document.createElement("canvas").getContext("2d");
     k.g = new Proxy({}, { get: (_, n) => (n === "globalAlpha" ? ga : typeof ask[n] !== "function" ? ask[n] : /^(measure|create|is|get)/.test(n) ? ask[n].bind(ask) : (...v) => { list.push({ t: n, v }); }),
       set: (_, n, v) => { if (n === "globalAlpha") ga = v; else if (typeof v === "string" || typeof v === "number") ask[n] = v; list.push({ t: "set", n, v }); return true; } });
     k.line = (p, c = k.ink, w = 2, dash = []) => { list.push({ t: "line", p, c, w, dash, a: ga }); };
@@ -27,7 +31,7 @@
     k.dot = (x, y, r = 6, c = k.red, a = 1) => { list.push({ t: "dot", p: [[x, y]], w: r, c, a }); };
     k.ring = (x, y, r, c = k.ink, w = 2, dash = []) => { list.push({ t: "ring", p: [[x, y], [r, 0]], c, w, dash, a: ga }); };
     k.arrow = (x0, y0, x1, y1, c = k.ink, w = 3) => { list.push({ t: "arrow", p: [[x0, y0], [x1, y1]], c, w, a: ga }); };
-    k.text = (s, x, y, { c = k.ink, size = 20, align = "left", bold = false, math = false } = {}) => { list.push({ t: "text", s: String(s).replace(/(^|[^\d\w])-(?=\d)/g, "$1−"), p: [[x, y]], w: size, c, align, font: `${math ? "italic " : bold ? "600 " : ""}`, face: math ? MATH : FONT, a: 1 }); };
+    k.text = (s, x, y, { c = k.ink, size = 20, align = "left", bold = false, math = false } = {}) => { list.push({ t: "text", s: String(s).replace(/(^|[^\d\w])-(?=\d)/g, "$1−"), p: [[x, y]], w: Math.max(size, Math.min(size * 1.25, 14.5 / px)), c, align, font: `${math ? "italic " : bold ? "600 " : ""}`, face: math ? MATH : FONT, a: 1 }); };
     /* Axes in the box x, y, w, h (y is the top). Returns the two maps and a curve drawer. */
     k.plot = ({ x, y, w, h, xr, yr, xl = "", yl = "", xt = [], yt = [] }) => {
       const X = (v) => x + (v - xr[0]) / (xr[1] - xr[0]) * w, Y = (v) => y + h - (v - yr[0]) / (yr[1] - yr[0]) * h;
@@ -135,7 +139,7 @@
     }
     function draw() {
       view.tabIndex = o.turn || view.scrollWidth > view.clientWidth + 1 ? 0 : -1;    // a stop for the Tab key only when it can slide sideways
-      const r = Math.min(3, (devicePixelRatio || 1)) * (cv.clientWidth || 700) / W, w = Math.round(W * r), h = Math.round(H * r), k = kit(H);
+      const r = Math.min(3, (devicePixelRatio || 1)) * (cv.clientWidth || 700) / W, w = Math.round(W * r), h = Math.round(H * r), k = kit(H, (cv.clientWidth || 700) / W);
       o.draw(k, s, t); shown.forEach((f) => f());
       let list = k.list; if (from && p < 1) { if (alike(from, list)) list = blend(from, list, soft(p)); else if (pace < 0.5) { from = null; p = 1; } else if (!ghost) ghost = copy(cv); }
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
@@ -158,17 +162,18 @@
     draw(); cv.setAttribute("aria-label", words()); labs.push(lab);
     addEventListener("resize", draw);
     new IntersectionObserver(([e]) => { looked = e.isIntersecting; last = null; if (looked) draw(); }, { threshold: 0.15 }).observe(cv);
+    lab.repaint = () => { from = ghost = null; p = 1; if (o.change) o.change(s, ""); draw(); };
     lab.show = () => { seen = 1; draw(); };
     return lab;
   };
-  Lab.colour = colour;
+  Lab.colour = colour; Lab.tone = Lab_tone;
 
   /* Water-like waves in a w by h picture. set(f): f(x, y) gives the wave there as [real, imaginary] or null for a wall. paint(phase) returns the picture. */
   Lab.ripples = (w, h) => {
     const c = Object.assign(document.createElement("canvas"), { width: w, height: h }), g = c.getContext("2d"), img = g.createImageData(w, h), d = img.data, re = new Float32Array(w * h), im = new Float32Array(w * h);
     return { set(f) { for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const v = f(x + 0.5, y + 0.5); re[i] = v ? v[0] : NaN; im[i] = v ? v[1] : 0; } },
       paint(ph) { const a = Math.cos(ph), b = Math.sin(ph);
-        for (let i = 0, j = 0; i < re.length; i++, j += 4) { const v = re[i] * a + im[i] * b; if (v !== v) { d[j] = 179; d[j + 1] = 185; d[j + 2] = 214; } else { const u = Math.min(1, Math.abs(v)); if (v > 0) { d[j] = 12 + 148 * u; d[j + 1] = 15 + 132 * u; d[j + 2] = 31 + 224 * u; } else { d[j] = 12 + 45 * u; d[j + 1] = 15 + 182 * u; d[j + 2] = 31 + 196 * u; } } d[j + 3] = 255; }
+        for (let i = 0, j = 0; i < re.length; i++, j += 4) { const v = re[i] * a + im[i] * b; if (v !== v) { const w = rgb(colours.soft); d[j] = w[0]; d[j + 1] = w[1]; d[j + 2] = w[2]; d[j + 3] = 255; } else tone(d, j, Math.max(0, v), Math.max(0, -v)); }
         g.putImageData(img, 0, 0); return c; } };
   };
 
@@ -198,11 +203,12 @@
         const w = Math.cos(f - 1.2 * t), q = lit[+(w < 0)], b = (0.35 + 0.65 * Math.abs(w)) * (1 + 0.5 * n), o = j * Z + i;
         q[o] += b; q[o + 1] += b * 0.5; q[o - 1] += b * 0.5; q[o + Z] += b * 0.5; q[o - Z] += b * 0.5; q[o + Z + 1] += b * 0.25; q[o - Z - 1] += b * 0.25; q[o + Z - 1] += b * 0.25; q[o - Z + 1] += b * 0.25;
       }
-      for (let i = 0, j = 0; i < Z * Z; i++, j += 4) { const a = 1 - Math.exp(-0.75 * lit[0][i]), b = 1 - Math.exp(-0.75 * lit[1][i]); d[j] = 12 + 170 * a + 40 * b; d[j + 1] = 15 + 150 * a + 195 * b; d[j + 2] = 31 + 224 * a + 200 * b; d[j + 3] = 255; }
+      for (let i = 0, j = 0; i < Z * Z; i++, j += 4) { const a = 1 - Math.exp(-0.75 * lit[0][i]), b = 1 - Math.exp(-0.75 * lit[1][i]); tone(d, j, a, b); }
       g.putImageData(img, 0, 0); return c;
     };
   };
 
   addEventListener("beforeprint", () => { colours = PRINT; labs.forEach((l) => l.show()); });
-  addEventListener("afterprint", () => { colours = STAGE; labs.forEach((l) => l.show()); });
+  new MutationObserver(() => { colours = page(); labs.forEach((l) => l.repaint()); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  addEventListener("afterprint", () => { colours = page(); labs.forEach((l) => l.show()); });
 })();

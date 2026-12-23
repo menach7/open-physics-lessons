@@ -88,15 +88,18 @@ def lesson(slug):
     body = quizzes(paint(space(pandoc(read(folder / "lesson.md").replace("@BOOK", BOOK))), f["colour"]))
     assert body.count('<h2 id="sources">') == 1, slug; body = body.replace('<h2 id="sources">', names(slug) + '<h2 id="sources">')
     needs = " and ".join(f'<a href="../{n}/index.html">{title(n)}</a>' for n in f["needs"])
-    box = (f'<aside class="goals" aria-label="About this lesson"><p>About {f["time"]} minutes. {"Best after " + needs + "." if needs else "You can start here."}</p><p>Afterwards you can:</p><ul>'
+    box = (f'<aside class="goals" aria-label="About this lesson"><p>Afterwards you can:</p><ul>'
            + "".join(f"<li>{g}</li>" for g in f["goals"]) + "</ul></aside>")
+    when = f'<p class="soft">About {f["time"]} minutes. {"Best after " + needs + "." if needs else "You can start here."}</p>'
     leads = " and ".join(f'<a href="../{s}/index.html">{title(s)}</a>' for s in ORDER if slug in FACTS[s]["needs"]).replace(" and ", ", ", max(0, sum(slug in FACTS[s]["needs"] for s in ORDER) - 2))
     leads = f'<p class="leads">This lesson helps with {leads}.</p>\n' if leads else ""
     data = {"@context": "https://schema.org", "@type": "LearningResource", "name": f["title"], "description": LINE[slug], "inLanguage": "en", "isAccessibleForFree": True, "timeRequired": f"PT{f['time']}M",
             "license": "https://creativecommons.org/licenses/by/4.0/", "educationalLevel": "Upper secondary to undergraduate", "teaches": f["goals"], "author": {"@type": "Person", "name": AUTHOR}}
     cut = body.index("</div>", body.index('class="lead"')) + 6
+    at = body.index('<h2 id="see-it">'); end = body.index("<h2", at + 5); see = body[at:end].strip(); wrap = '<h2 id="see-it">See it</h2>\n<div class="two">'
+    assert see.startswith(wrap) and see.endswith("</div>"), slug
     (folder / "index.html").write_text(head(root, f["title"], LINE[slug], f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
-        + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<h1>{f["title"]}</h1>\n<div class="start">{body[:cut]}\n{box}</div>{body[cut:]}\n{leads}'
+        + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<div class="name"><h1>{f["title"]}</h1>{when}</div>\n<div class="open">{body[:cut]}\n<h2 id="see-it">See it</h2>\n{see[len(wrap):-6]}\n{box}</div>\n{body[end:]}\n{leads}'
         + f'<nav class="next" aria-label="Before and next">{link(i - 1, "Before: ")}{link(i + 1, "Next: ")}</nav>\n</main>\n{foot(root)}\n<script src="{root}lab.js"></script>\n<script src="figure.js"></script>\n</body>\n</html>\n', encoding="utf-8")
     return "".join(re.findall(r'<div class="quiz".*?</details></div>', body, re.S))
 
@@ -116,7 +119,7 @@ short = MEANING.get
 
 def home(rows):
     find = lambda s, line: html.escape(" ".join([title(s), line, *FACTS[s]["goals"], *(w for w, q, _ in rows if q == s)]).lower(), quote=True)
-    body = "".join(f'<section><h2>{p}</h2>\n<p>{d}</p>\n<ol class="path" style="--n:{max(len(L), 7)}">\n' + "\n".join(
+    body = "".join(f'<section><h2>{p}</h2>\n<p>{d}</p>\n<ol class="path">\n' + "\n".join(
         f'<li data-find="{find(s, line)}" data-lesson="{s}"><svg viewBox="0 0 200 150" aria-hidden="true">{svg}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p>{line}</p></li>' for s, line, svg in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
     page(SITE, "Free short lessons on quantum physics, magnetism and light, with pictures you can move.", f'''<div class="hero"><div class="welcome"><h1>Follow it and see</h1>
 <p class="lead">Short lessons on quantum physics, magnetism and light, with pictures you can move. Each one starts with what you see, then the physics, then the maths.</p>

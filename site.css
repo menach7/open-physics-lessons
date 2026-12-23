@@ -1,5 +1,6 @@
-/* The stage behind every figure is dark on both pages: light stands out on it. */
-:root { --stage: #0c0f1f; }
+/* The stage behind every figure: a shade off the page, light on a light page and dark on a dark one. The figure kit (lab.js) uses the same colours. */
+:root { --stage: #f4f6fc; --edge: #d5d9e6; }
+@media screen { :root[data-theme="dark"] { --stage: #161a33; --edge: #343b66; } }
 /* Accents are real hydrogen lines: 656 nm red, 486 nm blue-green, 434 nm violet. */
 :root { --paper: #fff; --ink: #14162b; --soft: #565b73; --line: #d5d9e6; --wash: #f2f4fa;
   --red: #c4122f; --cyan: #007a9e; --violet: #4b3cc9; --gold: #8a6100; color-scheme: light; }
@@ -27,7 +28,7 @@ p, ul, ol { max-width: 68ch; margin: 0 0 16px; }
 .soft { color: var(--soft); font-size: 16px; }
 .two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: start; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
-.view { background: var(--stage); border: 1px solid #262c4d; border-radius: 10px; padding: 22px 26px; }
+.view { background: var(--stage); border: 1px solid var(--edge); border-radius: 10px; padding: 16px 18px; }
 canvas { display: block; width: 100%; }
 details { background: var(--wash); border-radius: 6px; padding: 12px 18px; margin: 16px 0; max-width: 72ch; }
 summary { cursor: pointer; font-weight: 600; }
@@ -55,20 +56,20 @@ th, td { text-align: left; padding: 6px 22px 6px 0; border-bottom: 1px solid var
 .menu a { display: block; padding: 4px 0; font-size: 16px; }
 .bar a[aria-current] { color: var(--violet); text-decoration: underline; text-decoration-thickness: 2px; }
 .next { display: flex; justify-content: space-between; gap: 40px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 21px; }
-.path { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); max-width: none; margin: 8px 0 24px; padding: 0; list-style: none; }
-.path svg { display: block; width: 100%; height: 118px; padding: 10px; background: var(--stage); border: 1px solid #262c4d; border-radius: 10px;
-  --paper: #0c0f1f; --ink: #f4f5ff; --red: #ff6177; --cyan: #39c5e3; --violet: #a093ff; }
+.path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 24px; max-width: none; margin: 12px 0 24px; padding: 0; list-style: none; }
+.path svg { display: block; width: 100%; aspect-ratio: 8 / 5; padding: 12px; background: var(--stage); border: 1px solid var(--edge); border-radius: 10px; }
+@media screen { :root[data-theme="dark"] .path svg { --paper: #161a33; --ink: #f4f5ff; --red: #ff6177; --cyan: #39c5e3; --violet: #a093ff; } }
 .path a { display: block; border-top: 5px solid var(--violet); margin-top: 12px; padding-top: 12px; font-size: 18px; line-height: 1.25; font-weight: 600; color: var(--ink); text-decoration-color: var(--violet); }
-.path p { font-size: 15px; line-height: 1.45; margin: 6px 0; }
-.hero { position: relative; margin: 24px 0 28px; }
+.path p { font-size: 16px; line-height: 1.45; margin: 6px 0; }
+.hero { position: relative; margin: 20px 0 20px; }
 .hero .view { padding: 0; overflow: hidden; }
-.welcome { position: absolute; z-index: 1; left: 4%; top: 0; bottom: 0; width: 50%; display: flex; flex-direction: column; justify-content: center; pointer-events: none; color: #f4f5ff; }
+.welcome { position: absolute; z-index: 1; left: 4%; top: 0; bottom: 0; width: 50%; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
 .welcome h1 { font-size: clamp(38px, 4.6vw, 68px); margin: 0 0 14px; }
 .go { pointer-events: auto; display: inline-block; padding: 10px 20px; border-radius: 6px; background: #ffd166; color: #14162b; font-weight: 600; text-decoration: none; }
 .go:hover { background: #ffe09a; }
 .hero .knobs { position: absolute; right: 16px; top: 12px; margin: 0; }
-.home h2 { margin: 52px 0 4px; }
-.path li { padding-right: 18px; }
+.home h2 { margin: 40px 0 4px; }
+.path li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
 .path li.done a::before { content: "✓ "; color: var(--violet); }
 [hidden] { display: none !important; }
 .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -105,11 +106,24 @@ main > ul.tries { columns: 2 440px; column-gap: 56px; max-width: none; }
 .wide th, .wide td { vertical-align: top; }
 footer { padding: 20px 4vw 40px; border-top: 1px solid var(--line); font-size: 16px; color: var(--soft); }
 footer p { max-width: none; }
+/* The first screen of a lesson: the figure on the left, the opening words beside it. On a phone they follow each other. */
+.name { display: flex; flex-wrap: wrap; gap: 0 28px; align-items: baseline; margin: 26px 0 16px; }
+.name h1 { font-size: 44px; margin: 0; }
+.name p { margin: 0; }
+.open { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: 0 48px; align-items: start; }
+.open > * { grid-column: 2; }
+.open > .fig { grid-column: 1; grid-row: 1 / span 4; }
+.open > .fig .row:first-child { margin-top: 0; }
+.open .lead { font-size: 21px; }
+.open h2 { font-size: 24px; margin: 14px 0 10px; }
+.open .goals { margin-top: 16px; align-self: start; }
+.two:has(> .fig) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; }
+@media (max-width: 1100px) { .path { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 1100px) { .menu .cols { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 900px) { .path { grid-template-columns: 1fr 1fr; row-gap: 32px; } .two, .start { grid-template-columns: minmax(0, 1fr); gap: 24px; } h1 { font-size: 38px; } }
-@media (max-width: 900px) { .welcome { position: static; width: auto; color: var(--ink); margin-bottom: 20px; } .hero .knobs { top: auto; bottom: 14px; right: auto; left: 14px; } }
-@media (max-width: 640px) { .hero .view canvas { width: 175%; margin-left: -75%; } .hero .view::before { content: none; } body { font-size: 17px; } h2 { margin-top: 52px; } .menu { position: static; } .menu .cols { grid-template-columns: 1fr; left: 4vw; right: 4vw; width: auto; top: auto; } .bar button { margin-left: 0; }
-  .view { overflow-x: auto; padding: 14px; } .view canvas { width: 640px; } .view::before { content: "Slide the picture sideways, or turn your phone."; position: sticky; left: 0; display: block; width: max-content; font-size: 14px; color: #b3b9d6; }
+@media (max-width: 900px) { .two:has(> .fig), .open { grid-template-columns: minmax(0, 1fr); gap: 0; } .two:has(> .fig) { gap: 24px; } .open > *, .open > .fig { grid-column: 1; grid-row: auto; } .open > .fig { margin-bottom: 20px; } .open h2 { margin: 20px 0 10px; } .name h1 { font-size: 36px; } .path { grid-template-columns: repeat(3, minmax(0, 1fr)); } .two, .start, .open { grid-template-columns: minmax(0, 1fr); gap: 24px; } h1 { font-size: 38px; } }
+@media (max-width: 900px) { .welcome { position: static; width: auto; margin-bottom: 20px; } .hero .knobs { top: auto; bottom: 14px; right: auto; left: 14px; } }
+@media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 28px 16px; } .path p { font-size: 15px; } .hero .view canvas { width: 230%; margin-left: -130%; } .hero .view::before { content: none; } body { font-size: 17px; } h2 { margin-top: 52px; } .menu { position: static; } .menu .cols { grid-template-columns: 1fr; left: 4vw; right: 4vw; width: auto; top: auto; } .bar button { margin-left: 0; }
+  .view { overflow-x: auto; padding: 14px; } .view canvas { width: 640px; } .view::before { content: "Slide the picture sideways, or turn your phone."; position: sticky; left: 0; display: block; width: max-content; font-size: 14px; color: var(--soft); }
   .knobs label { flex-wrap: wrap; width: 100%; } input[type="range"] { width: 100%; height: 36px; } .next { flex-direction: column; gap: 16px; } }
 @media print { .view { background: none; padding: 0; } .bar, .skip, .row, .next, .hero .view, .go, .search, footer, .view::before { display: none; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; }
   .quiz summary { list-style: none; } }

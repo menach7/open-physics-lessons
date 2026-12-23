@@ -99,7 +99,7 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .cards b { display: block; font-size: 17px; }
 .cards i { font-style: normal; }
 .cards small { display: block; font-size: 14px; font-weight: 600; color: var(--p); }
-.home section[data-path] { background: var(--panel); border-radius: 14px; padding: 20px 24px 8px; margin: 4px 0 20px; }
+.home section[data-path] { background: var(--panel); border-radius: 14px; padding: 20px 24px 8px; margin: 4px 0 20px; scroll-margin-top: 12px; }
 @media screen { .all.one section:not(.on) { display: none; } }
 .head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
 .head .sign { width: 44px; height: 44px; }

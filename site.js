@@ -50,8 +50,9 @@
         const id = card.getAttribute("href").slice(1), s = document.getElementById(id);
         if (location.hash !== "#" + id) try { history.pushState(null, "", "#" + id); } catch (x) { /* the one-file preview has no address */ }
         chosen = id; show();
-        const top = s.getBoundingClientRect().top;
-        if (!s.hidden && (top < 0 || top > innerHeight / 2)) s.scrollIntoView();      // on a phone the panel is below the list
+        // Beside the list, the page stays put while the panel's top is on the screen. Under 900 px (site.css) the panel is below the list.
+        const top = s.getBoundingClientRect().top, low = matchMedia("(max-width: 900px)").matches ? innerHeight / 2 : innerHeight;
+        if (!s.hidden && (top < 0 || top > low)) s.scrollIntoView();
       }));
       ["popstate", "hashchange"].forEach((what) => addEventListener(what, () => { named(); show(); }));
       named(); show();

@@ -50,7 +50,9 @@ No, you get two whole magnets. Every slice is itself a loop with two sides. Take
 
 **A magnet is a coil without a battery.** In iron the "loops" are the atoms' own electrons. Neighbouring loops cancel inside the material. Only the outside edge is left, as if a current ran round the surface.
 
-**Going round means angular momentum too.** An electron has mass. If it goes round, it is also a tiny flywheel. Magnetism and turning always come together. The rest of this path follows that one fact.
+**A magnet you can switch off.** Every turn of a coil adds to the field. Iron inside helps: its own loops line up, and the field grows many times stronger. A scrapyard crane lifts steel with such an *electromagnet* and drops it by cutting the current, which a bar magnet could not do. In a loudspeaker the current in a coil keeps changing, so a magnet's push on the coil changes too, and a cone moving with the coil makes sound.
+
+**Going round means angular momentum too.** An electron has mass, so if it goes round it is also a tiny flywheel. [Turned or pulled](../turned-or-pulled/index.html) shows what follows.
 
 ### How fast it fades
 
@@ -184,9 +186,13 @@ $$B=\frac{\mu_0m}{2\pi z^3}=\frac{2\times10^{-7}\times1.57}{0.5^3}=2.5\ \text{µ
 - OpenStax, *University Physics*, volume 2, [section 12.4](https://openstax.org/books/university-physics-volume-2/pages/12-4-magnetic-field-of-a-current-loop) (field of a loop); volume 3, [section 8.2](https://openstax.org/books/university-physics-volume-3/pages/8-2-orbital-magnetic-dipole-moment-of-the-electron) (one electron going round).
 - HyperPhysics, [Magnetic field of a current loop](http://hyperphysics.phy-astr.gsu.edu/hbase/magnetic/curloo.html).
 - NIST, [value of the Bohr magneton](https://physics.nist.gov/cgi-bin/cuu/Value?mub).
+- Wikipedia, [Electromagnet](https://en.wikipedia.org/wiki/Electromagnet) and [Loudspeaker](https://en.wikipedia.org/wiki/Loudspeaker). Iron in a coil, and a coil that makes sound.
+- Industrial Magnetics, [scrap magnets](https://www.magnetics.com/knowledge-center/articles/scrap-magnets-deep-dive). The crane magnet.
+- The Naked Scientists, [make your own electromagnet](https://thenakedscientists.com/get-naked/experiments/make-your-own-electromagnet). The nail experiment and its cautions.
 
 ## Go further
 
+- **Do:** wind insulated wire many times round an iron nail and touch the bare ends of the wire to one 1.5 V battery of size C or D. The nail picks up paper clips. Let go after a few seconds, because the wire gets hot. Never use a rechargeable battery, a car battery or the mains.
 - **Play:** [Magnets and electromagnets](https://phet.colorado.edu/en/simulations/magnets-and-electromagnets), by PhET.
 - **Play:** [Magnetostatic fields in 3D](https://www.falstad.com/vector3dm/), by Paul Falstad.
 - **Read:** *The Feynman Lectures on Physics*, volume II, [chapter 34](https://www.feynmanlectures.caltech.edu/II_34.html). The magnetism of matter.

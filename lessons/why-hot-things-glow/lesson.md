@@ -20,7 +20,7 @@ Heat a nail in a flame. First it glows dull red, then orange, then almost white.
 ::: fig
 <div id="fig1"></div>
 
-[Light from a black body, in equal steps of wavelength. The curve is always drawn to the same height. The disc shows the colour only. A real one at 6000 K would be far too bright to look at.]{.soft}
+[Light from a black body, in equal steps of wavelength. A nail or a wire is only roughly one. The curve and the detectors are drawn compared with the brightest wavelength. Colours show the hue only: a real star close up would be far too bright to look at. The set-up is a drawing, not to scale. Real glass stops far ultraviolet and far infrared, so real instruments use other materials there.]{.soft}
 :::
 
 ::: txt

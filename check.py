@@ -191,6 +191,13 @@ E0 = lambda I: math.sqrt(2 * I / c / 8.8542e-12); say("sunlight (V/m)", E0(1000)
 say("10 kV (nm)", h / math.sqrt(2 * me * 1e4 * e) * 1e9, 0.0123); trap = lambda L: 0.376 / L**2 * 3 * (1 / 0.13 + 1 / 0.45); say("5 nm cube (nm)", hc / (1.74 + trap(5)), 567); say("4 nm cube (nm)", hc / (1.74 + trap(4)), 508); two = lambda T: 4 * math.exp(-10.2 * e / kB / T); say("Sun, step 2", two(5772), 5e-9); say("Vega, step 2", two(1e4), 2.9e-5)
 say("blue out (W)", 0.8 * 0.33 * 2.7, 0.71); say("surplus spins", math.tanh(h * 63.9e6 / 2 / kB / 310), 4.9e-6); say("1 mm apart (Hz)", 42.577e6 * 1e-5, 426); say("Eve unnoticed", 0.75**20, 0.003, 0.07); pr = e * 1.5 * 0.6; say("cyclotron (MeV)", pr**2 / 2 / 1.67262e-27 / e / 1e6, 39); say("cyclotron (MHz)", e * 1.5 / 2 / pi / 1.67262e-27 / 1e6, 22.9)
 say("0.5 T (kPa)", 0.25 / 2 / mu0 / 1e3, 99, 0.01); say("larger magnet (mm)", 25.5 * 8**0.25, 43); say("mirror push (uN)", 2 * 1361 / c * 1e6, 9.1); say("one day (m/s)", 9.08e-4 * 86400, 78); say("balance (kg/m2)", 9.08e-6 / 0.0059, 1.5e-3, 0.03); say("ball, time (ns)", 1e8 * 1.55e-6 / 2 / pi / c * 1e9, 82); say("ball, way (m)", 82.3e-9 * c / 1.45, 17)
+# the temperatures named in figure 1 of the glow lesson
+hot = (pathlib.Path(__file__).parent / "lessons/why-hot-things-glow/figure.js").read_text(encoding="utf-8")
+IRON, TUNGSTEN, WIRE, SUN = [float(v) for v in re.search(r"const IRON = (\d+), TUNGSTEN = (\d+), WIRE = (\d+), SUN = (\d+);", hot).groups()]
+say("iron melts (K), from 1538 C", IRON, 1538 + 273.15, 0.001)
+say("tungsten melts (K), from 3422 C", TUNGSTEN, 3422 + 273.15, 0.001)
+say("the lamp wire is drawn only below its melting point", float(IRON < WIRE < TUNGSTEN), 1)
+say("the Sun (K), from its power for each square metre", SUN, (3.828e26 / (4 * math.pi * 6.957e8 ** 2) / 5.670374e-8) ** 0.25, 0.001)
 
 # why-the-sky-is-blue
 air = lambda h: 1 / (math.sin(h * deg) + 0.50572 * (h + 6.07995) ** -1.6364); depth = lambda l: 0.097 * (550 / l) ** 4

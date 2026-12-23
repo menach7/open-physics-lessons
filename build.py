@@ -7,7 +7,7 @@ from urllib.parse import quote
 from paths import PATHS
 
 ROOT = pathlib.Path(__file__).resolve().parent
-REPO = ""        # address of the GitHub project, once it exists; adds "Report a mistake" to every page
+REPO = "https://github.com/menach7/open-physics-lessons"  # adds "Report a mistake" to every page
 AUTHOR = "Menachem Guttmann"
 SITE = "Open physics lessons"
 ICON = "data:image/svg+xml," + quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0c0f1f"/><path d="M3 16q3.25-13 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#a093ff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="3.5" fill="#ffd166"/></svg>')

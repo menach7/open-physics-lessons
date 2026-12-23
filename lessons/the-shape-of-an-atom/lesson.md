@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-Pictures of atoms show balls, dumb-bells and rings. These are not orbits or solid things. They are waves held by the pull of the nucleus.
+Pictures of atoms show balls, dumb-bells and rings. These are not orbits or solid things. So what are they?
 :::
 
 ## See it
@@ -24,7 +24,7 @@ Pictures of atoms show balls, dumb-bells and rings. These are not orbits or soli
 :::
 
 ::: txt
-A drum skin can have lines that stay still, and its higher notes mostly have more. A place where a wave is always zero is a *node*. An atom's nodes are shells, flat cuts and cones. Three numbers count them.
+They are waves, held by the pull of the nucleus. A drum skin can have lines that stay still, and its higher notes mostly have more. A place where a wave is always zero is a *node*. An atom's nodes are shells, flat cuts and cones. Three numbers count them.
 
 - **n** sets the size and the energy.
 - **ℓ** counts the cuts through the middle, where the wave changes sign.
@@ -188,10 +188,12 @@ About one time in three.
 - *The Feynman Lectures on Physics*, volume III, [chapter 19](https://www.feynmanlectures.caltech.edu/III_19.html). The full solution.
 - Wikipedia, [Table of spherical harmonics](https://en.wikipedia.org/wiki/Table_of_spherical_harmonics). The angular shapes used in the figure.
 - Wikipedia, [Atomic orbital](https://en.wikipedia.org/wiki/Atomic_orbital) and [Vibrations of a circular membrane](https://en.wikipedia.org/wiki/Vibration_of_a_circular_membrane). The drum comparison.
+- Liberty Science Center, [Homemade Chladni plate](https://lsc.org/news-and-social/news/homemade-chladni-plate), and Wikipedia, [Ernst Chladni](https://en.wikipedia.org/wiki/Ernst_Chladni). Salt and still lines.
 - OpenStax, *Chemistry 2e*, [section 8.2](https://openstax.org/books/chemistry-2e/pages/8-2-hybrid-atomic-orbitals). How the shapes mix in water and other molecules.
 - @BOOK Angular momentum (from p. 53), central potential (from p. 58) and the hydrogen atom (from p. 60).
 
 ## Go further
 
+- **Do:** put a phone playing a steady tone in a plastic tub, stretch kitchen foil tight over the top and sprinkle on a little salt. Change the note slowly, no louder than is comfortable. At some notes the salt gathers in lines, the places that stay still, like the nodes of the drum above. Expect rough lines.
 - **Play:** [Hydrogen atom orbital viewer](https://www.falstad.com/qmatom/), by Paul Falstad. The same shapes in three dimensions.
 - **Watch:** [Quantum Physics II](https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/), by Barton Zwiebach, MIT. Angular momentum and central forces in full.

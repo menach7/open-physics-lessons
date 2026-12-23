@@ -49,7 +49,7 @@ Graphite. It is pushed out about fifty times more strongly than water, so a thin
 
 **Pulled in: only some do.** If an atom has an electron without a partner, it is a small magnet already. A field turns some of these the same way, and they are pulled in. This is *paramagnetism*. When it is there, it usually wins.
 
-**Held together: a very few.** In iron the small magnets hold one another in line. That is the next lesson.
+**Held together: a very few.** In iron the small magnets hold one another in line. See [Why iron remembers](../why-iron-remembers/index.html).
 
 ### The fight with heat
 

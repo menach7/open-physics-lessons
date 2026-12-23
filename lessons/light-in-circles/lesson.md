@@ -64,7 +64,7 @@ In a very good glass sphere the light goes round for almost a hundred billionths
 
 **What if** a single layer of molecules settles on the bead? The way round gets a tiny bit longer and every tooth moves. With teeth this sharp, you can see it. Such beads are used as very fine sensors.
 
-Light also reaches a little outside the glass. So a thin fibre held close by, without touching, can pass light in and out. That is the gap from the last lesson, put to work.
+Light also reaches a little outside the glass. So a thin fibre held close by, without touching, can pass light in and out. That is the gap from [Light that cannot get out](../light-that-cannot-get-out/index.html), put to work.
 :::
 :::::
 
@@ -154,7 +154,7 @@ How does light get into the ball in the first place?
 
 - Through a small hole. -> A hole would ruin it. The surface must be perfect.
 - You shine a lamp at it from the side. -> Light that comes in like this goes straight out again. The way in is the way out.
-- Across a tiny gap, from a thin fibre held close. => The fading field outside the fibre reaches the ball. It is the leak from the lesson before.
+- Across a tiny gap, from a thin fibre held close. => The fading field outside the fibre reaches the ball. It is the leak from *Light that cannot get out*.
 :::
 
 ## Try it on paper

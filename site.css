@@ -97,6 +97,9 @@ input[type="search"] { font: inherit; color: var(--ink); background: var(--paper
 .words dt { font-weight: 600; }
 .words dd { margin: 0; }
 .words a { font-size: 16px; }
+main > ul.tries { columns: 2 440px; column-gap: 56px; max-width: none; }
+.tries li { break-inside: avoid; margin: 0 0 12px; max-width: none; }
+.leads { margin-top: 40px; max-width: none; }
 .wide { overflow-x: auto; }
 .wide table { font-size: 16px; width: 100%; min-width: 900px; }
 .wide th, .wide td { vertical-align: top; }

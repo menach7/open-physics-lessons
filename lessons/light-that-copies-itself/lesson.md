@@ -199,6 +199,7 @@ Only about 5% in a metre. Good mirrors make up for weak growth.
 
 ## Go further
 
+- **Read:** [Why hot things glow](../why-hot-things-glow/index.html). The curve in which Einstein found the copying.
 - **Play:** [Lasers](https://phet.colorado.edu/en/simulations/lasers), by PhET. Build one from atoms, a lamp and mirrors. (An older one; it may need Java.)
 - **Watch:** [Understanding lasers and fiberoptics](https://ocw.mit.edu/courses/res-6-005-understanding-lasers-and-fiberoptics-spring-2008/), MIT, lectures by Shaoul Ezekiel.
 - **Do:** with a camera on your phone, compare the light of a red laser pointer on a wall with a red lamp. The laser patch is grainy, because its light is in step and adds up in places. Never look into the beam.

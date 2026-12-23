@@ -49,7 +49,6 @@
 - Larmor frequency | why-a-spin-goes-round | How often a spin goes round in a magnetic field each second.
 - Laser | light-that-copies-itself | A source in which light makes copies of itself between two mirrors.
 - Lenz's rule | a-magnet-that-falls-slowly | A current driven by a changing field always works against the change.
-- Lorentz force | a-current-is-a-magnet | The sideways push that a magnetic field gives to a moving charge.
 - Magnetic field | a-current-is-a-magnet | What fills the space round a magnet or current. It turns compass needles. Measured in tesla (T).
 - Magnetic moment | a-current-is-a-magnet | The strength and direction of a small magnet or current loop.
 - Magnetic resonance | why-a-spin-goes-round | Turning spins over with a weak field that repeats at just the right rate. Hospitals use it to see inside the body.
@@ -97,3 +96,24 @@
 - Work function | light-comes-in-lumps | The least energy needed to pull an electron out of a metal.
 - Zeeman effect | why-a-spin-goes-round | A magnetic field splits one energy into several.
 - Zero-point energy | a-spring-that-never-rests | The energy that is left in the lowest state and cannot be taken out.
+- Beam splitter | one-photon-two-roads | A half-mirror. It lets through half of the light and reflects the other half.
+- Black body | why-hot-things-glow | A thing that absorbs all light that falls on it. When hot, it glows in a way that depends only on its temperature.
+- Bond | why-atoms-hold-together | Two atoms that have less energy together than apart, usually because they share electrons.
+- Overlap | why-atoms-hold-together | How much two waves cover the same place. Without overlap there is no bond.
+- Planck's curve | why-hot-things-glow | How the light of a hot dark thing is shared out among the colours.
+- Interferometer | one-photon-two-roads | A device that sends light along two roads and brings it together again, to compare the roads.
+- Magnetic force (Lorentz force) | a-force-that-only-turns | The push of a magnetic field on a moving charge. It points sideways and never changes the speed.
+- Cyclotron | a-force-that-only-turns | A machine that speeds up particles while a magnetic field keeps them going round.
+- Magnetic bottle | a-force-that-only-turns | A field that is weak in the middle and strong at both ends, and so holds charged particles.
+- Superconductor | metal-without-resistance | A material that, when cold enough, carries current without any loss and throws out magnetic field.
+- Meissner effect | metal-without-resistance | A superconductor pushes out the magnetic field that was in it when it was warm.
+- Electron pair (Cooper pair) | metal-without-resistance | Two electrons in a superconductor that act as one. All pairs share one wave.
+- Flux quantum | metal-without-resistance | The smallest lump of magnetic field that a superconducting ring can hold, $h/2e$.
+- Quantum bit (qubit) | the-quantum-bit | Anything with two states that can also be in a mix of both. Reading it gives one plain bit.
+- Gate | the-quantum-bit | One step that turns a quantum bit in a fixed way.
+- Bloch sphere | the-quantum-bit | The ball on which the state of a quantum bit is drawn as an arrow.
+- Electric field | what-waves-in-light | How hard, and which way, a charge would be pushed at each place.
+- Electromagnetic wave | what-waves-in-light | An electric and a magnetic field that keep each other going through space. Radio, light and X-rays are such waves.
+- Focal length | how-a-lens-makes-a-picture | The distance behind a lens at which light from far away comes together.
+- Real image | how-a-lens-makes-a-picture | A picture that can be caught on a screen, because the light really meets there.
+- Lens | how-a-lens-makes-a-picture | Curved glass that brings all the light from one point together again in one point.

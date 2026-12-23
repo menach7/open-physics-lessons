@@ -118,7 +118,7 @@ Averaged over one wiggle, the cosine is gone and $1/L$ is left: the same everywh
 
 ### What this picture leaves out
 
-Real walls are not infinitely high. The wave then leaks a little into them, the steps sit slightly lower, and only a few of them exist. The next lesson follows the wave into the wall.
+Real walls are not infinitely high. The wave then leaks a little into them, the steps sit slightly lower, and only a few of them exist. [Through the wall](../through-the-wall/index.html) follows the wave into the wall.
 
 ## Say it back
 

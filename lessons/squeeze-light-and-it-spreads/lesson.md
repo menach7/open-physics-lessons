@@ -209,6 +209,7 @@ $\theta=1.22\times550\times10^{-9}/2.4=2.8\times10^{-7}$. On the Moon that is $2
 
 ## Go further
 
+- **Read:** [How a lens makes a picture](../how-a-lens-makes-a-picture/index.html), and why the picture can never be perfectly sharp.
 - **Play:** [Wave interference](https://phet.colorado.edu/en/simulations/wave-interference), by PhET. Try the slits screen with water, sound and light.
 - **Play:** [Ripple tank](https://www.falstad.com/ripple/), by Paul Falstad. Choose the single slit.
 - **Do:** hold two fingers close together in front of one eye and look at a distant lamp through the gap. Just before they touch, you see fine dark lines in the gap.

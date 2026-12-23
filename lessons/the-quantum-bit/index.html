@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The quantum bit | Open physics lessons</title>
+<meta name="description" content="An arrow that you can turn but never see. Reading it gives one plain bit.">
+<meta property="og:title" content="The quantum bit">
+<meta property="og:description" content="An arrow that you can turn but never see. Reading it gives one plain bit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230c0f1f%22/%3E%3Cpath%20d%3D%22M3%2016q3.25-13%206.5%200t6.5%200%206.5%200%206.5%200%22%20fill%3D%22none%22%20stroke%3D%22%23a093ff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223.5%22%20fill%3D%22%23ffd166%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "The quantum bit", "description": "An arrow that you can turn but never see. Reading it gives one plain bit.", "inLanguage": "en", "isAccessibleForFree": true, "timeRequired": "PT30M", "license": "https://creativecommons.org/licenses/by/4.0/", "educationalLevel": "Upper secondary to undergraduate", "teaches": ["Show a quantum bit as an arrow and say what each gate does to it.", "Explain why you can never read more than one bit from it.", "Say how a quantum computer can still win."], "author": {"@type": "Person", "name": "Menachem Guttmann"}}</script>
+</head>
+<body data-lesson="the-quantum-bit">
+<a class="skip" href="#main">Skip to the lesson</a>
+<nav class="bar" aria-label="Site"><a href="../../index.html">Home</a><details class="menu"><summary>All lessons</summary><div class="cols"><div><p>Follow the electron</p><a href="../../lessons/light-comes-in-lumps/index.html">Light comes in lumps</a><a href="../../lessons/two-ways-at-once/index.html">Two ways at once</a><a href="../../lessons/one-photon-two-roads/index.html">One photon, two roads</a><a href="../../lessons/you-cannot-pin-it-down/index.html">You cannot pin it down</a><a href="../../lessons/why-a-small-box-has-steps/index.html">Why a small box has steps</a><a href="../../lessons/how-still-waves-move/index.html">How still waves move</a><a href="../../lessons/a-spring-that-never-rests/index.html">A spring that never rests</a><a href="../../lessons/through-the-wall/index.html">Through the wall</a></div><div><p>Follow the atom</p><a href="../../lessons/the-shape-of-an-atom/index.html">The shape of an atom</a><a href="../../lessons/how-atoms-make-light/index.html">How an atom makes light</a><a href="../../lessons/which-jumps-shine/index.html">Which jumps shine</a><a href="../../lessons/no-two-alike/index.html">No two alike</a><a href="../../lessons/why-atoms-hold-together/index.html">Why atoms hold together</a><a href="../../lessons/why-metal-conducts/index.html">Why metal conducts and glass does not</a><a href="../../lessons/light-from-a-junction/index.html">Light from a junction</a><a href="../../lessons/why-hot-things-glow/index.html">Why hot things glow</a><a href="../../lessons/light-that-copies-itself/index.html">Light that copies itself</a></div><div><p>Follow the spin</p><a href="../../lessons/a-current-is-a-magnet/index.html">A current is a magnet</a><a href="../../lessons/turned-or-pulled/index.html">Turned or pulled</a><a href="../../lessons/spin-has-two-answers/index.html">Spin has only two answers</a><a href="../../lessons/why-a-spin-goes-round/index.html">Why a spin goes round</a><a href="../../lessons/turn-it-twice/index.html">Turn it twice</a><a href="../../lessons/two-spins-one-answer/index.html">Two spins, one answer</a><a href="../../lessons/the-quantum-bit/index.html" aria-current="page">The quantum bit</a></div><div><p>Follow the magnet</p><a href="../../lessons/a-magnet-that-falls-slowly/index.html">A magnet that falls slowly</a><a href="../../lessons/a-force-that-only-turns/index.html">A force that only turns</a><a href="../../lessons/pulled-in-or-pushed-out/index.html">Pulled in or pushed out</a><a href="../../lessons/metal-without-resistance/index.html">Metal without resistance</a><a href="../../lessons/why-iron-remembers/index.html">Why iron remembers</a><a href="../../lessons/flip-the-spins/index.html">Flip the spins and the iron turns</a></div><div><p>Follow the light</p><a href="../../lessons/what-waves-in-light/index.html">What waves in light?</a><a href="../../lessons/why-glass-splits-colours/index.html">Why glass splits colours</a><a href="../../lessons/light-that-cannot-get-out/index.html">Light that cannot get out</a><a href="../../lessons/how-a-lens-makes-a-picture/index.html">How a lens makes a picture</a><a href="../../lessons/squeeze-light-and-it-spreads/index.html">Squeeze light and it spreads</a><a href="../../lessons/colours-of-a-soap-film/index.html">Colours of a soap film</a><a href="../../lessons/a-filter-that-lets-more-through/index.html">A filter that lets more through</a><a href="../../lessons/one-crystal-two-speeds/index.html">One crystal, two speeds</a><a href="../../lessons/light-in-circles/index.html">Light in circles</a><a href="../../lessons/holding-a-bead/index.html">Holding a bead with light</a></div></div></details><a href="../../words.html">Words</a><a href="../../practice.html">Practice</a><a href="../../problems.html">Problems</a><a href="../../projects.html">Do it yourself</a><a href="../../teach.html">For teachers</a><a href="../../about.html">About</a><button id="theme" type="button">Light or dark</button></nav>
+<main id="main">
+<h1>The quantum bit</h1>
+<div class="start"><div class="lead">
+<p>An ordinary bit is 0 or 1. A quantum bit can lean anywhere in between. Does it then hold endless information? No. Read it, and you get 0 or 1. The art is in what you do <em>before</em> you read.</p>
+</div>
+<aside class="goals" aria-label="About this lesson"><p>About 30 minutes. Best after <a href="../spin-has-two-answers/index.html">Spin has only two answers</a> and <a href="../turn-it-twice/index.html">Turn it twice</a>.</p><p>Afterwards you can:</p><ul><li>Show a quantum bit as an arrow and say what each gate does to it.</li><li>Explain why you can never read more than one bit from it.</li><li>Say how a quantum computer can still win.</li></ul></aside></div>
+<h2 id="see-it">See it</h2>
+<div class="two">
+<div class="fig">
+<div id="fig1">
+
+</div>
+<p><span class="soft">Up means “surely 0”, down means “surely 1”. The height of the tip gives the chances. Drag to look from another side.</span></p>
+</div>
+<div class="txt">
+<p>Each button is a <em>gate</em>. <strong>Flip</strong> turns the arrow half way round a level axis. <strong>Z</strong> turns it half way round the upright axis. <strong>H</strong> turns it half way round the slanted axis between the two.</p>
+<p><strong>Guess first.</strong> Start at 0. Press <strong>H</strong> once: the chances are half and half. What do you get if you press <strong>H</strong> again?</p>
+<details>
+<summary>
+Check your guess
+</summary>
+<p>0 again, for sure. So after the first H the bit was not “0 or 1, we don’t know which”. A random bit could not find its way back.</p>
+</details>
+<p><strong>One more guess.</strong> Press <strong>H</strong>, then <strong>Read</strong>, then <strong>H</strong>. Is it surely 0 now?</p>
+<details>
+<summary>
+Check your guess
+</summary>
+<p>No. Reading left the arrow up or down. The second H then makes it half and half again.</p>
+</details>
+</div>
+</div>
+<h2 id="the-physics">The physics</h2>
+<p><strong>Anything with two states will do.</strong> A spin that is up or down. A photon on <a href="../one-photon-two-roads/index.html">one of two roads</a>. A tiny superconducting circuit. The picture with the arrow is the same for all.</p>
+<p><strong>One read, one bit.</strong> The arrow has endless directions, but you cannot see it. Reading asks a single question with <a href="../spin-has-two-answers/index.html">two possible answers</a>, and the arrow jumps to the answer. The rest is lost. You cannot copy the bit first, either (step 4 below).</p>
+<p><strong>Phase matters.</strong> Two arrows on the equator give the same chances, half and half. But <strong>H</strong> sends one to 0 and the opposite one to 1. The direction round the equator is the <em>phase</em>.</p>
+<p><strong>Many bits.</strong> Three quantum bits have eight numbers behind them, one for each of 000 to 111. For 300 bits there are more numbers than atoms in the part of the universe we can see. But again: reading gives 300 plain bits, not more.</p>
+<p><strong>So where is the gain?</strong> A quantum computer does <em>not</em> try all answers and pick the right one. It lets the waves of wrong answers cancel and those of right answers add. We know how to do this only for some problems.</p>
+<h3 id="making-the-right-answer-grow">Making the right answer grow</h3>
+<div class="two">
+<div class="fig">
+<div id="fig2">
+
+</div>
+<p><span class="soft">One of the boxes holds a prize. The bars show the wave at each box, the gold one at the prize. Its square is the chance to read that box. The line is the mean.</span></p>
+</div>
+<div class="txt">
+<p>Every box starts with the same small wave. Each step does two things: it turns the wave of the prize upside down, then mirrors all bars at their mean.</p>
+<p><strong>Guess first.</strong> With 8 boxes, two steps give 95%. Will a third step be even better?</p>
+<details>
+<summary>
+Check your guess
+</summary>
+<p>No, it falls to 33%. The wave swings past the goal. You must know when to stop.</p>
+</details>
+<p><strong>Count the steps.</strong> Opening boxes one by one takes about half as many tries as there are boxes. Here it takes about the <em>square root</em>. For a million boxes that is 800 steps.</p>
+</div>
+</div>
+<h2 id="the-maths">The maths</h2>
+<div class="two">
+<div class="txt">
+<h3 id="the-arrow-and-the-numbers">1. The arrow and the numbers</h3>
+<p>A quantum bit is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mn>0</mn><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mi>b</mi><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">a|0\rangle+b|1\rangle</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>a</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mi>b</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|a|^2+|b|^2=1</annotation></semantics></math>. The common phase cannot be seen, so two angles are enough:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><mfrac><mi>θ</mi><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>b</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>φ</mi></mrow></msup><mrow><mspace width="0.17em"/><mi mathvariant="normal">sin</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><mfrac><mi>θ</mi><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">a=\cos\frac\theta2,\qquad b=e^{i\varphi}\sin\frac\theta2.</annotation></semantics></math>
+They are the angles of an arrow on a ball. The chance of 0 is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mrow><mn>2</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\cos^2(\theta/2)=\tfrac12(1+z)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> is the height of its tip.</p>
+<h3 id="the-gates">2. The gates</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>Z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>H</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">X=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\quad Z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\quad H=\frac1{\sqrt2}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}.</annotation></semantics></math>
+Each is a half turn of the ball. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>+</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">H=(X+Z)/\sqrt2</annotation></semantics></math>, its axis lies half way between those of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>. Each one twice gives back the start, for example
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">H^2=\frac12\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix}=1.</annotation></semantics></math></p>
+<h3 id="h-z-h-is-a-flip">3. H, Z, H is a flip</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mi>H</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mi>Z</mi><mi>H</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>X</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">ZH=\frac1{\sqrt2}\begin{pmatrix}1&amp;1\\-1&amp;1\end{pmatrix},\qquad HZH=\frac12\begin{pmatrix}0&amp;2\\2&amp;0\end{pmatrix}=X.</annotation></semantics></math>
+A change of phase, between two H, becomes a change of the answer. The device with <a href="../one-photon-two-roads/index.html">two roads</a> does just this.</p>
+</div>
+<div class="txt">
+<h3 id="no-copies">4. No copies</h3>
+<p>Suppose a machine could copy any state: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="prefix">|</mo><mn>0</mn><mo stretchy="false" form="postfix">⟩</mo><mo>→</mo><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">|a\rangle|0\rangle\to|a\rangle|a\rangle</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>b</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="prefix">|</mo><mn>0</mn><mo stretchy="false" form="postfix">⟩</mo><mo>→</mo><mo stretchy="false" form="prefix">|</mo><mi>b</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="prefix">|</mo><mi>b</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">|b\rangle|0\rangle\to|b\rangle|b\rangle</annotation></semantics></math>. Quantum steps never change the overlap of two states. Before, it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mi>b</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle a|b\rangle</annotation></semantics></math>. After, it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">⟩</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\langle a|b\rangle^2</annotation></semantics></math>. The two agree only for 0 or 1: opposite states or equal ones. Anything in between cannot be copied.</p>
+<h3 id="finding-the-prize">5. Finding the prize</h3>
+<p>Start with all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> boxes alike. The prize has the amplitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mi>N</mi></msqrt><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">1/\sqrt N=\sin\beta</annotation></semantics></math>. Everything stays in a plane with two directions: “prize” and “all the others together”.</p>
+<p>Turning the prize upside down mirrors the arrow at the “others” direction. Mirroring at the mean is a mirror at the starting arrow. Two mirrors at an angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> make a turn by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>β</mi></mrow><annotation encoding="application/x-tex">2\beta</annotation></semantics></math>. After <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> steps
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mrow><mn>2</mn></mrow></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>β</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">P=\sin^2\big((2k+1)\beta\big).</annotation></semantics></math>
+It is nearly 1 when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>β</mi><mo>≈</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(2k+1)\beta\approx\pi/2</annotation></semantics></math>. For large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>≈</mo><mn>1</mn><mi>/</mi><msqrt><mi>N</mi></msqrt></mrow><annotation encoding="application/x-tex">\beta\approx1/\sqrt N</annotation></semantics></math>, so
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≈</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><msqrt><mi>N</mi></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">k\approx\frac\pi4\sqrt N.</annotation></semantics></math>
+For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">N=4</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>30</mn><mi>°</mi></mrow><annotation encoding="application/x-tex">\beta=30°</annotation></semantics></math>, and a single step gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mrow><mn>290</mn><mspace width="0.17em"/></mrow></msup><mi>°</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sin^290°=1</annotation></semantics></math>.</p>
+</div>
+</div>
+<h3 id="what-this-picture-leaves-out">What this picture leaves out</h3>
+<p>Real quantum bits touch the world around them. The arrow then shrinks towards the middle of the ball, and the phase is lost, often within a fraction of a millisecond. Protecting it takes many real bits for one good one. And each step of the search needs a circuit that can recognise the prize. It does not need to know where the prize is.</p>
+<h2 id="say-it-back">Say it back</h2>
+<p>A friend says: “A quantum computer tries all answers at the same time.” What would you tell them?</p>
+<details>
+<summary>
+One possible answer
+</summary>
+<p>There is a wave for every answer at the same time, but you read only one. If you read at once, you get a random answer. The computer must first make the waves of the wrong answers cancel. That is the hard part, and it works only for some problems.</p>
+</details>
+<div class="card">
+<p>A quantum bit is an arrow that you can turn but not see. Reading gives one plain bit. The gain comes from waves that cancel before you read.</p>
+</div>
+<h2 id="check-yourself">Check yourself</h2>
+<div class="quiz" role="group" aria-labelledby="ask1"><p id="ask1">1. How many plain bits can you read from 10 quantum bits?</p><details name="q1" data-ok><summary>10.</summary><p><strong>Yes.</strong> There are 1024 numbers behind them, but a reading gives one of 1024 results. That is 10 bits.</p></details><details name="q1"><summary>1024.</summary><p><strong>Not quite.</strong> That is how many numbers <em>describe</em> the state. This mix-up is very common.</p></details><details name="q1"><summary>As many as you like, if you read slowly.</summary><p><strong>Not quite.</strong> The first reading fixes the answer.</p></details></div>
+<div class="quiz" role="group" aria-labelledby="ask2"><p id="ask2">2. A bit was treated with H. How does it differ from a coin under a cup?</p><details name="q2"><summary>Not at all. Both are half and half.</summary><p><strong>Not quite.</strong> The first reading is alike. But a second H shows the difference.</p></details><details name="q2" data-ok><summary>The coin already lies one way. The quantum bit has a definite arrow, but no answer yet.</summary><p><strong>Yes.</strong> A second H brings it back to 0 for sure. No treatment of an unknown coin can do that.</p></details><details name="q2"><summary>The quantum bit is half a 0 and half a 1, like a torn coin.</summary><p><strong>Not quite.</strong> You never read half an answer.</p></details></div>
+<div class="quiz" role="group" aria-labelledby="ask3"><p id="ask3">3. In the search, why is one step too many a bad thing?</p><details name="q3"><summary>The boxes get mixed up.</summary><p><strong>Not quite.</strong> The prize stays in its box.</p></details><details name="q3"><summary>The computer gets tired and makes errors.</summary><p><strong>Not quite.</strong> Real ones do make errors, but this happens even in a perfect one.</p></details><details name="q3" data-ok><summary>The wave turns past the prize.</summary><p><strong>Yes.</strong> It is a rotation, and it does not stop by itself.</p></details></div>
+<h2 id="try-it-on-paper">Try it on paper</h2>
+<div class="two">
+<div class="txt">
+<p><strong>1.</strong> The arrow points 60° away from straight up. What is the chance to read 0? You prepare the same bit 1000 times and read each. What will you find, roughly?</p>
+<details>
+<summary>
+Worked answer
+</summary>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mrow><mn>230</mn><mspace width="0.17em"/></mrow></msup><mi>°</mi><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">\cos^230°=0.75</annotation></semantics></math>. About 750 zeros, give or take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>1000</mn><mo>×</mo><mn>0.75</mn><mo>×</mo><mn>0.25</mn></mrow></msqrt><mo>≈</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">\sqrt{1000\times0.75\times0.25}\approx14</annotation></semantics></math>. The chance belongs to the state. The count is what you happen to get.</p>
+</details>
+</div>
+<div class="txt">
+<p><strong>2.</strong> A list has 1024 entries, one of them right. How many steps does the search need, and how sure is the answer? How many bits do you read?</p>
+<details>
+<summary>
+Worked answer
+</summary>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≈</mo><mstyle displaystyle="false"><mfrac><mi>π</mi><mn>4</mn></mfrac></mstyle><mo>×</mo><mn>32</mn><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">k\approx\tfrac\pi4\times32=25</annotation></semantics></math>. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mrow><mi mathvariant="normal">arcsin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>32</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.79</mn><mi>°</mi></mrow><annotation encoding="application/x-tex">\beta=\arcsin(1/32)=1.79°</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mrow><mn>2</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>51</mn><mo>×</mo><mn>1.79</mn><mi>°</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.999</mn></mrow><annotation encoding="application/x-tex">\sin^2(51\times1.79°)=0.999</annotation></semantics></math>. You read 10 bits: the number of the entry. Looking one by one would take 512 tries on average.</p>
+</details>
+</div>
+</div>
+<details class="names"><summary>Words in this lesson</summary><dl class="words"><div><dt>Bloch sphere</dt><dd>The ball on which the state of a quantum bit is drawn as an arrow.</dd></div><div><dt>Gate</dt><dd>One step that turns a quantum bit in a fixed way.</dd></div><div><dt>Quantum bit (qubit)</dt><dd>Anything with two states that can also be in a mix of both. Reading it gives one plain bit.</dd></div></dl></details>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>P. Hu, Y. Li and C. Singh, <a href="https://doi.org/10.1103/PhysRevPhysEducRes.20.020108">Investigating and improving student understanding of the basics of quantum computing</a> (2024). It shaped the first question.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Bloch_sphere">Bloch sphere</a>, <a href="https://en.wikipedia.org/wiki/Grover%27s_algorithm">Grover’s algorithm</a> and <a href="https://en.wikipedia.org/wiki/No-cloning_theorem">No-cloning theorem</a>.</li>
+<li>A. Bahabad, <em>Quantum Physics of Atoms and Solid State</em>, course notes in Hebrew, School of Electrical Engineering, Tel Aviv University, abridged edition, 2021. Spin (from p. 66). The quantum bit is treated there as a spin.</li>
+</ul>
+<h2 id="go-further">Go further</h2>
+<ul>
+<li><strong>Read:</strong> <a href="https://quantum.country/qcvc">Quantum computing for the very curious</a>, by Andy Matuschak and Michael Nielsen. A long, free essay with built-in memory questions.</li>
+<li><strong>Read:</strong> Nobel Prize, <a href="https://www.nobelprize.org/prizes/physics/2025/popular-information/">Physics 2025</a>. Circuits large enough to hold that behave like one quantum particle.</li>
+<li><strong>Do:</strong> play the search with 8 cards on paper. Write 1.00 on each. In each step change the sign at the prize, work out the mean, and replace every number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> by twice the mean minus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. After two steps, square the prize and divide by 8. Compare with the figure.</li>
+</ul>
+
+<nav class="next" aria-label="Before and next"><a href="../two-spins-one-answer/index.html">Before: Two spins, one answer</a><a href="../a-magnet-that-falls-slowly/index.html">Next: A magnet that falls slowly</a></nav>
+</main>
+<footer><p>Free to use, share and change with credit: text and figures <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. Menachem Guttmann. <a href="../../about.html">How this was made</a></p></footer>
+<script src="../../lab.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

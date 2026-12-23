@@ -193,6 +193,7 @@ Yes. It is above 2, though not at the best angle.
 
 ## Go further
 
+- **Read:** [The quantum bit](../the-quantum-bit/index.html). What you can build from spins like these.
 - **Play:** [QuVis](https://www.st-andrews.ac.uk/physics/quvis/), University of St Andrews. Look for the simulations on entanglement and hidden variables.
 - **Watch:** [Quantum physics II](https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/), MIT, Barton Zwiebach. The lectures on tensor products and Bell.
 - **Do:** play the limit as a game for three. Two players agree on any plan, then stop talking. The third tosses a coin for each player and shows it to that player only. Both say "yes" or "no". You win if your answers are the same, except after two heads: then they must differ. No plan wins more than three rounds in four. Quantum pairs would win 85%.

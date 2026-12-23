@@ -10,7 +10,7 @@ A mistake or an unclear sentence? Open an issue and say which lesson and what is
 | `lessons/<name>/figure.js` | The pictures, drawn with the kit in `lab.js` (its options are listed at the top) |
 | `paths.py` | The list of lessons, their order, one line and one small picture for each |
 | `words.md` | The word list: one line for each word |
-| `teach.md`, `about.md` | Two of the pages |
+| `problems.md`, `projects.md`, `teach.md`, `about.md` | Four of the pages. The list of small experiments is collected from the **Do:** lines of the lessons |
 | `build.py` | Makes all the `.html` files. Do not edit those by hand |
 | `check.py` | Works out the numbers again, and checks links and structure |
 

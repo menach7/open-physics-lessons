@@ -2,16 +2,16 @@
 
 Short lessons on quantum physics, magnetism and light, with pictures you can move. Free, with nothing to install and nothing collected about you.
 
-There are 32 lessons on five paths:
+There are 40 lessons on five paths:
 
 - **Follow the electron:** from a flash of light on metal to a wave that leaks through a wall.
 - **Follow the atom:** from one electron cloud to lamps, chips and lasers.
-- **Follow the spin:** from a loop of wire to two particles that share one answer.
-- **Follow the magnet:** from a copper pipe to the hidden turning inside iron.
-- **Follow the light:** from a rainbow on the wall to tweezers made of light.
+- **Follow the spin:** from a loop of wire to the quantum bit.
+- **Follow the magnet:** from a copper pipe to floating magnets and the hidden turning inside iron.
+- **Follow the light:** from what light is to tweezers made of it.
 
 Each lesson has figures with small tasks, the physics, the full maths, three questions that explain every answer, two worked problems and open sources.
-There is also a word list, a practice page with mixed questions, and a page for teachers.
+There is also a word list, a practice page with mixed questions, ten longer problems, six projects to do with things from home, and a page for teachers.
 
 ## Start here
 

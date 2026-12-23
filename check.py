@@ -129,6 +129,29 @@ say("soap film, best share", 4 * (0.333 / 2.333) ** 2, 0.08, 0.03); say("coated 
 say("24 filters", math.cos(pi / 48) ** 48, 0.90); say("glare angle", math.atan(1.333) / deg, 53.1); say("half-wave quartz (um)", 0.2945 / 0.0091, 32); say("images apart (mm)", 10 * math.tan(6.2 * deg), 1.1, 0.03); say("waves in a 100 um ball", 2 * pi * 100 * 1.45 / 1.55, 588); say("layer moves a line (pm)", 1.55e6 * 0.1 / 5e4, 3.1)
 say("5 mW pull (pN)", 0.1 * 1.33 * 0.005 / c * 1e12, 2.2); say("stiffness (pN/um)", kB * 293 / 1e-16 * 1e6, 40)
 
+# one-photon-two-roads, why-atoms-hold-together, why-hot-things-glow
+say("158 nm longer", math.cos(pi * 158 / 633) ** 2, 0.50); say("unequal mirror", 0.5 * (1 + 2 * math.sqrt(0.09)), 0.8)
+def bond(R, sg, z=1):
+    w = z * R; O = (1 + w + w * w / 3) * math.exp(-w); J = 1 / w - math.exp(-2 * w) * (1 + 1 / w); K = (1 + w) * math.exp(-w)
+    return 27.2114 * (z * z * (0.5 + sg * (K - O / 2)) / (1 + sg * O) + z * ((-1 - J - 2 * sg * K) / (1 + sg * O) + 1 / w) + 0.5)
+low = min((bond(1 + 0.01 * i, 1), 1 + 0.01 * i) for i in range(400)); say("bond depth (eV)", -low[0], 1.76); say("bond length (Bohr radii)", low[1], 2.49)
+low = min((bond(1 + 0.01 * i, 1, 0.8 + 0.01 * j), 1 + 0.01 * i, 0.8 + 0.01 * j) for i in range(300) for j in range(80)); say("tighter: depth", -low[0], 2.35); say("tighter: length", low[1], 2.0); say("tightness", low[2], 1.24); say("in step at 2", -bond(2, 1), 1.5, 0.03); say("out of step at 2", bond(2, -1), 9.2); say("more in the middle", 2 / 1.5865, 1.26); say("H2 light (nm)", hc / 4.48, 277)
+glow = lambda T, a, b: integral(lambda x: x**3 / math.expm1(x), hc / b / (kB * T / e), hc / a / (kB * T / e)) / (pi**4 / 15); sigma = 2 * pi**5 * kB**4 / (15 * h**3 * c**2)
+x = 5
+for _ in range(20): x = 5 * (1 - math.exp(-x))
+say("peak x", x, 4.965); say("peak (mm K)", h * c / x / kB * 1e3, 2.90); say("sigma", sigma, 5.67e-8); say("lamp, visible", glow(2800, 400, 700), 0.06); say("you (W)", sigma * 1.7 * 306**4, 850); say("Earth (K)", 5772 * math.sqrt(6.96e8 / 2 / 1.496e11), 278); say("Earth, 30% back", 278.3 * 0.7**0.25, 255)
+say("blue step at 1000 K", h * c / 450e-9 / kB / 1000, 32); say("red step at 1000 K", h * c / 650e-9 / kB / 1000, 22); say("red over blue", (450 / 650) ** 5 * math.exp(h * c / kB / 1000 * (1 / 450e-9 - 1 / 650e-9)), 3000)
+# a-force-that-only-turns, metal-without-resistance, the-quantum-bit
+v = math.sqrt(200 * e / me); say("100 V (m/s)", v, 5.9e6); say("circle (cm)", me * v / e / 1e-3 * 100, 3.4); say("one turn (ns)", 2 * pi * me / e / 1e-3 * 1e9, 36); say("proton at 1 T (MHz)", e / 2 / pi / 1.67262e-27 / 1e6, 15); say("polar light circle (m)", me * 5.8e7 / e / 5e-5, 6.6)
+say("float height (mm)", 1e3 * (3 * mu0 * 0.81**2 / (32 * pi * 5.9e-3 * 9.81)) ** 0.25, 26); say("one lump", h / 2 / e, 2.07e-15); say("lump over ring (uT)", h / 2 / e / (pi * 25e-12) * 1e6, 26); say("lumps at 50 uT", 50 / 26.33, 1.9); say("skin (nm)", 1e9 * math.sqrt(me / (mu0 * 2e28 * e * e)), 38); say("pair, niobium (meV)", 3.53 * kB * 9.25 / e * 1e3, 2.8); say("pair (GHz)", 3.53 * kB * 9.25 / h / 1e9, 680); say("scanner (ohm)", 1e-7 * 50 / 3600, 1.4e-9)
+grow = lambda n, j: math.sin((2 * j + 1) * math.asin(n**-0.5)) ** 2; say("8 boxes, 2 steps", grow(8, 2), 0.95); say("8 boxes, 3 steps", grow(8, 3), 0.33); say("1024, 25 steps", grow(1024, 25), 0.999); say("a million", pi / 4 * 1000, 800)
+# what-waves-in-light, how-a-lens-makes-a-picture
+E0 = lambda I: math.sqrt(2 * I / c / 8.8542e-12); say("sunlight (V/m)", E0(1000), 868); say("sunlight (uT)", E0(1000) / c * 1e6, 2.9); say("pointer (V/m)", E0(1e-3 / (pi * 0.25e-6)), 980); say("chocolate", 0.122 * 2.45e9, 2.99e8); say("camera (mm)", 1 / (1 / 50 - 1 / 2000), 51.3); say("person on chip (mm)", 1700 * 51.28 / 2000, 44); say("spot (um)", 1.22 * 0.55 * 2, 1.34)
+# problems.md
+say("10 kV (nm)", h / math.sqrt(2 * me * 1e4 * e) * 1e9, 0.0123); trap = lambda L: 0.376 / L**2 * 3 * (1 / 0.13 + 1 / 0.45); say("5 nm cube (nm)", hc / (1.74 + trap(5)), 567); say("4 nm cube (nm)", hc / (1.74 + trap(4)), 508); two = lambda T: 4 * math.exp(-10.2 * e / kB / T); say("Sun, step 2", two(5772), 5e-9); say("Vega, step 2", two(1e4), 2.9e-5)
+say("blue out (W)", 0.8 * 0.33 * 2.7, 0.71); say("surplus spins", math.tanh(h * 63.9e6 / 2 / kB / 310), 4.9e-6); say("1 mm apart (Hz)", 42.577e6 * 1e-5, 426); say("Eve unnoticed", 0.75**20, 0.003, 0.07); pr = e * 1.5 * 0.6; say("cyclotron (MeV)", pr**2 / 2 / 1.67262e-27 / e / 1e6, 39); say("cyclotron (MHz)", e * 1.5 / 2 / pi / 1.67262e-27 / 1e6, 22.9)
+say("0.5 T (kPa)", 0.25 / 2 / mu0 / 1e3, 99, 0.01); say("larger magnet (mm)", 25.5 * 8**0.25, 43); say("mirror push (uN)", 2 * 1361 / c * 1e6, 9.1); say("one day (m/s)", 9.08e-4 * 86400, 78); say("balance (kg/m2)", 9.08e-6 / 0.0059, 1.5e-3, 0.03); say("ball, time (ns)", 1e8 * 1.55e-6 / 2 / pi / c * 1e9, 82); say("ball, way (m)", 82.3e-9 * c / 1.45, 17)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

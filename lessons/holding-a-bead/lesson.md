@@ -195,5 +195,6 @@ You have measured a force in piconewtons just by watching it shake.
 
 ## Go further
 
+- **Read:** [What waves in light?](../what-waves-in-light/index.html) The field that does the pushing.
 - **Play:** [Optical tweezers and applications](https://phet.colorado.edu/en/simulations/optical-tweezers), by PhET. Has motor molecules and DNA.
 - **Do:** hold a table-tennis ball in the stream of a hair dryer. It stays in the middle even when you tilt it. The cause is air, not light, but the logic is the same: the ball bends the stream and is pushed back.

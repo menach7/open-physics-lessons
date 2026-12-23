@@ -193,5 +193,6 @@ $2k_BT=0.0517$ eV, so $e^{-0.66/0.0517}=e^{-12.77}=2.9\times10^{-6}$: about thre
 
 ## Go further
 
+- **Read:** [Metal without resistance](../metal-without-resistance/index.html). What happens when some metals get very cold.
 - **Play:** [Band structure](https://phet.colorado.edu/en/simulations/band-structure), by PhET. Build a crystal well by well.
 - **Read:** [Introduction to semiconductors](https://www.doitpoms.ac.uk/tlplib/semiconductors/index.php), University of Cambridge.

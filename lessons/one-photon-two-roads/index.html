@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One photon, two roads | Open physics lessons</title>
+<meta name="description" content="Close one road, and light arrives where none came before.">
+<meta property="og:title" content="One photon, two roads">
+<meta property="og:description" content="Close one road, and light arrives where none came before.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230c0f1f%22/%3E%3Cpath%20d%3D%22M3%2016q3.25-13%206.5%200t6.5%200%206.5%200%206.5%200%22%20fill%3D%22none%22%20stroke%3D%22%23a093ff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223.5%22%20fill%3D%22%23ffd166%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "One photon, two roads", "description": "Close one road, and light arrives where none came before.", "inLanguage": "en", "isAccessibleForFree": true, "timeRequired": "PT25M", "license": "https://creativecommons.org/licenses/by/4.0/", "educationalLevel": "Upper secondary to undergraduate", "teaches": ["Say why a photon that has a choice of two roads can always end up at the same detector.", "Explain what a block on one road changes for photons that never touch it.", "Work out the chance of a click from two arrows."], "author": {"@type": "Person", "name": "Menachem Guttmann"}}</script>
+</head>
+<body data-lesson="one-photon-two-roads">
+<a class="skip" href="#main">Skip to the lesson</a>
+<nav class="bar" aria-label="Site"><a href="../../index.html">Home</a><details class="menu"><summary>All lessons</summary><div class="cols"><div><p>Follow the electron</p><a href="../../lessons/light-comes-in-lumps/index.html">Light comes in lumps</a><a href="../../lessons/two-ways-at-once/index.html">Two ways at once</a><a href="../../lessons/one-photon-two-roads/index.html" aria-current="page">One photon, two roads</a><a href="../../lessons/you-cannot-pin-it-down/index.html">You cannot pin it down</a><a href="../../lessons/why-a-small-box-has-steps/index.html">Why a small box has steps</a><a href="../../lessons/how-still-waves-move/index.html">How still waves move</a><a href="../../lessons/a-spring-that-never-rests/index.html">A spring that never rests</a><a href="../../lessons/through-the-wall/index.html">Through the wall</a></div><div><p>Follow the atom</p><a href="../../lessons/the-shape-of-an-atom/index.html">The shape of an atom</a><a href="../../lessons/how-atoms-make-light/index.html">How an atom makes light</a><a href="../../lessons/which-jumps-shine/index.html">Which jumps shine</a><a href="../../lessons/no-two-alike/index.html">No two alike</a><a href="../../lessons/why-atoms-hold-together/index.html">Why atoms hold together</a><a href="../../lessons/why-metal-conducts/index.html">Why metal conducts and glass does not</a><a href="../../lessons/light-from-a-junction/index.html">Light from a junction</a><a href="../../lessons/why-hot-things-glow/index.html">Why hot things glow</a><a href="../../lessons/light-that-copies-itself/index.html">Light that copies itself</a></div><div><p>Follow the spin</p><a href="../../lessons/a-current-is-a-magnet/index.html">A current is a magnet</a><a href="../../lessons/turned-or-pulled/index.html">Turned or pulled</a><a href="../../lessons/spin-has-two-answers/index.html">Spin has only two answers</a><a href="../../lessons/why-a-spin-goes-round/index.html">Why a spin goes round</a><a href="../../lessons/turn-it-twice/index.html">Turn it twice</a><a href="../../lessons/two-spins-one-answer/index.html">Two spins, one answer</a><a href="../../lessons/the-quantum-bit/index.html">The quantum bit</a></div><div><p>Follow the magnet</p><a href="../../lessons/a-magnet-that-falls-slowly/index.html">A magnet that falls slowly</a><a href="../../lessons/a-force-that-only-turns/index.html">A force that only turns</a><a href="../../lessons/pulled-in-or-pushed-out/index.html">Pulled in or pushed out</a><a href="../../lessons/metal-without-resistance/index.html">Metal without resistance</a><a href="../../lessons/why-iron-remembers/index.html">Why iron remembers</a><a href="../../lessons/flip-the-spins/index.html">Flip the spins and the iron turns</a></div><div><p>Follow the light</p><a href="../../lessons/what-waves-in-light/index.html">What waves in light?</a><a href="../../lessons/why-glass-splits-colours/index.html">Why glass splits colours</a><a href="../../lessons/light-that-cannot-get-out/index.html">Light that cannot get out</a><a href="../../lessons/how-a-lens-makes-a-picture/index.html">How a lens makes a picture</a><a href="../../lessons/squeeze-light-and-it-spreads/index.html">Squeeze light and it spreads</a><a href="../../lessons/colours-of-a-soap-film/index.html">Colours of a soap film</a><a href="../../lessons/a-filter-that-lets-more-through/index.html">A filter that lets more through</a><a href="../../lessons/one-crystal-two-speeds/index.html">One crystal, two speeds</a><a href="../../lessons/light-in-circles/index.html">Light in circles</a><a href="../../lessons/holding-a-bead/index.html">Holding a bead with light</a></div></div></details><a href="../../words.html">Words</a><a href="../../practice.html">Practice</a><a href="../../problems.html">Problems</a><a href="../../projects.html">Do it yourself</a><a href="../../teach.html">For teachers</a><a href="../../about.html">About</a><button id="theme" type="button">Light or dark</button></nav>
+<main id="main">
+<h1>One photon, two roads</h1>
+<div class="start"><div class="lead">
+<p>A half-mirror sends half of the light one way and half the other. Send it a single photon. Which road does the photon take? The answer decides where it can end up.</p>
+</div>
+<aside class="goals" aria-label="About this lesson"><p>About 25 minutes. Best after <a href="../two-ways-at-once/index.html">Two ways at once</a>.</p><p>Afterwards you can:</p><ul><li>Say why a photon that has a choice of two roads can always end up at the same detector.</li><li>Explain what a block on one road changes for photons that never touch it.</li><li>Work out the chance of a click from two arrows.</li></ul></aside></div>
+<h2 id="see-it">See it</h2>
+<div class="two">
+<div class="fig">
+<div id="fig1">
+
+</div>
+<p><span class="soft">Red light, 633 nm. The small waves show where the photon could be found, and how strongly. Each photon gives one click, never two. The chances are calculated and the clicks are drawn at random from them.</span></p>
+</div>
+<div class="txt">
+<p>The photon meets a half-mirror, then two ordinary mirrors, then a second half-mirror where the roads meet again.</p>
+<p><strong>Guess first.</strong> Take the second half-mirror out. Where do the photons click?</p>
+<details>
+<summary>
+Check your guess
+</summary>
+<p>Half at each detector, at random. A click at the right tells you the photon came by the upper road.</p>
+</details>
+<p><strong>Now put it back.</strong> Will it again be half and half?</p>
+<details>
+<summary>
+Check your guess
+</summary>
+<p>No. With equal roads, <em>every</em> photon goes to the detector on the right. The one at the top stays silent.</p>
+</details>
+<p><strong>One more guess.</strong> Block the lower road. Photons that hit the block are lost. Can the silent detector start to click?</p>
+<details>
+<summary>
+Check your guess
+</summary>
+<p>Yes, for one photon in four. Closing a road lets photons arrive where none came before.</p>
+</details>
+</div>
+</div>
+<h2 id="the-physics">The physics</h2>
+<p><strong>One photon, one click.</strong> You never get half a click at each detector. In 1986 this was tested with light sent out one photon at a time: the two detectors do not click together.</p>
+<p><strong>But both roads count.</strong> If the photon simply took one road, chosen at random, the second half-mirror would split it again, half and half. That never gives a silent detector. So “it took one road, we just don’t know which” is wrong. So is “it broke into two halves”: half a photon is never found.</p>
+<p><strong>The rule</strong> is the same as for <a href="../two-ways-at-once/index.html">two slits</a>. Each road has an arrow with a length and a direction. Add the arrows of the roads that lead to the same click. The square of the result is the chance.</p>
+<p><strong>The roads are compared, not only used.</strong> Make the upper road half a wavelength longer, 316 nm, and all photons move to the other detector. No photon “on the lower road only” could know this.</p>
+<h3 id="adding-the-arrows">Adding the arrows</h3>
+<div class="two">
+<div class="fig">
+<div id="fig2">
+
+</div>
+<p><span class="soft">Violet: the arrow of the upper road. Blue: the lower road. White: the two added. The square of the white arrow is the chance.</span></p>
+</div>
+<div class="txt">
+<p>Glass in the upper road turns the violet arrow. At one detector the two arrows start in line, at the other they start opposite.</p>
+<p><strong>Guess first.</strong> Let the first mirror reflect only 10% of the light. Can one detector still be silent?</p>
+<details>
+<summary>
+Check your guess
+</summary>
+<p>No. A short arrow cannot cancel a long one. The pattern gets weaker, but it is stronger than you may think: the chance still swings between 20% and 80%.</p>
+</details>
+<p><strong>What if</strong> the roads are 4 km long? Then the device feels very tiny changes in length. This is how gravitational waves are caught.</p>
+</div>
+</div>
+<h2 id="the-maths">The maths</h2>
+<p class="soft">A symbol in colour stands for the thing drawn in that colour in the figures.</p>
+<div class="two">
+<div class="txt">
+<h3 id="what-a-half-mirror-does">1. What a half-mirror does</h3>
+<p>Going through multiplies the arrow by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt2</annotation></semantics></math>. Bouncing off multiplies it by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">i/\sqrt2</annotation></semantics></math>: the same length, a quarter turn further. The quarter turn is needed so that the total chance stays 1, as step 3 shows.</p>
+<h3 id="the-two-roads">2. The two roads</h3>
+<p>The upper road bounces first, then picks up a phase <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi class="red">φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> in the glass. The lower road goes straight through first. After the first mirror:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mtext mathvariant="normal">upper: </mtext><mspace width="0.333em"></mspace></mrow><mfrac><mi>i</mi><msqrt><mn>2</mn></msqrt></mfrac><msup><mi>e</mi><mrow><mi>i</mi><mi class="red">φ</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mrow><mtext mathvariant="normal">lower: </mtext><mspace width="0.333em"></mspace></mrow><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{upper: }\frac{i}{\sqrt2}e^{i\varphi},\qquad\text{lower: }\frac1{\sqrt2}.</annotation></semantics></math>
+An extra way <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> turns the arrow by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi class="red">φ</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>d</mi><mi>/</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">\varphi=2\pi d/\lambda</annotation></semantics></math>. The two ordinary mirrors turn both arrows alike, so we leave them out.</p>
+<h3 id="the-second-mirror">3. The second mirror</h3>
+<p>To get to the <em>right</em>, the upper road goes through and the lower road bounces. To get to the <em>top</em>, it is the other way round:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mtext mathvariant="normal">right</mtext></msub><mo>=</mo><mfrac><mi>i</mi><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>i</mi><mi class="red">φ</mi></mrow></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>a</mi><mtext mathvariant="normal">top</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>i</mi><mi class="red">φ</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">a_{\text{right}}=\frac i2\left(e^{i\varphi}+1\right),\qquad a_{\text{top}}=\frac12\left(1-e^{i\varphi}\right).</annotation></semantics></math>
+The squares are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">right</mtext></msub><mo>=</mo><msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mrow><mn>2</mn><mspace width="0.17em"/></mrow></msup><mfrac><mi class="red">φ</mi><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mtext mathvariant="normal">top</mtext></msub><mo>=</mo><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mrow><mn>2</mn><mspace width="0.17em"/></mrow></msup><mfrac><mi class="red">φ</mi><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">P_{\text{right}}=\cos^2\frac\varphi2,\qquad P_{\text{top}}=\sin^2\frac\varphi2.</annotation></semantics></math>
+They add up to 1 for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi class="red">φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math>. Without the quarter turns they would not.</p>
+</div>
+<div class="txt">
+<h3 id="one-road-blocked">4. One road blocked</h3>
+<p>Now only one arrow is left. Half the photons are lost at the block. For the rest there is nothing to add: each detector gets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\left(\tfrac12\right)^2=\tfrac14</annotation></semantics></math> of all photons.</p>
+<p>So a click at the top says “something is in the lower road”, although that photon was not stopped by it. This is called a <em>measurement without touching</em>.</p>
+<h3 id="an-unequal-first-mirror">5. An unequal first mirror</h3>
+<p>Let it reflect a share <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> and let through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">T=1-R</annotation></semantics></math>. Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">right</mtext></msub><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><msqrt><mrow><mi>R</mi><mi>T</mi></mrow></msqrt><mi mathvariant="normal">cos</mi><mi class="red">φ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">P_{\text{right}}=\tfrac12\left(1+2\sqrt{RT}\cos\varphi\right).</annotation></semantics></math>
+For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">R=0.1</annotation></semantics></math> the swing is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msqrt><mn>0.09</mn></msqrt><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">2\sqrt{0.09}=0.6</annotation></semantics></math>, so the chance runs from 0.2 to 0.8.</p>
+<h3 id="partly-marked-roads">6. Partly marked roads</h3>
+<p>Suppose the photon leaves a mark on the way. If the marks of the two roads overlap by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> (1: no difference, 0: easily told apart), the last term becomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msqrt><mrow><mi>R</mi><mi>T</mi></mrow></msqrt><mspace width="0.167em"></mspace><mi>γ</mi><mrow><mspace width="0.17em"/><mi mathvariant="normal">cos</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><mi class="red">φ</mi></mrow><annotation encoding="application/x-tex">2\sqrt{RT}\,\gamma\cos\varphi</annotation></semantics></math>. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma=0</annotation></semantics></math> the pattern is gone, whether or not anyone looks at the mark.</p>
+</div>
+</div>
+<h3 id="what-this-picture-leaves-out">What this picture leaves out</h3>
+<p>Real mirrors lose some light, and real detectors miss some photons. We also drew the photon as a short lump with one clear colour. A real one has a small spread of colours, and the pattern fades when the roads differ by more than the length of the lump.</p>
+<h2 id="say-it-back">Say it back</h2>
+<p>Why is it wrong to say that the photon took one road and we just don’t know which?</p>
+<details>
+<summary>
+One possible answer
+</summary>
+<p>Because then each detector would get half of the photons, whatever the other road looks like. In the experiment one detector is silent, and a change on <em>either</em> road changes where the photons go.</p>
+</details>
+<div class="card">
+<p>Add the arrows of all roads that end in the same click. Then square.</p>
+</div>
+<h2 id="check-yourself">Check yourself</h2>
+<div class="quiz" role="group" aria-labelledby="ask1"><p id="ask1">1. Equal roads, both half-mirrors in place. You send one photon. What happens?</p><details name="q1"><summary>It clicks at the right or at the top, with equal chance.</summary><p><strong>Not quite.</strong> That would be so if it took one road at random. The two arrows for the top cancel.</p></details><details name="q1" data-ok><summary>It clicks at the right.</summary><p><strong>Yes.</strong> The arrows line up for the right and cancel for the top.</p></details><details name="q1"><summary>Half of it clicks at each detector.</summary><p><strong>Not quite.</strong> Half a photon is never found.</p></details></div>
+<div class="quiz" role="group" aria-labelledby="ask2"><p id="ask2">2. What does the second half-mirror do?</p><details name="q2" data-ok><summary>It brings the two roads together, so that their arrows can add or cancel.</summary><p><strong>Yes.</strong> Without it, each detector sees one road only, and nothing can cancel.</p></details><details name="q2"><summary>It splits the photon a second time, into quarters.</summary><p><strong>Not quite.</strong> The photon is never found in pieces.</p></details><details name="q2"><summary>Nothing, because the photon has already chosen its road.</summary><p><strong>Not quite.</strong> Take it out and the clicks change. So there was no earlier choice.</p></details></div>
+<div class="quiz" role="group" aria-labelledby="ask3"><p id="ask3">3. You block the lower road. What happens at the top detector?</p><details name="q3"><summary>Fewer clicks than before.</summary><p><strong>Not quite.</strong> There were none before.</p></details><details name="q3"><summary>Nothing changes. It stays silent.</summary><p><strong>Not quite.</strong> The silence needed both arrows. One of them is gone.</p></details><details name="q3" data-ok><summary>It starts to click.</summary><p><strong>Yes.</strong> One arrow is left and nothing cancels it, so one photon in four arrives there.</p></details></div>
+<h2 id="try-it-on-paper">Try it on paper</h2>
+<div class="two">
+<div class="txt">
+<p><strong>1.</strong> Red light, 633 nm. The upper road is made 158 nm longer. What are the chances at the two detectors?</p>
+<details>
+<summary>
+Worked answer
+</summary>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi class="red">φ</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo>×</mo><mn>158</mn><mi>/</mi><mn>633</mn><mo>=</mo><mn>1.57</mn></mrow><annotation encoding="application/x-tex">\varphi=2\pi\times158/633=1.57</annotation></semantics></math>, a quarter turn. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mrow><mn>2</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>0.785</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">\cos^2(0.785)=0.50</annotation></semantics></math>. Half at each detector.</p>
+</details>
+</div>
+<div class="txt">
+<p><strong>2.</strong> A thin glass plate (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1.50</mn></mrow><annotation encoding="application/x-tex">n=1.50</annotation></semantics></math>) in the upper road moves all photons to the other detector. What is the smallest thickness that does this?</p>
+<details>
+<summary>
+Worked answer
+</summary>
+<p>Glass of thickness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> holds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>t</mi><mi>/</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">(n-1)\,t/\lambda</annotation></semantics></math> more waves than air. This must be one half: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>λ</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>633</mn><mi>/</mi><mn>1.00</mn><mo>=</mo><mn>633</mn></mrow><annotation encoding="application/x-tex">t=\lambda/(2(n-1))=633/1.00=633</annotation></semantics></math> nm. That is about a hundred times thinner than a hair.</p>
+</details>
+</div>
+</div>
+<details class="names"><summary>Words in this lesson</summary><dl class="words"><div><dt>Beam splitter</dt><dd>A half-mirror. It lets through half of the light and reflects the other half.</dd></div><div><dt>Interferometer</dt><dd>A device that sends light along two roads and brings it together again, to compare the roads.</dd></div></dl></details>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>P. Grangier, G. Roger and A. Aspect, <a href="https://doi.org/10.1209/0295-5075/1/4/004">Experimental evidence for a photon anticorrelation effect on a beam splitter</a>, <em>Europhysics Letters</em> 1, 173 (1986). One photon at a time.</li>
+<li>E. Marshman and C. Singh, <a href="https://arxiv.org/abs/1510.01319">Single photons in a Mach-Zehnder interferometer</a>. What students find hard here. It shaped the questions above.</li>
+<li>OpenStax, <em>University Physics</em>, volume 3, <a href="https://openstax.org/books/university-physics-volume-3/pages/3-5-the-michelson-interferometer">section 3.5</a>. A close relative with one half-mirror.</li>
+<li>A. Bahabad, <em>Quantum Physics of Atoms and Solid State</em>, course notes in Hebrew, School of Electrical Engineering, Tel Aviv University, abridged edition, 2021. Superposition and measurement (from p. 25).</li>
+</ul>
+<h2 id="go-further">Go further</h2>
+<ul>
+<li><strong>Read:</strong> <a href="https://en.wikipedia.org/wiki/Elitzur%E2%80%93Vaidman_bomb_tester">Elitzur–Vaidman bomb tester</a>, Wikipedia. Finding a bomb with a photon that never touches it.</li>
+<li><strong>Read:</strong> <a href="https://www.ligo.caltech.edu/page/what-is-interferometer">What is an interferometer?</a>, LIGO. The same idea with roads of 4 km.</li>
+<li><strong>Do:</strong> draw the device on a large sheet and play it with a friend. One of you walks both roads with an arrow made of paper and turns it a quarter at every bounce off a half-mirror. Compare the arrows at each exit.</li>
+</ul>
+
+<nav class="next" aria-label="Before and next"><a href="../two-ways-at-once/index.html">Before: Two ways at once</a><a href="../you-cannot-pin-it-down/index.html">Next: You cannot pin it down</a></nav>
+</main>
+<footer><p>Free to use, share and change with credit: text and figures <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. Menachem Guttmann. <a href="../../about.html">How this was made</a></p></footer>
+<script src="../../lab.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

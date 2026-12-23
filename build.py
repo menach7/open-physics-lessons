@@ -13,7 +13,7 @@ SITE = "Open physics lessons"
 ICON = "data:image/svg+xml," + quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0c0f1f"/><path d="M3 16q3.25-13 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#a093ff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="3.5" fill="#ffd166"/></svg>')
 BOOK = ("A. Bahabad, *Quantum Physics of Atoms and Solid State*, course notes in Hebrew, School of Electrical Engineering, "
         "Tel Aviv University, abridged edition, 2021. ")
-PAGES = [("words", "Words"), ("practice", "Practice"), ("teach", "For teachers"), ("about", "About")]
+PAGES = [("words", "Words"), ("practice", "Practice"), ("problems", "Problems"), ("projects", "Do it yourself"), ("teach", "For teachers"), ("about", "About")]
 PATHS = [(p, d, [x for x in L if (ROOT / "lessons" / x[0] / "lesson.md").exists()]) for p, d, L in PATHS]
 ORDER = [s for _, _, L in PATHS for s, _, _ in L]
 LINE = {s: line for _, _, L in PATHS for s, line, _ in L}
@@ -90,11 +90,13 @@ def lesson(slug):
     needs = " and ".join(f'<a href="../{n}/index.html">{title(n)}</a>' for n in f["needs"])
     box = (f'<aside class="goals" aria-label="About this lesson"><p>About {f["time"]} minutes. {"Best after " + needs + "." if needs else "You can start here."}</p><p>Afterwards you can:</p><ul>'
            + "".join(f"<li>{g}</li>" for g in f["goals"]) + "</ul></aside>")
+    leads = " and ".join(f'<a href="../{s}/index.html">{title(s)}</a>' for s in ORDER if slug in FACTS[s]["needs"]).replace(" and ", ", ", max(0, sum(slug in FACTS[s]["needs"] for s in ORDER) - 2))
+    leads = f'<p class="leads">This lesson helps with {leads}.</p>\n' if leads else ""
     data = {"@context": "https://schema.org", "@type": "LearningResource", "name": f["title"], "description": LINE[slug], "inLanguage": "en", "isAccessibleForFree": True, "timeRequired": f"PT{f['time']}M",
             "license": "https://creativecommons.org/licenses/by/4.0/", "educationalLevel": "Upper secondary to undergraduate", "teaches": f["goals"], "author": {"@type": "Person", "name": AUTHOR}}
     cut = body.index("</div>", body.index('class="lead"')) + 6
     (folder / "index.html").write_text(head(root, f["title"], LINE[slug], f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
-        + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<h1>{f["title"]}</h1>\n<div class="start">{body[:cut]}\n{box}</div>{body[cut:]}\n'
+        + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<h1>{f["title"]}</h1>\n<div class="start">{body[:cut]}\n{box}</div>{body[cut:]}\n{leads}'
         + f'<nav class="next" aria-label="Before and next">{link(i - 1, "Before: ")}{link(i + 1, "Next: ")}</nav>\n</main>\n{foot(root)}\n<script src="{root}lab.js"></script>\n<script src="figure.js"></script>\n</body>\n</html>\n', encoding="utf-8")
     return "".join(re.findall(r'<div class="quiz".*?</details></div>', body, re.S))
 
@@ -133,7 +135,7 @@ def others(rows, quiz):
         nonlocal n; n += 1; return m[0].replace(re.search(r"ask\d+", m[0])[0], f"ask{n}").replace(re.search(r'name="q\d+"', m[0])[0], f'name="q{n}"')
     blocks = re.sub(r'<div class="quiz".*?</details></div>', fresh, blocks, flags=re.S); blocks = re.sub(r'(<p id="ask\d+">)\d+\. ', r"\1", blocks)
     page("Practice", "Mixed questions from all the lessons, with a reason for every answer.", f'''<h1>Practice</h1>
-<p class="lead">Five questions from different lessons, in mixed order. Come back in a few days for five more. Remembering after a gap is what makes it last.</p>
+<p class="lead">Five questions from different lessons, in mixed order. Come back in a few days for five more. Remembering after a gap is what makes it last. For more work with a pencil, see <a href="problems.html">Problems</a>.</p>
 <div id="deal" class="row" hidden><button type="button" data-from="all">Five from all lessons</button><button type="button" data-from="done">Five from lessons I finished</button><button type="button" data-from="list">Show every question</button><span id="score" role="status"></span></div>
 <div id="hand"></div>
 <div id="stock">{blocks}</div>''', "practice")
@@ -141,8 +143,10 @@ def others(rows, quiz):
     table = "".join(f'<h3>{p}</h3>\n<div class="wide" tabindex="0" role="group" aria-label="Table: {p}"><table><thead><tr><th scope="col">Lesson</th><th scope="col">Minutes</th><th scope="col">Best after</th><th scope="col">Afterwards students can</th><th scope="col">OpenStax book</th></tr></thead><tbody>'
         + "".join(f'<tr><th scope="row"><a href="lessons/{s}/index.html">{title(s)}</a></th><td>{FACTS[s]["time"]}</td><td>{", ".join(title(x) for x in FACTS[s]["needs"]) or "Nothing"}</td><td>{" ".join(FACTS[s]["goals"])}</td><td>' + (f'<a href="{book(s)[2]}">Volume {book(s)[3]}, {book(s)[1]}</a>' if book(s)[1] else "") + "</td></tr>" for s, _, _ in L)
         + "</tbody></table></div>\n" for p, _, L in PATHS if L)
-    for f, about in [("teach", "How to use these lessons in class, with times, goals and matching textbook sections."), ("about", "How these lessons were made, the research behind them, and what has not been tested.")]:
-        text = read(ROOT / f"{f}.md"); page(dict(PAGES)[f], about, pandoc(text.replace("@COUNT", str(len(ORDER)))).replace("<p>@TABLE</p>", table), f)
+    small = lambda s: "".join(f'<li>{x[0].upper() + x[1:]} <a href="lessons/{s}/index.html">{title(s)}</a></li>\n' for x in re.findall(r"^- \*\*Do:\*\* (.+)$", read(ROOT / "lessons" / s / "lesson.md"), re.M))
+    tries = "".join(f'<h3>{p}</h3>\n<ul class="tries">{"".join(small(s) for s, _, _ in L)}</ul>\n' for p, _, L in PATHS)
+    for f, about in [("problems", "Ten longer problems in quantum physics, magnetism and light, solved step by step."), ("projects", "Projects and small experiments in physics with things from home."), ("teach", "How to use these lessons in class, with times, goals and matching textbook sections."), ("about", "How these lessons were made, the research behind them, and what has not been tested.")]:
+        text = read(ROOT / f"{f}.md"); page(dict(PAGES)[f], about, space(pandoc(text.replace("@COUNT", str(len(ORDER))).replace("@EXPERIMENTS", tries))).replace("<p>@TABLE</p>", table), f)
 
 def preview(out):
     """All pages in one file, for reading inside the Claude app. Not part of the site."""

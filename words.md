@@ -11,6 +11,7 @@
 - Beam splitter | one-photon-two-roads | A half-mirror. It lets through half of the light and reflects the other half.
 - Bell's limit | two-spins-one-answer | The best match that any plan made in advance could give. Entangled pairs go past it. | find: certain limits
 - Birefringence | one-crystal-two-speeds | A crystal in which light has two speeds, depending on the direction in which it vibrates.
+- Bistable | a-ring-that-warms-itself | Able to rest in either of two states for the same input. Which one depends on how it got there.
 - Black body | why-hot-things-glow | A thing that absorbs all light that falls on it. When hot, it glows in a way that depends only on its temperature. | find: black one
 - Bloch sphere | the-quantum-bit | The ball on which the state of a quantum bit is drawn as an arrow.
 - Bohr magneton | a-current-is-a-magnet | The strength of one electron's own magnet, about $9.3\times10^{-24}$ joules per tesla.
@@ -64,6 +65,7 @@
 - Interference | two-ways-at-once | Waves that meet add up in some places and cancel in others.
 - Interferometer | one-photon-two-roads | A device that sends light along two roads and brings it together again, to compare the roads.
 - Junction | light-from-a-junction | The place where a crystal with extra electrons meets one with holes.
+- Kerr effect | a-ring-that-warms-itself | Bright light raises the refractive index of the material it is in, at once.
 - Larmor frequency | why-a-spin-goes-round | How often a spin goes round in a magnetic field each second. | find: rate set by the field alone
 - Laser | light-that-copies-itself | A source in which light makes copies of itself between two mirrors.
 - Lens | how-a-lens-makes-a-picture | Curved glass that brings all the light from one point together again in one point.

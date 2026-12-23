@@ -243,6 +243,37 @@ def split(e, m, l=283): return -e / 6 * (1 - 3 * m * m / l**2)
 say("stretched: the equator belt is highest", float(split(0.01, 283) == max(split(0.01, 283 - p) for p in range(6))), 1, 0)
 say("problem 1, belt height at 100 um", 4.9 * math.sqrt(2), 7.0, 0.02); say("problem 2, spacing (GHz)", 0.005 * 193e12 / 283 / 1e9, 3.4, 0.01)
 
+# a-ring-that-warms-itself
+rel = 1.0e-5 / 1.45 + 0.55e-6; f_ = c / 1550e-9; wide = f_ / 1e7
+say("shift per degree, relative", rel, 7.4e-6, 0.01); say("shift per degree (pm)", rel * 1550e3, 11.5, 0.01); say("shift per degree (GHz)", rel * f_ / 1e9, 1.44, 0.01)
+say("line width at Q = 1e7 (MHz)", wide / 1e6, 19, 0.02); say("degrees per width", wide / (rel * f_), 0.013, 0.04)
+def ends(p):     # where each branch ends: the turning points of x = p y + sqrt(1/y - 1)
+    x = lambda y: p * y + math.sqrt(1 / y - 1)
+    ys = [i / 100000 for i in range(1, 100000)]; xs = [x(y) for y in ys]
+    return [xs[i] for i in range(1, len(xs) - 1) if (xs[i] - xs[i - 1]) * (xs[i + 1] - xs[i]) <= 0]
+say("threshold p for three answers", 8 / (3 * math.sqrt(3)), 1.54, 0.002); say("folds at p = 1.5 (none: nothing jumps)", len(ends(1.5)), 0, 0)
+say("p = 4, comes back up at", ends(4)[0], 2.72, 0.002); say("p = 4, lets go at", ends(4)[1], 4.06, 0.002); say("p = 10, comes back up at", ends(10)[0], 3.88, 0.002); say("p = 10, lets go at", ends(10)[1], 10.0, 0.004)
+def heat(x, p=4): return lambda u: p / (1 + (x - u)**2) - u          # warming rate at warmth u
+def cross(x):
+    g = heat(x); out = []
+    for i in range(4000):
+        a, b = i / 1000, (i + 1) / 1000
+        if (g(a) < 0) != (g(b) < 0):
+            for _ in range(40):
+                m = (a + b) / 2; a, b = (m, b) if (g(m) < 0) == (g(a) < 0) else (a, m)
+            out.append(a)
+    return out
+def nudged(x, u):     # let it run; where does it end up
+    g = heat(x)
+    for _ in range(4000): u += 0.01 * g(u)
+    return u
+low, mid, high = cross(3.5)
+for name, u, way in [("lowest", low, 1), ("lowest", low, -1), ("highest", high, 1), ("highest", high, -1)]:
+    say(f"nudge the {name} crossing {way:+d}: comes back", 1 + abs(nudged(3.5, u + way * 0.1) - u), 1, 1e-3)
+say("nudge the middle crossing up: runs to the highest", nudged(3.5, mid + 0.1), high, 1e-3); say("nudge the middle crossing down: runs to the lowest", nudged(3.5, mid - 0.1), low, 1e-3)
+say("Kerr: watts going round for one width", 1.45 / (2.6e-20 * 1e7) * 7.5e-12, 42, 0.01)
+say("problem 1, shift (pm)", 0.10 * rel * 1550e3, 1.15, 0.01); say("problem 1, widths", 0.10 * rel * f_ / wide, 7.4, 0.01); say("problem 2, degrees", f_ / 1e8 / 100 / (rel * f_), 1.3e-5, 0.04)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

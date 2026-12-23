@@ -58,6 +58,8 @@ Then move **Colour**. A few megahertz away, the ring hardly takes the light.
 
 **54 watts from 1 milliwatt.** With 1 mW in the fibre, about 54 W goes round the ring. It is not free. It is 82 nanoseconds' worth of the arriving light, saved up, just as [between two mirrors](../light-between-two-mirrors/index.html).
 
+**Turn it up.** A strong light warms the ring and moves its line: [A ring that warms itself](../a-ring-that-warms-itself/index.html).
+
 ### The dip in the fibre
 
 ::::: two

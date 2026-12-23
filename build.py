@@ -153,9 +153,13 @@ def others(rows, quiz):
     for f, about in [("problems", "Ten longer problems in quantum physics, magnetism and light, solved step by step."), ("projects", "Projects and small experiments in physics with things from home."), ("teach", "How to use these lessons in class, with times, goals and matching textbook sections."), ("about", "How these lessons were made, the research behind them, and what has not been tested.")]:
         text = read(ROOT / f"{f}.md"); page(dict(PAGES)[f], about, space(pandoc(text.replace("@COUNT", str(len(ORDER))).replace("@EXPERIMENTS", tries).replace("@TABLE", "<!--TABLE-->"))).replace("<!--TABLE-->", table), f)
 
+def site_pages():
+    """Every built page. The google*.html file only proves to Google who owns the site."""
+    return [f for f in sorted(ROOT.glob("*.html")) if not f.name.startswith("google")] + sorted(ROOT.glob("lessons/*/index.html"))
+
 def sitemap():
     """The list of pages that search engines read."""
-    pages = [f.relative_to(ROOT).as_posix() for f in [*sorted(ROOT.glob("*.html")), *sorted(ROOT.glob("lessons/*/index.html"))]]
+    pages = [f.relative_to(ROOT).as_posix() for f in site_pages()]
     urls = "".join(f"<url><loc>{URL}{'' if p == 'index.html' else p}</loc></url>\n" for p in pages)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 
@@ -166,7 +170,7 @@ def preview(out):
         t = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: f"<style>{read((f.parent / m[1]).resolve())}</style>", t)
         t = re.sub(r'<script src="([^"]+)"></script>', lambda m: f"<script>{read((f.parent / m[1]).resolve())}</script>", t)
         return re.sub(r'href="(?!http|#|data:)([^"]+)"', lambda m: f'href="#" data-go="{(f.parent / m[1]).resolve().relative_to(ROOT).as_posix()}"', t)
-    pages = {f.relative_to(ROOT).as_posix(): inline(f) for f in [*sorted(ROOT.glob("*.html")), *sorted(ROOT.glob("lessons/*/index.html"))]}
+    pages = {f.relative_to(ROOT).as_posix(): inline(f) for f in site_pages()}
     data = json.dumps(pages).replace("</", "<\\/")
     pathlib.Path(out).write_text(f'''<!DOCTYPE html><meta charset="utf-8"><title>Follow the physics, one-file preview</title>
 <style>html,body,iframe{{margin:0;width:100%;height:100%;border:0;display:block;overflow:hidden}}</style><iframe id="f" title="Follow the physics"></iframe>

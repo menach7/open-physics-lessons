@@ -451,11 +451,11 @@ say("problem 2: light path grows, um", 1.468 * (1 - pe) * 1.0, 1.15)
 
 # sound-that-bends-light: tellurium dioxide, red light 633 nm, sound beam 20 mm long and 2 mm high
 ws, lam6, L6, H6 = 4200, 633e-9, 0.020, 0.002
-P100 = lam6**2 * H6 / (2 * 34.5e-15 * L6)
+P100 = lam6**2 * H6 / (2 * 35e-15 * L6)
 say("stripe spacing at 80 MHz, um", 1e6 * ws / 80e6, 52.5)
 say("angle between the beams at 80 MHz, mrad", 1e3 * lam6 * 80e6 / ws, 12.1)
 say("same in degrees", math.degrees(lam6 * 80e6 / ws), 0.69)
-say("power that bends all, W", P100, 0.58)
+say("power that bends all, W", P100, 0.57)
 say("half that power bends", math.sin(math.pi / 2 * math.sqrt(0.5))**2, 0.80)
 say("first dark tilt at full power, mrad outside", 1e3 * 2.26 * (ws / 80e6) / L6 * math.sqrt(3) / 2, 5.1)
 say("Q at 80 MHz", 2 * math.pi * lam6 * L6 / (2.26 * (ws / 80e6)**2), 13)
@@ -470,7 +470,7 @@ def coupled(X, Y, n=2000):    # the two waves along the path, step by step (Rung
     return abs(b)**2
 for X, Y in ((0.5, 1.0), (math.pi / 2, 2.0), (2.0, 0.7)):
     say("bent share from the two waves, X %.2f Y %.1f" % (X, Y), coupled(X, Y), round(X**2 * math.sin(math.hypot(X, Y))**2 / (X**2 + Y**2), 4), 0.002)
-say("glass couples this many times less", 34.5 / 1.5, 23)
+say("glass couples this many times less", 35 / 1.5, 23)
 say("problem 1: angle at 200 MHz, degrees", math.degrees(lam6 * 200e6 / ws), 1.73)
 say("problem 2: share at a tenth of the full power", math.sin(math.pi / 2 * math.sqrt(0.1))**2, 0.23)
 

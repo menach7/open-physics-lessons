@@ -2,7 +2,7 @@
   "use strict";
   /* v: speed of the sound (m/s). n: refractive index. M2: figure of merit (s^3/kg). Red laser, 633 nm;
      the sound beam is 20 mm long along the light and 2 mm high. Angles outside the crystal, in radians. */
-  const STUFF = [{ name: "tellurium dioxide", v: 4200, n: 2.26, M2: 34.5e-15 }, { name: "glass", v: 5965, n: 1.457, M2: 1.5e-15 }];
+  const STUFF = [{ name: "tellurium dioxide", v: 4200, n: 2.26, M2: 35e-15 }, { name: "glass", v: 5965, n: 1.457, M2: 1.5e-15 }];
   const LAM = 633e-9, L = 0.020, H = 0.002, BIG = 20;
   const pitch = (c, f) => c.v / (f * 1e6);                                       // stripe spacing, m
   const full = (c) => LAM * LAM * H / (2 * c.M2 * L);                            // watts that bend everything

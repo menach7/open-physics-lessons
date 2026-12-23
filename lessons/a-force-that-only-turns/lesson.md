@@ -51,7 +51,7 @@ Nothing. The motion along the field goes on as before, while the rest goes round
 
 **Sideways means no work.** A push along the path makes things faster. A push across it only turns them. So the speed stays the same, for ever.
 
-**You know this force already.** The current in a wire is moving charge, so a magnet pushes wires. That is every electric motor. And when you move a *wire*, its charges move with it and are pushed along it. That is one half of [the falling magnet](../a-magnet-that-falls-slowly/index.html).
+**You know this force already.** The current in a wire is moving charge, so a magnet pushes wires. That is every electric motor. [One machine, two jobs](../one-machine-two-jobs/index.html) shows why each motor is also a generator. And when you move a *wire*, its charges move with it and are pushed along it. That is one half of [the falling magnet](../a-magnet-that-falls-slowly/index.html).
 
 **The steady beat has a use.** Since each turn takes the same time, a voltage that swings with the same beat can push the particle at every half turn. This is a *cyclotron*. Hospitals use it to make fast protons.
 

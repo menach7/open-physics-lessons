@@ -67,7 +67,7 @@ The field through the ring is strongest when the magnet is right in the middle. 
 
 **What if** you cut the pipe open along its length? Then no current can go all the way round, and the magnet falls much faster. Most of the drag is gone.
 
-The same effect stops roller coasters, heats pans on an induction cooker, and makes most of our electricity.
+The same effect stops roller coasters, heats pans on an induction cooker, and makes most of our electricity. [One machine, two jobs](../one-machine-two-jobs/index.html) shows how.
 :::
 :::::
 

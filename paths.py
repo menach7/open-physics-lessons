@@ -67,6 +67,8 @@ PATHS = [
    f'<path d="M64 10V140M136 10V140" stroke="{R}" stroke-width="9" opacity=".75"/><rect x="82" y="50" width="36" height="24" fill="{C}"/><rect x="82" y="74" width="36" height="24" fill="{V}"/><path d="M58 36a44 11 0 0 0 84 0M58 114a44 11 0 0 0 84 0" fill="none" stroke="{I}" stroke-width="3"/>'),
   ("a-force-that-only-turns", "A magnet never speeds an electron up. It only bends its path.",
    f'<path d="M34 138V14M100 138V14M166 138V14" stroke="{I}" stroke-width="2" opacity=".5"/>' + wave("M20 118C60 146 184 130 178 110S30 98 24 84S182 74 178 58S40 50 30 36", C) + f'<circle cx="30" cy="36" r="9" fill="{V}"/>'),
+  ("one-machine-two-jobs", "Turn a motor by hand and it makes electricity.",
+   f'<rect x="14" y="40" width="30" height="70" fill="{R}" opacity=".85"/><rect x="156" y="40" width="30" height="70" fill="{C}" opacity=".85"/><path d="M62 96L112 112V54L62 38Z" fill="none" stroke="{I}" stroke-width="4"/><path d="M18 75H182" stroke="{I}" stroke-width="2" stroke-dasharray="6 5"/><path d="M128 40a36 36 0 0 1 4 66M142 100l-11 7 1-13" fill="none" stroke="{V}" stroke-width="5"/>'),
   ("pulled-in-or-pushed-out", "Everything is magnetic. Most things only a little.",
    f'<path d="M70 14l30 30 30-30z" fill="{I}"/><path d="M40 120q-6 -40 24 -58M160 66v58" fill="none" stroke="{I}" stroke-width="0"/><circle cx="58" cy="92" r="15" fill="{V}"/><path d="M66 76L84 54M72 58l13-5 1 13" fill="none" stroke="{V}" stroke-width="4"/><circle cx="142" cy="78" r="15" fill="{C}"/><path d="M150 96l18 26M154 119l14 4 1-14" fill="none" stroke="{C}" stroke-width="4"/>'),
   ("metal-without-resistance", "Cool it far enough and the resistance is gone. A magnet floats on top.",

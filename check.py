@@ -162,6 +162,20 @@ say("depth at 450", depth(450), 0.216); say("depth at 650", depth(650), 0.050); 
 say("problem 2, left at 450", math.exp(-depth(450) * 38), 2.7e-4); say("problem 2, left at 650", math.exp(-depth(650) * 38), 0.15); say("problem 2, red over blue", math.exp((depth(450) - depth(650)) * 38), 560)
 say("blue left, high Sun", math.exp(-depth(450)), 0.80); say("half the blue, air mass at 18 degrees", math.exp(-depth(450) * air(18)), 0.5); say("1% of blue, height (degrees)", next(h / 10 for h in range(900, -1, -1) if math.exp(-depth(450) * air(h / 10)) < 0.01), 1.7, 0.1)
 
+# one-machine-two-jobs
+NBA = 100 * 0.10 * 20e-4; say("coil, volt seconds", NBA, 0.020); say("problem 1, largest voltage", NBA * 2 * pi * 50, 6.3)
+cross3 = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+B, r, v = (1, 0, 0), (1, 0, 0), (0, 0, 1)                      # field along x; one long side at +x, moving up
+push = lambda I: cross3((0, I, 0), B); hand = cross3(v, B)[1]
+say("signs: by hand, v x B drives current along +y", hand, 1); say("signs: by hand, force against the motion", push(hand)[2], -1)
+say("signs: battery drives current along -y, force with the motion", push(-hand)[2], 1); say("signs: by hand, torque opposes turning", cross3(r, push(hand))[1] * cross3(r, v)[1], -1)
+motor = lambda p: (6 / 0.02 + 2 * p / 0.02**2, -p / 0.02)      # speed, current
+say("free speed", motor(0)[0], 300); say("free speed, turns a minute", 300 * 60 / 2 / pi, 2865); say("held: current", 6 / 2, 3.0); say("held: torque", 0.02 * 3, 0.060); say("held: heat", 9 * 2, 18)
+w, I = motor(-0.03); say("most work: speed", w, 150); say("most work (W)", 0.02 * w * I, 4.5); say("most work: from battery", 6 * I, 9)
+w, I = motor(0.03); say("pushed: speed", w, 450); say("pushed: back voltage", 0.02 * w, 9); say("pushed: current back", -I, 1.5); say("pushed: put in", -0.02 * w * I, 13.5); say("pushed: into battery", -6 * I, 9); say("pushed: heat", I * I * 2, 4.5)
+say("hand at 300: current", 0.02 * 300 / 12, 0.50); say("hand: torque", 0.02 * 0.5, 0.010); say("hand: put in", 0.02 * 300 * 0.5, 3.0); say("hand: in lamp", 0.5**2 * 10, 2.5)
+say("problem 2, back voltage", 12 - 2 * 1.5, 9.0); say("problem 2, heat", 2**2 * 1.5, 6); say("problem 2, work", 9 * 2, 18); say("problem 2, useful share", 18 / 24, 0.75); say("problem 2, held: current", 12 / 1.5, 8); say("problem 2, held: watts", 12 * 8, 96)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

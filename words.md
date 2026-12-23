@@ -4,6 +4,7 @@
 - Amplitude | two-ways-at-once | The height of a wave. In quantum physics it can also turn, like a clock hand. Its square gives the chance.
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
 - Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel.
+- Back voltage | one-machine-two-jobs | The voltage that a turning motor makes against its battery.
 - Band | why-metal-conducts | A range of energies that electrons in a crystal can have, made of very many steps close together.
 - Band gap | why-metal-conducts | A range of energies in which a crystal has no places for electrons.
 - Bell's limit | two-spins-one-answer | The best match that any plan made in advance could give. Entangled pairs go past it.
@@ -38,6 +39,7 @@
 - Finesse | light-in-circles | How sharp the colours of a ring or cavity are, compared with the distance between them.
 - Flux | a-magnet-that-falls-slowly | How much of a field goes through a loop.
 - Frequency | light-comes-in-lumps | How many times something repeats in one second. Measured in hertz (Hz).
+- Generator | one-machine-two-jobs | A machine that turns motion into electricity.
 - Gradient force | holding-a-bead | The pull of light on a small bead towards the brightest place.
 - Ground state | why-a-small-box-has-steps | The lowest energy a system can have.
 - Lifetime | how-atoms-make-light | The average time an atom stays up before it drops and gives light.
@@ -81,6 +83,7 @@
 - Semiconductor | why-metal-conducts | A crystal with a small gap. It conducts a little, and more when warm.
 - Spectrum | how-atoms-make-light | The light from something, sorted by colour.
 - Spin | spin-has-two-answers | A turning that belongs to a particle and never stops. An electron's spin has two answers: up or down.
+- Split ring | one-machine-two-jobs | A ring in two halves that reverses the current in a motor's coil twice a turn. Also called a commutator.
 - Spontaneous emission | light-that-copies-itself | An atom drops and gives light by itself, at a random moment.
 - Standing wave | why-a-small-box-has-steps | A wave that stays in place and only grows and shrinks there.
 - State | spin-has-two-answers | All there is to know about a quantum system at one moment.

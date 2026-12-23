@@ -24,7 +24,7 @@ Why this order? Students who guess before a demonstration understand it better a
 
 **A first course in quantum mechanics (11 lessons).** *Follow the electron* from start to end, then [The shape of an atom](lessons/the-shape-of-an-atom/index.html), [Spin has only two answers](lessons/spin-has-two-answers/index.html) and [Two spins, one answer](lessons/two-spins-one-answer/index.html).
 
-**Magnets (7 lessons).** [A current is a magnet](lessons/a-current-is-a-magnet/index.html), [Turned or pulled](lessons/turned-or-pulled/index.html), then *Follow the magnet* up to [Why iron remembers](lessons/why-iron-remembers/index.html).
+**Magnets (8 lessons).** [A current is a magnet](lessons/a-current-is-a-magnet/index.html), [Turned or pulled](lessons/turned-or-pulled/index.html), then *Follow the magnet* up to [Why iron remembers](lessons/why-iron-remembers/index.html).
 
 **Waves of light (5 lessons).** *Follow the light* from [Squeeze light and it spreads](lessons/squeeze-light-and-it-spreads/index.html) to [One crystal, two speeds](lessons/one-crystal-two-speeds/index.html), with [Why glass splits colours](lessons/why-glass-splits-colours/index.html) first.
 

@@ -41,7 +41,7 @@ There are no accounts, no cookies, no counters and no adverts. Your ticks for fi
 
 Text and figures are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Copy, change, translate or sell them, as long as you name the source. The code is under the MIT licence. You could write:
 
-> From *Open physics lessons* by Menachem Guttmann, CC BY 4.0.
+> From *Follow the physics: an open source lesson* by Menachem Guttmann, CC BY 4.0.
 
 ## Help and thanks
 

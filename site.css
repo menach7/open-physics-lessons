@@ -68,6 +68,7 @@ th, td { text-align: left; padding: 6px 22px 6px 0; border-bottom: 1px solid var
 .hero .view { padding: 0; overflow: hidden; }
 .welcome { position: relative; z-index: 1; margin-left: 4%; width: 50%; padding: 14px 0; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
 .welcome h1 { font-size: clamp(38px, 4.6vw, 68px); margin: 0 0 14px; }
+.welcome .sub { font-size: clamp(20px, 2vw, 28px); font-weight: 600; margin: -8px 0 14px; }
 .go { pointer-events: auto; display: inline-block; padding: 10px 20px; border-radius: 6px; background: #ffd166; color: #14162b; font-weight: 600; text-decoration: none; }
 .go:hover { background: #ffe09a; }
 .hero .knobs { position: absolute; right: 16px; top: 12px; margin: 0; }

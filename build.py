@@ -9,7 +9,8 @@ from paths import PATHS
 ROOT = pathlib.Path(__file__).resolve().parent
 REPO = "https://github.com/menach7/open-physics-lessons"  # adds "Report a mistake" to every page
 AUTHOR = "Menachem Guttmann"
-SITE = "Open physics lessons"
+SITE = "Follow the physics"
+FULL = SITE + ": an open source lesson"
 ICON = "data:image/svg+xml," + quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0c0f1f"/><path d="M3 16q3.25-13 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#a093ff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="3.5" fill="#ffd166"/></svg>')
 BOOK = ("A. Bahabad, *Quantum Physics of Atoms and Solid State*, course notes in Hebrew, School of Electrical Engineering, "
         "Tel Aviv University, abridged edition, 2021. ")
@@ -45,7 +46,7 @@ def foot(root):
 
 def head(root, name, about, more=""):
     q = lambda t: html.escape(t, quote=True)
-    return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{q(name if name == SITE else name + " | " + SITE)}</title>\n'
+    return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{q(name if name == FULL else name + " | " + SITE)}</title>\n'
             f'<meta name="description" content="{q(about)}">\n<meta property="og:title" content="{q(name)}">\n<meta property="og:description" content="{q(about)}">\n'
             f'<link rel="icon" href="{ICON}">\n<link rel="stylesheet" href="{root}site.css">\n<script src="{root}site.js"></script>\n{more}</head>\n')
 
@@ -121,7 +122,7 @@ def home(rows):
     find = lambda s, line: html.escape(" ".join([title(s), line, *FACTS[s]["goals"], *(w for w, q, _ in rows if q == s)]).lower(), quote=True)
     body = "".join(f'<section><h2>{p}</h2>\n<p>{d}</p>\n<ol class="path">\n' + "\n".join(
         f'<li data-find="{find(s, line)}" data-lesson="{s}"><svg viewBox="0 0 200 150" aria-hidden="true">{svg}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p>{line}</p></li>' for s, line, svg in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
-    page(SITE, "Free short lessons on quantum physics, magnetism and light, with pictures you can move.", f'''<div class="hero"><div class="welcome"><h1>Follow it and see</h1>
+    page(FULL, "Free short lessons on quantum physics, magnetism and light, with pictures you can move.", f'''<div class="hero"><div class="welcome"><h1>Follow the physics</h1><p class="sub">An open source lesson</p>
 <p class="lead">Short lessons on quantum physics, magnetism and light, with pictures you can move. Each one starts with what you see, then the physics, then the maths.</p>
 <p><a class="go" href="lessons/{ORDER[0]}/index.html">Start with the first lesson</a></p></div><div id="hero"></div></div>
 <p class="search"><label for="find">Find a lesson</label> <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="laser, spin, rainbow"> <span id="found" role="status"></span></p>
@@ -160,8 +161,8 @@ def preview(out):
         return re.sub(r'href="(?!http|#|data:)([^"]+)"', lambda m: f'href="#" data-go="{(f.parent / m[1]).resolve().relative_to(ROOT).as_posix()}"', t)
     pages = {f.relative_to(ROOT).as_posix(): inline(f) for f in [*sorted(ROOT.glob("*.html")), *sorted(ROOT.glob("lessons/*/index.html"))]}
     data = json.dumps(pages).replace("</", "<\\/")
-    pathlib.Path(out).write_text(f'''<!DOCTYPE html><meta charset="utf-8"><title>Open physics lessons, one-file preview</title>
-<style>html,body,iframe{{margin:0;width:100%;height:100%;border:0;display:block;overflow:hidden}}</style><iframe id="f" title="Open physics lessons"></iframe>
+    pathlib.Path(out).write_text(f'''<!DOCTYPE html><meta charset="utf-8"><title>Follow the physics, one-file preview</title>
+<style>html,body,iframe{{margin:0;width:100%;height:100%;border:0;display:block;overflow:hidden}}</style><iframe id="f" title="Follow the physics"></iframe>
 <script>const P={data},f=document.getElementById("f");let theme;
 function go(p){{f.onload=()=>{{const d=f.contentDocument;if(theme)d.documentElement.dataset.theme=theme;
 d.addEventListener("click",e=>{{const a=e.target.closest("[data-go]");if(a){{e.preventDefault();theme=d.documentElement.dataset.theme;go(a.dataset.go)}}}})}};f.srcdoc=P[p]}}go("index.html")</script>''', encoding="utf-8")

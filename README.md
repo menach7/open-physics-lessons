@@ -1,4 +1,4 @@
-# Open physics lessons
+# Follow the physics: an open source lesson
 
 Short lessons on quantum physics, magnetism and light, with pictures you can move. Free, with nothing to install and nothing collected about you.
 

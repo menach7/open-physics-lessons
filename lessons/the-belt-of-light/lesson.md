@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Light can circle inside a glass bead for a very long time. Where in the ball is it?
+Light can circle inside a glass bead for a very long time. A thin fibre can feed it and a tiny speck can disturb it, but only if they reach the light. So where in the ball is it?
 :::
 
 ## See it
@@ -41,11 +41,11 @@ Then choose how many lumps of light the belt has, going inward and going up and 
 
 **Pressed against the wall.** Light going round a curve would rather go straight. The wall keeps turning it back. So it crowds against the wall, like water in a swung bucket.
 
-**Why not deeper.** A whole number of waves must fit round every circle inside the ball. A smaller circle is shorter. Too far in, it is too short for that many waves, and the light fades away there.
+**Why not deeper.** A whole number of waves must fit round every circle inside the ball. A smaller circle is shorter. Too far in, it is too short for that many waves, and the light fades away there. It is brightest about 1 µm under the surface.
 
-**Three whole numbers.** One counts the lumps going inward. One counts the lumps up and down. The third counts the waves round the ball, a few hundred here. An atom's cloud is named by three numbers too.
+**Three whole numbers.** One counts the lumps going inward. One counts the lumps up and down. The third counts the waves round the ball, a few hundred here.
 
-**A little inside the edge.** The light does not run at the very surface. It runs about 1 µm under it. So in [Light in circles](../light-in-circles/index.html), the radius that fits best is a little smaller than the bead.
+**Why the place matters.** A little of the light reaches just outside the glass. A thin fibre beside the belt can [pass light in](../getting-light-into-a-ring/index.html). A speck on the belt [changes the light's colour](../a-ring-that-feels-a-speck/index.html) a little, and that is how such a ball detects a single tiny particle. Near a pole there is hardly any light to feed or disturb.
 
 ### Many belts, many combs
 
@@ -53,7 +53,7 @@ Then choose how many lumps of light the belt has, going inward and going up and 
 ::: fig
 <div id="fig2"></div>
 
-[Six belts with the same number of waves round the ball, and 1 to 6 lumps up and down.]{.soft}
+[Six belts of one family, with 1 to 6 lumps up and down. Each extra lump goes with one wave less round the ball.]{.soft}
 :::
 
 ::: txt
@@ -180,6 +180,8 @@ $e\,f/l=0.005\times193\ \text{THz}/283=3.4$ GHz.
 - G. Schunk and others, [Identifying modes of large whispering-gallery mode resonators](https://arxiv.org/abs/1408.5071) (2014). The three mode numbers, the Airy shape inward and the Hermite shape up and down.
 - M. L. Gorodetsky and A. E. Fomin, [Geometrical theory of whispering gallery modes](https://arxiv.org/abs/physics/0509226) (2005). The colours of round and stretched balls.
 - Wikipedia, [Airy function](https://en.wikipedia.org/wiki/Airy_function). The function and its zeros.
+- M. Cai, O. Painter and K. J. Vahala, "Observation of critical coupling in a fiber taper to a silica-microsphere whispering-gallery mode system", *Physical Review Letters* 85, 74 (2000), [abstract](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.85.74). A thin fibre beside the ball passes light in.
+- J. Zhu and others, [On-chip single nanoparticle detection and sizing by mode splitting](https://arxiv.org/abs/0912.0078) (2009). A speck is felt according to how much of the light reaches it.
 
 ## Go further
 

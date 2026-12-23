@@ -189,6 +189,15 @@ say("40 mA, electrons a second", 0.040 / e, 2.5e17); say("gap of silicon as a wa
 say("problem 1, fall of the logarithm", math.log(100), 4.61); say("problem 1, fall in voltage", voc(0.040) - voc(0.0004), 0.119, 0.005); say("problem 1, open voltage at a hundredth", voc(0.0004), 0.512, 0.002)
 say("panel volts", 60 * 0.55, 33); say("panel amperes", 243 * 0.038, 9.2); say("panel watts", 60 * 0.55 * 243 * 0.038, 305)
 
+# light-between-two-mirrors
+fin = lambda R: pi * math.sqrt(R) / (1 - R)
+say("finesse at 99%", fin(0.99), 313); say("finesse at 90%", fin(0.90), 30); say("finesse at 99.9%", fin(0.999), 3140)
+say("inside, 99%", 1 / (1 - 0.99), 100); say("inside, 90%", 1 / (1 - 0.90), 10); say("halfway between lines", 1 / (1 + 4 * 0.99 / 0.01**2), 2.5e-5)
+say("waves in a round trip", 2 * 5e-3 / 633e-9, 15798, 0.0001); say("spacing (GHz)", c / 2 / 5e-3 / 1e9, 30); say("spacing (pm)", 633e-9**2 / 2 / 5e-3 * 1e12, 40)
+say("width at 99% (MHz)", c / 2 / 5e-3 / fin(0.99) / 1e6, 96); say("width at 99% (pm)", 633e-9**2 / 2 / 5e-3 / fin(0.99) * 1e12, 0.13); say("light stays (ns)", 1e9 / (2 * pi * c / 2 / 5e-3 / fin(0.99)), 1.7, 0.03)
+say("half a wavelength (nm)", 633 / 2, 316); say("lossy mirrors, best", (0.9 / 1.0)**2, 0.81)
+say("problem 1, spacing (GHz)", c / (2 * 1.5 * 1e-3) / 1e9, 100); say("problem 1, spacing (nm)", 633e-9**2 / (2 * 1.5 * 1e-3) * 1e9, 0.13, 0.03); say("problem 2, share reflected", 0.99686, 0.997, 0.001); say("problem 2, finesse", fin(0.99686), 1000)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

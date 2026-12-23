@@ -99,9 +99,13 @@ PATHS = [
    f'<g fill="none" stroke="{I}" stroke-width="3"><circle cx="42" cy="75" r="28"/><circle cx="100" cy="75" r="28"/><circle cx="158" cy="75" r="28"/></g><path d="M42 52V98" stroke="{V}" stroke-width="6"/><path d="M84 91L116 59" stroke="{R}" stroke-width="6"/><path d="M135 75H181" stroke="{C}" stroke-width="6"/>'),
   ("one-crystal-two-speeds", "Calcite shows you two of everything.",
    f'<path d="M30 46H140L172 118H62Z" fill="{C}" opacity=".18" stroke="{I}" stroke-width="3"/><path d="M8 82H52" stroke="{I}" stroke-width="4"/><path d="M52 82H192" stroke="{V}" stroke-width="4"/><path d="M52 82L156 100H192" fill="none" stroke="{R}" stroke-width="4"/>'),
-  ("light-in-circles", "Send light round a glass ball and only some colours fit.",
-   f'<circle cx="100" cy="75" r="50" fill="{C}" opacity=".18"/><path d="' + "M" + " ".join(f"{100+(54+7*math.cos(12*a*3.14159265/90))*math.cos(a*3.14159265/90):.1f},{75+(54+7*math.cos(12*a*3.14159265/90))*math.sin(a*3.14159265/90):.1f}" for a in range(181)) + f'" fill="none" stroke="{R}" stroke-width="3"/>'),
   ("holding-a-bead", "Light has push. Focus it and it can hold a tiny ball in place.",
    f'<path d="M52 8Q92 75 52 142H148Q108 75 148 8Z" fill="{R}" opacity=".3"/><circle cx="100" cy="75" r="17" fill="{C}"/>'),
+ ]),
+ ("Follow the ring", "From two mirrors to light that circles in a bead.", [
+  ("light-between-two-mirrors", "Two mirrors that each let 1% through can let all of it through.",
+   f'<path d="M52 24V126M148 24V126" stroke="{I}" stroke-width="7"/>' + wave("M55 75q8 -46 15 0t15 0 15 0 15 0 15 0 15 0", V, 3) + wave("M8 75q7 -12 14 0t14 0 14 0", R, 3) + wave("M150 75q7 -12 14 0t14 0 14 0", R, 3)),
+  ("light-in-circles", "Send light round a glass ball and only some colours fit.",
+   f'<circle cx="100" cy="75" r="50" fill="{C}" opacity=".18"/><path d="' + "M" + " ".join(f"{100+(54+7*math.cos(12*a*3.14159265/90))*math.cos(a*3.14159265/90):.1f},{75+(54+7*math.cos(12*a*3.14159265/90))*math.sin(a*3.14159265/90):.1f}" for a in range(181)) + f'" fill="none" stroke="{R}" stroke-width="3"/>'),
  ]),
 ]

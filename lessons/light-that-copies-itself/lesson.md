@@ -56,7 +56,7 @@ The third was Einstein's idea, in 1917. It is what the letters S and E stand for
 
 **More up than down.** Light passing through is copied by the high atoms and swallowed by the low ones, equally well. So it grows only if more atoms are high than low, which is called *population inversion*.
 
-**Mirrors do the rest.** One pass adds only a few percent. The mirrors send the light back again and again, often a hundred times or more. Only light that goes straight along the line survives, so the beam is narrow.
+**Mirrors do the rest.** One pass adds only a few percent. The mirrors send the light back again and again, often a hundred times or more. Only light that goes straight along the line survives, so the beam is narrow. Which colours fit between two mirrors is in [Light between two mirrors](../light-between-two-mirrors/index.html).
 
 ### Why heat is not enough
 

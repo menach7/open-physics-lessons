@@ -44,7 +44,7 @@ Almost nothing. At the horizon the light crosses about 38 times as much air as f
 
 **A shaken electron sends out light.** Blue shakes it faster, and a faster shake sends out far more light. The power grows as the frequency to the fourth. Blue at 450 nm is scattered 4.4 times as strongly as red at 650 nm.
 
-**Why it does not cancel.** In a perfect crystal the sideways light from neighbouring atoms cancels, and the light goes straight on. The molecules of a gas sit at random places. Their waves arrive in random step, so on average their *powers* add.
+**Why it does not cancel.** In a perfect crystal the sideways light from neighbouring atoms cancels, and the light goes straight on. The molecules of a gas sit at random places. Their waves arrive in random step, so on average their *powers* add. Glass is uneven too, and [a fibre that listens](../a-fibre-that-listens/index.html) uses the light it sends back.
 
 **Then why not violet?** Violet is scattered even more than blue. But sunlight holds less violet than blue, more of the violet is lost high up before it gets down to you, and your eye is less sensitive to it. The mix looks pale blue.
 

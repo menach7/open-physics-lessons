@@ -35,6 +35,7 @@
 - Diode | light-from-a-junction | A part that lets current through one way only.
 - Dipole | which-jumps-shine | Two opposite charges, or two opposite poles, a little apart. | find: -
 - Dispersion | why-glass-splits-colours | Different colours travel at different speeds in a material.
+- Distributed acoustic sensing | a-fibre-that-listens | Using one optical fibre as a long row of microphones, by timing the faint echoes of flashes of light. | find: distributed acoustic sensing
 - Domain | why-iron-remembers | A region in iron in which all the small magnets point the same way.
 - Doping | light-from-a-junction | Putting a few other atoms into a crystal to give it extra electrons or holes.
 - Doppler shift | light-switched-by-sound | The change of pitch of a wave when what sends it, or sends it back, is moving. | find: Doppler shift
@@ -113,6 +114,7 @@
 - Quantum | light-comes-in-lumps | A smallest amount that cannot be divided. From the Latin word for "how much". | find: lumps
 - Quantum bit (qubit) | the-quantum-bit | Anything with two states that can also be in a mix of both. Reading it gives one plain bit.
 - Radiation pressure | holding-a-bead | The push of light on whatever it hits. | find: pushes
+- Rayleigh scattering | a-fibre-that-listens | Light thrown off in all directions, some of it back, by unevenness far smaller than its wavelength. | find: Rayleigh scattering
 - Real image | how-a-lens-makes-a-picture | A picture that can be caught on a screen, because the light really meets there. | find: picture
 - Reduced mass | a-spring-that-never-rests | The single mass that stands in for two bodies moving against each other. | find: one mass
 - Refraction | why-glass-splits-colours | Light bends when it goes from one material into another.

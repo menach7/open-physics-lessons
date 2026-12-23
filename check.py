@@ -484,6 +484,19 @@ say("rise, 1 mm beam, ns", 1e9 * rf * 1e-3 / 4200, 153)
 say("problem 1: beam width for 5.0 ns, um", 1e6 * 5.0e-9 * 4200 / rf, 33)
 say("problem 2: twice through, MHz", 2 * 80, 160)
 
+# a-fibre-that-listens: echo time z = c t / 2n, flash rate, and the turn of the echo's phase with stretch, n = 1.468, 1550 nm
+c8, n8 = 299792458, 1.468
+rad = 4 * math.pi * n8 * 0.78 / 1550e-9          # radians per metre of stretch
+say("index change factor of stretched silica", 1 - n8**2 / 2 * (0.27 - 0.17 * (0.121 + 0.27)), 0.78)
+say("echo time over 10 km, us", 1e6 * 2 * n8 * 1e4 / c8, 98)
+say("most flashes a second over 10 km", c8 / (2 * n8 * 1e4), 10200)
+say("turn per um of stretch, rad", rad * 1e-6, 9.28)
+say("turn for 1 part in 1e9 over 10 m, rad", rad * 10e-9, 0.093)
+say("stretch for one full turn, nm", 1e9 * 2 * math.pi / rad, 677)
+say("quiz: distance for 20 us, km", c8 * 20e-6 / (2 * n8) / 1000, 2, 0.03)
+say("problem 1: place for 30 us, km", c8 * 30e-6 / (2 * n8) / 1000, 3.06)
+say("problem 2: stretch for 0.50 rad, nm", 1e9 * 0.50 / rad, 54)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

@@ -603,3 +603,8 @@ def t():      # a front of sound half way across a beam
     s = "".join(stroke(f"M70 {y}H170", P, 7) for y in (84, 104, 124))
     return s + stroke("M70 70H170", I, 4) + stroke("M14 62H226", R, 26)
 PICTURES["light-switched-by-sound"] = t()
+def t():      # a fibre with uneven spots and a flash coming back
+    s = stroke("M16 150H224", I, 5) + stroke("M16 180H224", I, 5)
+    s += "".join(stroke(f"M{x} {y}h2", P, 9) for x, y in ((52, 164), (88, 170), (120, 160), (150, 168), (196, 163)))
+    return s + stroke("M150 118H62", R, 8) + stroke("M84 100L58 118L84 136", R, 8) + stroke("M170 40v40M150 92l20-14 20 14", I, 6)
+PICTURES["a-fibre-that-listens"] = t()

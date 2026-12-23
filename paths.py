@@ -85,5 +85,6 @@ PATHS = [
   ("how-few-numbers-a-crystal-needs", "Turn a block: if it looks the same, it must answer the same."),
   ("sound-that-bends-light", "Stripes of sound send a laser beam a new way."),
   ("light-switched-by-sound", "Moving stripes change the colour a little, and switch the beam."),
+  ("a-fibre-that-listens", "A bare glass fibre hears a footstep and says where."),
  ]),
 ]

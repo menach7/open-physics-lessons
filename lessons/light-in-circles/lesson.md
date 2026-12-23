@@ -63,7 +63,7 @@ The colours that fit form a comb. The less light is lost in each lap, the sharpe
 
 In a very good glass sphere the light goes round for almost a hundred billionths of a second. That sounds short, but in this time it travels 17 metres inside something you can hardly see.
 
-**What if** a single layer of molecules settles on the bead? The way round gets a tiny bit longer and every tooth moves. With teeth this sharp, you can see it. Such beads are used as very fine sensors.
+**What if** a single layer of molecules settles on the bead? The way round gets a tiny bit longer and every tooth moves. With teeth this sharp, you can see it. Such beads are used as very fine sensors. [A ring that feels a speck](../a-ring-that-feels-a-speck/index.html) shows how one particle can split a line in two.
 
 Light also reaches a little outside the glass. So a thin fibre held close by, without touching, can pass light in and out. That is the gap from [Light that cannot get out](../light-that-cannot-get-out/index.html), put to work. [Getting light into a ring](../getting-light-into-a-ring/index.html) shows why closest is not best.
 :::

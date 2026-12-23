@@ -80,6 +80,7 @@
 - Magnetic resonance | why-a-spin-goes-round | Turning spins over with a weak field that repeats at just the right rate. Hospitals use it to see inside the body. | find: MRI
 - Malus's rule | a-filter-that-lets-more-through | The light behind a polarising filter goes as the square of the cosine of the angle. | find: goes as the square
 - Meissner effect | metal-without-resistance | A superconductor pushes out the magnetic field that was in it when it was warm.
+- Mode splitting | a-ring-that-feels-a-speck | One colour that fits turning into two close ones, when something joins two waves that had the same colour. | find: split
 - Mode | light-in-circles | One pattern of a wave that fits its place and keeps its shape. | find: -
 - Momentum | you-cannot-pin-it-down | Mass times speed. For light it is Planck's constant divided by the wavelength.
 - Nanometre (nm) | why-a-small-box-has-steps | A millionth of a millimetre. An atom is a few tenths of that wide.

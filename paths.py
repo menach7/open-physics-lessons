@@ -111,6 +111,8 @@ PATHS = [
    f'<circle cx="100" cy="62" r="44" fill="{C}" opacity=".18"/><circle cx="100" cy="62" r="34" fill="none" stroke="{V}" stroke-width="5"/><path d="M10 122H190" stroke="{I}" stroke-width="3"/>' + wave("M14 122q7 -12 14 0t14 0 14 0 14 0", R, 3)),
   ("the-belt-of-light", "Light circling in a ball fills a thin belt just under the surface.",
    f'<circle cx="100" cy="75" r="56" fill="{C}" opacity=".18"/><circle cx="100" cy="75" r="56" fill="none" stroke="{I}" stroke-width="2"/><ellipse cx="100" cy="75" rx="56" ry="15" fill="none" stroke="{V}" stroke-width="11" opacity=".75"/>'),
+  ("a-ring-that-feels-a-speck", "One speck on the rim splits one colour into two.",
+   f'<circle cx="62" cy="78" r="40" fill="none" stroke="{V}" stroke-width="6" stroke-dasharray="11 5"/><circle cx="92" cy="50" r="9" fill="{R}"/><path d="M118 46H134C139 46 139 116 144 116S149 46 154 46H160C165 46 165 116 170 116S175 46 180 46H190" fill="none" stroke="{I}" stroke-width="3" stroke-linejoin="round"/>'),
   ("a-ring-that-warms-itself", "Strong light warms the ring, and the line leans over.",
    f'<path d="M20 126H184" stroke="{I}" stroke-width="2"/><path d="M20 120C70 116 112 46 152 30L156 122C166 124 176 125 182 125" fill="none" stroke="{V}" stroke-width="5" stroke-linejoin="round"/><path d="M152 30C128 42 112 92 104 110" fill="none" stroke="{R}" stroke-width="4" stroke-dasharray="7 7"/>'),
   ("a-ruler-made-of-light", "One colour goes into a ring and many come out, evenly spaced.",

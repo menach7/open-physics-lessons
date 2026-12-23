@@ -283,6 +283,22 @@ say("every pair adds to twice the pump (largest miss, plus one)", 1 + max(abs((1
 say("figure: tooth 2939 (GHz)", 13.8 + 2939 * 65.8, 193400, 1e-9)
 say("problem 1, spacing (GHz)", c / (pi * 2.0e-3 * 1.45) / 1e9, 32.9, 0.002); say("problem 2, frequency (THz)", (2.000 + 19341 * 10.000 + 1.500) / 1000, 193.4135, 1e-9)
 
+# a-ring-that-feels-a-speck
+V, f2, f0 = 2608e-18, 0.112, c / 1550e-9
+alpha = lambda r: 4 * pi * r**3 * (1.57**2 - 1) / (1.57**2 + 2)
+S = lambda r: alpha(r) * f2 * f0 / (1.45**2 * V)                                        # the splitting, Hz
+extra = lambda r: alpha(r)**2 * f2 * (2 * pi * f0)**4 / (3 * pi * c**3 * 1.45**2 * V) / (2 * pi)    # how much wider the moving dip gets, Hz
+say("n squared V (um^3)", 1.45**2 * V * 1e18, 5483, 0.001)
+for nm, s_ in [(20, 0.130), (50, 2.03), (100, 16.3), (150, 54.9)]: say(f"splitting at {nm} nm (MHz)", S(nm * 1e-9) / 1e6, s_, 0.01)
+for Q, w_, at in [(1e7, 19.3, 106), (1e8, 1.93, 49), (1e9, 0.193, 23)]:
+    say(f"line width at Q = {Q:.0e} (MHz)", f0 / Q / 1e6, w_, 0.01); say(f"splitting equals it at r (nm), Q = {Q:.0e}", 50 * (f0 / Q / S(50e-9))**(1 / 3), at, 0.01)
+for nm, x_ in [(50, 0.0074), (100, 0.47), (150, 5.4)]: say(f"moving dip wider at {nm} nm (MHz)", extra(nm * 1e-9) / 1e6, x_, 0.02)
+g = S(50e-9) / 2 * 2 * pi                                                               # the two coupled waves: d/dt (a, b) = i g (a + b) each
+for name, a0, b0, moves in [("a + b", 1, 1, 2 * g), ("a - b", 1, -1, 0.0)]:
+    da, db = 1j * g * (a0 + b0), 1j * g * (a0 + b0)
+    say(f"the wave {name} turns at (rad/s), plus one", 1 + (da / a0).imag, 1 + moves, 1e-9); say(f"the wave {name} stays itself, plus one", 1 + abs(da / a0 - db / b0), 1, 1e-9)
+say("problem 1, twice as wide", 2**3, 8, 0); say("problem 2, radius (nm)", 50 * (5.0 / 2.03)**(1 / 3), 67.5, 0.002)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

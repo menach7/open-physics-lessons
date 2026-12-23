@@ -612,3 +612,8 @@ def t():      # two peaks along a noisy line, one strong and one weak
     s = stroke("M16 170L34 166L46 174L58 168L64 60H96L102 170L116 164L130 175L142 168L150 120H174L180 172L194 166L208 174L224 168", P, 7)
     return s + stroke("M16 200H224", I, 4) + stroke("M70 214H92", R, 10)
 PICTURES["how-well-a-fibre-hears"] = t()
+def t():      # a flash on a drop, and the sound leaving it
+    s = stroke("M80 20L104 76M120 16V72M160 20L136 76", R, 7)
+    s += stroke("M120 100a26 26 0 1 0 .1 0z", R, 8)
+    return s + stroke("M66 92Q40 130 66 168M174 92Q200 130 174 168", P, 7) + stroke("M36 74Q-2 130 36 186M204 74Q242 130 204 186", P, 5) + stroke("M30 210H90l20-18 24 36 20-18H214", I, 6)
+PICTURES["light-you-can-hear"] = t()

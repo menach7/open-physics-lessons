@@ -511,6 +511,25 @@ say("signal for G = 8 m, wave 10 m", quad, (L9 / math.pi) * abs(math.sin(math.pi
 say("problem 1: flash for 2.0 m, ns", 1e9 * 2 * n9 * 2.0 / c9, 19.6)
 say("problem 2: highest pitch for 25 km, kHz", c9 / (4 * n9 * 2.5e4) / 1000, 2.04)
 
+# light-you-can-hear: p0 = Gamma mu F, the pulse at distance r, and how a bell-shaped flash lowers its peak
+say("blood absorption at 800 nm, per cm (150 g/l, Prahl 816)", 2.303 * 816 * 150 / 64500, 4.4)
+q0 = 0.2 * 440 * 10                        # pascal for 1 mJ/cm^2
+say("jump in pressure, Pa", q0, 880)
+say("warming, thousandths of a degree", 440 * 10 / 4.18e6 * 1000, 1.1, 0.05)
+say("peak at 20 mm from a drop of radius 0.5 mm, Pa", q0 * 0.5 / 40, 11)
+say("arrival, us", 0.02 / 1500 * 1e6, 13, 0.03)
+say("length of the pulse, us", 1e-3 / 1500 * 1e6, 0.67)
+# the longest flash that keeps 90 % of the peak, by adding the sharp N over a bell-shaped flash
+def kept(ns_):
+    sd, h9 = ns_ / 1000 / 2.3548, 0.5e-3 / 1500 * 1e6
+    def at(t):
+        n = 800; ds = 2 * h9 / n
+        return sum(-(-h9 + (i + 0.5) * ds) / h9 * math.exp(-((t - (-h9 + (i + 0.5) * ds)) / sd) ** 2 / 2) * ds for i in range(n)) / (sd * math.sqrt(2 * math.pi))
+    return max(at(-h9 - 2 * sd + i * (h9 + 2 * sd) / 300) for i in range(301))
+say("share of the peak kept by a 28 ns flash (figure's answer)", kept(28.2), 0.907)
+say("share of the peak kept by a 32 ns flash (just under 90 %)", kept(31.6), 0.895, 0.004)
+say("problem 1: width for 0.20 us, mm", 1500 * 0.20e-6 * 1000, 0.30)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

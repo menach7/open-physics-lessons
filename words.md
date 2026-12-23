@@ -103,6 +103,7 @@
 - Overlap | why-atoms-hold-together | How much two waves cover the same place. Without overlap there is no bond.
 - Paramagnetism | pulled-in-or-pushed-out | The pull towards a magnet of materials with unpaired electrons.
 - Phase | two-ways-at-once | Where a wave is in its cycle, like the direction of a clock hand.
+- Photoacoustic effect | light-you-can-hear | Sound made when light that changes suddenly warms something. | find: photoacoustic effect
 - Photoelectric effect | light-comes-in-lumps | Light knocks electrons out of a metal.
 - Photon | light-comes-in-lumps | The smallest amount of light of one colour. It carries the energy $hf$.
 - Planck's constant | light-comes-in-lumps | The number that joins frequency and energy, $h=6.63\times10^{-34}$ joule seconds. $\hbar$ is $h/2\pi$.

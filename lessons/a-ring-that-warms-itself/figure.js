@@ -62,12 +62,12 @@
   const settle = (s) => { const c = crossings(s.x), i = c.length === 3 ? s.at : 0; s.u = c[i]; s.from = c[i]; s.moving = false; };
   const nudge = (s, way) => {
     const c = crossings(s.x), near = Math.min(0.3, ...c.filter((v) => Math.abs(v - s.from) > 1e-3).map((v) => 0.45 * Math.abs(v - s.from)));
-    s.u = s.from + way * near; s.moving = true; s.end = "";
+    s.u = s.from + way * near; s.moving = true; s.end = ""; s.loose = !holds(s.x, s.from);      // did it start where it cannot hold?
   };
   Lab("fig2", { h: 440, animate: true, label: "Heat coming in and heat going out",
     say: (s) => { const c = crossings(s.x); return (c.length === 3 ? "Three crossings. The lowest and the highest hold, the middle one does not." : "One crossing. It holds.") + (s.end ? " " + s.end : ""); },
-    find: [["Find a laser colour with three crossings.", (s) => crossings(s.x).length === 3], ["Nudge the ring and watch it come back.", (s) => s.end === "It came back."]],
-    controls: [{ name: "x", label: "Laser colour", min: -1, max: 6, step: 0.05, value: 1.5, show: (v) => v.toFixed(2) + " half-widths" },
+    find: [["Nudge the ring from the crossing that does not hold, and watch it run away.", (s) => s.loose && s.end === "It ran away to another crossing."], ["Nudge the ring and watch it come back.", (s) => s.end === "It came back."]],
+    controls: [{ name: "x", label: "Laser colour", min: -1, max: 6, step: 0.05, value: 3.2, show: (v) => v.toFixed(2) + " half-widths" },
       { name: "at", label: "Start at", options: ["lowest", "middle", "highest"], value: 0, when: (s) => crossings(s.x).length === 3 },
       { label: "Nudge warmer", press: (s) => nudge(s, 1) }, { label: "Nudge colder", press: (s) => nudge(s, -1) }],
     change(s) { s.end = ""; settle(s); },

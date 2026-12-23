@@ -12,9 +12,10 @@
   };
   const mhz = (v) => (v < 0.095 ? v.toFixed(3) : v < 9.95 ? v.toFixed(2) : v.toFixed(1)) + " MHz";
   const W1 = widthAt(1e8);
+  const widths = (r) => (more(r) > 0.1 ? W1.toFixed(1) + " and " + (W1 + more(r)).toFixed(1) : "about " + W1.toFixed(1));   // the dip that stays, then the one that moves
 
   Lab("fig1", { h: 460, animate: true, label: "A ring with one speck on its rim, and the light left in the fibre",
-    say: (s) => (s.wave ? "The wave with a node at the speck." : "The wave with its crest at the speck.") + (s.r ? " The speck has a radius of " + s.r + " nanometres. The two dips are " + mhz(split(s.r)) + " apart and about " : " There is no speck: one dip, about ") + W1.toFixed(1) + " megahertz wide.",
+    say: (s) => (s.wave ? "The wave with a node at the speck." : "The wave with its crest at the speck.") + (s.r ? " The speck has a radius of " + s.r + " nanometres. The two dips are " + mhz(split(s.r)) + " apart and " : " There is no speck: one dip, ") + widths(s.r) + " megahertz wide.",
     find: [["Make the two dips just separate.", (s) => s.r >= 43 && s.r <= 57]],
     controls: [{ name: "wave", options: ["Crest at the speck", "Node at the speck"], value: 0 },
       { name: "r", label: "Speck radius", min: 0, max: 150, step: 1, value: 20, show: (v) => v + " nm" }],
@@ -22,9 +23,9 @@
       const cx = 200, cy = 232, R = 130, A = 22, at = -Math.PI / 4, swing = Math.cos(3 * t);
       const shape = (a) => (s.wave ? Math.sin(8 * (a - at)) : Math.cos(8 * (a - at)));      // 16 lumps of light
       const loop = (f) => Array.from({ length: 481 }, (_, i) => { const a = i / 480 * 2 * Math.PI, rr = R + f(a); return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; });
-      k.ring(cx, cy, R, k.cyan, 2 * A + 16);
+      k.g.globalAlpha = 0.12; k.ring(cx, cy, R, k.cyan, 2 * A + 16); k.g.globalAlpha = 1;      // pale glass, so the wave stands out
       k.ring(cx, cy, R, k.line_, 1.5);
-      k.line(loop((a) => A * Math.abs(shape(a))), k.line_, 1.5); k.line(loop((a) => -A * Math.abs(shape(a))), k.line_, 1.5);
+      k.g.globalAlpha = 0.6; k.line(loop((a) => A * Math.abs(shape(a))), k.soft, 1.5); k.line(loop((a) => -A * Math.abs(shape(a))), k.soft, 1.5); k.g.globalAlpha = 1;
       k.line(loop((a) => A * shape(a) * swing), k.violet, 3.5);
       const sx = cx + (R + A + 8) * Math.cos(at), sy = cy + (R + A + 8) * Math.sin(at), size = s.r ? 4 + 14 * s.r / 150 : 0;
       if (size) { k.dot(sx, sy, size, k.red); k.text("speck", sx + size + 8, sy - 8, { c: k.red, bold: true }); }
@@ -35,7 +36,7 @@
       const mine = s.wave ? 0 : -split(s.r);
       k.arrow(p.X(mine), 394 - 4, p.X(mine), 366, k.violet, 3);
       k.text(s.r ? "dips " + mhz(split(s.r)) + " apart" : "no speck: one dip", 470, 34, { bold: true });
-      k.text((s.r ? "each about " : "about ") + W1.toFixed(1) + " MHz wide", 470, 62, { c: k.soft, size: 18 });
+      k.text((s.r && more(s.r) <= 0.1 ? "each " : "") + widths(s.r) + " MHz wide", 470, 62, { c: k.soft, size: 18 });
       k.text("← lower frequency", 470, 450, { c: k.soft, size: 18 });
     } });
 

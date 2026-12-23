@@ -82,7 +82,7 @@ Up and down. Those lines are only pushed along themselves, so they get no kink. 
 
 </details>
 
-An aerial is a wire in which charges shake. So is [an atom that shines](../how-atoms-make-light/index.html), in its own way.
+**Follow a message.** A mast drives charges up and down a wire, and the kinks run out. Changes in the shaking carry the message. At your phone the passing field pushes charges in its aerial, in step, and the phone reads the changes. The push lies along the field arrows, so an upright sender is best caught by an upright wire, and a level one by a level wire. [An atom that shines](../how-atoms-make-light/index.html) sends too, in its own way.
 :::
 :::::
 
@@ -203,6 +203,7 @@ $\lambda=2\times6.1=12.2$ cm. $c=\lambda f=0.122\times2.45\times10^9=2.99\times1
 
 - OpenStax, *University Physics*, volume 2, [section 16.2](https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves) and [section 16.1](https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves).
 - B. Ambrose and others, [Student understanding of light as an electromagnetic wave](https://doi.org/10.1119/1.19144), *American Journal of Physics* 67, 891 (1999). Why the usual picture misleads. It shaped the first guess and the first question.
+- Wikipedia, [Antenna](https://en.wikipedia.org/wiki/Antenna_(radio)) and [Dipole antenna](https://en.wikipedia.org/wiki/Dipole_antenna). Sending, catching and which way the wire lies.
 - Wikipedia, [Larmor formula](https://en.wikipedia.org/wiki/Larmor_formula). The kink and its power.
 
 ## Go further

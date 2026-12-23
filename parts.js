@@ -33,5 +33,12 @@
       k.line([[r, t], a], k.soft, 1.5); k.line([[r, b], z], k.soft, 1.5);
       k.line([[l, t], [r, t], [r, b], [l, b], [l, t]], k.ink, 2);
     },
+    /* The colour the eye sees when white light goes through something that lets the share f(nm) of each wavelength through.
+       Added up over the visible colours, so that f = 1 gives white and f = 0 gives black. */
+    mix(f) {
+      const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4), sum = [0, 0, 0], white = [0, 0, 0];
+      for (let l = 400; l <= 700; l += 5) Lab.colour(l).match(/\d+/g).forEach((v, i) => { const c = lin(v / 255); sum[i] += f(l) * c; white[i] += c; });
+      return `rgb(${sum.map((v, i) => { const x = v / white[i]; return Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055)); })})`;
+    },
   };
 })();

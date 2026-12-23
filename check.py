@@ -385,6 +385,14 @@ say("main direction, degrees", math.degrees(math.atan2(2 * exy, ex - ey) / 2), 1
 say("problem 1: stretch from a slide of 0.002", 0.002 / 2, 0.001)
 say("problem 2: stretch at 30 degrees", 500 * math.cos(math.radians(30))**2 + 100 * math.sin(math.radians(30))**2, 400)
 
+# three-speeds-in-one-crystal: aragonite's two round cuts, and the problems
+def V(n1, n2, n3): return math.degrees(math.atan(math.sqrt((1/n1**2 - 1/n2**2) / (1/n2**2 - 1/n3**2))))
+say("aragonite: angle V from axis 3, degrees", V(1.530, 1.680, 1.685), 80.4)
+say("aragonite: optic axes apart, degrees", 180 - 2 * V(1.530, 1.680, 1.685), 19.3)
+say("aragonite: change for 0.001 in the middle index, degrees", 2 * (V(1.530, 1.681, 1.685) - V(1.530, 1.680, 1.685)), 2, 0.15)
+say("problem 1: quartz at 45 degrees", 1 / math.sqrt(0.5/1.544**2 + 0.5/1.553**2), 1.5485, 0.0002)
+say("problem 2: V with 1/n2^2 halfway, degrees", V(1.5, 1 / math.sqrt((1/1.5**2 + 1/1.7**2) / 2), 1.7), 45)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

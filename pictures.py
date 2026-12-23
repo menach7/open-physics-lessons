@@ -574,3 +574,9 @@ def t():      # a circle pulled into a leaning oval, its two directions, and the
     s += stroke(f"M{f(X - 84 * ux)} {f(Y - 84 * uy)}L{f(X + 84 * ux)} {f(Y + 84 * uy)}M{f(X + 42 * uy)} {f(Y - 42 * ux)}L{f(X - 42 * uy)} {f(Y + 42 * ux)}", C, 3)
     return s + stroke("M96 65H144V75H96V85H144", I, 4)
 PICTURES["stretch-squeeze-and-slide"] = t()
+def t():      # an egg, tilted, with the round cut through its middle and the light going through
+    X, Y = 120, 76
+    s = f'<ellipse cx="{X}" cy="{Y}" rx="46" ry="68" fill="{P}" opacity=".16" transform="rotate(28 {X} {Y})"/><ellipse cx="{X}" cy="{Y}" rx="46" ry="68" fill="none" stroke="{P}" stroke-width="5" transform="rotate(28 {X} {Y})"/>'
+    s += f'<ellipse cx="{X}" cy="{Y}" rx="52" ry="20" fill="{C}" opacity=".35"/><ellipse cx="{X}" cy="{Y}" rx="52" ry="20" fill="none" stroke="{C}" stroke-width="5"/>'
+    return s + stroke(f"M{X} 146V{Y}M{X} 56V8M{X - 11} 22L{X} 8L{X + 11} 22", I, 6)
+PICTURES["three-speeds-in-one-crystal"] = t()

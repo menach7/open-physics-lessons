@@ -10,6 +10,7 @@
 - Band gap | why-metal-conducts | A range of energies in which a crystal has no places for electrons.
 - Beam splitter | one-photon-two-roads | A half-mirror. It lets through half of the light and reflects the other half.
 - Bell's limit | two-spins-one-answer | The best match that any plan made in advance could give. Entangled pairs go past it. | find: certain limits
+- Biaxial | three-speeds-in-one-crystal | Having two directions in which light is not split into two speeds. | find: biaxial
 - Birefringence | one-crystal-two-speeds | A crystal in which light has two speeds, depending on the direction in which it vibrates.
 - Bistable | a-ring-that-warms-itself | Able to rest in either of two states for the same input. Which one depends on how it got there.
 - Black body | why-hot-things-glow | A thing that absorbs all light that falls on it. When hot, it glows in a way that depends only on its temperature. | find: black one
@@ -62,6 +63,8 @@
 - Hole | light-from-a-junction | An empty place in an almost full band. It moves like a positive charge.
 - Hysteresis | why-iron-remembers | The magnetism of iron depends on what happened to it before. | find: iron stays as it was
 - Identical particles | no-two-alike | Particles so alike that swapping them changes nothing you can measure.
+- Index | three-speeds-in-one-crystal | How many times slower light is in a stuff than in empty space. | find: index
+- Index ellipsoid | three-speeds-in-one-crystal | An egg shape whose half widths are the indices of a crystal. | find: index ellipsoid
 - Induction | a-magnet-that-falls-slowly | A changing field drives a current.
 - Infrared | a-spring-that-never-rests | Light with waves longer than red. We feel it as warmth.
 - Interference | two-ways-at-once | Waves that meet add up in some places and cancel in others.
@@ -89,6 +92,7 @@
 - Nanometre (nm) | why-a-small-box-has-steps | A millionth of a millimetre. An atom is a few tenths of that wide.
 - Node | the-shape-of-an-atom | A place where a standing wave is always zero.
 - Open-circuit voltage | a-current-from-light | The voltage of a cell with nothing connected, when no current leaves it.
+- Optic axis | three-speeds-in-one-crystal | A direction in a crystal in which light has one speed, however it swings. | find: optic axis, optic axes
 - Orbital | the-shape-of-an-atom | The shape of the cloud that one electron makes in an atom.
 - Overcoupled | getting-light-into-a-ring | A fibre so close that the ring leaks to it faster than it loses light by itself.
 - Overlap | why-atoms-hold-together | How much two waves cover the same place. Without overlap there is no bond.
@@ -137,6 +141,7 @@
 - Tunnelling | through-the-wall | A particle turns up behind a wall that it does not have the energy to climb.
 - Uncertainty rule | you-cannot-pin-it-down | The sharper the place, the wider the spread of momentum. Their product is never below $\hbar/2$. | find: smaller the spot
 - Undercoupled | getting-light-into-a-ring | A fibre so far that the ring leaks to it more slowly than it loses light by itself.
+- Uniaxial | three-speeds-in-one-crystal | Having one direction in which light is not split into two speeds. | find: uniaxial
 - Wave function | two-ways-at-once | The wave that describes a quantum particle. Its square gives the chance of finding it.
 - Wave packet | how-still-waves-move | A short lump of waves that moves along like a particle.
 - Wave plate | one-crystal-two-speeds | A slice of crystal that delays one part of the light and so changes its polarisation. | find: such sheets

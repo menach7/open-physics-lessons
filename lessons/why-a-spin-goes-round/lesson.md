@@ -1,5 +1,6 @@
 ---
 title: Why a spin goes round
+topic: spin precession and MRI
 time: 30
 needs: spin-has-two-answers
 colour: J=violet 𝑱=violet

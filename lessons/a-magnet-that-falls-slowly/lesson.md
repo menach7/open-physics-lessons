@@ -1,5 +1,6 @@
 ---
 title: A magnet that falls slowly
+topic: eddy currents and Lenz's law
 time: 25
 needs: a-current-is-a-magnet turned-or-pulled
 colour: Φ=cyan ℰ=violet

@@ -1,5 +1,6 @@
 ---
 title: Why the sky is blue
+topic: Rayleigh scattering
 time: 30
 needs: why-glass-splits-colours
 colour: x=violet P=gold

@@ -1,5 +1,6 @@
 ---
 title: A force that only turns
+topic: magnetic force and cyclotron motion
 time: 25
 needs: a-current-is-a-magnet
 colour: v=violet F=red

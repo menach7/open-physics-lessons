@@ -1,5 +1,6 @@
 ---
 title: Why atoms hold together
+topic: chemical bonds
 time: 30
 needs: the-shape-of-an-atom no-two-alike
 colour: ψ=violet

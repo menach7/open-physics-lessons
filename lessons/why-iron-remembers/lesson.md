@@ -1,5 +1,6 @@
 ---
 title: Why iron remembers
+topic: ferromagnetism
 time: 30
 needs: pulled-in-or-pushed-out
 colour: m=violet

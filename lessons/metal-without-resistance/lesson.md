@@ -1,5 +1,6 @@
 ---
 title: Metal without resistance
+topic: superconductivity and the Meissner effect
 time: 30
 needs: a-magnet-that-falls-slowly pulled-in-or-pushed-out
 goals:

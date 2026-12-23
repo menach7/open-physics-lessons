@@ -1,5 +1,6 @@
 ---
 title: Colours of a soap film
+topic: thin-film interference
 time: 25
 needs: why-glass-splits-colours
 goals:

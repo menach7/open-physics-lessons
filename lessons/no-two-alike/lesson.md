@@ -1,5 +1,6 @@
 ---
 title: No two alike
+topic: the Pauli exclusion principle
 time: 30
 needs: the-shape-of-an-atom
 colour: Ψ=violet

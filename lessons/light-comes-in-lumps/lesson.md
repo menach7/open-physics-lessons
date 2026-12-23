@@ -1,5 +1,6 @@
 ---
 title: Light comes in lumps
+topic: the photoelectric effect
 time: 25
 needs:
 colour: K=violet

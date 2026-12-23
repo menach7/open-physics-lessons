@@ -1,5 +1,6 @@
 ---
 title: Why glass splits colours
+topic: refraction and dispersion
 time: 30
 needs:
 colour: n=violet E=red

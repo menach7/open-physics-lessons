@@ -1,5 +1,6 @@
 ---
 title: Light from a junction
+topic: how LEDs work
 time: 30
 needs: why-metal-conducts
 goals:

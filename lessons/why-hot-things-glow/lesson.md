@@ -1,5 +1,6 @@
 ---
 title: Why hot things glow
+topic: blackbody radiation
 time: 30
 needs: light-comes-in-lumps
 colour: T=red

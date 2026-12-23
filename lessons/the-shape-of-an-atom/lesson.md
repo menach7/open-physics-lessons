@@ -1,5 +1,6 @@
 ---
 title: The shape of an atom
+topic: atomic orbitals
 time: 30
 needs: why-a-small-box-has-steps
 colour: ψ=violet u=violet

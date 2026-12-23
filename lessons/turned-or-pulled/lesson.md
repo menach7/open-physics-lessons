@@ -1,5 +1,6 @@
 ---
 title: Turned or pulled
+topic: torque and force on a magnet
 time: 25
 needs: a-current-is-a-magnet
 colour: τ=violet F=red

@@ -1,5 +1,6 @@
 ---
 title: The quantum bit
+topic: qubits and the Bloch sphere
 time: 30
 needs: spin-has-two-answers turn-it-twice
 goals:
@@ -9,7 +10,7 @@ goals:
 ---
 
 ::: lead
-An ordinary bit is 0 or 1. A quantum bit can lean anywhere in between. Does it then hold endless information? No. Read it, and you get 0 or 1. The art is in what you do *before* you read.
+An ordinary bit is 0 or 1. A quantum bit, or qubit, can lean anywhere in between. Does it then hold endless information? No. Read it, and you get 0 or 1. The art is in what you do *before* you read.
 :::
 
 ## See it

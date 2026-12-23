@@ -1,5 +1,6 @@
 ---
 title: Which jumps shine
+topic: selection rules
 time: 25
 needs: how-atoms-make-light
 colour: ψ=violet

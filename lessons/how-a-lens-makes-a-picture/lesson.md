@@ -1,5 +1,6 @@
 ---
 title: How a lens makes a picture
+topic: lenses and images
 time: 25
 needs: why-glass-splits-colours
 goals:

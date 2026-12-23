@@ -1,5 +1,6 @@
 ---
 title: Light in circles
+topic: whispering-gallery resonators
 time: 30
 needs: light-that-cannot-get-out
 goals:

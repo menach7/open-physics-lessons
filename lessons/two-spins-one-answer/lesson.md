@@ -1,5 +1,6 @@
 ---
 title: Two spins, one answer
+topic: quantum entanglement and Bell's test
 time: 35
 needs: spin-has-two-answers
 colour: P=violet S=violet

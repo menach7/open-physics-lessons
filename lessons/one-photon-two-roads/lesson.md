@@ -1,5 +1,6 @@
 ---
 title: One photon, two roads
+topic: single-photon interference
 time: 25
 needs: two-ways-at-once
 colour: φ=red

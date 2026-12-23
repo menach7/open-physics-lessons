@@ -1,5 +1,6 @@
 ---
 title: How still waves move
+topic: superposition and wave packets
 time: 30
 needs: why-a-small-box-has-steps
 colour: ψ=violet Ψ=violet E=cyan

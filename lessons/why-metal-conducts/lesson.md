@@ -1,5 +1,6 @@
 ---
 title: Why metal conducts and glass does not
+topic: band theory
 time: 30
 needs: why-a-small-box-has-steps no-two-alike
 colour: E=violet

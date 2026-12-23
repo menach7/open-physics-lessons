@@ -25,7 +25,8 @@ def facts(slug):
     """What the top of lesson.md says: title, time in minutes, needs (folders), colour (symbols drawn in the colour they have in the figures), goals."""
     head = read(ROOT / "lessons" / slug / "lesson.md").split("---")[1]
     one = lambda k: (re.search(rf"^{k}: *(.*)$", head, re.M) or ["", ""])[1].strip('" ')
-    return {"title": one("title"), "time": one("time"), "colour": dict(c.split("=") for c in one("colour").split()), "needs": [n for n in one("needs").split() if n in ORDER], "goals": re.findall(r"^- (.+)$", head, re.M)}
+    assert one("topic"), f"{slug}: add a topic: line, the physics name people would search for"
+    return {"topic": one("topic"), "title": one("title"), "time": one("time"), "colour": dict(c.split("=") for c in one("colour").split()), "needs": [n for n in one("needs").split() if n in ORDER], "goals": re.findall(r"^- (.+)$", head, re.M)}
 FACTS = {s: facts(s) for s in ORDER}
 title = lambda s: FACTS[s]["title"]
 
@@ -97,19 +98,23 @@ def lesson(slug):
     when = f'<p class="soft">About {f["time"]} minutes. {"Best after " + needs + "." if needs else "You can start here."}</p>'
     leads = " and ".join(f'<a href="../{s}/index.html">{title(s)}</a>' for s in ORDER if slug in FACTS[s]["needs"]).replace(" and ", ", ", max(0, sum(slug in FACTS[s]["needs"] for s in ORDER) - 2))
     leads = f'<p class="leads">This lesson helps with {leads}.</p>\n' if leads else ""
-    data = {"@context": "https://schema.org", "@type": "LearningResource", "name": f["title"], "description": LINE[slug], "inLanguage": "en", "isAccessibleForFree": True, "timeRequired": f"PT{f['time']}M",
+    data = {"@context": "https://schema.org", "@type": "LearningResource", "name": f["title"], "description": LINE[slug], "keywords": f["topic"], "inLanguage": "en", "isAccessibleForFree": True, "timeRequired": f"PT{f['time']}M",
             "license": "https://creativecommons.org/licenses/by/4.0/", "educationalLevel": "Upper secondary to undergraduate", "teaches": f["goals"], "author": {"@type": "Person", "name": AUTHOR}}
     cut = body.index("</div>", body.index('class="lead"')) + 6
     at = body.index('<h2 id="see-it">'); end = body.index("<h2", at + 5); see = body[at:end].strip(); wrap = '<h2 id="see-it">See it</h2>\n<div class="two">'
     assert see.startswith(wrap) and see.endswith("</div>"), slug
-    (folder / "index.html").write_text(head(root, f["title"], LINE[slug], f"lessons/{slug}/index.html", f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
+    (folder / "index.html").write_text(head(root, f"{f['title']}: {f['topic']}", f"{f['topic'][0].upper()}{f['topic'][1:]}: {LINE[slug]} A free lesson with pictures you can move.", f"lessons/{slug}/index.html", f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
         + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<div class="name"><h1>{f["title"]}</h1>{when}</div>\n<div class="open">{body[:cut]}\n<h2 id="see-it">See it</h2>\n{see[len(wrap):-6]}\n{box}</div>\n{body[end:]}\n{leads}'
         + f'<nav class="next" aria-label="Before and next">{link(i - 1, "Before: ")}{link(i + 1, "Next: ")}</nav>\n</main>\n{foot(root)}\n<script src="{root}lab.js"></script>\n<script src="figure.js"></script>\n</body>\n</html>\n', encoding="utf-8")
     return "".join(re.findall(r'<div class="quiz".*?</details></div>', body, re.S))
 
+# What the other pages are called in a browser tab and in search results
+SEARCH = {"words": "Physics words in plain language", "practice": "Physics quiz questions with answers", "problems": "Physics problems with worked solutions",
+          "projects": "Physics experiments to do at home", "teach": "Physics lessons for teachers"}
+
 def page(name, about, body, here, kind="", script=""):
     (ROOT / f"{here}.html" if here != "home" else ROOT / "index.html").write_text(
-        head("", name, about, "" if here == "home" else f"{here}.html") + f'<body>\n{top("", here).replace("Skip to the lesson", "Skip to the page")}\n<main id="main"{kind}>\n{body}\n</main>\n{foot("")}\n{script}</body>\n</html>\n', encoding="utf-8")
+        head("", SEARCH.get(here, name), about, "" if here == "home" else f"{here}.html") + f'<body>\n{top("", here).replace("Skip to the lesson", "Skip to the page")}\n<main id="main"{kind}>\n{body}\n</main>\n{foot("")}\n{script}</body>\n</html>\n', encoding="utf-8")
 
 def words():
     """words.md: one line for each word, "- word | lesson folder | meaning"."""

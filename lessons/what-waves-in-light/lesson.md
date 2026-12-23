@@ -1,5 +1,6 @@
 ---
 title: What waves in light?
+topic: electromagnetic waves
 time: 30
 needs: a-magnet-that-falls-slowly
 colour: E=violet B=cyan

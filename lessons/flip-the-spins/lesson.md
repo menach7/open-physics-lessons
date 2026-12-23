@@ -1,5 +1,6 @@
 ---
 title: Flip the spins and the iron turns
+topic: the Einstein-de Haas effect
 time: 30
 needs: why-iron-remembers spin-has-two-answers
 goals:

@@ -1,5 +1,6 @@
 ---
 title: How an atom makes light
+topic: how atoms emit light
 time: 30
 needs: the-shape-of-an-atom how-still-waves-move
 colour: ψ=violet Ψ=violet

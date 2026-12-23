@@ -1,5 +1,6 @@
 ---
 title: Pulled in or pushed out
+topic: diamagnetism and paramagnetism
 time: 25
 needs: turned-or-pulled spin-has-two-answers
 colour: B=violet F=red

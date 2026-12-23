@@ -1,5 +1,6 @@
 ---
 title: Why a small box has steps
+topic: particle in a box
 time: 25
 needs: two-ways-at-once
 colour: ψ=violet

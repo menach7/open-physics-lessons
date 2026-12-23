@@ -1,5 +1,6 @@
 ---
 title: One crystal, two speeds
+topic: birefringence
 time: 30
 needs: a-filter-that-lets-more-through
 goals:

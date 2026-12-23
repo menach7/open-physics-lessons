@@ -1,5 +1,6 @@
 ---
 title: Holding a bead with light
+topic: optical tweezers
 time: 30
 needs: why-glass-splits-colours
 colour: F=red

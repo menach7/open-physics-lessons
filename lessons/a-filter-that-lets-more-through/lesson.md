@@ -1,5 +1,6 @@
 ---
 title: A filter that lets more through
+topic: polarisation and Malus's law
 time: 25
 needs:
 colour: E=gold I=gold

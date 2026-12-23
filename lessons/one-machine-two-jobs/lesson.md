@@ -1,5 +1,6 @@
 ---
 title: One machine, two jobs
+topic: electric motors and generators
 time: 30
 needs: a-magnet-that-falls-slowly a-force-that-only-turns
 colour: B=cyan F=red I=gold V=violet

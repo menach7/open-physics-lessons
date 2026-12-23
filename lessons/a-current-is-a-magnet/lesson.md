@@ -1,5 +1,6 @@
 ---
 title: A current is a magnet
+topic: the magnetic moment
 time: 25
 needs:
 colour: B=violet I=red

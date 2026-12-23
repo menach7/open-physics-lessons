@@ -1,5 +1,6 @@
 ---
 title: Turn it twice
+topic: why the order of rotations matters
 time: 25
 needs: spin-has-two-answers
 goals:

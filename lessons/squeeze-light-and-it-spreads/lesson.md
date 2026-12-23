@@ -1,5 +1,6 @@
 ---
 title: Squeeze light and it spreads
+topic: diffraction
 time: 25
 needs:
 colour: I=violet

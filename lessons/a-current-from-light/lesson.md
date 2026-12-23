@@ -1,5 +1,6 @@
 ---
 title: A current from light
+topic: how solar cells work
 time: 30
 needs: light-from-a-junction
 colour: V=violet J=gold P=red

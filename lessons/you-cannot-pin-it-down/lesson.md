@@ -1,5 +1,6 @@
 ---
 title: You cannot pin it down
+topic: the uncertainty principle
 time: 30
 needs: two-ways-at-once
 colour: ψ=violet x=violet v=cyan k=cyan p=cyan

@@ -1,5 +1,6 @@
 ---
 title: Two ways at once
+topic: the double-slit experiment
 time: 25
 needs: light-comes-in-lumps
 colour: ψ=violet P=violet

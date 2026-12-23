@@ -1,5 +1,6 @@
 ---
 title: Light that copies itself
+topic: how lasers work
 time: 30
 needs: how-atoms-make-light
 colour: n=violet q=red I=red u=red

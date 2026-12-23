@@ -1,5 +1,6 @@
 ---
 title: Light that cannot get out
+topic: total internal reflection
 time: 25
 needs: why-glass-splits-colours
 goals:

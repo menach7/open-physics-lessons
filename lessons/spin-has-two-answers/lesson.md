@@ -1,5 +1,6 @@
 ---
 title: Spin has only two answers
+topic: electron spin and Stern-Gerlach
 time: 25
 needs: turned-or-pulled
 goals:

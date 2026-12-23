@@ -35,6 +35,7 @@ python3 check.py
 - The order is always: see it, the physics, the maths, what the picture leaves out, say it back, one-line card, check yourself, try it on paper, sources, go further.
 - Ask for a guess before the figure moves. The answer comes after.
 - Goals say what a reader can *do* afterwards.
+- `topic:` at the top of `lesson.md` is the physics name people would search for. It goes into the browser tab and search results, and the lesson itself must use it.
 - Three questions. Each wrong answer is an idea people really have, and says why it fails. Write `- wrong answer. -> why not` and `- right answer. => why`.
 - Two problems on paper, with full solutions. Add their numbers to `check.py`.
 - Every figure has `say` (what the picture shows now, in one or two sentences) and one or two tasks in `find` that can really be reached with the sliders.

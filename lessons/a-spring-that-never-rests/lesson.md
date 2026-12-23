@@ -1,5 +1,6 @@
 ---
 title: A spring that never rests
+topic: the quantum harmonic oscillator
 time: 30
 needs: you-cannot-pin-it-down
 colour: ψ=violet

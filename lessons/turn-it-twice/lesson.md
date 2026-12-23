@@ -51,7 +51,7 @@ Hardly. The mismatch is only 1.7°. Small turns nearly forget their order, but n
 
 ### Act it out
 
-Hold your flat hand like an aeroplane, the fingers as its nose, pointing away from you. Make two turns of 90° about lines fixed in the room. **Swing** about an upright line, nose to the right. **Tip** about a line running left to right, so that a nose pointing away rises. Swing, then tip: the tip only rolls your hand, and the nose ends pointing right. Tip, then swing: it ends pointing at the ceiling. A robot wrist must get this order right.
+Hold your flat hand like an aeroplane, the fingers as its nose, pointing away from you. Make two turns of 90° about lines fixed in the room. **Swing** about an upright line, nose to the right. **Tip** about a line running left to right, so that a nose pointing away rises. Swing, then tip: the tip only rolls your hand, and the nose ends pointing right. Tip, then swing: it ends pointing at the ceiling. Now picture a robot wrist with a paint nozzle for a nose, told to spray the wall on its right. Swing, then tip, and the paint hits that wall. Tip, then swing, and the same two turns paint the ceiling.
 
 ### From the box to spin
 

@@ -229,13 +229,13 @@ def order(a):     # nu = l + 1/2 that fits, for the Airy zero a
     return nu
 for q, a, l in [(1, 2.338, 283), (2, 4.088, 274), (3, 5.521, 267)]:
     say(f"l for q = {q}", round(order(a) - 0.5), l, 0.002)
-say("2 pi R n / lambda", 2 * pi * radius * index / wave_, 294, 0.002); say("reach outside the glass (um)", edge * 1e6, 0.235, 0.005); say("depth scale (um)", radius / (2**(1 / 3) * 283.5**(2 / 3)) * 1e6, 0.926, 0.01)
-depth = [i / 1000 for i in range(0, 6001)]; bright = [airy((d + 0.235) / 0.926 - 2.338)**2 for d in depth]; top = max(bright)
+say("2 pi R n / lambda", 2 * pi * radius * index / wave_, 294, 0.002); say("reach outside the glass (um)", edge * 1e6, 0.235, 0.005); say("depth scale (um)", radius / (2**(1 / 3) * 283.5**(2 / 3)) * 1e6, 0.920, 0.002)
+depth = [i / 1000 for i in range(0, 6001)]; bright = [airy((d + 0.235) / 0.920 - 2.338)**2 for d in depth]; top = max(bright)
 over = [d for d, v in zip(depth, bright) if v >= top / 2]
 say("brightest depth (um)", depth[bright.index(top)], 1.0, 0.03); say("belt depth (um)", over[-1] - over[0], 1.5, 0.02)
 say("belt height (um)", 2 * radius * math.sqrt(math.log(2) / 283) * 1e6, 4.9, 0.02)
 for q, a in [(1, 2.338), (2, 4.088), (3, 5.521)]:     # no jump at the edge of the glass: the field a hair inside and a hair outside
-    inside = lambda d: airy((d + 0.235) / 0.926 - a)
+    inside = lambda d: airy((d + 0.235) / 0.920 - a)
     say(f"no jump at the glass edge, q = {q}", 1 + abs(inside(1e-7) - inside(0) * math.exp(-1e-7 / 0.235)) / abs(inside(0)), 1, 1e-5)
     print("   slope inside / slope outside:", round((inside(1e-4) - inside(-1e-4)) / 2e-4 / (inside(0) / 0.235), 3))
 say("neighbouring lines at 1% (GHz)", 0.01 * c / wave_ / 283 / 1e9, 6.8, 0.01)

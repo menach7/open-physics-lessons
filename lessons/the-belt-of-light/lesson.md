@@ -82,7 +82,7 @@ A belt is named by $q$, $l$ and $m$. There are $q$ lumps going inward and $l-|m|
 ### 2. Going inward
 
 Near the wall the push is almost even. A wave pressed by an even push has the shape of the *Airy function*, $\mathrm{Ai}$. At depth $u$ under the surface the field is
-$$\mathrm{Ai}\!\left(\frac{u+0.235\ \mu\text{m}}{0.926\ \mu\text{m}}-a_q\right),$$
+$$\mathrm{Ai}\!\left(\frac{u+0.235\ \mu\text{m}}{0.920\ \mu\text{m}}-a_q\right),$$
 where $a_q=2.338,\ 4.088,\ 5.521$ are where $\mathrm{Ai}(-a)=0$. The 0.235 µm is the reach of the field outside the glass, where it fades away.
 
 ### 3. Up and down

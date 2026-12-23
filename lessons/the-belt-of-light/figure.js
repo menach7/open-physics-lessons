@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const L = 283, R = 50, SCALE = 0.926, EDGE = 0.235, ZERO = [2.338, 4.088, 5.521];     // um; EDGE: the field's reach outside the glass
+  const L = 283, R = 50, SCALE = 0.920, EDGE = 0.235, ZERO = [2.338, 4.088, 5.521];     // um; EDGE: the field's reach outside the glass
   const F0 = 193414;                                                                      // GHz, light of 1550 nm
   /* The Airy function from its power series: good to many figures for the range used here (about -6 to 6). */
   const airy = (x) => {

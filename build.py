@@ -172,9 +172,10 @@ def lesson(slug):
     cut = body.index("</div>", body.index('class="lead"')) + 6
     at = body.index('<h2 id="see-it">'); end = body.index("<h2", at + 5); see = body[at:end].strip(); wrap = '<h2 id="see-it">See it</h2>\n<div class="two">'
     assert see.startswith(wrap) and see.endswith("</div>"), slug
+    parts = f'<script src="{root}parts.js"></script>\n' if "Lab.parts" in read(folder / "figure.js") else ""      # shared drawing parts, only where used
     (folder / "index.html").write_text(head(root, f"{f['title']}: {f['topic']}", f"{topic(slug)}: {LINE[slug]} A free lesson with pictures you can move.", f"lessons/{slug}/index.html", f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
         + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<div class="name"><h1>{f["title"]}</h1><p class="topic" {colours(PATH[slug])}>{sign(PATH[slug])}{topic(slug)}</p>{when}</div>\n<div class="open">{body[:cut]}\n<h2 id="see-it">See it</h2>\n{see[len(wrap):-6]}\n{box}</div>\n{body[end:]}\n{leads}'
-        + f'<nav class="next" aria-label="Before and next">{link(i - 1, "Before: ")}{link(i + 1, "Next: ")}</nav>\n{boxes}</main>\n{foot(root)}\n<script src="{root}lab.js"></script>\n<script src="figure.js"></script>\n</body>\n</html>\n', encoding="utf-8")
+        + f'<nav class="next" aria-label="Before and next">{link(i - 1, "Before: ")}{link(i + 1, "Next: ")}</nav>\n{boxes}</main>\n{foot(root)}\n<script src="{root}lab.js"></script>\n{parts}<script src="figure.js"></script>\n</body>\n</html>\n', encoding="utf-8")
     return "".join(re.findall(r'<div class="quiz".*?</details></div>', body, re.S))
 
 # What the other pages are called in a browser tab and in search results

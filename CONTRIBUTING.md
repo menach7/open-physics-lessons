@@ -8,6 +8,7 @@ A mistake or an unclear sentence? Open an issue and say which lesson and what is
 |---|---|
 | `lessons/<name>/lesson.md` | The words, maths, questions and problems |
 | `lessons/<name>/figure.js` | The pictures, drawn with the kit in `lab.js` (its options are listed at the top) |
+| `parts.js` | Parts of a set-up that several figures draw (a battery, a frame with lines). Loaded only where a figure uses `Lab.parts` |
 | `paths.py` | The paths, each with its colour and sign, and their lessons in order with one line for each |
 | `pictures.py` | One picture for each lesson, for its tile on the home page |
 | `words.md` | The word list: one line for each word. See **Words** below |

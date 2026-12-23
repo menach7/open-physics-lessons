@@ -51,7 +51,7 @@
     for (const p of s.ph) { const [x, y] = M(EX - DIR[0] * L * (1 - p.q), EY + 34 * p.o * (0.55 + 0.45 * p.q) - DIR[1] * L * (1 - p.q)); k.line(wiggle(x, y, s.nm, 17 * Math.sqrt(f)), c, 2.5); }
     for (const e of s.el) { const [x, y] = M(EX + 5 + e.x * (GAP - 10) / GAP, EY + Math.max(-52, Math.min(52, e.y))); k.dot(x, y, 6.5 * Math.sqrt(f), e.vx < 0 ? k.red : k.ink); }
     const [bx, by] = M(555, 420), [mx, my] = M(350, 420), R = 34;                                                // battery whose voltage can be set, and current meter
-    const box = [[bx - 47, by - 20], [bx + 47, by - 20], [bx + 47, by + 20], [bx - 47, by + 20]]; k.area(box, k.paper); k.line([...box, box[0]], k.ink, 2.5); k.text(volts(s.v), bx, by + 7, { align: "center", bold: true, size: 19 });
+    Lab.parts.battery(k, bx, by, volts(s.v));
     k.dot(mx, my, R, k.paper); k.ring(mx, my, R, k.ink, 2.5);
     const base = my + R * 0.45, turn = (q) => [Math.cos(Math.PI * (1.25 + 0.5 * q)), Math.sin(Math.PI * (1.25 + 0.5 * q))];
     for (let i = 0; i <= 4; i++) { const [a, b] = turn(i / 4); k.line([[mx + R * 1.02 * a, base + R * 1.02 * b], [mx + R * 1.17 * a, base + R * 1.17 * b]], k.soft, 2); }
@@ -96,8 +96,7 @@
     draw(k, s, t) {
       const X = 690, Y = 210, R = 200, q = 15, W = 390, u = W / 6.4, E = HC / s.nm, phi = metals[s.m][1], m = crystal[s.m];
       const [px, py] = setup(k, s, -88, 20, 0.68);
-      k.line([[px + q, py - q], [X - R * 0.5, Y - R * 0.866]], k.soft, 1.5); k.line([[px + q, py + q], [X - R * 0.5, Y + R * 0.866]], k.soft, 1.5);      // where the enlarged circle comes from
-      k.line([[px - q, py - q], [px + q, py - q], [px + q, py + q], [px - q, py + q], [px - q, py - q]], k.ink, 2);
+      Lab.parts.frame(k, [px - q, py - q, px + q, py + q], [X - R * 0.5, Y - R * 0.866], [X - R * 0.5, Y + R * 0.866]);      // where the enlarged circle comes from
       k.dot(X, Y, R, k.paper); k.g.save(); k.g.beginPath(); k.g.arc(X, Y, R, 0, 7); k.g.clip(); surface(k, s, t, X + 12, Y, X - R, X + R, R, 11); k.g.restore(); k.ring(X, Y, R, k.ink, 3);
       k.text(metals[s.m][0] + ", enlarged", X, 440, { align: "center", bold: true, size: 19 }); k.text(m.free === 1 ? "one free electron for each atom" : "two free electrons for each atom", X, 465, { align: "center", c: k.soft, size: 18 });
       const bar = (y, name, v, c) => { k.text(name, 24, y, { c: k.soft, size: 18 }); k.text(v.toFixed(2) + " eV", 24 + W, y, { align: "right", bold: true, size: 18 }); const b = [[24, y + 7], [24 + u * v, y + 7], [24 + u * v, y + 18], [24, y + 18]]; k.area(b, c, 1); k.line([...b, b[0]], k.soft, 1); };

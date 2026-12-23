@@ -19,11 +19,11 @@ A lamp with a glowing wire wastes most of its power as heat. A modern lamp has n
 ::: fig
 <div id="fig1"></div>
 
-[A simple picture of a crystal with extra electrons on the right and missing ones on the left. Filled dots are electrons, rings are empty places. The upper band is above the gap, the lower band below it.]{.soft}
+[An LED on a battery, and a simple picture of the energy inside its chip. In a real chip the two layers lie one on the other; the picture draws them side by side, missing electrons (holes) on the left and extra ones on the right. Filled dots are electrons, rings are empty places. The upper band is above the gap, the lower band below it. The battery sets the voltage across the LED itself; a real circuit usually needs a resistor too. The chip is drawn much larger than it is.]{.soft}
 :::
 
 ::: txt
-On the right the crystal has some extra electrons in the upper band. On the left it has some empty places, called *holes*, in the lower band. Between them is a slope that keeps the two apart.
+In the energy picture, the right side of the crystal has some extra electrons in the upper band. The left side has some empty places, called *holes*, in the lower band. Between them is a slope that keeps the two apart.
 
 **Guess first.** Raise the voltage slowly. When does light appear?
 

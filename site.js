@@ -63,8 +63,12 @@
     addEventListener("scroll", () => all(".meaning").forEach((box) => { if (box.matches(":popover-open")) box.hidePopover(); }), { passive: true });
 
     // Long equations that slide sideways can be reached with the keyboard.
-    const wide = () => all('math[display="block"]').forEach((m) => { if (m.scrollWidth > m.clientWidth + 1) m.setAttribute("tabindex", "0"); else m.removeAttribute("tabindex"); });
-    wide(); addEventListener("resize", wide);
+    // A formula inside a sentence cannot break, so one wider than its paragraph gets a line of its own that slides.
+    const wide = () => all("math").forEach((m) => {
+      if (m.getAttribute("display") !== "block") { m.classList.remove("long"); const p = m.parentElement; if (!p.clientWidth || m.getBoundingClientRect().width <= p.clientWidth + 1) { m.removeAttribute("tabindex"); return; } m.classList.add("long"); }
+      if (m.scrollWidth > m.clientWidth + 1) m.setAttribute("tabindex", "0"); else m.removeAttribute("tabindex");
+    });
+    wide(); addEventListener("resize", wide); document.addEventListener("toggle", wide, true);     // formulas in a folded answer have no width until it opens
 
     // The menu closes with Escape or a click elsewhere.
     const menu = one(".menu");

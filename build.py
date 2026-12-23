@@ -5,6 +5,7 @@ import html, json, pathlib, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
 from paths import MARKS, PATHS
+from pictures import PICTURES
 
 ROOT = pathlib.Path(__file__).resolve().parent
 REPO = "https://github.com/menach7/waving-at-photons"  # adds "Report a mistake" to every page
@@ -17,15 +18,17 @@ BOOK = ("A. Bahabad, *Quantum Physics of Atoms and Solid State*, course notes in
         "Tel Aviv University, abridged edition, 2021. ")
 PAGES = [("words", "Words"), ("practice", "Practice"), ("problems", "Problems"), ("projects", "Do it yourself"), ("teach", "For teachers"), ("about", "About")]
 PATHS = [(p, d, [x for x in L if (ROOT / "lessons" / x[0] / "lesson.md").exists()]) for p, d, L in PATHS]
-ORDER = [s for _, _, L in PATHS for s, _, _ in L]
-LINE = {s: line for _, _, L in PATHS for s, line, _ in L}
+ORDER = [s for _, _, L in PATHS for s, _ in L]
+bare = [s for s in ORDER if s not in PICTURES]
+if bare: sys.exit(f'pictures.py: no picture for {", ".join(bare)}. Add PICTURES["{bare[0]}"], see "A lesson\'s picture" in CONTRIBUTING.md.')
+LINE = {s: line for _, _, L in PATHS for s, line in L}
 read = lambda f: f.read_text(encoding="utf-8")
 
 for p, _, _ in PATHS:
     if p not in MARKS: sys.exit(f'paths.py: the path "{p}" has no colour and sign. Add its line to MARKS, at the top of paths.py.')
 KEY = {p: p.split()[-1].lower() for p, _, _ in PATHS}      # "Follow the ring" is index.html#ring
 if len(set(KEY.values())) < len(KEY): sys.exit("paths.py: two paths end in the same word, which is their address on the home page. Rename one.")
-PATH = {s: p for p, _, L in PATHS for s, *_ in L}
+PATH = {s: p for p, _, L in PATHS for s, _ in L}
 
 def colours(p):
     """The attributes that give an element its path's colours. site.css picks the light or the dark pair."""
@@ -50,7 +53,7 @@ def pandoc(text, *more):
 def top(root, here=""):
     """The bar at the top of every page. root: the way back to the home page's folder."""
     now = lambda s: ' aria-current="page"' if s == here else ""
-    cols = "".join(f'<div><p {colours(p)}>{sign(p)}{p}</p>' + "".join(f'<a href="{root}lessons/{s}/index.html"{now(s)}>{title(s)}</a>' for s, _, _ in L) + "</div>" for p, _, L in PATHS)
+    cols = "".join(f'<div><p {colours(p)}>{sign(p)}{p}</p>' + "".join(f'<a href="{root}lessons/{s}/index.html"{now(s)}>{title(s)}</a>' for s, _ in L) + "</div>" for p, _, L in PATHS)
     return (f'<a class="skip" href="#main">Skip to the lesson</a>\n<nav class="bar" aria-label="Site"><a href="{root}index.html"{now("home")}>Home</a>'
             f'<details class="menu"><summary>All lessons</summary><div class="cols">{cols}</div></details>'
             + "".join(f'<a href="{root}{f}.html"{now(f)}>{n}</a>' for f, n in PAGES) + '<button id="theme" type="button">Light or dark</button></nav>')
@@ -205,7 +208,7 @@ def said(slug):
 def home(rows):
     find = lambda s, line: html.escape(" ".join([title(s), topic(s), line, *FACTS[s]["goals"], *(r[0] for r in rows if r[1] == s), *sorted(said(s))]).lower(), quote=True)
     body = "".join(f'<section id="{KEY[p]}" {colours(p)}>{sign(p)}<h2>{p}</h2>\n<p>{d}</p>\n<ol class="path">\n' + "\n".join(
-        f'<li data-find="{find(s, line)}" data-lesson="{s}"><svg viewBox="0 0 200 150" aria-hidden="true">{svg}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p class="topic">{topic(s)}</p><p>{line}</p></li>' for s, line, svg in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
+        f'<li data-find="{find(s, line)}" data-lesson="{s}"><svg viewBox="0 0 240 150" aria-hidden="true">{PICTURES[s]}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p class="topic">{topic(s)}</p><p>{line}</p></li>' for s, line in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
     page(FULL, "Free short lessons on quantum physics, magnetism and light, with pictures you can move.", f'''<div class="hero"><div class="welcome"><h1>{SITE}</h1><p class="sub">An open source lesson</p>
 <p class="lead">Short lessons on quantum physics, magnetism and light, with pictures you can move. Each one starts with what you see, then the physics, then the maths.</p>
 <p><a class="go" href="lessons/{ORDER[0]}/index.html">Start with the first lesson</a></p></div><div id="hero"></div></div>
@@ -229,10 +232,10 @@ def others(rows, quiz):
 <div id="stock">{blocks}</div>''', "practice")
     book = lambda s: (re.search(r"\[(section [\d.]+)\]\((https://openstax\.org/books/university-physics-volume-(\d)[^)]*)\)", read(ROOT / "lessons" / s / "lesson.md")) or [""] * 4)
     table = "".join(f'<h3 {colours(p)}>{sign(p)}{p}</h3>\n<div class="wide" tabindex="0" role="group" aria-label="Table: {p}"><table><thead><tr><th scope="col">Lesson</th><th scope="col">Minutes</th><th scope="col">Best after</th><th scope="col">Afterwards students can</th><th scope="col">OpenStax book</th></tr></thead><tbody>'
-        + "".join(f'<tr><th scope="row"><a href="lessons/{s}/index.html">{title(s)}</a></th><td>{FACTS[s]["time"]}</td><td>{", ".join(title(x) for x in FACTS[s]["needs"]) or "Nothing"}</td><td>{" ".join(FACTS[s]["goals"])}</td><td>' + (f'<a href="{book(s)[2]}">Volume {book(s)[3]}, {book(s)[1]}</a>' if book(s)[1] else "") + "</td></tr>" for s, _, _ in L)
+        + "".join(f'<tr><th scope="row"><a href="lessons/{s}/index.html">{title(s)}</a></th><td>{FACTS[s]["time"]}</td><td>{", ".join(title(x) for x in FACTS[s]["needs"]) or "Nothing"}</td><td>{" ".join(FACTS[s]["goals"])}</td><td>' + (f'<a href="{book(s)[2]}">Volume {book(s)[3]}, {book(s)[1]}</a>' if book(s)[1] else "") + "</td></tr>" for s, _ in L)
         + "</tbody></table></div>\n" for p, _, L in PATHS if L)
     small = lambda s: "".join(f'<li>{x[0].upper() + x[1:]} <a href="lessons/{s}/index.html">{title(s)}</a></li>\n' for x in re.findall(r"^- \*\*Do:\*\* (.+)$", read(ROOT / "lessons" / s / "lesson.md"), re.M))
-    tries = "".join(f'<h3 {colours(p)}>{sign(p)}{p}</h3>\n<ul class="tries">{"".join(small(s) for s, _, _ in L)}</ul>\n' for p, _, L in PATHS)
+    tries = "".join(f'<h3 {colours(p)}>{sign(p)}{p}</h3>\n<ul class="tries">{"".join(small(s) for s, _ in L)}</ul>\n' for p, _, L in PATHS)
     for f, about in [("problems", "Ten longer problems in quantum physics, magnetism and light, solved step by step."), ("projects", "Projects and small experiments in physics with things from home."), ("teach", "How to use these lessons in class, with times, goals and matching textbook sections."), ("about", "How these lessons were made, the research behind them, and what has not been tested.")]:
         text = read(ROOT / f"{f}.md"); page(dict(PAGES)[f], about, space(pandoc(text.replace("@COUNT", str(len(ORDER))).replace("@EXPERIMENTS", tries).replace("@TABLE", "<!--TABLE-->"))).replace("<!--TABLE-->", table), f)
 

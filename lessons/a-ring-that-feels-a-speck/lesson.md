@@ -182,5 +182,6 @@ $r=50\times(5.0/2.03)^{1/3}=67.5$ nm in radius.
 
 ## Go further
 
+- **Do:** tap a mug at the rim opposite the handle, then 45 degrees round from there. Listen for two slightly different notes.
 - **Read:** Wikipedia, [Whispering-gallery wave](https://en.wikipedia.org/wiki/Whispering-gallery_wave). Rings that hold light or sound, and what they sense.
 - **Read:** Wikipedia, [Rayleigh scattering](https://en.wikipedia.org/wiki/Rayleigh_scattering). Why small specks throw away so little light, and larger ones so much more.

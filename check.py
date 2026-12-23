@@ -393,6 +393,20 @@ say("aragonite: change for 0.001 in the middle index, degrees", 2 * (V(1.530, 1.
 say("problem 1: quartz at 45 degrees", 1 / math.sqrt(0.5/1.544**2 + 0.5/1.553**2), 1.5485, 0.0002)
 say("problem 2: V with 1/n2^2 halfway, degrees", V(1.5, 1 / math.sqrt((1/1.5**2 + 1/1.7**2) / 2), 1.7), 45)
 
+# squeezed-plastic-shows-colours: ruler 30 mm high, 3 mm thick; C for polycarbonate and the soda-lime glass B 270
+C_pc, C_gl = 78e-12, 27.5 * 1e-7 / 1e6
+say("soda-lime glass C, 1e-12 per Pa", C_gl * 1e12, 2.75)
+say("plastic answers this many times more than glass", C_pc / C_gl, 28)
+say("one wave of 550 nm, polycarbonate, MPa", 550e-9 / (C_pc * 0.003) / 1e6, 2.35)
+say("one wave of 550 nm, glass, MPa", 550e-9 / (C_gl * 0.003) / 1e6, 66.7)
+edge = 6 * 4.23 / (0.003 * 0.030**2)
+say("edge stress at 4.23 N m, MPa", edge / 1e6, 9.40)
+say("waves at the edge", C_pc * edge * 0.003 / 550e-9, 4)
+late = 2.77e-12 * 5.0e6 * 0.010
+say("problem 1: delay, nm", late * 1e9, 139, 0.01)
+say("problem 1: share of 550 nm through", math.sin(math.pi * late / 550e-9)**2, 0.51)
+say("problem 2: first dark line, 6 mm, MPa", 550e-9 / (C_pc * 0.006) / 1e6, 1.18)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

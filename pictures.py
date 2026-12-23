@@ -580,3 +580,8 @@ def t():      # an egg, tilted, with the round cut through its middle and the li
     s += f'<ellipse cx="{X}" cy="{Y}" rx="52" ry="20" fill="{C}" opacity=".35"/><ellipse cx="{X}" cy="{Y}" rx="52" ry="20" fill="none" stroke="{C}" stroke-width="5"/>'
     return s + stroke(f"M{X} 146V{Y}M{X} 56V8M{X - 11} 22L{X} 8L{X + 11} 22", I, 6)
 PICTURES["three-speeds-in-one-crystal"] = t()
+def t():      # a bent bar between filters: coloured stripes, dark along the middle
+    bend = lambda y, col, w: stroke(f"M20 {y + 16}Q120 {y - 20} 220 {y + 16}", col, w)
+    s = bend(42, C, 14) + bend(58, P, 14) + bend(74, I, 8) + bend(90, P, 14) + bend(106, R, 14)
+    return s + stroke("M20 44V136M220 44V136", I, 10)
+PICTURES["squeezed-plastic-shows-colours"] = t()

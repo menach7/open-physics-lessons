@@ -81,5 +81,6 @@ PATHS = [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),
   ("stretch-squeeze-and-slide", "Any small change of shape is two stretches."),
   ("three-speeds-in-one-crystal", "Some crystals have two directions with no double image."),
+  ("squeezed-plastic-shows-colours", "Bend a clear ruler and see where it is stressed."),
  ]),
 ]

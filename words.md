@@ -131,9 +131,11 @@
 - Stimulated emission | light-that-copies-itself | Passing light makes an atom drop and give an exact copy of it.
 - Strain | stretch-squeeze-and-slide | How much longer a bit of a thing gets, as a share of its length. A squeeze counts below zero. | find: strain
 - Strain gauge | stretch-squeeze-and-slide | A thin zigzag of metal, glued to a thing, whose resistance grows when the thing stretches. | find: strain gauge
+- Stress | squeezed-plastic-shows-colours | The force with which the parts of a solid push or pull on each other, for each square metre. | find: stress
 - Superconductor | metal-without-resistance | A material that, when cold enough, carries current without any loss and throws out magnetic field.
 - Superposition | how-still-waves-move | A sum of two or more states. It is a state too.
 - Susceptibility | pulled-in-or-pushed-out | How strongly a material answers a magnetic field. Negative means it is pushed out.
+- Tempered glass | squeezed-plastic-shows-colours | Glass cooled quickly, so that stress is locked in and makes it strong. | find: tempered
 - Tensor | stretch-squeeze-and-slide | A set of numbers that belong together and change by a fixed rule when you turn your view. | find: tensor
 - Torque | turned-or-pulled | A twist. It turns things instead of moving them along.
 - Total internal reflection | light-that-cannot-get-out | Light inside glass that hits the surface at a flat slant and all turns back.

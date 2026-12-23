@@ -31,7 +31,9 @@
       const ends = [[c, 0, sn], [-c, 0, -sn]].map(([x, , z]) => [x, z]);
       k.line([P(0, -2.6, 0), P(0, 1.45, 0)], k.soft, 3);
       const corner = (i, y) => P(ends[i][0], y, ends[i][1]);
-      k.line([P(0, -1.15, 0), corner(0, -1.1), corner(0, 1.1), corner(1, 1.1), corner(1, -1.1), P(0, -1.15, 0)], k.ink, 5);
+      const gap = (i) => P(0.2 * ends[i][0], -1.1, 0.2 * ends[i][1]);                       // the coil is open here, one lead to each ring
+      k.line([gap(0), corner(0, -1.1), corner(0, 1.1), corner(1, 1.1), corner(1, -1.1), gap(1)], k.ink, 5);
+      const rim = (i, y, r = 0.24) => P(r * ends[i][0], y, r * ends[i][1]);
       /* the arc that shows which way it turns */
       const arc = Array.from({ length: 25 }, (_, i) => { const u = 0.3 + i * 0.07; return P(0.5 * Math.cos(u), 1.45, 0.5 * Math.sin(u)); }); k.line(arc, k.soft, 3); k.arrow(arc[18][0], arc[18][1], arc[24][0], arc[24][1], k.soft, 4);
       if (Math.abs(q.I) > 0.02) [0, 1].forEach((i) => {
@@ -43,6 +45,8 @@
       let b1, b2;
       if (s.m === 0) { ring(-1.35, 0, TAU, k.soft); ring(-1.7, 0, TAU, k.soft); b1 = P(-0.24, -1.35, 0); b2 = P(-0.24, -1.7, 0); }
       else { ring(-1.5, s.th - 1.4, s.th + 1.4, k.gold); ring(-1.5, s.th + Math.PI - 1.4, s.th + Math.PI + 1.4, k.soft); b1 = P(-0.24, -1.5, 0); b2 = P(0.24, -1.5, 0); }
+      if (s.m === 0) { k.line([gap(0), rim(0, -1.35)], k.ink, 4); k.line([gap(1), rim(1, -1.4, 0.12), rim(1, -1.7)], k.ink, 4); }
+      else [0, 1].forEach((i) => k.line([gap(i), rim(i, -1.5)], k.ink, 4));
       k.dot(b1[0], b1[1], 7, k.ink); k.dot(b2[0], b2[1], 7, k.ink);
       const h = P(0.42 * c, -2.6, 0.42 * sn), hub = P(0, -2.6, 0); if (s.m === 0) { k.line([hub, h], k.soft, 6); k.dot(h[0], h[1], 11, k.ink); k.text("handle", hub[0] - 62, hub[1] + 8, { c: k.soft, align: "right" }); }
       const X = 90, Y = 150, on = s.m === 1 || s.lamp;                                        // the lamp or battery, wired from the two brushes
@@ -50,6 +54,7 @@
       if (s.m === 1) {
         wire(b1, 215, Y - 48, [[X, Y - 48], [X, Y - 16]]); wire(b2, 195, Y + 48, [[X, Y + 48], [X, Y + 16]]);
         k.line([[X - 26, Y - 16], [X + 26, Y - 16]], k.ink, 4); k.line([[X - 13, Y + 16], [X + 13, Y + 16]], k.ink, 8); k.text("+", X - 46, Y - 9, { bold: true, size: 24 }); k.text("battery", X, Y + 82, { align: "center" });
+        k.text("split ring →", 248, Math.max(b1[1], b2[1]) + 24, { align: "center", c: k.soft, size: 18 });      // under the wire, where the turning coil never reaches
       } else {
         wire(b1, 215, Y - 14, [[on ? X + 26 : X + 66, Y - 14]]); wire(b2, 195, Y + 14, [[on ? X + 26 : X + 66, Y + 14]]);
         const glow = s.lamp ? (q.I * RL / 5.2) ** 2 : 0; k.dot(X, Y, 44, k.gold, 0.45 * Math.min(1, glow)); k.dot(X, Y, 26, k.gold, Math.min(1, glow)); k.ring(X, Y, 28, k.ink, 3); k.line([[X - 18, Y - 18], [X + 18, Y + 18]], k.ink, 2); k.line([[X - 18, Y + 18], [X + 18, Y - 18]], k.ink, 2); k.text("lamp", X, Y - 44, { align: "center" });

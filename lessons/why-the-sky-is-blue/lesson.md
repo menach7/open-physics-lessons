@@ -69,7 +69,7 @@ No. From the side, the up-and-down swing points straight at the eye, so it sends
 
 </details>
 
-**Look for it.** Turn polarising sunglasses in front of a patch of blue sky far from the Sun. The sky gets darker and lighter. [A filter that lets more through](../a-filter-that-lets-more-through/index.html) says why. Never look at the Sun.
+**Look for it.** Turn polarising sunglasses in front of a patch of blue sky a quarter turn away from the Sun. With a low Sun, that is straight overhead. The sky gets darker and lighter. [A filter that lets more through](../a-filter-that-lets-more-through/index.html) says why. Never look at the Sun.
 :::
 :::::
 

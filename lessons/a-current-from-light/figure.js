@@ -4,19 +4,23 @@
   const out = (V, light) => light - J0 * Math.expm1(V / VT);                                   // current leaving the cell
   const VOC = VT * Math.log(JL / J0 + 1);
   const lit = (s) => (s.l < EDGE ? JL : 0);
+  const back = (V) => J0 * Math.expm1(V / VT) / JL;                                            // electrons running back, as a share of those the slope sorts in full sun
   const E = 170, VB = 0.75, low = 420, g = GAP * E;
   const up = (x, V) => low - g - (VB - V) * E * (1 - 1 / (1 + Math.exp(-(x - 360) / 26))), dn = (x, V) => up(x, V) + g;
   const colour = (l) => (l > 730 ? "#c4586a" : Lab.colour(l));
   Lab("fig1", { h: 560, animate: true, warm: 4, label: "Light on a junction, with the wire open or joined",
-    say: (s) => "Light of " + s.l + " nanometres, wire " + (s.wire ? "joined" : "open") + ". " + (s.l > EDGE ? "Each photon has less energy than the gap and passes straight through. " : "Photons lift electrons and leave holes. The slope sorts them. ") + "The voltage is " + s.V.toFixed(2) + " volts and the current in the wire " + (s.wire ? (1000 * out(s.V, lit(s))).toFixed(0) : "0") + " milliamperes.",
+    say: (s) => "Light of " + s.l + " nanometres, wire " + (s.wire ? "joined" : "open") + ". " + (s.l > EDGE ? "Each photon has less energy than the gap and passes straight through. " : "Photons lift electrons and leave holes. The slope sorts them. ") + "The voltage is " + s.V.toFixed(2) + " volts" + (!s.wire && back(s.V) > 0.05 ? ", with electrons running back over the slope," : "") + " and the current in the wire " + (s.wire ? (1000 * out(s.V, lit(s))).toFixed(0) : "0") + " milliamperes.",
     find: [["Find light that passes straight through.", (s) => s.l > EDGE], ["Let the voltage climb to its full value.", (s) => !s.wire && s.V > 0.62]],
     controls: [{ name: "l", label: "Colour of the light", min: 400, max: 1300, step: 10, value: 600, show: (v) => v + " nm" }, { name: "wire", label: "Wire", options: ["Open", "Joined"], value: 0 }],
-    init(s) { s.V = 0; s.ph = []; s.due = 0; s.go = 0; },
+    init(s) { s.V = 0; s.ph = []; s.due = 0; s.go = 0; s.ran = []; s.owed = 0; },
+    change(s, name) { if (name === "wire") { s.ran = []; s.owed = 0; } },
     step(s, dt) {
       if (s.wire) s.V *= Math.exp(-4 * dt); else s.V = Math.max(0, s.V + dt * 0.2 * out(s.V, lit(s)) / JL);
       s.go += dt * (s.wire ? out(s.V, lit(s)) / JL : 0);
       s.due += 3.5 * dt; while (s.due > 1) { s.due--; const near = Math.random() < 0.7; s.ph.push({ x: near ? 290 + 140 * Math.random() : (Math.random() < 0.5 ? 60 + 140 * Math.random() : 520 + 140 * Math.random()), near, a: 0 }); }
       s.ph.forEach((p) => { p.a += dt; }); s.ph = s.ph.filter((p) => p.a < 2.2);
+      s.owed += s.wire ? 0 : 3.5 * 0.7 * back(s.V) * dt; while (s.owed >= 1) { s.owed--; s.ran.push({ to: 90 + 140 * Math.random(), a: 0 }); }      // 3.5 photons a second, 7 in 10 sorted
+      s.ran.forEach((p) => { p.a += dt; }); s.ran = s.ran.filter((p) => p.a < (500 - p.to) / 260 + 0.4);
     },
     draw(k, s) {
       const V = s.V, xs = Array.from({ length: 141 }, (_, i) => 20 + 5 * i), c = colour(s.l);
@@ -35,6 +39,11 @@
         if (p.near) { const ex = Math.min(690, p.x + 260 * b), hx = Math.max(50, p.x - 260 * b); if (ex < 690) k.dot(ex, up(ex, V) - 9, 7, k.violet); if (hx > 50) k.ring(hx, dn(hx, V) + 10, 7, k.violet, 2.5); }
         else { const u = Math.min(1, b / 0.7), y = up(p.x, V) - 9 + (dn(p.x, V) + 10 - up(p.x, V) + 9) * u * u; if (b < 0.8) { k.dot(p.x, y, 7, k.violet); k.ring(p.x, dn(p.x, V) + 10, 7, k.violet, 2.5); } }
       });
+      s.ran.forEach((p) => {                                                                    // left over the slope, then down into a hole
+        const t0 = (500 - p.to) / 260, x = Math.max(p.to, 500 - 260 * p.a), u = Math.max(0, (p.a - t0) / 0.4), top = up(x, V) - 24, hole = dn(x, V) + 10;
+        if (u > 0) k.ring(x, hole, 7, k.violet, 2.5); k.dot(x, top + (hole - top) * u * u, 7, k.gold);
+      });
+      if (s.ran.length) k.text("← running back", 215, up(250, V) - 46, { align: "center", c: k.gold, size: 18 });
       k.text("holes collect", 30, 455, { c: k.soft }); k.text("electrons collect", 710, 455, { c: k.soft, align: "right" }); k.text("slope", 360, 455, { c: k.soft, align: "center" });
       k.line([[40, 470], [40, 510], [320, 510]], k.ink, 3); k.line([[420, 510], [700, 510], [700, 470]], k.ink, 3);
       k.line([[320, 510], s.wire ? [420, 510] : [405, 478]], k.ink, 4); k.dot(320, 510, 5, k.ink); k.dot(420, 510, 5, k.ink); k.text(s.wire ? "wire joined" : "wire open", 370, 545, { align: "center", bold: true });

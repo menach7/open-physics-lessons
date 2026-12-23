@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-A wire that carries a current in a magnetic field is pushed. A wire that is moved in the field drives a current. A turning coil does both at once, always. So a motor and a generator are one machine.
+A wire that carries a current in a magnetic field is pushed. A wire that is moved in the field makes a voltage. A turning coil does both as soon as a current can flow. So a motor and a generator are one machine.
 :::
 
 ## See it
@@ -53,6 +53,8 @@ At the start. As it speeds up, the coil makes its own voltage against the batter
 
 **A turning coil does both.** Turn it by hand and it makes a voltage. If that voltage drives a current, the push on the current works *against* your hand. Feed it from a battery instead and the push turns it. But now it is a moving wire too, so it makes a voltage *against* the battery.
 
+**Why a split ring?** A steady current from a battery would push the coil round half a turn, and then back again. So the two ends of the coil go to a ring cut in two halves, the *split ring*. It turns with the coil and swaps the contacts every half turn, so the push always goes the same way.
+
 **So a motor limits its own current.** That voltage is called the *back voltage*. Only the difference between battery and back voltage drives the current. Hold the motor still and there is no back voltage. Then the current is very large, and the motor can burn out.
 
 **But the magnetic force does no work?** That is still true. A charge in a turning wire moves in two ways: sideways with the wire, and along the wire. The force on it has two parts too. One pushes the wire sideways and helps it move. The other holds the current back. The work of the first is exactly undone by the second. So the battery pays, and the field only passes the energy on.
@@ -79,7 +81,7 @@ It turns round. The back voltage is now larger than the battery, so current flow
 
 **Find the most work.** Hold the axle back more and more. The motor slows and takes more current. The work it gives out first grows and then falls again.
 
-An electric car uses the same trick. To brake, it runs its motor as a generator and charges its battery.
+An electric car uses the same trick. To brake, it runs its motor as a generator and charges its battery. Electronics raise the motor's voltage above the battery's, so this works at low speed too.
 :::
 :::::
 
@@ -89,7 +91,7 @@ An electric car uses the same trick. To brake, it runs its motor as a generator 
 ::: txt
 ### 1. The voltage of a turning coil
 
-A coil of $N$ turns and area $A$ turns at the rate $\omega$ in a field $B$. The field through it is $BA\cos\omega t$. By Faraday's law
+A coil of $N$ turns and area $A$ turns at the rate $\omega$, in radians per second, in a field $B$. The field through it is $BA\cos\omega t$. By Faraday's law
 $$V=N\left|\frac{d\Phi}{dt}\right|\quad\Rightarrow\quad V=NBA\,\omega\sin\omega t .$$
 
 ### 2. The push on it
@@ -109,17 +111,17 @@ The electrical power on one side is exactly the mechanical power on the other. T
 
 With many coils and a split ring, the push and the back voltage stay steady: $\tau=kI$ and $V_\text{back}=k\omega$, with the **same** number $k$. The battery voltage is shared between the resistance and the back voltage:
 $$V=IR+k\omega .$$
-With $V=6$ V, $R=2$ ohm and $k=0.020$ V s, the free speed is $V/k=300$ per second, 2865 turns a minute, with no current. Held still, the current is $V/R=3.0$ A, the torque 0.060 N m, and all 18 W become heat.
+With $V=6$ V, $R=2$ ohm and $k=0.020$ V s, the free speed is $V/k=300$ radians per second, 2865 turns a minute, with no current. Held still, the current is $V/R=3.0$ A, the torque 0.060 N m, and all 18 W become heat.
 
 ### 5. The most work
 
-The work each second is $k\omega I=k\omega\,(V-k\omega)/R$. It is largest at half the free speed, $\omega=V/2k=150$ per second. There $I=1.5$ A and the axle gives 4.5 W, half of the 9 W from the battery. The other half is heat.
+The work each second is $k\omega I=k\omega\,(V-k\omega)/R$. It is largest at half the free speed, $\omega=V/2k=150$ radians per second. There $I=1.5$ A and the axle gives 4.5 W, half of the 9 W from the battery. The other half is heat.
 
 ### 6. Pushing it
 
 Push the axle with a torque $\tau_p$. At a steady speed $kI+\tau_p=0$, so
 $$I=-\frac{\tau_p}k,\qquad\omega=\frac Vk+\frac{R\,\tau_p}{k^2}.$$
-For $\tau_p=0.030$ N m: $\omega=450$ per second, the back voltage is 9 V and $I=-1.5$ A. You put in 13.5 W, 9 W go into the battery and 4.5 W become heat.
+For $\tau_p=0.030$ N m: $\omega=450$ radians per second, the back voltage is 9 V and $I=-1.5$ A. You put in 13.5 W, 9 W go into the battery and 4.5 W become heat.
 :::
 :::::
 

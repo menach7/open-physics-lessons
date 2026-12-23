@@ -1,5 +1,5 @@
 (function () {
-  "use strict";
+  "use strict";      // the set-up of figure 1 is in Lab.parts
   /* Colour x and warming are in half-widths of the line. y: light held in the ring, 1 at most. p: how far the line moves when y = 1.
      The steady state is y = 1 / (1 + (x - p y)^2). Longer waves are to the right. */
   const roots = (x, p) => {                                   // every steady y, smallest first
@@ -31,8 +31,12 @@
         s.y = y; s.tr[w].push([s.x, y]);
       }
     },
-    draw(k, s) {
-      const a = k.plot({ x: 70, y: 108, w: 800, h: 316, xr: [LO, HI], yr: [0, 1.06], xl: "laser colour, in half-widths from the cold line: longer waves →", yl: "light in the ring", xt: [-4, 0, 4, 8, 12], yt: [0, 0.5, 1] });
+    draw(k, s, t) {
+      Lab.parts.ringSetup(k, { x: 185, y: 228, R: 88, x0: 12, x1: 358, held: s.y, left: 1 - s.y, warm: Math.min(1, s.p * s.y / 5), wt: 4 * t });
+      k.text("the ring's own line has moved", 185, 440, { align: "center", size: 19 }); k.text((s.p * s.y).toFixed(1) + " half-widths", 185, 466, { align: "center", bold: true });
+      Lab.parts.frame(k, [91, 134, 279, 322], [392, 8], [392, 300]);
+      k.line([[392, 8], [894, 8], [894, 492], [392, 492], [392, 8]], k.soft, 1.5);
+      const a = k.plot({ x: 440, y: 112, w: 430, h: 292, xr: [LO, HI], yr: [0, 1.06], xl: "laser colour (half-widths from the cold line) →", xt: [-4, 0, 4, 8, 12], yt: [0, 0.5, 1] });
       a.curve((x) => 1 / (1 + x * x), k.line_, 2, [], 400);
       /* the whole steady curve, the part that cannot hold drawn dashed */
       const parts = []; let last = null;
@@ -48,10 +52,10 @@
       [0, 1].forEach((w) => { if (s.tr[w].length > 1) { k.g.globalAlpha = w === s.way ? 1 : 0.55; k.line(s.tr[w].map(([x, y]) => [a.X(x), a.Y(y)]), w ? k.cyan : k.violet, 4.5); k.g.globalAlpha = 1; } });
       k.line([[a.X(s.x), a.Y(0)], [a.X(s.x), a.Y(1.06)]], k.red, 1.5, [3, 5]);
       k.dot(a.X(s.x), a.Y(s.y), 10, k.red);
-      k.text("the ring's own line has moved " + (s.p * s.y).toFixed(1), 70, 34, { bold: true });
-      k.text("to longer waves", 870, 34, { align: "right", c: k.violet, bold: true });
-      k.text("to shorter waves", 870, 62, { align: "right", c: k.cyan, bold: true });
-      k.text("thin grey: a cold ring", 70, 62, { c: k.soft, size: 18 });
+      k.text("light in the ring", 410, 36, { bold: true });
+      k.text("to longer waves", 878, 36, { align: "right", c: k.violet, bold: true, size: 18 });
+      k.text("to shorter waves", 878, 62, { align: "right", c: k.cyan, bold: true, size: 18 });
+      k.text("thin grey: a cold ring", 410, 62, { c: k.soft, size: 18 });
     } });
 
   /* fig2: at one colour of the laser, the heat coming in and the heat going out, against how far the line has moved (u).
@@ -67,7 +71,7 @@
   Lab("fig2", { h: 440, animate: true, label: "Heat coming in and heat going out",
     say: (s) => { const c = crossings(s.x); return (c.length === 3 ? "Three crossings. The lowest and the highest hold, the middle one does not." : "One crossing. It holds.") + (s.end ? " " + s.end : ""); },
     find: [["Nudge the ring from the crossing that does not hold, and watch it run away.", (s) => s.loose && s.end === "It ran away to another crossing."], ["Nudge the ring and watch it come back.", (s) => s.end === "It came back."]],
-    controls: [{ name: "x", label: "Laser colour", min: -1, max: 6, step: 0.05, value: 3.2, show: (v) => v.toFixed(2) + " half-widths" },
+    controls: [{ name: "x", label: "Laser colour", min: -1, max: 6, step: 0.05, value: 3.2, show: (v) => v.toFixed(2).replace("-", "−") + " half-widths" },
       { name: "at", label: "Start at", options: ["lowest", "middle", "highest"], value: 0, when: (s) => crossings(s.x).length === 3 },
       { label: "Nudge warmer", press: (s) => nudge(s, 1) }, { label: "Nudge colder", press: (s) => nudge(s, -1) }],
     change(s) { s.end = ""; settle(s); },

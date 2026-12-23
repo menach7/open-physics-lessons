@@ -35,6 +35,29 @@
       for (let i = 0; i <= 4; i++) { const [a, b] = turn(i / 4); k.line([[x + R * 1.02 * a, base + R * 1.02 * b], [x + R * 1.17 * a, base + R * 1.17 * b]], k.soft, 2); }
       const [a, b] = turn(Math.max(0, Math.min(1, q))); k.line([[x, base], [x + R * 1.05 * a, base + R * 1.05 * b]], k.red, 3); k.dot(x, base, 3.5, k.ink);
     },
+    /* The set-up of the ring lessons, drawn as in Getting light into a ring: a laser whose colour can be tuned, a thin fibre,
+       a glass ring beside it and a detector at the far end. (x, y): the middle of the ring, of radius R; the whole set-up reaches
+       from x0 to x1. held: light in the ring, 0 to 1. into: light arriving, 0 to 1. left: the share of it that goes on past the
+       ring. warm: how warm the ring is, 0 to 1. wt: moves the waves. Gives back the middle of the fibre. */
+    ringSetup(k, { x, y, R, x0, x1, held, into = 1, left, warm = 0, wt = 0, more = [] }) {      // more: colours that join the pump after the ring
+      const top = y + R + 6, mid = top + 12, a = x0 + 62, b = x1 - 62;
+      const ball = Array.from({ length: 49 }, (_, i) => [x + R * Math.cos(2 * Math.PI * i / 48), y + R * Math.sin(2 * Math.PI * i / 48)]);
+      k.area(ball, k.cyan, 0.12); k.area(ball, k.red, 0.7 * warm); k.area(ball, k.gold, 0.16 * held); k.ring(x, y, R, k.line_, 2);
+      const amp = 9 * Math.sqrt(held);
+      k.line(Array.from({ length: 361 }, (_, i) => { const u = i * Math.PI / 180, r = R - 15 + amp * Math.cos(16 * u + wt); return [x + r * Math.cos(u), y + r * Math.sin(u)]; }), k.gold, 2.5);
+      k.box(a, top, b - a, 24, k.cyan, 0.16); k.line([[a, top], [b, top]], k.line_, 1.5); k.line([[a, top + 24], [b, top + 24]], k.line_, 1.5);
+      const run = (from, to, size, c, len = 7, w = 3) => k.line(Array.from({ length: 201 }, (_, i) => { const u = from + (to - from) * i / 200; return [u, mid - 9 * size * Math.cos((u - x) / len - wt)]; }), c, w);
+      run(a, x, Math.sqrt(into), k.gold); run(x, b, Math.sqrt(into * left), k.gold);
+      more.forEach((c, i) => run(x, b, 0.8, c, 3.2 + 1.4 * i, 1.8));
+      for (const [l, name] of [[x0, "laser"], [b, "detector"]]) {
+        const box = [[l, mid - 22], [l + 62, mid - 22], [l + 62, mid + 22], [l, mid + 22]];
+        k.area(box, k.paper); k.line([...box, box[0]], k.ink, 2.5); k.text(name, l + 31, mid + 46, { align: "center", c: k.soft, size: 18 });
+      }
+      k.dot(x0 + 31, mid, 9, k.gold);
+      k.area(Array.from({ length: 17 }, (_, i) => { const u = Math.PI * (0.5 + i / 16); return [b + 30 + 15 * Math.cos(u), mid + 15 * Math.sin(u)]; }), k.ink, 1); k.line([[b + 30, mid], [b + 48, mid]], k.ink, 2.5);      // a light sensor, facing the fibre
+      k.text("fibre", x, mid + 34, { align: "center", c: k.soft, size: 18 }); k.text("glass ring", x, y - R - 14, { align: "center", c: k.soft, size: 18 });
+      return mid;
+    },
     /* Where an enlarged view comes from: a frame from (l, t) to (r, b), and a line from its right corners to the points a and z. */
     frame(k, [l, t, r, b], a, z) {
       k.line([[r, t], a], k.soft, 1.5); k.line([[r, b], z], k.soft, 1.5);

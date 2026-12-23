@@ -19,7 +19,7 @@ A glass ring takes in light only in narrow ranges of colour. Each is called a *l
 ::: fig
 <div id="fig1"></div>
 
-[A laser's colour is swept across the line of a ring. Power is how far the line would move, in half-widths of the line, with the ring full. Dashed: a part the ring cannot stay on.]{.soft}
+[A laser's colour is swept across the line of a ring. Power is how far the line would move, in half-widths of the line, with the ring full. Dashed: a part the ring cannot stay on. The set-up is a drawing, not to scale, with the gap set so that a full ring takes all the light.]{.soft}
 :::
 
 ::: txt

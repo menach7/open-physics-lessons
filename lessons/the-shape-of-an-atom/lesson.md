@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-Pictures of atoms show balls, dumb-bells and rings. These are not orbits, and not solid things either. They are waves held in place by the pull of the nucleus.
+Pictures of atoms show balls, dumb-bells and rings. These are not orbits or solid things. They are waves held by the pull of the nucleus.
 :::
 
 ## See it
@@ -24,10 +24,10 @@ Pictures of atoms show balls, dumb-bells and rings. These are not orbits, and no
 :::
 
 ::: txt
-Three whole numbers name each picture. Change them one at a time.
+A drum skin can have lines that stay still, and its higher notes mostly have more. A place where a wave is always zero is a *node*. An atom's nodes are shells, flat cuts and cones. Three numbers count them.
 
 - **n** sets the size and the energy.
-- **ℓ** counts the cuts through the middle, flat or cone-shaped, where the wave changes sign. A place like this, where the wave is always zero, is a *node*.
+- **ℓ** counts the cuts through the middle, where the wave changes sign.
 - **m** says how many times the wave repeats on the way round the axis. That many of the cuts turn with the wave, so the still cloud does not show them.
 
 **Guess first.** Choose n = 3, ℓ = 0. How many empty shells will there be inside?
@@ -44,11 +44,11 @@ Now choose n = 2, ℓ = 1, m = 1 and look at the small circle. The cloud stands 
 
 ## The physics
 
-**The nucleus is the box.** In the lesson on the small box, walls let only some waves fit. Here the pull of the nucleus does the job, in three directions. So there are three whole numbers instead of one. Light in a glass ball is named by three too: [The belt of light](../the-belt-of-light/index.html).
-
-**Going round must close.** After one full turn the wave has to meet itself. That makes $m$ whole.
+**The nucleus is the box.** In the lesson on the small box, walls let only some waves fit. Here the pull of the nucleus does the job, in three directions. So there are three whole numbers instead of one.
 
 **Turning keeps the electron out.** With $\ell>0$ the electron has angular momentum, an amount of turning. Close to the nucleus it would have to turn ever faster, and it does not have the energy. So the middle is empty.
+
+**Why molecules have shapes.** Atoms tend to join along the directions in which these shapes point, and that is much of why molecules have shapes: water is bent. But inside a molecule the shapes mix. From two unmixed dumb-bells water would get an angle of 90°, and the real one is 104.5°. So these pictures give no exact angles.
 
 ### The valley the electron lives in
 
@@ -187,6 +187,8 @@ About one time in three.
 - OpenStax, *University Physics*, volume 3, [section 8.1](https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom).
 - *The Feynman Lectures on Physics*, volume III, [chapter 19](https://www.feynmanlectures.caltech.edu/III_19.html). The full solution.
 - Wikipedia, [Table of spherical harmonics](https://en.wikipedia.org/wiki/Table_of_spherical_harmonics). The angular shapes used in the figure.
+- Wikipedia, [Atomic orbital](https://en.wikipedia.org/wiki/Atomic_orbital) and [Vibrations of a circular membrane](https://en.wikipedia.org/wiki/Vibration_of_a_circular_membrane). The drum comparison.
+- OpenStax, *Chemistry 2e*, [section 8.2](https://openstax.org/books/chemistry-2e/pages/8-2-hybrid-atomic-orbitals). How the shapes mix in water and other molecules.
 - @BOOK Angular momentum (from p. 53), central potential (from p. 58) and the hydrogen atom (from p. 60).
 
 ## Go further

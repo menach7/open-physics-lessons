@@ -585,3 +585,13 @@ def t():      # a bent bar between filters: coloured stripes, dark along the mid
     s = bend(42, C, 14) + bend(58, P, 14) + bend(74, I, 8) + bend(90, P, 14) + bend(106, R, 14)
     return s + stroke("M20 44V136M220 44V136", I, 10)
 PICTURES["squeezed-plastic-shows-colours"] = t()
+def t():      # the table of a cube crystal: three colours, the rest empty
+    s = ""
+    for i in range(6):
+        for j in range(6):
+            x, y = 57 + 21 * j, 12 + 21 * i
+            col = (P if i == j else C) if i < 3 and j < 3 else (R if i == j else None)
+            box = f"M{x + 2} {y + 2}h17v17h-17Z"
+            s += f'<path d="{box}" fill="{col}"/>' if col else stroke(box, I, 1)
+    return s
+PICTURES["how-few-numbers-a-crystal-needs"] = t()

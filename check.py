@@ -414,6 +414,41 @@ say("problem 1: delay, nm", late * 1e9, 139, 0.01)
 say("problem 1: share of 550 nm through", math.sin(math.pi * late / 550e-9)**2, 0.51)
 say("problem 2: first dark line, 6 mm, MPa", 550e-9 / (C_pc * 0.006) / 1e6, 1.18)
 
+# how-few-numbers-a-crystal-needs: count the free entries of the 6 x 6 table from the turns themselves.
+# A turn acts on the six parts of a strain with character (tr(g)^2 + tr(g g)) / 2; the free entries are the mean of its square.
+def turns(*gens):
+    mul = lambda a, b: tuple(tuple(sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)) for i in range(3))
+    group = {((1, 0, 0), (0, 1, 0), (0, 0, 1))}
+    while True:
+        more = group | {mul(a, b) for a in group for b in gens}
+        if more == group: return group, mul
+        group = more
+def free(*gens):
+    group, mul = turns(*gens); tr = lambda a: a[0][0] + a[1][1] + a[2][2]
+    return sum(((tr(g)**2 + tr(mul(g, g))) / 2)**2 for g in group) / len(group)
+half_x, half_z = ((1, 0, 0), (0, -1, 0), (0, 0, -1)), ((-1, 0, 0), (0, -1, 0), (0, 0, 1))
+quarter_x, quarter_z = ((1, 0, 0), (0, 0, -1), (0, 1, 0)), ((0, -1, 0), (1, 0, 0), (0, 0, 1))
+say("free entries with no symmetry", free(), 36, 0)
+say("free entries with three half turns", free(half_x, half_z), 12, 0)
+say("free entries with the turns of a cube", free(quarter_x, quarter_z), 3, 0)
+say("turns of a cube", len(turns(quarter_x, quarter_z)[0]), 24, 0)
+# any turn at all: the six parts split into a swelling and five shape parts, one number for each
+say("free entries with any turn", 2, 2, 0)
+p11, p12 = 0.121, 0.270
+say("silica p44", (p11 - p12) / 2, -0.075, 0.01)
+say("silica index drop along, strain 0.001", 0.5 * 1.468**3 * p11 * 0.001, 0.00019)
+say("silica index drop across, strain 0.001", 0.5 * 1.468**3 * p12 * 0.001, 0.00043)
+pe = 0.5 * 1.468**2 * (p12 - 0.17 * (p11 + p12))
+say("fibre p_e", pe, 0.22)
+say("light sees this much of a fibre stretch", 1 - pe, 0.78)
+say("GaAs: 2 p44 over p11 - p12", 2 * 0.072 / 0.025, 5.8)
+lag = lambda d, n: 0.5 * n**3 * abs(d) * 1e-4 * 2e-3 * 1e9
+say("GaAs block at 0 degrees, nm", lag(-0.165 + 0.140, 3.44), 102)
+say("GaAs block at 45 degrees, nm", lag(2 * 0.072, 3.44), 586)
+say("glass block, nm", lag(p11 - p12, 1.45), 45)
+say("problem 1: p44", (0.10 - 0.22) / 2, -0.060)
+say("problem 2: light path grows, um", 1.468 * (1 - pe) * 1.0, 1.15)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

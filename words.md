@@ -69,6 +69,7 @@
 - Infrared | a-spring-that-never-rests | Light with waves longer than red. We feel it as warmth.
 - Interference | two-ways-at-once | Waves that meet add up in some places and cancel in others.
 - Interferometer | one-photon-two-roads | A device that sends light along two roads and brings it together again, to compare the roads.
+- Isotropic | how-few-numbers-a-crystal-needs | The same in every direction: turning it changes nothing. | find: glass
 - Junction | light-from-a-junction | The place where a crystal with extra electrons meets one with holes.
 - Kerr effect | a-ring-that-warms-itself | Bright light raises the refractive index of the material it is in, at once.
 - Larmor frequency | why-a-spin-goes-round | How often a spin goes round in a magnetic field each second. | find: rate set by the field alone
@@ -135,6 +136,7 @@
 - Superconductor | metal-without-resistance | A material that, when cold enough, carries current without any loss and throws out magnetic field.
 - Superposition | how-still-waves-move | A sum of two or more states. It is a state too.
 - Susceptibility | pulled-in-or-pushed-out | How strongly a material answers a magnetic field. Negative means it is pushed out.
+- Symmetry | how-few-numbers-a-crystal-needs | A turn or flip that leaves a thing looking as it did before. | find: looks the same
 - Tempered glass | squeezed-plastic-shows-colours | Glass cooled quickly, so that stress is locked in and makes it strong. | find: tempered
 - Tensor | stretch-squeeze-and-slide | A set of numbers that belong together and change by a fixed rule when you turn your view. | find: tensor
 - Torque | turned-or-pulled | A twist. It turns things instead of moving them along.

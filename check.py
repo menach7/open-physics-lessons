@@ -91,8 +91,8 @@ say("best start for 5 fs (nm)", math.sqrt(hbar * 5e-15 / 2 / me) * 1e9, 0.54); s
 dv = hbar / 2 / me / 5e-11; say("held electron (m/s)", dv, 1.2e6, 0.04); say("its energy (eV)", me * dv * dv / 2 / e, 3.8); say("10 fs flash (nm)", (550e-9) ** 2 / c / (4 * pi * 1e-14) * 1e9, 8)
 # why-a-small-box-has-steps, how-still-waves-move
 E1 = h * h / 8 / me / 1e-18 / e; say("step 1 in 1 nm (eV)", E1, 0.376); say("box, spread x times p", pi * math.sqrt(1 / 12 - 1 / 2 / pi**2), 0.568); say("0.5 nm box (nm)", hc / (3 * E1 / 0.25), 275); say("dye (nm)", hc / 7 / E1, 471)
-say("swing of 1 and 2 (fs)", h / e * 1e15 / 3 / E1, 3.7); say("swing of 1 and 3 (fs)", h / e * 1e15 / 8 / E1, 1.4, 0.03); say("wave returns (fs)", h / e * 1e15 / E1, 11); say("x12 (box widths)", 16 / 9 / pi**2, 0.18)
-say("round trip at step 15 (fs)", h / e * 1e15 / 30 / E1, 1 / 3, 0.15); say("ammonia half swing (ps)", h / e / 2 / 9.87e-5 * 1e12, 21); say("ammonia (GHz)", 9.87e-5 * e / h / 1e9, 23.9)
+say("swing of 1 and 2 (fs)", h / e * 1e15 / 3 / E1, 3.7); say("swing of 1 and 3 (fs)", h / e * 1e15 / 8 / E1, 1.4, 0.03); say("swing of 2 and 3 (fs)", h / e * 1e15 / 5 / E1, 2.2); say("wave returns (fs)", h / e * 1e15 / E1, 11); say("x12 (box widths)", 16 / 9 / pi**2, 0.18)
+say("round trip at step 15 (fs)", h / e * 1e15 / 30 / E1, 1 / 3, 0.15); say("ammonia (GHz)", 9.87e-5 * e / h / 1e9, 23.9)
 # a-spring-that-never-rests
 mco = 12 * 15.995 / 27.995 * 1.6605e-27; wco = 0.266 * e / hbar
 say("CO mass (kg)", mco, 1.14e-26); say("CO rate (1/s)", wco, 4.04e14); say("CO tremble (pm)", math.sqrt(hbar / 2 / mco / wco) * 1e12, 3.4); say("CO on step 2", math.exp(-0.266 * e / kB / 300), 3e-5, 0.15); say("CO stiffness (N/m)", mco * (2 * pi * c / 4.67e-6) ** 2, 1.9e3, 0.03)

@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-An electron with one sharp energy has a cloud that stands still. Yet things do move. The secret is to have two energies at once.
+The nitrogen atom in an ammonia molecule can swing from one side to the other and back, 24 billion times a second. Nothing outside pushes it. Where does such motion come from?
 :::
 
 ## See it
@@ -48,9 +48,11 @@ It moves, but it does not swing. The chance flows from the middle to both sides 
 
 **Each energy is a clock.** A wave of energy $E$ has a hand that turns $E/h$ times a second. A single hand turning cannot be seen: it does not change the chance anywhere.
 
-**Two clocks can be compared.** Mix two states (a *superposition*) and their hands turn at different rates, so sometimes they point the same way and sometimes opposite ways. *That* changes where the waves add and where they cancel. The pattern repeats at the **difference** of the two rates.
+**Two clocks can be compared.** Mix two states (a *superposition*) and their hands turn at different rates, so sometimes they point the same way and sometimes opposite ways. *That* changes where the waves add and where they cancel. The pattern repeats at the **difference** of the two rates. You can hear the same thing: two notes that are nearly alike make a slow throb.
 
 **Nothing is lost.** The swing does not die down. Left alone, it goes on for ever. The chance of finding each of the two energies stays the same all the time.
+
+**Ammonia does it.** Its nitrogen atom can sit on either side of three hydrogen atoms. The molecule has two energies very close together. Start with the nitrogen on one side, which is a mix of the two, and it swings across and back at their difference. The first atomic clock, shown in 1949, was steered by this rhythm.
 
 ### How a ball comes out of it
 
@@ -177,13 +179,11 @@ $E_3-E_1=8\times0.376=3.01$ eV, so $T=4.136/3.01=1.4$ fs. Both waves are even ab
 :::
 
 ::: txt
-**2.** In the ammonia molecule the nitrogen atom can sit on either side of three hydrogen atoms. The two lowest energies differ by $9.87\times10^{-5}$ eV. The nitrogen starts on one side. When is it on the other? What radio wave has this rhythm?
+**2.** The same box, now an equal mix of steps 2 and 3. How often does the pattern repeat? Does the average place move?
 
 <details><summary>Worked answer</summary>
 
-"On one side" is an equal mix of the two energies. Half a beat later it is on the other side:
-$$\frac T2=\frac{h}{2\,\Delta E}=\frac{4.136\times10^{-15}}{2\times9.87\times10^{-5}}=21\ \text{ps}.$$
-The rhythm is $\Delta E/h=23.9$ GHz. The first maser, in 1954, ran on it.
+$E_3-E_2=5\times0.376=1.88$ eV, so $T=4.136/1.88=2.2$ fs. It does move. One wave is even about the middle and the other odd, as with steps 1 and 2.
 
 </details>
 :::
@@ -195,6 +195,7 @@ The rhythm is $\Delta E/h=23.9$ GHz. The first maser, in 1954, ran on it.
 - OpenStax, *University Physics*, volume 3, [section 7.3](https://openstax.org/books/university-physics-volume-3/pages/7-3-the-schrodinger-equation) and [section 7.4](https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box).
 - P. J. Emigh and others, [Student understanding of time dependence in quantum mechanics](https://doi.org/10.1103/PhysRevSTPER.11.020112), 2015. Why "each part keeps its own phase" is printed in bold above.
 - Wikipedia, [Quantum revival](https://en.wikipedia.org/wiki/Quantum_revival).
+- NIST, [A brief history of atomic time](https://www.nist.gov/atomic-clocks/brief-history-atomic-time). The ammonia clock.
 - @BOOK The rules of quantum theory (from p. 25), stationary states (from p. 31) and the box (from p. 41).
 
 ## Go further

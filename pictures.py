@@ -234,10 +234,10 @@ def t():      # forward voltage: electrons from the right meet holes on the left
     return s + packet(56, 72, pi, 14, 17, 11, R, 4.5) + arrow(28, 72, 3, 72, R, 4.5, 1, 12)
 PICTURES["light-from-a-junction"] = t()
 def t():      # light lifts an electron at the slope: it rolls down one way, the hole climbs the other
-    s = band(36, 40, 0, x1=70, x2=170, thick=13) + band(108, 26, -14, x1=70, x2=170, thick=13)
-    s += stroke("M121 103V62", I, 3, .55, ' stroke-dasharray="2 8"') + stroke("M118 49C96 60 82 66 40 68", P, 7) + arrow(46, 68, 16, 68, P, 7, 1, 18) + dot(120, 49, 9, P)
-    s += stroke("M126 114C146 106 158 98 196 95", R, 7) + arrow(190, 95, 224, 95, R, 7, 1, 18) + hole(122, 115, 8, R)
-    return s + packet(174, 24, pi * .8, 14, 17, 12, P, 4.5) + arrow(148, 43, 130, 56, P, 4.5, 1, 12)
+    s = band(36, 0, 40, x1=70, x2=170, thick=13) + band(108, -14, 26, x1=70, x2=170, thick=13)
+    s += stroke("M119 103V62", I, 3, .55, ' stroke-dasharray="2 8"') + stroke("M122 49C144 60 158 66 200 68", P, 7) + arrow(194, 68, 224, 68, P, 7, 1, 18) + dot(120, 49, 9, P)
+    s += stroke("M114 114C94 106 82 98 44 95", R, 7) + arrow(50, 95, 16, 95, R, 7, 1, 18) + hole(118, 115, 8, R)
+    return s + packet(174, 14, pi * .82, 11, 17, 12, P, 4.5) + arrow(147, 30, 128, 42, P, 4.5, 1, 12)
 PICTURES["a-current-from-light"] = t()
 def t():      # Planck's law at three temperatures, true heights: hotter is higher and peaks at shorter waves
     u = lambda lam, T_: 0 if 14388 / (lam * T_) > 500 else lam ** -5 / math.expm1(14388 / (lam * T_))      # lam in micrometres

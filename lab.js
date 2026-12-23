@@ -1,0 +1,208 @@
+/* The drawing kit behind the lesson figures.
+   Lab(id, { h, controls, animate, init(s), step(s, dt), change(s, name), draw(k, s, t) })
+   say(s): one or two sentences that describe the picture as it is now, read out by screen readers after each change.
+   find: [[task, (s) => reached]]: small tasks under the figure that tick themselves off.
+   warm: seconds to run before the first picture. turn: true lets the reader turn a 3D picture by dragging or with the arrow keys (s.yaw, s.pitch).
+   Every figure is drawn on a dark stage 900 units wide. s holds the control values.
+
+   draw() does not paint. It fills a list of shapes (k.line, k.dot, k.text, ...). The kit paints the list. That is why every
+   figure can draw itself in when it first appears, and can flow from the old picture to the new one when a control changes. */
+(function () {
+  "use strict";
+  const W = 900, FONT = '"Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif', MATH = '"STIX Two Text", "Latin Modern Roman", "Cambria Math", Cambria, Georgia, serif', labs = window.Labs = [];
+  const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const STAGE = { paper: "#0c0f1f", ink: "#f4f5ff", soft: "#b3b9d6", line: "#333a60", wash: "#1b2040", red: "#ff6177", cyan: "#39c5e3", violet: "#a093ff", gold: "#ffd166", green: "#5fd99a" };
+  const PRINT = { paper: "#ffffff", ink: "#14162b", soft: "#565b73", line: "#d5d9e6", wash: "#f2f4fa", red: "#c4122f", cyan: "#007a9e", violet: "#4b3cc9", gold: "#8a6100", green: "#1d7a46" };
+  const still = matchMedia("(prefers-reduced-motion: reduce)"), clamp = (v) => Math.max(0, Math.min(1, v)), flow = (p) => p * p * p * (p * (6 * p - 15) + 10), out = (p) => 1 - (1 - p) ** 3;
+  let colours = STAGE;
+
+  /* A list of shapes, filled by draw(). k.g is a stand-in for the canvas: whatever a figure does with it is written down in order too. */
+  function kit(H) {
+    const list = [], k = { W, H, list, ...colours, line_: colours.line }; let ga = 1; const ask = document.createElement("canvas").getContext("2d");
+    k.g = new Proxy({}, { get: (_, n) => (n === "globalAlpha" ? ga : typeof ask[n] !== "function" ? ask[n] : /^(measure|create|is|get)/.test(n) ? ask[n].bind(ask) : (...v) => { list.push({ t: n, v }); }),
+      set: (_, n, v) => { if (n === "globalAlpha") ga = v; else if (typeof v === "string" || typeof v === "number") ask[n] = v; list.push({ t: "set", n, v }); return true; } });
+    k.line = (p, c = k.ink, w = 2, dash = []) => { list.push({ t: "line", p, c, w, dash, a: ga }); };
+    k.area = (p, c, a = 1) => { list.push({ t: "area", p, c, a }); };
+    k.box = (x, y, w, h, c, a = 1) => { list.push({ t: "box", p: [[x, y], [w, h]], c, a }); };
+    k.dot = (x, y, r = 6, c = k.red, a = 1) => { list.push({ t: "dot", p: [[x, y]], w: r, c, a }); };
+    k.ring = (x, y, r, c = k.ink, w = 2, dash = []) => { list.push({ t: "ring", p: [[x, y], [r, 0]], c, w, dash, a: ga }); };
+    k.arrow = (x0, y0, x1, y1, c = k.ink, w = 3) => { list.push({ t: "arrow", p: [[x0, y0], [x1, y1]], c, w, a: ga }); };
+    k.text = (s, x, y, { c = k.ink, size = 20, align = "left", bold = false, math = false } = {}) => { list.push({ t: "text", s: String(s).replace(/(^|[^\d\w])-(?=\d)/g, "$1−"), p: [[x, y]], w: size, c, align, font: `${math ? "italic " : bold ? "600 " : ""}`, face: math ? MATH : FONT, a: 1 }); };
+    /* Axes in the box x, y, w, h (y is the top). Returns the two maps and a curve drawer. */
+    k.plot = ({ x, y, w, h, xr, yr, xl = "", yl = "", xt = [], yt = [] }) => {
+      const X = (v) => x + (v - xr[0]) / (xr[1] - xr[0]) * w, Y = (v) => y + h - (v - yr[0]) / (yr[1] - yr[0]) * h;
+      for (const v of xt) if (X(v) > x + 2) k.line([[X(v), y], [X(v), y + h]], k.line_, 1); for (const v of yt) if (Y(v) < y + h - 2) k.line([[x, Y(v)], [x + w, Y(v)]], k.line_, 1);
+      k.line([[x, y], [x, y + h], [x + w, y + h]], k.soft, 2);
+      for (const v of xt) k.text(v, X(v), y + h + 24, { c: k.soft, size: 17, align: "center" }); for (const v of yt) k.text(v, x - 10, Y(v) + 6, { c: k.soft, size: 17, align: "right" });
+      k.text(xl, x + w, y + h + (xt.length ? 48 : 26), { c: k.soft, size: 18, align: "right" }); k.text(yl, x, y - 12, { c: k.soft, size: 18 });
+      return { X, Y, curve(f, c = k.violet, lw = 3.5, dash = [], n = 300) {
+        k.g.save(); k.g.beginPath(); k.g.rect(x, y - 3, w, h + 6); k.g.clip();
+        k.line(Array.from({ length: n + 1 }, (_, i) => { const v = xr[0] + (xr[1] - xr[0]) * i / n; return [X(v), Y(f(v))]; }), c, lw, dash); k.g.restore();
+      } };
+    };
+    /* A camera for 3D: at(x, y, z) gives the place on the stage and the depth (larger is nearer). z is up. */
+    k.camera = (cx, cy, scale, yaw, pitch, far = 9) => { const a = Math.cos(yaw), b = Math.sin(yaw), c = Math.cos(pitch), d = Math.sin(pitch); return (x, y, z) => { const u = a * x + b * y, v = -b * x + a * y, e = c * z + d * v, n = d * z - c * v, m = scale * far / (far - n); return [cx + u * m, cy - e * m, n]; }; };
+    return k;
+  }
+
+  /* Halfway pictures: every point, size and colour of the old list moves to its place in the new one. */
+  const rgb = (c) => { if (c[0] === "#") { const h = c.length < 6 ? c.replace(/[^#]/g, "$&$&") : c; return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); } const m = c.match(/[\d.]+/g); return m && m.length > 2 ? m.slice(0, 3).map(Number) : null; };
+  function blend(A, B, u) {
+    const mix = (a, b) => a + (b - a) * u, tint = (a, b) => { if (a === b || !a || !b || typeof a !== "string" || typeof b !== "string") return b; const p = rgb(a), q = rgb(b); return p && q ? `rgb(${p.map((v, i) => Math.round(mix(v, q[i])))})` : b; };
+    return B.map((b, i) => { const a = A[i];
+      if (!b.p) return b.v && b.v.every && b.v.length === a.v.length ? { ...b, was: a.keep, v: b.v.map((v, j) => (typeof v === "number" && typeof a.v[j] === "number" ? mix(a.v[j], v) : v)) } : b;
+      const n = b.p.length, m = a.p.length; if (!n || !m) return b;
+      return { ...b, c: tint(a.c, b.c), w: mix(a.w || 0, b.w || 0), a: mix(a.a, b.a), p: b.p.map((q, j) => { const r = n === m ? a.p[j] : a.p[Math.round(j * (m - 1) / Math.max(1, n - 1))]; return [mix(r[0], q[0]), mix(r[1], q[1])]; }) }; });
+  }
+  const alike = (A, B) => A.length === B.length && B.every((b, i) => b.t === A[i].t);
+
+  /* Paint a list. shown: 0 to 1 while a figure draws itself in, line by line. */
+  function paint(g, list, shown, old) {
+    const N = list.length; let near = 1; const quiet = new Set([colours.ink, colours.soft, colours.line, colours.paper, colours.wash]), glow = colours === STAGE;
+    const trace = (p, part = 1) => { const n = p.length, end = (n - 1) * part, whole = Math.floor(end); g.beginPath(); for (let i = 0; i <= whole; i++) i ? g.lineTo(p[i][0], p[i][1]) : g.moveTo(p[i][0], p[i][1]); if (whole < n - 1 && end > whole) { const a = p[whole], b = p[whole + 1], f = end - whole; g.lineTo(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f); } };
+    const ink = (q, w = q.w) => { g.strokeStyle = q.c; g.lineWidth = w; g.setLineDash(q.dash || []); g.lineJoin = "round"; g.lineCap = q.dash && q.dash.length ? "butt" : "round"; };
+    const halo = (q, go) => { if (!glow || q.w < 2.5 || quiet.has(q.c) || (q.dash && q.dash.length)) return; g.globalAlpha = q.a * near * 0.13; ink(q, q.w + 11); go(); ink(q, q.w + 5); go(); };
+    list.forEach((q, i) => {
+      if (shown < 1) near = flow(clamp((shown - 0.55 * i / N) / 0.45)); if (near <= 0 && q.p) return; const p = q.p; if (q.a !== undefined) g.globalAlpha = q.a * near;
+      if (q.t === "line") { if (p.length < 2) return; trace(p, near); halo(q, () => g.stroke()); g.globalAlpha = q.a; ink(q); g.stroke(); }
+      else if (q.t === "area") { if (!p.length) return; g.beginPath(); for (const [x, y] of p) g.lineTo(x, y);
+        if (p.length > 40) { let lo = 1e9, hi = -1e9; for (const [, y] of p) { lo = Math.min(lo, y); hi = Math.max(hi, y); } const c = rgb(q.c); if (c && hi - lo > 4) { const f = g.createLinearGradient(0, lo, 0, hi); f.addColorStop(0, `rgba(${c},1)`); f.addColorStop(1, `rgba(${c},.45)`); g.fillStyle = f; } else g.fillStyle = q.c; } else g.fillStyle = q.c;
+        g.fill(); }
+      else if (q.t === "box") { g.fillStyle = q.c; g.fillRect(p[0][0], p[0][1], p[1][0], p[1][1]); }
+      else if (q.t === "dot") { const [x, y] = p[0], r = Math.max(0, q.w); g.fillStyle = q.c; if (glow && r >= 6 && !quiet.has(q.c)) { g.globalAlpha *= 0.16; g.beginPath(); g.arc(x, y, Math.min(r * 1.9, r + 9), 0, 7); g.fill(); g.globalAlpha = q.a * near; } g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+      else if (q.t === "ring") { const go = () => g.stroke(); g.beginPath(); g.arc(p[0][0], p[0][1], Math.max(0, p[1][0]), 0, 7); halo(q, go); g.globalAlpha = q.a * near; ink(q); go(); }
+      else if (q.t === "arrow") { const [[x0, y0], [xe, ye]] = p, x1 = x0 + (xe - x0) * near, y1 = y0 + (ye - y0) * near, L = Math.hypot(x1 - x0, y1 - y0); if (L < 1) return; const u = (x1 - x0) / L, v = (y1 - y0) / L, h = Math.min(4.2 * q.w, 0.6 * L), go = () => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 - u * h * 0.8, y1 - v * h * 0.8); g.stroke(); };
+        halo(q, go); g.globalAlpha = q.a * near; ink(q); go(); g.fillStyle = q.c; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - u * h - v * h * 0.45, y1 - v * h + u * h * 0.45); g.lineTo(x1 - u * h * 0.78, y1 - v * h * 0.78); g.lineTo(x1 - u * h + v * h * 0.45, y1 - v * h - u * h * 0.45); g.fill(); }
+      else if (q.t === "text") { g.fillStyle = q.c; g.font = q.font + q.w.toFixed(1) + "px " + q.face; g.textAlign = q.align; g.fillText(q.s, p[0][0], p[0][1]); g.textAlign = "left"; }
+      else if (q.t === "set") { g[q.n] = q.n === "globalAlpha" ? q.v * near : q.v; return; }
+      else { if (shown < 1 && !/save|restore|clip|Path|rect$/.test(q.t)) g.globalAlpha = near; g[q.t](...q.v); if (q.t === "drawImage" && q.was && old < 1) { g.globalAlpha = 1 - old; g.drawImage(q.was, ...q.v.slice(1)); } if (/^(drawImage|fill|stroke)/.test(q.t)) g.globalAlpha = 1; return; }
+      g.globalAlpha = 1; g.setLineDash([]);
+    });
+  }
+  const copy = (c) => { const d = document.createElement("canvas"); d.width = c.width; d.height = c.height; d.getContext("2d").drawImage(c, 0, 0); return d; };
+
+  /* Near enough to the eye's colour for one pure wavelength in nm. Grey outside what the eye can see. */
+  function colour(l) {
+    if (l < 390 || l > 730) return "#8a8fa8";
+    const [r, g, b] = l < 440 ? [(440 - l) / 60 * 0.7 + 0.15, 0, 1] : l < 490 ? [0, (l - 440) / 50, 1] : l < 510 ? [0, 1, (510 - l) / 20] : l < 580 ? [(l - 510) / 70, 1, 0] : l < 645 ? [1, (645 - l) / 65, 0] : [1, 0, 0];
+    const f = l < 420 ? 0.55 + (l - 400) / 45 : l > 670 ? 1 - (l - 670) / 75 : 1; return `rgb(${[r, g, b].map((q) => Math.round(255 * q * f))})`;
+  }
+
+  window.Lab = function (id, o) {
+    const host = document.getElementById(id), H = o.h || 500, s = {}, shown = [], top = el("div", { className: "row" }), low = el("div", { className: "row knobs" });
+    const cv = el("canvas"), g = cv.getContext("2d"), lab = { id, s, o, draw, set }, view = el("div", { className: "view", tabIndex: 0 }, cv);
+    const live = el("p", { className: "hide" }), tasks = (o.find || []).map(([text, test]) => ({ text, test, li: el("li", { textContent: text }) }));
+    let timer = 0; live.setAttribute("role", "status"); cv.setAttribute("role", "img"); view.setAttribute("role", "group"); view.setAttribute("aria-label", "Figure: " + (o.label || "interactive picture")); cv.style.aspectRatio = `${W} / ${H}`;
+    let t = 0, last = null, playing = !!o.animate && !still.matches, waiting = false;
+    let now = null, from = null, ghost = null, p = 1, pace = 1, soft = out, seen = still.matches ? 1 : 0, looked = false;      // now: the list on screen; p: how far from the old picture to the new; seen: how much has been drawn in
+
+    for (const c of o.controls || []) {
+      if (c.name) s[c.name] = c.value;
+      if (c.options) {
+        const group = el("div", { className: "row pick" }, ...(c.label ? [c.label] : [])), bs = c.options.map((name, i) => el("button", { type: "button", textContent: name, onclick: () => set(c.name, i) }));
+        group.setAttribute("role", "group"); group.setAttribute("aria-label", c.label || "Show"); group.append(...bs); top.append(group);
+        shown.push(() => { bs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === s[c.name]))); group.hidden = !!(c.when && !c.when(s)); });
+      } else if (c.press) low.append(el("button", { type: "button", textContent: c.label, onclick: () => { leave(0.6, flow); c.press(s); draw(); told(); } }));
+      else {
+        const input = el("input", { type: "range", min: c.min, max: c.max, step: c.step || "any", value: c.value, oninput: () => set(c.name, +input.value, true) }), val = el("span", { className: "val" });
+        const wrap = el("label", {}, c.label + " ", input, val); low.append(wrap);
+        shown.push(() => { input.value = s[c.name]; input.style.setProperty("--at", 100 * (s[c.name] - c.min) / (c.max - c.min) + "%"); const v = String(c.show ? c.show(s[c.name], s) : s[c.name]); if (val.textContent !== v) { val.textContent = v; input.setAttribute("aria-valuetext", v); } wrap.hidden = !!(c.when && !c.when(s)); });
+      }
+    }
+    if (o.animate) {
+      const b = el("button", { type: "button", onclick: () => { playing = !playing; draw(); } });
+      low.prepend(b); shown.push(() => { b.textContent = playing ? "Pause" : "Play"; });
+    }
+    if (o.init) low.append(el("button", { type: "button", textContent: "Start again", onclick: () => { t = 0; o.init(s); draw(); told(); } }));
+    if (top.children.length) host.append(top);
+    host.append(view); if (low.children.length) host.append(low);
+    if (tasks.length) host.append(el("p", { className: "tasks", textContent: "Try to:" }), el("ul", { className: "find" }, ...tasks.map((q) => q.li)));
+    host.append(live);
+    if (o.turn) { s.yaw = s.yaw ?? 0.6; s.pitch = s.pitch ?? 0.35; cv.style.cursor = "grab"; cv.style.touchAction = "pan-y";
+      cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); s.held = true; }); cv.addEventListener("pointerup", () => { s.held = false; }); cv.addEventListener("pointercancel", () => { s.held = false; });
+      cv.addEventListener("pointermove", (e) => { if (!s.held) return; s.yaw -= e.movementX / 160; s.pitch = Math.max(-0.2, Math.min(1.4, s.pitch + e.movementY / 220)); draw(); });
+      view.setAttribute("aria-label", view.getAttribute("aria-label") + ". Arrow keys turn it.");
+      view.addEventListener("keydown", (e) => { const q = { ArrowLeft: [0.15, 0], ArrowRight: [-0.15, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[e.key]; if (!q) return; e.preventDefault(); s.yaw += q[0]; s.pitch = Math.max(-0.2, Math.min(1.4, s.pitch + q[1])); draw(); }); }
+    const words = () => (o.label || "Interactive figure") + "." + (o.say ? " " + o.say(s) : "");
+
+    /* Keep the present picture, so that the next one can grow out of it. */
+    function leave(seconds, ease) { if (still.matches || document.hidden || seen < 1 || !now) return; from = now.map((q) => (q.t === "drawImage" && q.v[0].getContext ? { ...q, keep: copy(q.v[0]) } : q)); ghost = null; p = 0; pace = seconds; soft = ease; }
+    function set(name, v, slide) { if (slide) leave(0.22, out); else leave(0.75, flow); s[name] = v; if (o.change) o.change(s, name); draw(); told(); }
+    function told() { lab.used = true;                               // after a reader's change: tick tasks, then describe the new picture
+      let news = "";
+      for (const q of tasks) if (!q.done && q.test(s)) { q.done = true; q.li.className = "done"; q.li.append(el("span", { className: "hide", textContent: " (done)" })); news += "Done: " + q.text + " "; }
+      cv.setAttribute("aria-label", words()); clearTimeout(timer); timer = setTimeout(() => { live.textContent = news + (o.say ? o.say(s) : ""); }, 500);
+    }
+    function draw() {
+      view.tabIndex = o.turn || view.scrollWidth > view.clientWidth + 1 ? 0 : -1;    // a stop for the Tab key only when it can slide sideways
+      const r = Math.min(3, (devicePixelRatio || 1)) * (cv.clientWidth || 700) / W, w = Math.round(W * r), h = Math.round(H * r), k = kit(H);
+      o.draw(k, s, t); shown.forEach((f) => f());
+      let list = k.list; if (from && p < 1) { if (alike(from, list)) list = blend(from, list, soft(p)); else if (pace < 0.5) { from = null; p = 1; } else if (!ghost) ghost = copy(cv); }
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); paint(g, list, seen, from ? soft(p) : 1);
+      if (ghost && p < 1) { const u = soft(p); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = u; g.globalCompositeOperation = "destination-in"; g.fillStyle = "#000"; g.fillRect(0, 0, w, h); g.globalCompositeOperation = "lighter"; g.globalAlpha = 1 - u; g.drawImage(ghost, 0, 0, w, h); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; }
+      now = list; wake();
+    }
+    const busy = () => (looked && seen < 1) || p < 1 || (playing && looked);
+    function wake() { if (!waiting && busy()) { waiting = true; requestAnimationFrame(frame); } }
+    function frame(time) {
+      waiting = false; const real = last === null ? 0 : Math.min(0.4, (time - last) / 1000), dt = Math.min(0.05, real); last = time;
+      if (seen < 1) seen = clamp(seen + real / 1.5); if (p < 1) { p = clamp(p + real / pace); if (p >= 1) from = ghost = null; }
+      if (playing) { t += dt; if (o.step) o.step(s, dt, t); if (lab.used && tasks.some((q) => !q.done && q.test(s))) told(); }
+      draw(); if (!busy()) last = null;
+    }
+    lab.run = (sec) => { for (let i = 0; i < sec * 30; i++) { t += 1 / 30; if (o.step) o.step(s, 1 / 30, t); } seen = 1; p = 1; from = ghost = null; draw(); };
+    if (o.init) o.init(s);
+    if (o.change) o.change(s, "");
+    for (let i = 0; i < (o.warm || 0) * 30; i++) { t += 1 / 30; if (o.step) o.step(s, 1 / 30, t); }
+    draw(); cv.setAttribute("aria-label", words()); labs.push(lab);
+    addEventListener("resize", draw);
+    new IntersectionObserver(([e]) => { looked = e.isIntersecting; last = null; if (looked) draw(); }, { threshold: 0.15 }).observe(cv);
+    lab.show = () => { seen = 1; draw(); };
+    return lab;
+  };
+  Lab.colour = colour;
+
+  /* Water-like waves in a w by h picture. set(f): f(x, y) gives the wave there as [real, imaginary] or null for a wall. paint(phase) returns the picture. */
+  Lab.ripples = (w, h) => {
+    const c = Object.assign(document.createElement("canvas"), { width: w, height: h }), g = c.getContext("2d"), img = g.createImageData(w, h), d = img.data, re = new Float32Array(w * h), im = new Float32Array(w * h);
+    return { set(f) { for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const v = f(x + 0.5, y + 0.5); re[i] = v ? v[0] : NaN; im[i] = v ? v[1] : 0; } },
+      paint(ph) { const a = Math.cos(ph), b = Math.sin(ph);
+        for (let i = 0, j = 0; i < re.length; i++, j += 4) { const v = re[i] * a + im[i] * b; if (v !== v) { d[j] = 179; d[j + 1] = 185; d[j + 2] = 214; } else { const u = Math.min(1, Math.abs(v)); if (v > 0) { d[j] = 12 + 148 * u; d[j + 1] = 15 + 132 * u; d[j + 2] = 31 + 224 * u; } else { d[j] = 12 + 45 * u; d[j + 1] = 15 + 182 * u; d[j + 2] = 31 + 196 * u; } } d[j + 3] = 255; }
+        g.putImageData(img, 0, 0); return c; } };
+  };
+
+  /* Hydrogen: radial(n, l) and angle["l,m"] are the two parts of the wave. scatter() draws places at random from the chance.
+     sky(size) paints such places as a glowing cloud, coloured by the wave there. */
+  const atom = Lab.atom = {}, fact = (n) => (n < 2 ? 1 : n * fact(n - 1));
+  function radial(n, l) {                                           // R_nl, Bohr radii
+    const c = Math.sqrt((2 / n) ** 3 * fact(n - l - 1) / (2 * n * fact(n + l))), al = 2 * l + 1;
+    return (r) => { const x = 2 * r / n; let a = 1, b = 1 + al - x, L = n - l - 1 === 0 ? a : b;
+      for (let j = 1; j < n - l - 1; j++) { L = ((2 * j + 1 + al - x) * b - (j + al) * a) / (j + 1); a = b; b = L; }
+      return c * Math.exp(-x / 2) * x ** l * L; };
+  }
+  const angle = { "0,0": () => 1, "1,0": (c) => c, "1,1": (c, s) => s, "2,0": (c) => 3 * c * c - 1, "2,1": (c, s) => s * c, "2,2": (c, s) => s * s,
+    "3,0": (c) => 5 * c ** 3 - 3 * c, "3,1": (c, s) => s * (5 * c * c - 1), "3,2": (c, s) => s * s * c, "3,3": (c, s) => s ** 3 };
+  Object.assign(atom, { radial, angle, half: (n) => 2.2 * n * n + 4 * n });
+  atom.scatter = (n, l, m, count) => {
+    const R = radial(n, l), A = angle[l + "," + m], half = atom.half(n), pick = (f, lo, hi) => { const N = 1500, c = [0]; for (let i = 0; i < N; i++) c.push(c[i] + f(lo + (hi - lo) * (i + 0.5) / N)); return () => { const u = Math.random() * c[N]; let a = 0, b = N; while (b - a > 1) { const q = (a + b) >> 1; c[q] > u ? b = q : a = q; } return lo + (hi - lo) * (a + Math.random()) / N; }; };
+    const far = pick((r) => (r * R(r)) ** 2, 0, half * 1.5), tilt = pick((c) => A(c, Math.sqrt(1 - c * c)) ** 2, -1, 1);
+    return Array.from({ length: count }, () => { const r = far(), c = tilt(), q = Math.sqrt(1 - c * c), f = Math.random() * 2 * Math.PI; return [r * q * Math.cos(f) / half, r * q * Math.sin(f) / half, r * c / half, f * m + (R(r) * A(c, q) > 0 ? 0 : Math.PI)]; });
+  };
+  atom.sky = (Z) => {
+    const c = Object.assign(document.createElement("canvas"), { width: Z, height: Z }), g = c.getContext("2d"), img = g.createImageData(Z, Z), d = img.data, lit = [new Float32Array(Z * Z), new Float32Array(Z * Z)];
+    return (pts, cam, t) => {
+      lit[0].fill(0); lit[1].fill(0);
+      for (const [x, y, z, f] of pts) {
+        const [u, v, n] = cam(x, y, z), i = Math.round(u), j = Math.round(v); if (i < 2 || j < 2 || i > Z - 3 || j > Z - 3) continue;
+        const w = Math.cos(f - 1.2 * t), q = lit[+(w < 0)], b = (0.35 + 0.65 * Math.abs(w)) * (1 + 0.5 * n), o = j * Z + i;
+        q[o] += b; q[o + 1] += b * 0.5; q[o - 1] += b * 0.5; q[o + Z] += b * 0.5; q[o - Z] += b * 0.5; q[o + Z + 1] += b * 0.25; q[o - Z - 1] += b * 0.25; q[o + Z - 1] += b * 0.25; q[o - Z + 1] += b * 0.25;
+      }
+      for (let i = 0, j = 0; i < Z * Z; i++, j += 4) { const a = 1 - Math.exp(-0.75 * lit[0][i]), b = 1 - Math.exp(-0.75 * lit[1][i]); d[j] = 12 + 170 * a + 40 * b; d[j + 1] = 15 + 150 * a + 195 * b; d[j + 2] = 31 + 224 * a + 200 * b; d[j + 3] = 255; }
+      g.putImageData(img, 0, 0); return c;
+    };
+  };
+
+  addEventListener("beforeprint", () => { colours = PRINT; labs.forEach((l) => l.show()); });
+  addEventListener("afterprint", () => { colours = STAGE; labs.forEach((l) => l.show()); });
+})();

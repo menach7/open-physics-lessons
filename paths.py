@@ -1,0 +1,85 @@
+"""The list of lessons. Everything that lists lessons (home page, menu, teacher page, before and next) comes from here."""
+import math
+
+V, C, R, I = ("var(--%s)" % n for n in ("violet", "cyan", "red", "ink"))
+
+def wave(d, c=C, w=4):
+    return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}"/>'
+
+# Path title, one line about it, then its lessons in order: folder, one line, picture (200 x 150).
+PATHS = [
+ ("Follow the electron", "From a flash of light on metal to a wave that leaks through a wall.", [
+  ("light-comes-in-lumps", "For some metals, dim blue light can knock an electron out and bright red light cannot.",
+   f'<path d="M10 118H190" stroke="{I}" stroke-width="5"/><g transform="rotate(42 12 22)">{wave("M12 22q9 -12 17 2t17 2 17 2 17 2 17 2")}</g><circle cx="142" cy="52" r="11" fill="{V}"/><path d="M104 104L132 64" stroke="{V}" stroke-width="3" stroke-dasharray="5 5"/>'),
+  ("two-ways-at-once", "Electrons arrive one by one, and still build up stripes.",
+   f'<path d="M60 10V52M60 66V84M60 98V140" stroke="{I}" stroke-width="5"/><g fill="none" stroke="{C}" stroke-width="3"><path d="M72 41a18 18 0 0 1 0 36M84 29a30 30 0 0 1 0 60M96 17a42 42 0 0 1 0 84"/><path d="M72 73a18 18 0 0 1 0 36M84 61a30 30 0 0 1 0 60M96 49a42 42 0 0 1 0 84"/></g><g fill="{V}"><circle cx="168" cy="75" r="6"/><circle cx="168" cy="62" r="5"/><circle cx="168" cy="88" r="5"/><circle cx="168" cy="30" r="5"/><circle cx="168" cy="120" r="5"/><circle cx="168" cy="40" r="3"/><circle cx="168" cy="110" r="3"/></g>'),
+  ("you-cannot-pin-it-down", "Squeeze a wave into a small place and its speed becomes a guess.",
+   wave("M10 78h40q6 -14 12 0t12 0q6 -40 12 0t12 0q6 58 12 0t12 0q6 34 12 0t12 0h40", V) + f'<path d="M62 128h64M70 122l-8 6 8 6M118 122l8 6-8 6" fill="none" stroke="{R}" stroke-width="3"/>'),
+  ("why-a-small-box-has-steps", "Trap a wave and only some energies fit.",
+   f'<path d="M40 12V138H160V12" fill="none" stroke="{I}" stroke-width="4"/>' + wave("M42 112Q100 82 158 112", V, 3) + wave("M42 76Q71 44 100 76T158 76", V, 3) + wave("M42 34Q61 4 81 34T119 34T158 34", V, 3)),
+  ("how-still-waves-move", "One energy stands still. Mix two, and the electron swings.",
+   f'<path d="M36 12V130H164V12" fill="none" stroke="{I}" stroke-width="4"/>' + wave("M38 128C60 128 64 46 84 46S106 108 124 108S146 128 162 128", V) + f'<path d="M66 34h70M74 27l-8 7 8 7M128 27l8 7-8 7" fill="none" stroke="{R}" stroke-width="3"/>'),
+  ("a-spring-that-never-rests", "Cool a spring as far as you like. It still trembles.",
+   wave("M34 12Q100 250 166 12", I) + f'<path d="M66 104H134M54 74H146M46 44H154" stroke="{C}" stroke-width="3"/>' + wave("M50 104C80 104 86 58 100 58S120 104 150 104", V)),
+  ("through-the-wall", "A wave does not stop dead at a wall. A little gets through.",
+   f'<path d="M92 14H116V136H92Z" fill="{I}" opacity=".3"/>' + wave("M8 75q10 -62 20 0t20 0 20 0 20 0", V) + wave("M88 75Q104 40 116 68", V) + wave("M116 68q8 -20 18 7t18 0 18 0 18 0", V)),
+ ]),
+ ("Follow the atom", "From one electron cloud to lamps, chips and lasers.", [
+  ("the-shape-of-an-atom", "Where the lobes and rings of an electron cloud come from.",
+   f'<ellipse cx="100" cy="42" rx="24" ry="33" fill="{V}" opacity=".85"/><ellipse cx="100" cy="108" rx="24" ry="33" fill="{V}" opacity=".85"/><ellipse cx="100" cy="75" rx="56" ry="12" fill="none" stroke="{C}" stroke-width="7"/>'),
+  ("how-atoms-make-light", "Two states beat, the cloud swings, and light comes out.",
+   f'<circle cx="86" cy="52" r="42" fill="{V}" opacity=".85"/><circle cx="86" cy="112" r="22" fill="{V}" opacity=".35"/><path d="M150 30v90M144 40l6-10 6 10M144 110l6 10 6-10" fill="none" stroke="{R}" stroke-width="3"/>'),
+  ("which-jumps-shine", "Put two shapes together. The shapes decide whether light can come out.",
+   f'<circle cx="46" cy="75" r="30" fill="{V}" opacity=".8"/><path d="M88 75h16M96 67v16" stroke="{I}" stroke-width="4"/><circle cx="148" cy="44" r="27" fill="{V}" opacity=".8"/><circle cx="148" cy="106" r="27" fill="{C}" opacity=".8"/>'),
+  ("no-two-alike", "Every electron needs a place of its own. That builds the table of elements.",
+   f'<path d="M30 126H90M30 86H90M110 86H170M30 46H90M110 46H170" stroke="{I}" stroke-width="4"/><g fill="none" stroke-width="5"><path d="M50 120V98M44 106l6-9 6 9M50 80V58M44 66l6-9 6 9M130 80V58M124 66l6-9 6 9M50 40V18M44 26l6-9 6 9" stroke="{V}"/><path d="M72 96v22M66 110l6 9 6-9M72 56v22M66 70l6 9 6-9M152 56v22M146 70l6 9 6-9" stroke="{C}"/></g>'),
+  ("why-metal-conducts", "Many atoms in a row turn sharp energies into bands.",
+   f'<g fill="{C}"><rect x="20" y="96" width="70" height="36"/><rect x="20" y="66" width="70" height="15"/><rect x="112" y="96" width="70" height="36"/></g><g fill="none" stroke="{I}" stroke-width="3"><rect x="20" y="40" width="70" height="41"/><rect x="112" y="16" width="70" height="36"/></g>'),
+  ("light-from-a-junction", "An electron falls into an empty place, and the gap picks the colour.",
+   wave("M14 40H78Q94 40 104 62T130 84H188", I) + wave("M14 96H78Q94 96 104 118T130 140H188", I) + f'<circle cx="60" cy="30" r="9" fill="{V}"/><circle cx="60" cy="106" r="8" fill="none" stroke="{V}" stroke-width="3"/><path d="M60 44V92M54 84l6 9 6-9" fill="none" stroke="{V}" stroke-width="3"/>' + wave("M84 74q8 -12 16 0t16 0 16 0 16 0", R)),
+  ("light-that-copies-itself", "One photon goes in, two the same come out. Repeat between mirrors.",
+   f'<path d="M22 30V120M178 40V110" stroke="{I}" stroke-width="6"/>' + wave("M30 75q9 -14 18 0t18 0", R) + wave("M84 62q9 -14 18 0t18 0M84 90q9 -14 18 0t18 0", R) + wave("M136 48q8 -14 16 0t16 0M136 66q8 -14 16 0t16 0M136 86q8 -14 16 0t16 0M136 104q8 -14 16 0t16 0", R)),
+ ]),
+ ("Follow the spin", "From a loop of wire to two particles that share one answer.", [
+  ("a-current-is-a-magnet", "Bend a current into a loop and it has a north and a south.",
+   f'<ellipse cx="100" cy="75" rx="62" ry="20" fill="none" stroke="{R}" stroke-width="5"/><path d="M100 140V22M92 34l8 -14 8 14" fill="none" stroke="{V}" stroke-width="5"/><path d="M150 82l12 6 2-13" fill="none" stroke="{R}" stroke-width="4"/>'),
+  ("turned-or-pulled", "The same field can turn a magnet without pulling it at all.",
+   f'<g transform="rotate(-32 100 75)"><rect x="52" y="62" width="48" height="26" fill="{C}"/><rect x="100" y="62" width="48" height="26" fill="{R}"/></g><path d="M142 44h40M174 37l9 7-9 7M58 106H18M26 99l-9 7 9 7" fill="none" stroke="{I}" stroke-width="4"/>'),
+  ("spin-has-two-answers", "Ask an electron which way it points. It only ever says up or down.",
+   f'<path d="M12 75H84" stroke="{I}" stroke-width="4"/>' + wave("M84 75Q120 72 178 34", V) + wave("M84 75Q120 78 178 116", C) + f'<circle cx="182" cy="32" r="9" fill="{V}"/><circle cx="182" cy="118" r="9" fill="{C}"/>'),
+  ("why-a-spin-goes-round", "Push a spin over and it goes sideways. Hospitals use this every day.",
+   f'<ellipse cx="100" cy="42" rx="50" ry="15" fill="none" stroke="{C}" stroke-width="4" stroke-dasharray="8 6"/><path d="M100 136L146 46M146 64l1 -20 -17 11" fill="none" stroke="{V}" stroke-width="5"/><path d="M100 136V12" stroke="{I}" stroke-width="2"/>'),
+  ("turn-it-twice", "Turn a box twice. Swap the two turns and it ends up differently.",
+   f'<path d="M30 50l34-16 34 16v40l-34 16-34-16zM30 50l34 16 34-16M64 66v40" fill="none" stroke="{V}" stroke-width="4"/><path d="M112 72h18M112 82h18M126 60l-10 34" stroke="{I}" stroke-width="3"/><path d="M146 40h40v62h-40zM146 40l10-14h40l-10 14M196 26v62l-10 14" fill="none" stroke="{C}" stroke-width="4"/>'),
+  ("two-spins-one-answer", "Two far-apart particles match better than any plan allows.",
+   f'<circle cx="100" cy="75" r="8" fill="{I}"/><path d="M88 75H52M112 75H148" stroke="{I}" stroke-width="3" stroke-dasharray="6 5"/><path d="M34 104V46M25 58l9-13 9 13" fill="none" stroke="{V}" stroke-width="6"/><path d="M166 46V104M157 92l9 13 9-13" fill="none" stroke="{C}" stroke-width="6"/>'),
+ ]),
+ ("Follow the magnet", "From a copper pipe to the hidden turning inside iron.", [
+  ("a-magnet-that-falls-slowly", "Drop a magnet down a copper pipe and it drifts like a feather.",
+   f'<path d="M64 10V140M136 10V140" stroke="{R}" stroke-width="9" opacity=".75"/><rect x="82" y="50" width="36" height="24" fill="{C}"/><rect x="82" y="74" width="36" height="24" fill="{V}"/><path d="M58 36a44 11 0 0 0 84 0M58 114a44 11 0 0 0 84 0" fill="none" stroke="{I}" stroke-width="3"/>'),
+  ("pulled-in-or-pushed-out", "Everything is magnetic. Most things only a little.",
+   f'<path d="M70 14l30 30 30-30z" fill="{I}"/><path d="M40 120q-6 -40 24 -58M160 66v58" fill="none" stroke="{I}" stroke-width="0"/><circle cx="58" cy="92" r="15" fill="{V}"/><path d="M66 76L84 54M72 58l13-5 1 13" fill="none" stroke="{V}" stroke-width="4"/><circle cx="142" cy="78" r="15" fill="{C}"/><path d="M150 96l18 26M154 119l14 4 1-14" fill="none" stroke="{C}" stroke-width="4"/>'),
+  ("why-iron-remembers", "Neighbours agree, regions form, and the iron stays magnetic.",
+   "".join(f'<path d="M{30+i*28} {130-j*30}v-20m-6 8l6-9 6 9" transform="{"" if (i+j*2)%7 else f"rotate(180 {30+i*28} {120-j*30})"}" fill="none" stroke="{V if (i+j*2)%7 else C}" stroke-width="4"/>' for i in range(6) for j in range(4))),
+  ("flip-the-spins", "Reverse the magnetism inside a hanging rod and the rod turns.",
+   f'<path d="M100 6V38" stroke="{I}" stroke-width="2"/><rect x="84" y="38" width="32" height="84" fill="{V}" opacity=".8"/><path d="M52 118a50 14 0 0 0 96 0M146 132l3-15-14 5" fill="none" stroke="{R}" stroke-width="4"/><path d="M100 60v40m-7-10l7 11 7-11" fill="none" stroke="var(--paper)" stroke-width="4"/>'),
+ ]),
+ ("Follow the light", "From a rainbow on the wall to tweezers made of light.", [
+  ("why-glass-splits-colours", "Charges in the glass answer blue more strongly than red.",
+   f'<path d="M100 22L160 126H40Z" fill="none" stroke="{I}" stroke-width="4"/><path d="M8 100L70 74" stroke="{I}" stroke-width="4"/><path d="M70 74L130 72L192 92" fill="none" stroke="{R}" stroke-width="4"/><path d="M70 74L132 78L190 120" fill="none" stroke="{V}" stroke-width="4"/>'),
+  ("light-that-cannot-get-out", "At a shallow angle, glass is a perfect mirror. Almost.",
+   f'<rect x="8" y="70" width="184" height="66" fill="{C}" opacity=".18"/><path d="M8 70H192" stroke="{I}" stroke-width="3"/><path d="M26 132L100 70L174 132M160 129l15 4 -3-15" fill="none" stroke="{R}" stroke-width="5"/>' + wave("M72 58q14 -10 28 0t28 0", R, 2)),
+  ("squeeze-light-and-it-spreads", "A narrower gap makes a wider patch of light.",
+   f'<path d="M70 8V62M70 88V142" stroke="{I}" stroke-width="6"/><path d="M22 30V120M38 30V120M54 30V120" stroke="{R}" stroke-width="3"/><g fill="none" stroke="{R}" stroke-width="3"><path d="M84 56a24 24 0 0 1 0 38M98 38a48 48 0 0 1 0 74M114 22a72 72 0 0 1 0 106"/></g><path d="M182 20Q152 75 182 130" fill="{V}" opacity=".5"/>'),
+  ("colours-of-a-soap-film", "Two weak mirrors, far closer than a hair is wide, choose the colour.",
+   f'<rect x="14" y="70" width="172" height="34" fill="{C}" opacity=".22"/><path d="M14 70H186M14 104H186" stroke="{I}" stroke-width="3"/><path d="M34 14L76 70L112 104L150 70L186 22" fill="none" stroke="{V}" stroke-width="4"/><path d="M76 70L112 22" stroke="{R}" stroke-width="4"/>'),
+  ("a-filter-that-lets-more-through", "Put a third filter between two crossed ones and light comes back.",
+   f'<g fill="none" stroke="{I}" stroke-width="3"><circle cx="42" cy="75" r="28"/><circle cx="100" cy="75" r="28"/><circle cx="158" cy="75" r="28"/></g><path d="M42 52V98" stroke="{V}" stroke-width="6"/><path d="M84 91L116 59" stroke="{R}" stroke-width="6"/><path d="M135 75H181" stroke="{C}" stroke-width="6"/>'),
+  ("one-crystal-two-speeds", "Calcite shows you two of everything.",
+   f'<path d="M30 46H140L172 118H62Z" fill="{C}" opacity=".18" stroke="{I}" stroke-width="3"/><path d="M8 82H52" stroke="{I}" stroke-width="4"/><path d="M52 82H192" stroke="{V}" stroke-width="4"/><path d="M52 82L156 100H192" fill="none" stroke="{R}" stroke-width="4"/>'),
+  ("light-in-circles", "Send light round a glass ball and only some colours fit.",
+   f'<circle cx="100" cy="75" r="50" fill="{C}" opacity=".18"/><path d="' + "M" + " ".join(f"{100+(54+7*math.cos(12*a*3.14159265/90))*math.cos(a*3.14159265/90):.1f},{75+(54+7*math.cos(12*a*3.14159265/90))*math.sin(a*3.14159265/90):.1f}" for a in range(181)) + f'" fill="none" stroke="{R}" stroke-width="3"/>'),
+  ("holding-a-bead", "Light has push. Focus it and it can hold a tiny ball in place.",
+   f'<path d="M52 8Q92 75 52 142H148Q108 75 148 8Z" fill="{R}" opacity=".3"/><circle cx="100" cy="75" r="17" fill="{C}"/>'),
+ ]),
+]

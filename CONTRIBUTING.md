@@ -1,0 +1,47 @@
+# Change or add a lesson
+
+A mistake or an unclear sentence? Open an issue and say which lesson and what is wrong. You do not need to know how the files work.
+
+## Where things are
+
+| File | What it holds |
+|---|---|
+| `lessons/<name>/lesson.md` | The words, maths, questions and problems |
+| `lessons/<name>/figure.js` | The pictures, drawn with the kit in `lab.js` (its options are listed at the top) |
+| `paths.py` | The list of lessons, their order, one line and one small picture for each |
+| `words.md` | The word list: one line for each word |
+| `teach.md`, `about.md` | Two of the pages |
+| `build.py` | Makes all the `.html` files. Do not edit those by hand |
+| `check.py` | Works out the numbers again, and checks links and structure |
+
+## Rebuild
+
+You need Python 3.9 or newer and [pandoc](https://pandoc.org) 3. If you have [Node](https://nodejs.org), the check looks at the figure code too.
+
+```bash
+python3 build.py
+```
+
+```bash
+python3 check.py
+```
+
+`python3 check.py links` also opens every outside link.
+
+## Rules for a lesson
+
+- Standard physics that can be checked in open sources or common textbooks. No unpublished research.
+- Words, figures and examples are made for the lesson, not copied or translated.
+- The order is always: see it, the physics, the maths, what the picture leaves out, say it back, one-line card, check yourself, try it on paper, sources, go further.
+- Ask for a guess before the figure moves. The answer comes after.
+- Goals say what a reader can *do* afterwards.
+- Three questions. Each wrong answer is an idea people really have, and says why it fails. Write `- wrong answer. -> why not` and `- right answer. => why`.
+- Two problems on paper, with full solutions. Add their numbers to `check.py`.
+- Every figure has `say` (what the picture shows now, in one or two sentences) and one or two tasks in `find` that can really be reached with the sliders.
+- Colour is never the only sign of anything.
+- `colour: B=violet` at the top of `lesson.md` prints that symbol in the colour it has in the figures. Use violet, cyan, red or gold.
+- Draw with the kit where you can. It has light and dark, print, a 3D camera, waves on water (`Lab.ripples`) and the clouds of hydrogen (`Lab.atom`).
+- **Sources** has at least two that anyone can open. **Go further** has at least two things to play with, watch, read or do.
+- Short sentences and everyday words. Explain a new word where it first appears, and add it to `words.md`.
+
+By adding something you agree to share it under the same licences: MIT for code, CC BY 4.0 for lessons.

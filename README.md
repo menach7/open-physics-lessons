@@ -1,0 +1,37 @@
+# Open physics lessons
+
+Short lessons on quantum physics, magnetism and light, with pictures you can move. Free, with nothing to install and nothing collected about you.
+
+There are 32 lessons on five paths:
+
+- **Follow the electron:** from a flash of light on metal to a wave that leaks through a wall.
+- **Follow the atom:** from one electron cloud to lamps, chips and lasers.
+- **Follow the spin:** from a loop of wire to two particles that share one answer.
+- **Follow the magnet:** from a copper pipe to the hidden turning inside iron.
+- **Follow the light:** from a rainbow on the wall to tweezers made of light.
+
+Each lesson has figures with small tasks, the physics, the full maths, three questions that explain every answer, two worked problems and open sources.
+There is also a word list, a practice page with mixed questions, and a page for teachers.
+
+## Start here
+
+1. Download the files: green **Code** button, then **Download ZIP**. Unzip it.
+2. Double-click `index.html`. It opens in your browser and works without internet.
+3. Pick a path and start at its left end, or jump in anywhere. You can stop before the maths and still have the idea.
+
+You need curiosity for the first part, school physics (energy, waves) for the second, and integrals for the maths.
+
+## How far to trust it
+
+The formulas are the standard textbook ones, and `check.py` works out the quoted numbers again. No outside physicist has reviewed the lessons yet,
+and nobody has measured how well they teach. `about.html` says how they were made. Found a mistake? Open an issue.
+
+## Change it
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Every lesson is one folder with a text file and a file for its pictures.
+
+## Credits and licence
+
+Menachem Guttmann. Made with the help of an AI assistant (Claude). Sources are listed in each lesson.
+
+Code: MIT, see [LICENSE](LICENSE). Lessons (text and figures): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

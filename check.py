@@ -1,0 +1,173 @@
+"""Work out again the numbers quoted in the lessons, then check the structure of every lesson and the links.
+
+Run:  python3 check.py          (needs only Python; if Node is installed the figure code is checked too)
+      python3 check.py links    also opens every outside link
+"""
+import math, pathlib, re, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+
+h, hbar, c, e, me, kB, mu0 = 6.62607e-34, 1.054572e-34, 2.997925e8, 1.602177e-19, 9.10938e-31, 1.380649e-23, 4e-7 * math.pi
+muB, pi, deg = e * hbar / 2 / me, math.pi, math.pi / 180
+bad = 0
+
+
+def say(what, got, quoted, tol=0.02):
+    global bad
+    ok = abs(got - quoted) <= tol * abs(quoted)
+    bad += not ok
+    print(f"{'ok ' if ok else 'BAD'} {what}: {got:.4g} (lesson says {quoted})")
+
+
+def integral(f, a, b, n=4000):
+    d = (b - a) / n
+    return sum(f(a + (i + 0.5) * d) for i in range(n)) * d
+
+
+# which-jumps-shine
+S = {"s": lambda x: 0.5**0.5, "p0": lambda x: 1.5**0.5 * x, "p1": lambda x: (0.75 * (1 - x * x)) ** 0.5, "d0": lambda x: (5 / 8) ** 0.5 * (3 * x * x - 1),
+     "d1": lambda x: (15 / 4 * (1 - x * x)) ** 0.5 * x, "d2": lambda x: (15 / 16) ** 0.5 * (1 - x * x)}
+for a, b, q in [("s", "p0", 0.577), ("p0", "d0", 0.52), ("p1", "d1", 0.45)]:
+    say(f"{a}+{b} up and down", integral(lambda x: S[a](x) * S[b](x) * x, -1, 1), q)
+for a, b, q in [("s", "p1", 0.408), ("p0", "d1", 0.32), ("p1", "d0", 0.18), ("p1", "d2", 0.45)]:
+    say(f"{a}+{b} round", abs(integral(lambda x: S[a](x) * S[b](x) * (1 - x * x) ** 0.5, -1, 1)) / 2, q)
+say("1s to 2p distance (Bohr radii)", integral(lambda r: 2 * math.exp(-r) * r / 24**0.5 * math.exp(-r / 2) * r**3, 0, 60), 1.290)
+say("2s+2p lean (Bohr radii)", abs(integral(lambda r: (1 - r / 2) / 2**0.5 * math.exp(-r / 2) * r / 24**0.5 * math.exp(-r / 2) * r**3, 0, 80)) / 3**0.5, 3.0)
+say("CO line (mm)", c / 115.27e9 * 1e3, 2.6)
+# why-metal-conducts
+say("effective mass", hbar**2 / (2 * e * 0.3e-9**2) / me, 0.42)
+say("2kT at 300 K (eV)", 2 * kB * 300 / e, 0.0517)
+say("silicon share, power of ten", 1.12 * e / (2 * kB * 300) / math.log(10), 9.4)
+say("diamond share, power of ten", 5.5 * e / (2 * kB * 300) / math.log(10), 46)
+say("silicon 300 to 400 K, at least", math.exp(1.12 * e / 2 / kB * (1 / 300 - 1 / 400)), 225)
+# a-current-is-a-magnet, turned-or-pulled
+say("far rule at 4 radii", (1 + 1 / 16) ** -1.5, 0.913)
+say("disc magnet at its face (T)", 1.3 / 2 / 2**0.5, 0.46)
+say("Bohr magneton", muB, 9.27e-24)
+V = pi * 0.005**2 * 0.005; m = 1.3 / mu0 * V
+say("moment of the disc", m, 0.41); say("torque of the Earth", m * 50e-6, 2e-5, 0.05); say("change of the Earth's field", 3 * 50e-6 / 6.371e6, 2.4e-11)
+say("weight over pull (billions)", V * 7500 * 9.81 / (m * 2.35e-11) / 1e9, 3, 0.05)
+# spin-has-two-answers, why-a-spin-goes-round, turn-it-twice
+t = 0.035 / 550; say("Stern-Gerlach shift (mm)", 0.5 * muB * 1000 / 1.79e-25 * t * t * 1e3, 0.1, 0.1)
+say("proton at 3 T (MHz)", 3 * 42.577, 127.7)
+def leftover(a):                                                  # angle of Rx Rz (Rz Rx)^-1
+    C, D = math.cos(a), math.sin(a); z = [[C, -D, 0], [D, C, 0], [0, 0, 1]]; x = [[1, 0, 0], [0, C, -D], [0, D, C]]
+    mul = lambda A, B: [[sum(A[i][k] * B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    A, B = mul(x, z), mul(z, x); return math.acos((sum(A[i][j] * B[i][j] for i in range(3) for j in range(3)) - 1) / 2)
+say("two turns of 90 degrees", leftover(90 * deg) / deg, 120); say("two turns of 10 degrees", leftover(10 * deg) / deg, 1.7, 0.03)
+# why-iron-remembers, flip-the-spins
+mi = 2.2 * muB; say("neighbour energy (K)", mu0 * mi**2 / (2 * pi * 0.25e-9**3) / kB, 0.4, 0.05); say("field to replace exchange (T)", kB * 1043 / mi, 700)
+say("Curie temperature of the sheet", 2 / math.log(1 + 2**0.5), 2.269)
+g = 1.92 * e / 2 / me; w = 4 * 1.7e6 / (g * 7870 * 1e-6)
+say("rod (rad/s)", w, 5.1e-3); say("rod (degrees/s)", w / deg, 0.29); say("a whole turn (minutes)", 2 * pi / w / 60, 20, 0.05); say("field from 100 turns/s", 200 * pi / g, 3.7e-9); say("share going round", 2 / 1.92 - 1, 0.04, 0.05)
+# why-glass-splits-colours, light-that-cannot-get-out
+least = lambda n: 2 * math.asin(n / 2) / deg - 60
+say("least bend, acrylic", least(1.4918), 36.5); say("least bend, water", least(1.333), 23.6)
+spread = 0.0086 / math.cos((60 + least(1.4918)) / 2 * deg); say("spread (mm at 1 m)", spread * 1e3, 13)
+glass = lambda l: math.sqrt(1 + 1.263 * l * l / (l * l - 1e4))
+bk7 = lambda l: math.sqrt(1 + sum(B * l * l / (l * l - C) for B, C in [(1.03961212, 0.00600069867), (0.231792344, 0.0200179144), (1.01046945, 103.560653)]))
+say("one-spring glass, worst error (thousandths)", 1e3 * max(abs(glass(l) - bk7(l / 1000)) for l in range(400, 701, 10)), 1.0, 0.5)
+for n, q in [(1.5, 41.8), (1.333, 48.6), (2.42, 24.4)]: say(f"critical angle, n = {n}", math.asin(1 / n) / deg, q)
+b = 0.125**0.5; a = 1.125**0.5; T = lambda d: 1 / (1 + ((a * a + b * b) / (2 * a * b) * math.sinh(2 * pi * b * d / 633)) ** 2)
+say("reach outside (nm)", 633 / (2 * pi * b), 285); say("gap 100 nm", T(100), 0.74); say("gap 633 nm", T(633), 0.017)
+say("fibre limit", math.asin(1.445 / 1.45) / deg, 85.2)
+# light-in-circles
+L = 2 * pi * 50e-6; tau = 1e8 * 1.55e-6 / (2 * pi * c)
+say("waves in a lap", L * 1.45 / 1.55e-6, 294); say("spacing (GHz)", c / 1.45 / L / 1e9, 658); say("spacing (nm)", 1.55e-6**2 / 1.45 / L * 1e9, 5.3)
+say("stays for (ns)", tau * 1e9, 82); say("path (m)", c / 1.45 * tau, 17); say("laps", c / 1.45 * tau / L, 54000)
+# holding-a-bead, one-crystal-two-speeds
+say("mirror, 1 W (nN)", 2 / c * 1e9, 6.7); say("pull at 1 mW (pN)", 0.1 * 1.33e-3 / c * 1e12, 0.44); say("jitter (nm)", math.sqrt(kB * 293 / 1e-5) * 1e9, 20)
+gam = 6 * pi * 1e-3 * 0.5e-6; say("corner (Hz)", 1e-5 / (2 * pi * gam), 169); say("weight in water (pN)", 4 / 3 * pi * 0.5e-6**3 * 1000 * 9.81 * 1e12, 0.005, 0.05)
+i = 1 / 1.4864**2 - 1 / 1.6584**2; n2 = 2 / (1 / 1.4864**2 + 1 / 1.6584**2); say("walks off (degrees)", math.atan(n2 / 2 * i) / deg, 6.2); say("quarter-wave calcite (nm)", 589 / 4 / 0.172, 856); say("quarter-wave quartz (um)", 0.589 / 4 / 0.0091, 16)
+
+# light-comes-in-lumps
+hc = h * c / e * 1e9                                             # eV nm
+say("hc (eV nm)", hc, 1239.8); say("sodium limit (nm)", hc / 2.46, 504); say("zinc limit (nm)", hc / 4.31, 288); say("slope h/e", h / e, 4.14e-15); say("smooth wave waits (s)", 2.46 * e / (pi * 1e-20), 13, 0.04)
+say("pointer photons", 1e-3 / (hc / 650 * e), 3.3e15); say("violet photons", 0.005 / (hc / 405 * e), 1.0e16); say("fastest electrons (m/s)", math.sqrt(2 * (hc / 405 - 2.46) * e / me), 4.6e5)
+# two-ways-at-once
+broglie = lambda V: h / math.sqrt(2 * me * e * V) * 1e9          # nm
+say("wavelength at 1 V (nm)", broglie(1), 1.226); say("stripes at 1 m (mm)", broglie(600) / 272 * 1e3, 0.18, 0.03); say("stripes at 2 m, 100 V (mm)", broglie(100) / 272 * 2e3, 0.90); say("C60 wavelength (m)", h / (720 * 1.6605e-27 * 200), 2.8e-12)
+# you-cannot-pin-it-down
+say("best start for 5 fs (nm)", math.sqrt(hbar * 5e-15 / 2 / me) * 1e9, 0.54); say("width after 5 fs (nm)", math.sqrt(hbar * 5e-15 / me) * 1e9, 0.76); say("dust (m/s)", hbar / 2e-18, 5e-17, 0.06)
+dv = hbar / 2 / me / 5e-11; say("held electron (m/s)", dv, 1.2e6, 0.04); say("its energy (eV)", me * dv * dv / 2 / e, 3.8); say("10 fs flash (nm)", (550e-9) ** 2 / c / (4 * pi * 1e-14) * 1e9, 8)
+# why-a-small-box-has-steps, how-still-waves-move
+E1 = h * h / 8 / me / 1e-18 / e; say("step 1 in 1 nm (eV)", E1, 0.376); say("box, spread x times p", pi * math.sqrt(1 / 12 - 1 / 2 / pi**2), 0.568); say("0.5 nm box (nm)", hc / (3 * E1 / 0.25), 275); say("dye (nm)", hc / 7 / E1, 471)
+say("swing of 1 and 2 (fs)", h / e * 1e15 / 3 / E1, 3.7); say("swing of 1 and 3 (fs)", h / e * 1e15 / 8 / E1, 1.4, 0.03); say("wave returns (fs)", h / e * 1e15 / E1, 11); say("x12 (box widths)", 16 / 9 / pi**2, 0.18)
+say("round trip at step 15 (fs)", h / e * 1e15 / 30 / E1, 1 / 3, 0.15); say("ammonia half swing (ps)", h / e / 2 / 9.87e-5 * 1e12, 21); say("ammonia (GHz)", 9.87e-5 * e / h / 1e9, 23.9)
+# a-spring-that-never-rests
+mco = 12 * 15.995 / 27.995 * 1.6605e-27; wco = 0.266 * e / hbar
+say("CO mass (kg)", mco, 1.14e-26); say("CO rate (1/s)", wco, 4.04e14); say("CO tremble (pm)", math.sqrt(hbar / 2 / mco / wco) * 1e12, 3.4); say("CO on step 2", math.exp(-0.266 * e / kB / 300), 3e-5, 0.15); say("CO stiffness (N/m)", mco * (2 * pi * c / 4.67e-6) ** 2, 1.9e3, 0.03)
+say("beyond the ends", math.erfc(1), 0.157); weight = math.sqrt(hbar / 2 / 1e-3 / (2 * pi)); say("1 gram tremble (m)", weight, 9e-17, 0.03); say("proton width over tremble", 1.68e-15 / weight, 18, 0.05)
+# through-the-wall
+say("fading per nm at 4.5 eV", math.sqrt(2 * me * 4.5 * e) / hbar * 1e-9, 10.9); say("0.1 nm further", math.exp(-0.2 * 10.87), 0.114); say("proton fades faster", 1836**0.5, 43); say("hydrogen outside", 13 * math.exp(-4), 0.24); say("one in a thousand (nm)", math.log(1000) / 2 / 5.123, 0.67); say("step 0.2 nm high", math.exp(0.4 * 10.87), 77)
+# the-shape-of-an-atom, how-atoms-make-light, which-jumps-shine
+a0 = 5.29177e-11; say("1s inside one radius", 1 - 5 * math.exp(-2), 0.32); say("1s to 2p swing (Bohr radii)", 128 * 2**0.5 / 243, 0.745); say("2p to 1s (nm)", hc / (13.6057 * 0.75), 121.5); say("3 to 2 (nm)", hc / (13.6057 * 5 / 36), 656); say("4 to 2 (nm)", hc / (13.6057 * 3 / 16), 486)
+wl = 10.204 * e / hbar; A = wl**3 * e**2 * (0.745 * a0) ** 2 / (3 * pi * 8.8542e-12 * hbar * c**3); say("2p rate (1/s)", A, 6.3e8); say("2p lasts (ns)", 1e9 / A, 1.6); say("swings (millions)", wl / 2 / pi / A / 1e6, 4, 0.04); say("sharp to 1 in (millions)", wl / A / 1e6, 25, 0.03)
+say("CO second line (GHz)", 2 * 115.27, 230.5)
+# no-two-alike
+var = lambda n: 1 / 3 - 1 / (2 * (n * pi) ** 2); x12 = 16 / 9 / pi**2
+for sign, q in [(1, 0.41), (0, 0.32), (-1, 0.20)]: say(f"apart, sign {-sign:+d}", math.sqrt(var(1) + var(2) - 0.5 + 2 * sign * x12**2), q, 0.03)
+kF = (3 * pi**2 * 8.5e28) ** (1 / 3); say("copper Fermi energy (eV)", (hbar * kF) ** 2 / 2 / me / e, 7.0); say("copper top speed (km/s)", hbar * kF / me / 1e3, 1600); say("five electrons (eV)", 19 * E1, 7.1); say("five without the rule (eV)", 5 * E1, 1.9)
+# why-metal-conducts, light-from-a-junction
+kT = kB * 300 / e; say("silicon limit (nm)", hc / 1.12, 1107); say("germanium share", math.exp(-0.66 / 2 / kT), 2.9e-6); Vb = kT * math.log(1e12); say("built-in volts", Vb, 0.71); say("junction width (um)", 2e6 * math.sqrt(11.7 * 8.8542e-12 * Vb / e / 1e22), 0.43)
+say("ten times more current (V)", kT * math.log(10), 0.060); say("0.10 V more", math.exp(0.1 / kT), 48); say("blue (nm)", hc / 2.7, 459); say("electrons at 20 mA", 0.02 / e, 1.2e17, 0.05)
+planck = lambda k, a: integral(lambda x: x**k / (math.exp(x) - 1), a, 40); best = max((g * planck(2, g) / (pi**4 / 15), g) for g in [1.6 + 0.02 * i for i in range(60)]); say("best gap, share", best[0], 0.44); say("best gap (eV)", best[1] * kB * 5772 / e, 1.1, 0.04)
+# light-that-copies-itself
+say("copying in a flame", math.exp(-2 * e / kB / 2000), 1e-5, 0.1); say("1 mW red photons", 1e-3 / (hc / 632.8 * e), 3.2e15); say("growth per metre", math.log(1 / 0.98) / 0.4, 0.051)
+# a-current-is-a-magnet, turned-or-pulled, spin-has-two-answers, why-a-spin-goes-round, turn-it-twice, two-spins-one-answer
+say("5 cm loop, 2 A (uT)", mu0 * 2 / 0.1 * 1e6, 25); say("100 turns at 0.5 m (uT)", 2e-7 * 100 * 2 * pi * 0.05**2 / 0.125 * 1e6, 2.5); say("current round a disc (A)", 1.3 / mu0 * 0.005, 5170); say("needle twist", 0.01 * 3e-5 / 2, 1.5e-7); say("pull over weight at 1 T/m", m / (V * 7500 * 9.81), 14)
+up = lambda d: math.cos(d / 2 * deg) ** 2; say("60 degrees twice", up(60) ** 2, 0.56); say("120 degrees", up(120), 0.25); say("1.5 T (MHz)", 1.5 * 42.577, 63.9); say("quarter turn (ms)", 1e3 / 4 / 425.8, 0.59); say("20 degree turns", leftover(20 * deg) / deg, 6.9); say("1 degree turns", leftover(deg) / deg, 0.017, 0.03)
+bell = lambda f: abs(-3 * math.cos(f * deg) + math.cos(3 * f * deg)); say("same at 45 degrees", 1 - up(45), 0.15, 0.03); say("same at 60 degrees", 1 - up(60), 0.25); say("S at 45", bell(45), 2.83); say("S at 30", bell(30), 2.60); say("game won", up(45), 0.85)
+# a-magnet-that-falls-slowly
+mm, Mm = 1.3 / mu0 * pi * 0.005**2 * 0.01, 7500 * pi * 0.005**2 * 0.01; b = 45 / 1024 * (mu0 * mm) ** 2 * 1e-3 / 1.68e-8 / 0.007**4
+say("falling magnet, moment", mm, 0.81); say("its mass (g)", Mm * 1e3, 5.9); say("drag", b, 1.14); say("speed (m/s)", Mm * 9.81 / b, 0.051); say("coil (V)", 200 * 0.5 * 4e-4 / 0.1, 0.40); say("pipe warms by", Mm * 9.81 / (2 * pi * 0.007 * 0.001 * 8960 * 385), 0.0004, 0.05)
+# pulled-in-or-pushed-out, why-iron-remembers, flip-the-spins
+say("lined up at 1 T, 300 K", math.tanh(muB / kB / 300), 0.0022, 0.03); say("float water (T^2/m)", mu0 * 1000 * 9.81 / 9e-6, 1370); say("water molecule (nm)", math.sqrt(6 * me * 9e-6 / (mu0 * 3.34e29 * e * e)) * 1e9, 0.07, 0.04); say("full iron (T)", mu0 * mi * 8.49e28, 2.2); say("left at 0.97", 0.97 * 0.09**0.5, 0.29); say("handed over (J s)", 2 * 1.7e6 / g * pi * 1e-6 * 0.1, 6.3e-12)
+# the other light lessons
+say("n = 1.60, bend", least(1.6), 46.3); say("window of sky (m)", 4 * math.tan(math.asin(1 / 1.333)), 4.5); say("late by (us)", 1e4 * 1.45 / c * (1.45 / 1.445 - 1) * 1e6, 0.167)
+say("eye (km)", 1.5 / (1.22 * 550e-9 / 0.003) / 1e3, 6.7); say("hair (mm)", 633e-9 * 3 / 80e-6 * 1e3, 24); say("Hubble on the Moon (m)", 1.22 * 550e-9 / 2.4 * 3.84e8, 107); say("side band", max((math.sin(x) / x) ** 2 for x in [pi + 0.01 * i for i in range(1, 300)]), 0.047)
+say("soap film, best share", 4 * (0.333 / 2.333) ** 2, 0.08, 0.03); say("coated glass", ((1.38**2 - 1.52) / (1.38**2 + 1.52)) ** 2, 0.013, 0.04); say("bare glass", (0.52 / 2.52) ** 2, 0.043); say("coating (nm)", 550 / 4 / 1.38, 99.6)
+say("24 filters", math.cos(pi / 48) ** 48, 0.90); say("glare angle", math.atan(1.333) / deg, 53.1); say("half-wave quartz (um)", 0.2945 / 0.0091, 32); say("images apart (mm)", 10 * math.tan(6.2 * deg), 1.1, 0.03); say("waves in a 100 um ball", 2 * pi * 100 * 1.45 / 1.55, 588); say("layer moves a line (pm)", 1.55e6 * 0.1 / 5e4, 3.1)
+say("5 mW pull (pN)", 0.1 * 1.33 * 0.005 / c * 1e12, 2.2); say("stiffness (pN/um)", kB * 293 / 1e-16 * 1e6, 40)
+
+root = pathlib.Path(__file__).resolve().parent
+def wrong(where, what):
+    global bad
+    bad += 1; print("BAD", where, what)
+
+parts = ["## See it", "## The physics", "## The maths", "### What this picture leaves out", "## Say it back", "## Check yourself", "## Try it on paper", "## Sources", "## Go further"]
+lessons = sorted(root.glob("lessons/*/lesson.md")); names = {f.parent.name for f in lessons}
+for f in lessons:
+    t, slug, code = f.read_text(encoding="utf-8"), f.parent.name, (f.parent / "figure.js").read_text(encoding="utf-8")
+    at = [t.find("\n" + p + "\n") for p in parts]
+    if -1 in at or at != sorted(at): wrong(slug, "parts missing or out of order: " + ", ".join(p for p, i in zip(parts, at) if i < 0))
+    if t.count("::: quiz") != 3: wrong(slug, "needs three questions")
+    if t.count("Worked answer") != 2: wrong(slug, "needs two problems with answers")
+    figs = set(re.findall(r'id="(fig\d)"', t))
+    if figs != set(re.findall(r'"(fig\d)"', code)): wrong(slug, "figures in the text and in the code differ")
+    if code.count("say:") < code.count("Lab("): wrong(slug, "a figure has no words")
+    for need in re.search(r"^needs:(.*)$", t, re.M)[1].split():
+        if need not in names: wrong(slug, "needs an unknown lesson: " + need)
+    sources, further = t[at[7]:at[8]], t[at[8]:]
+    for name, s in [("Sources", sources), ("Go further", further)]:
+        if len(re.findall(r"^- ", s, re.M)) < 2: wrong(slug, name + " needs at least two")
+
+for page in [*root.glob("*.html"), *root.glob("lessons/*/index.html")]:
+    text = page.read_text(encoding="utf-8")
+    if "<merror" in text or "@BOOK" in text: wrong(page.relative_to(root), "text that did not turn into a page properly")
+    for link in re.findall(r'(?:href|src)="([^"#:]+)"', text):
+        if not (page.parent / link).exists(): wrong(page.relative_to(root), "dead link " + link)
+
+if shutil.which("node"):
+    for f in [*root.glob("*.js"), *root.glob("lessons/*/figure.js")]:
+        if subprocess.run(["node", "--check", str(f)], capture_output=True).returncode: wrong(f.relative_to(root), "does not run")
+else: print("Node is not installed: figure code not checked.")
+
+if "links" in sys.argv[1:]:
+    where = {u: f.parent.name for f in lessons for u in re.findall(r"\]\((https?://[^\s)]+)\)", f.read_text(encoding="utf-8"))}
+    def visit(u): return u, subprocess.run(["curl", "-sL", "-m", "20", "-A", "Mozilla/5.0", "-o", "/dev/null", "-w", "%{http_code}", u], capture_output=True, encoding="utf-8").stdout
+    with ThreadPoolExecutor(12) as pool:
+        for u, code in pool.map(visit, sorted(where)):
+            if code == "403": print("Look by hand (the site turns scripts away):", u)
+            elif code != "200": wrong(where[u], f"{code} {u}")
+print("All good." if not bad else f"{bad} to look at.")
+sys.exit(bool(bad))

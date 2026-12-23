@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If you use these lessons, please name them like this.
+title: Open physics lessons
+type: software
+authors:
+  - family-names: Guttmann
+    given-names: Menachem
+abstract: Short interactive lessons on quantum physics, magnetism and light.
+license: [MIT, CC-BY-4.0]

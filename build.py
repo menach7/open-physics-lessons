@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Build every page: python3 build.py   (needs pandoc)
+   One-file copy for viewers that cannot follow links: python3 build.py preview.html"""
+import html, json, pathlib, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import quote
+from paths import PATHS
+
+ROOT = pathlib.Path(__file__).resolve().parent
+REPO = ""        # address of the GitHub project, once it exists; adds "Report a mistake" to every page
+AUTHOR = "Menachem Guttmann"
+SITE = "Open physics lessons"
+ICON = "data:image/svg+xml," + quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0c0f1f"/><path d="M3 16q3.25-13 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#a093ff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="3.5" fill="#ffd166"/></svg>')
+BOOK = ("A. Bahabad, *Quantum Physics of Atoms and Solid State*, course notes in Hebrew, School of Electrical Engineering, "
+        "Tel Aviv University, abridged edition, 2021. ")
+PAGES = [("words", "Words"), ("practice", "Practice"), ("teach", "For teachers"), ("about", "About")]
+PATHS = [(p, d, [x for x in L if (ROOT / "lessons" / x[0] / "lesson.md").exists()]) for p, d, L in PATHS]
+ORDER = [s for _, _, L in PATHS for s, _, _ in L]
+LINE = {s: line for _, _, L in PATHS for s, line, _ in L}
+read = lambda f: f.read_text(encoding="utf-8")
+
+def facts(slug):
+    """What the top of lesson.md says: title, time in minutes, needs (folders), colour (symbols drawn in the colour they have in the figures), goals."""
+    head = read(ROOT / "lessons" / slug / "lesson.md").split("---")[1]
+    one = lambda k: (re.search(rf"^{k}: *(.*)$", head, re.M) or ["", ""])[1].strip('" ')
+    return {"title": one("title"), "time": one("time"), "colour": dict(c.split("=") for c in one("colour").split()), "needs": [n for n in one("needs").split() if n in ORDER], "goals": re.findall(r"^- (.+)$", head, re.M)}
+FACTS = {s: facts(s) for s in ORDER}
+title = lambda s: FACTS[s]["title"]
+
+def pandoc(text, *more):
+    return subprocess.run(["pandoc", "-f", "markdown", "--mathml", "--wrap=preserve", *more], input=text, encoding="utf-8", check=True, capture_output=True).stdout
+
+def top(root, here=""):
+    """The bar at the top of every page. root: the way back to the home page's folder."""
+    now = lambda s: ' aria-current="page"' if s == here else ""
+    cols = "".join(f'<div><p>{p}</p>' + "".join(f'<a href="{root}lessons/{s}/index.html"{now(s)}>{title(s)}</a>' for s, _, _ in L) + "</div>" for p, _, L in PATHS)
+    return (f'<a class="skip" href="#main">Skip to the lesson</a>\n<nav class="bar" aria-label="Site"><a href="{root}index.html"{now("home")}>Home</a>'
+            f'<details class="menu"><summary>All lessons</summary><div class="cols">{cols}</div></details>'
+            + "".join(f'<a href="{root}{f}.html"{now(f)}>{n}</a>' for f, n in PAGES) + '<button id="theme" type="button">Light or dark</button></nav>')
+
+def foot(root):
+    report = f' <a href="{REPO}/issues">Report a mistake</a>' if REPO else ""
+    return (f'<footer><p>Free to use, share and change with credit: text and figures <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. '
+            f'{AUTHOR}. <a href="{root}about.html">How this was made</a>{report}</p></footer>')
+
+def head(root, name, about, more=""):
+    q = lambda t: html.escape(t, quote=True)
+    return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{q(name if name == SITE else name + " | " + SITE)}</title>\n'
+            f'<meta name="description" content="{q(about)}">\n<meta property="og:title" content="{q(name)}">\n<meta property="og:description" content="{q(about)}">\n'
+            f'<link rel="icon" href="{ICON}">\n<link rel="stylesheet" href="{root}site.css">\n<script src="{root}site.js"></script>\n{more}</head>\n')
+
+def space(t):
+    """Thin gaps round sin, cos, ln and so on, which pandoc leaves out: n sin x, not nsinx."""
+    gap, name = '<mspace width="0.17em"/>', r'<mi mathvariant="normal">(?:arc)?(?:sin|cos|tan|ln)h?</mi><mo>(?:&#8289;|\u2061)</mo>'
+    t = re.sub(rf'((?:</m(?:i|n|sup|sub|subsup|row|frac|sqrt)>|postfix">[^<]</mo>)\s*(?:<msup>)?<mrow>)({name})', rf"\1{gap}\2", t)
+    power = lambda m: f"{m[1]}\0</mrow><mrow>{m[2]}{'' if m[3] else gap}</mrow></msup>{m[3] or ''}"          # sin² x: the gap goes after the power
+    t = re.sub(rf'({name})</mrow>(<mn>[^<]*</mn>|<mrow>(?:(?!</?mrow).)*</mrow>)</msup>(<mo[^>]*prefix)?', power, t)
+    return re.sub(rf'({name})(</mrow><m(?:i|n|row|sub|sup|subsup|frac)[ >])', rf"\1{gap}\2", t).replace("\0", "")
+
+def paint(t, colour):
+    """Give symbols the colour they have in the figures, and say so where the maths begins."""
+    t = re.sub(r"<mi([^>]*)>([^<]+)</mi>", lambda m: f'<mi class="{colour[m[2]]}"{m[1]}>{m[2]}</mi>' if m[2] in colour else m[0], t)
+    t = t.replace('<mo accent="true">', '<mo accent="true" stretchy="false">')
+    return t.replace('<h2 id="the-maths">The maths</h2>', '<h2 id="the-maths">The maths</h2>\n<p class="soft">A symbol in colour stands for the thing drawn in that colour in the figures.</p>') if colour else t
+
+def quizzes(t):
+    """::: quiz blocks: a question, then a list. "answer -> why not" is wrong, "answer => why" is right. Each answer opens to show its reason."""
+    count = 0
+    def one(m):
+        nonlocal count; count += 1
+        ask, answers = re.search(r"<p>(.*?)</p>", m[1], re.S)[1], re.findall(r"<li>(?:<p>)?(.*?)(?:</p>)?</li>", m[1], re.S)
+        out = f'<div class="quiz" role="group" aria-labelledby="ask{count}"><p id="ask{count}">{count}. {ask}</p>'
+        for a in answers:
+            say, good, why = re.match(r"(.*?)\s(-|=)&gt;\s(.*)", a, re.S).groups()
+            out += f'<details name="q{count}"{" data-ok" if good == "=" else ""}><summary>{say}</summary><p><strong>{"Yes." if good == "=" else "Not quite."}</strong> {why}</p></details>'
+        assert out.count("data-ok") == 1 and len(answers) > 2, m[1][:200]
+        return out + "</div>"
+    return re.sub(r'<div class="quiz">(.*?)</ul>\s*</div>', one, t, flags=re.S)
+
+def names(slug):
+    """The words of one lesson, folded away before its sources."""
+    rows = [(w, m) for w, s, m in ROWS if s == slug]
+    return ('<details class="names"><summary>Words in this lesson</summary><dl class="words">' + "".join(f"<div><dt>{w}</dt><dd>{short(m)}</dd></div>" for w, m in rows) + "</dl></details>\n") if rows else ""
+
+def lesson(slug):
+    i, folder, f, root = ORDER.index(slug), ROOT / "lessons" / slug, FACTS[slug], "../../"
+    link = lambda j, before: f'<a href="../{ORDER[j]}/index.html">{before}{title(ORDER[j])}</a>' if 0 <= j < len(ORDER) else "<span></span>"
+    body = quizzes(paint(space(pandoc(read(folder / "lesson.md").replace("@BOOK", BOOK))), f["colour"]))
+    assert body.count('<h2 id="sources">') == 1, slug; body = body.replace('<h2 id="sources">', names(slug) + '<h2 id="sources">')
+    needs = " and ".join(f'<a href="../{n}/index.html">{title(n)}</a>' for n in f["needs"])
+    box = (f'<aside class="goals" aria-label="About this lesson"><p>About {f["time"]} minutes. {"Best after " + needs + "." if needs else "You can start here."}</p><p>Afterwards you can:</p><ul>'
+           + "".join(f"<li>{g}</li>" for g in f["goals"]) + "</ul></aside>")
+    data = {"@context": "https://schema.org", "@type": "LearningResource", "name": f["title"], "description": LINE[slug], "inLanguage": "en", "isAccessibleForFree": True, "timeRequired": f"PT{f['time']}M",
+            "license": "https://creativecommons.org/licenses/by/4.0/", "educationalLevel": "Upper secondary to undergraduate", "teaches": f["goals"], "author": {"@type": "Person", "name": AUTHOR}}
+    cut = body.index("</div>", body.index('class="lead"')) + 6
+    (folder / "index.html").write_text(head(root, f["title"], LINE[slug], f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
+        + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<h1>{f["title"]}</h1>\n<div class="start">{body[:cut]}\n{box}</div>{body[cut:]}\n'
+        + f'<nav class="next" aria-label="Before and next">{link(i - 1, "Before: ")}{link(i + 1, "Next: ")}</nav>\n</main>\n{foot(root)}\n<script src="{root}lab.js"></script>\n<script src="figure.js"></script>\n</body>\n</html>\n', encoding="utf-8")
+    return "".join(re.findall(r'<div class="quiz".*?</details></div>', body, re.S))
+
+def page(name, about, body, here, kind="", script=""):
+    (ROOT / f"{here}.html" if here != "home" else ROOT / "index.html").write_text(
+        head("", name, about) + f'<body>\n{top("", here).replace("Skip to the lesson", "Skip to the page")}\n<main id="main"{kind}>\n{body}\n</main>\n{foot("")}\n{script}</body>\n</html>\n', encoding="utf-8")
+
+def words():
+    """words.md: one line for each word, "- word | lesson folder | meaning"."""
+    rows = sorted((tuple(x.strip() for x in l[2:].split("|", 2)) for l in read(ROOT / "words.md").splitlines() if l.startswith("- ")), key=lambda r: r[0].lower())
+    for w, s, _ in rows: assert s in ORDER, (w, s)
+    return rows
+
+ROWS = words()
+MEANING = dict(zip([m for _, _, m in ROWS], re.findall(r"<li>(.*?)</li>", pandoc("\n".join("- " + m for _, _, m in ROWS)), re.S)))      # one pandoc run for all of them
+short = MEANING.get
+
+def home(rows):
+    find = lambda s, line: html.escape(" ".join([title(s), line, *FACTS[s]["goals"], *(w for w, q, _ in rows if q == s)]).lower(), quote=True)
+    body = "".join(f'<section><h2>{p}</h2>\n<p>{d}</p>\n<ol class="path" style="--n:{max(len(L), 7)}">\n' + "\n".join(
+        f'<li data-find="{find(s, line)}" data-lesson="{s}"><svg viewBox="0 0 200 150" aria-hidden="true">{svg}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p>{line}</p></li>' for s, line, svg in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
+    page(SITE, "Free short lessons on quantum physics, magnetism and light, with pictures you can move.", f'''<div class="hero"><div class="welcome"><h1>Follow it and see</h1>
+<p class="lead">Short lessons on quantum physics, magnetism and light, with pictures you can move. Each one starts with what you see, then the physics, then the maths.</p>
+<p><a class="go" href="lessons/{ORDER[0]}/index.html">Start with the first lesson</a></p></div><div id="hero"></div></div>
+<p class="search"><label for="find">Find a lesson</label> <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="laser, spin, rainbow"> <span id="found" role="status"></span></p>
+{body}<p class="soft">Start anywhere. Each path goes from left to right. Stop before the maths and you still have the idea. A tick means you got every question in that lesson right; it is kept only in your browser.</p>''', "home", ' class="home"', '<script src="lab.js"></script>\n<script src="hero.js"></script>\n')
+
+def others(rows, quiz):
+    letter, out = "", '<h1>Words</h1>\n<p class="lead">The words these lessons use, in plain language. Each one links to the lesson that shows it.</p>\n<p class="search"><label for="find">Find a word</label> <input id="find" type="search" autocomplete="off" spellcheck="false"> <span id="found" role="status"></span></p>\n<dl class="words">'
+    for w, s, m in rows:
+        out += f'<div data-find="{html.escape((w + " " + m).lower(), quote=True)}"><dt>{w}</dt><dd>{short(m)} <a href="lessons/{s}/index.html">{title(s)}</a></dd></div>\n'
+    page("Words", "A plain-language list of words in quantum physics, magnetism and optics.", out + "</dl>", "words")
+    blocks = "".join(f'<section data-lesson="{s}"><h2><a href="lessons/{s}/index.html">{title(s)}</a></h2>{quiz[s]}</section>\n' for s in ORDER)
+    n = 0
+    def fresh(m):
+        nonlocal n; n += 1; return m[0].replace(re.search(r"ask\d+", m[0])[0], f"ask{n}").replace(re.search(r'name="q\d+"', m[0])[0], f'name="q{n}"')
+    blocks = re.sub(r'<div class="quiz".*?</details></div>', fresh, blocks, flags=re.S); blocks = re.sub(r'(<p id="ask\d+">)\d+\. ', r"\1", blocks)
+    page("Practice", "Mixed questions from all the lessons, with a reason for every answer.", f'''<h1>Practice</h1>
+<p class="lead">Five questions from different lessons, in mixed order. Come back in a few days for five more. Remembering after a gap is what makes it last.</p>
+<div id="deal" class="row" hidden><button type="button" data-from="all">Five from all lessons</button><button type="button" data-from="done">Five from lessons I finished</button><button type="button" data-from="list">Show every question</button><span id="score" role="status"></span></div>
+<div id="hand"></div>
+<div id="stock">{blocks}</div>''', "practice")
+    book = lambda s: (re.search(r"\[(section [\d.]+)\]\((https://openstax\.org/books/university-physics-volume-(\d)[^)]*)\)", read(ROOT / "lessons" / s / "lesson.md")) or [""] * 4)
+    table = "".join(f'<h3>{p}</h3>\n<div class="wide" tabindex="0" role="group" aria-label="Table: {p}"><table><thead><tr><th scope="col">Lesson</th><th scope="col">Minutes</th><th scope="col">Best after</th><th scope="col">Afterwards students can</th><th scope="col">OpenStax book</th></tr></thead><tbody>'
+        + "".join(f'<tr><th scope="row"><a href="lessons/{s}/index.html">{title(s)}</a></th><td>{FACTS[s]["time"]}</td><td>{", ".join(title(x) for x in FACTS[s]["needs"]) or "Nothing"}</td><td>{" ".join(FACTS[s]["goals"])}</td><td>' + (f'<a href="{book(s)[2]}">Volume {book(s)[3]}, {book(s)[1]}</a>' if book(s)[1] else "") + "</td></tr>" for s, _, _ in L)
+        + "</tbody></table></div>\n" for p, _, L in PATHS if L)
+    for f, about in [("teach", "How to use these lessons in class, with times, goals and matching textbook sections."), ("about", "How these lessons were made, the research behind them, and what has not been tested.")]:
+        text = read(ROOT / f"{f}.md"); page(dict(PAGES)[f], about, pandoc(text.replace("@COUNT", str(len(ORDER)))).replace("<p>@TABLE</p>", table), f)
+
+def preview(out):
+    """All pages in one file, for reading inside the Claude app. Not part of the site."""
+    def inline(f):
+        t = read(f)
+        t = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: f"<style>{read((f.parent / m[1]).resolve())}</style>", t)
+        t = re.sub(r'<script src="([^"]+)"></script>', lambda m: f"<script>{read((f.parent / m[1]).resolve())}</script>", t)
+        return re.sub(r'href="(?!http|#|data:)([^"]+)"', lambda m: f'href="#" data-go="{(f.parent / m[1]).resolve().relative_to(ROOT).as_posix()}"', t)
+    pages = {f.relative_to(ROOT).as_posix(): inline(f) for f in [*sorted(ROOT.glob("*.html")), *sorted(ROOT.glob("lessons/*/index.html"))]}
+    data = json.dumps(pages).replace("</", "<\\/")
+    pathlib.Path(out).write_text(f'''<!DOCTYPE html><meta charset="utf-8"><title>Open physics lessons, one-file preview</title>
+<style>html,body,iframe{{margin:0;width:100%;height:100%;border:0;display:block;overflow:hidden}}</style><iframe id="f" title="Open physics lessons"></iframe>
+<script>const P={data},f=document.getElementById("f");let theme;
+function go(p){{f.onload=()=>{{const d=f.contentDocument;if(theme)d.documentElement.dataset.theme=theme;
+d.addEventListener("click",e=>{{const a=e.target.closest("[data-go]");if(a){{e.preventDefault();theme=d.documentElement.dataset.theme;go(a.dataset.go)}}}})}};f.srcdoc=P[p]}}go("index.html")</script>''', encoding="utf-8")
+
+if __name__ == "__main__":
+    with ThreadPoolExecutor(8) as pool: quiz = dict(zip(ORDER, pool.map(lesson, ORDER)))
+    home(ROWS); others(ROWS, quiz)
+    if len(sys.argv) > 1: preview(sys.argv[1])

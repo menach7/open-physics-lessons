@@ -52,7 +52,11 @@ They move up by four, and the gaps between them grow by four too. A tighter fit 
 
 **So walls choose the energies.** This is all that "quantised" means here. Nothing about the electron itself comes in steps. The box does it.
 
-The same idea gives real colours. In a quantum dot, a crystal a few billionths of a metre across, smaller dots glow bluer. The Nobel Prize in Chemistry of 2023 was given for them.
+### The quantum dot
+
+A *quantum dot* is a crystal a few billionths of a metre across, a box for its electrons. Make it smaller and the steps move apart, as a tighter fit costs more. An electron drops further and gives bluer light: same material, smaller piece, bluer glow. Some screens use dots that turn blue light into clean green and red.
+
+A real dot is boxed in three directions, not one, and its material adds a fixed amount of energy to every drop. Their discovery won the 2023 Nobel Prize in Chemistry.
 
 ### Where in the box is it?
 
@@ -192,6 +196,7 @@ It takes in blue, so it looks yellow or orange. Longer chains take in longer wav
 - OpenStax, *University Physics*, volume 3, [section 7.4](https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box).
 - R. Fitzpatrick, *Quantum Mechanics*, [Particle in a box](https://farside.ph.utexas.edu/teaching/qmech/Quantum/node65.html).
 - Wikipedia, [Quantum dot](https://en.wikipedia.org/wiki/Quantum_dot). Size and colour, and the 2023 prize.
+- Wikipedia, [Quantum dot display](https://en.wikipedia.org/wiki/Quantum_dot_display). Green and red from blue light.
 - @BOOK A particle in a box (from p. 41).
 
 ## Go further

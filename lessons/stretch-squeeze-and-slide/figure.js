@@ -25,7 +25,9 @@
     if (s.P) { k.box(215 - w / 2, yw - h, w, h, k.ink, 0.85); k.arrow(215, yw - h - 40, 215, yw - h - 4, k.ink, 4); }
     k.text("weight: " + s.P + " N", 215, 62, { align: "center", bold: true, size: 22 });
     k.text(BAR[s.m].name + " bar, 1 m long", 215, 32, { align: "center", c: k.soft, size: 18 });
-    k.text("wall", 27, 294, { align: "center", c: k.soft, size: 18 }); k.text("wall", 403, 294, { align: "center", c: k.soft, size: 18 });
+    k.text("wall", 27, 294, { align: "center", c: k.soft, size: 18 });
+    /* by the right wall the lines to the zoom would cross its name, so the name steps aside */
+    if (s.x > 80) k.text("wall", 423, 232, { c: k.soft, size: 18 }); else k.text("wall", 403, 294, { align: "center", c: k.soft, size: 18 });
     /* the gauge under the bar, and its meter */
     const gx = X0 + (X1 - X0) * s.x / 100, gy = TOP + droop(s, s.x / 100) + THICK;
     k.line([[gx - 6, gy + 12], [gx - 6, 340], [190, 340], [190, 362]], k.ink, 1.5); k.line([[gx + 6, gy + 12], [gx + 6, 350], [240, 350], [240, 362]], k.ink, 1.5);
@@ -34,7 +36,8 @@
     k.box(90, 362, 250, 80, k.paper); k.line([[90, 362], [340, 362], [340, 442], [90, 442], [90, 362]], k.ink, 2);
     k.text("meter, in millionths", 215, 386, { align: "center", c: k.soft, size: 18 });
     k.text(millionths(strain(s)), 215, 426, { align: "center", bold: true, size: 30 });
-    k.text("gauge", gx + 20, gy + 22, { c: k.ink, size: 18 });
+    /* the gauge's name, clear of the two lines to the zoom: below and to the left, but below and to the right by the left wall */
+    if (s.x < 20) k.text("gauge", gx + 10, gy + 58, { c: k.ink, size: 18 }); else k.text("gauge", gx - 12, gy + 42, { align: "right", c: k.ink, size: 18 });
     Lab.parts.frame(k, [gx - 18, gy - 8, gx + 18, gy + 18], [470, 56], [470, 416]);
   }
 

@@ -69,7 +69,7 @@ Engineers glue such gauges to the girders of bridges and record how much each pa
 ::: txt
 Here you can change the shape any way you like. *Stretch* it sideways or up. *Slide* it, which is also called *shear*: its square corners change, and it leans into a diamond. Or just turn it.
 
-Every time, the circle becomes an oval. An oval has a long and a short direction, at right angles. Along those two, nothing slides: there is only stretch or squeeze. They are the *main directions*.
+Whenever the shape changes, the circle becomes an oval, or a circle of another size. A turn alone changes nothing. An oval has a long and a short direction, at right angles. Along those two, nothing slides: there is only stretch or squeeze. They are the *main directions*.
 
 **Guess first.** A square is only slid. You look at it along its diagonals. What do you see?
 
@@ -131,7 +131,7 @@ Why are three numbers enough for any small change of shape of a flat sheet?
 
 <details><summary>One possible answer</summary>
 
-A small circle always becomes an oval. To draw the oval you need only the stretch along its long direction, the stretch along its short one, and which way it points.
+A small circle becomes an oval, or a circle of another size. To draw the oval you need only the stretch along its long direction, the stretch along its short one, and which way it points.
 
 </details>
 

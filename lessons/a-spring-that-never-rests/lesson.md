@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-Hang a weight on a spring, wait, and it comes to rest. Atoms joined into a molecule sit on a spring too. They never come to rest, not even at the lowest temperature there could be.
+Hang a weight on a spring, wait, and it comes to rest. Atoms joined into a molecule sit on a spring too. They never come to rest, not even at the lowest temperature there could be. Why not?
 :::
 
 ## See it
@@ -62,13 +62,17 @@ Yes, if you squint. The chance still has bumps, but on average it follows the da
 :::
 
 ::: txt
-The two atoms of carbon monoxide shake 64 million million times a second. One step up takes light of 4.7 micrometres, which is infrared. Other molecules have other steps, so infrared light tells you which molecules are in the air.
+The two atoms of carbon monoxide shake 64 million million times a second. One step up takes light of 4.7 micrometres, which is infrared.
 
 At room temperature nearly all of them are on the lowest step. Heat them and some climb.
 
 **What if** you choose hydrogen? Its atoms are the lightest, so it trembles most: about an eighth of the distance between them, even at absolute zero.
 :::
 :::::
+
+### Carbon dioxide
+
+It has three atoms, so several springs. A step up in bending takes light of 15 micrometres, and in lopsided stretching 4.3, both infrared. (Stretching both sides together takes none.) The bending catches some of the warm ground's infrared, so the gas holds back heat. A hospital monitor shines infrared through a sleeping patient's breath: the infrared that goes missing shows how much of the gas is there.
 
 ## The maths
 
@@ -194,6 +198,7 @@ That is almost twenty times smaller than a proton is wide. The rule holds for we
 
 - OpenStax, *University Physics*, volume 3, [section 7.5](https://openstax.org/books/university-physics-volume-3/pages/7-5-the-quantum-harmonic-oscillator).
 - HyperPhysics, [Quantum harmonic oscillator](http://hyperphysics.phy-astr.gsu.edu/hbase/quantum/hosc.html).
+- Wikipedia, [Carbon dioxide](https://en.wikipedia.org/wiki/Carbon_dioxide), [Greenhouse gas](https://en.wikipedia.org/wiki/Greenhouse_gas) and [Capnography](https://en.wikipedia.org/wiki/Capnography). Its springs, the heat and the monitor.
 - NIST, [Constants of diatomic molecules](https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=1000). Carbon monoxide.
 - C. Singh and E. Marshman, [Review of student difficulties in upper-level quantum mechanics](https://arxiv.org/abs/1504.02056), 2015. Why the first guess is about the middle and the ends.
 - @BOOK The harmonic oscillator (from p. 45).

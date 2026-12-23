@@ -142,6 +142,8 @@ say("swing then tip, nose to the right", turn(tip, turn(swing, [0, 1, 0]))[0], 1
 # why-atoms-hold-together, the fire: average bond energies (kJ/mol) from OpenStax Chemistry 2e, section 7.5
 perbond = 1000 / 6.02214e23 / 1.602177e-19
 say("break 2 H2 and 1 O2 (eV)", (2 * 436 + 498) * perbond, 14); say("make 4 O-H (eV)", 4 * 464 * perbond, 19); say("heat left over (eV)", (4 * 464 - 2 * 436 - 498) * perbond, 5)
+# a-spring-that-never-rests, carbon dioxide: wavenumbers (per cm) of the bend and the lopsided stretch
+say("CO2 bend (um)", 1e4 / 667, 15); say("CO2 stretch (um)", 1e4 / 2349, 4.3)
 # one-photon-two-roads, why-atoms-hold-together, why-hot-things-glow
 say("158 nm longer", math.cos(pi * 158 / 633) ** 2, 0.50); say("unequal mirror", 0.5 * (1 + 2 * math.sqrt(0.09)), 0.8)
 def bond(R, sg, z=1):

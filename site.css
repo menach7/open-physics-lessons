@@ -61,9 +61,12 @@ th, td { text-align: left; padding: 6px 22px 6px 0; border-bottom: 1px solid var
 @media screen { :root[data-theme="dark"] .path svg { --paper: #161a33; --ink: #f4f5ff; --red: #ff6177; --cyan: #39c5e3; --violet: #a093ff; } }
 .path a { display: block; border-top: 5px solid var(--violet); margin-top: 12px; padding-top: 12px; font-size: 18px; line-height: 1.25; font-weight: 600; color: var(--ink); text-decoration-color: var(--violet); }
 .path p { font-size: 16px; line-height: 1.45; margin: 6px 0; }
-.hero { position: relative; margin: 20px 0 20px; }
+.hero { position: relative; display: grid; margin: 20px 0 20px; }
+.hero > * { grid-area: 1 / 1; min-width: 0; }
+.hero #hero { margin: 0; }
+.hero #hero .view { box-sizing: border-box; height: 100%; margin: 0; display: flex; flex-direction: column; justify-content: center; }
 .hero .view { padding: 0; overflow: hidden; }
-.welcome { position: absolute; z-index: 1; left: 4%; top: 0; bottom: 0; width: 50%; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.welcome { position: relative; z-index: 1; margin-left: 4%; width: 50%; padding: 14px 0; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
 .welcome h1 { font-size: clamp(38px, 4.6vw, 68px); margin: 0 0 14px; }
 .go { pointer-events: auto; display: inline-block; padding: 10px 20px; border-radius: 6px; background: #ffd166; color: #14162b; font-weight: 600; text-decoration: none; }
 .go:hover { background: #ffe09a; }
@@ -121,7 +124,7 @@ footer p { max-width: none; }
 @media (max-width: 1100px) { .path { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 1100px) { .menu .cols { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 900px) { .two:has(> .fig), .open { grid-template-columns: minmax(0, 1fr); gap: 0; } .two:has(> .fig) { gap: 24px; } .open > *, .open > .fig { grid-column: 1; grid-row: auto; } .open > .fig { margin-bottom: 20px; } .open h2 { margin: 20px 0 10px; } .name h1 { font-size: 36px; } .path { grid-template-columns: repeat(3, minmax(0, 1fr)); } .two, .start, .open { grid-template-columns: minmax(0, 1fr); gap: 24px; } h1 { font-size: 38px; } }
-@media (max-width: 900px) { .welcome { position: static; width: auto; margin-bottom: 20px; } .hero .knobs { top: auto; bottom: 14px; right: auto; left: 14px; } }
+@media (max-width: 900px) { .hero { display: block; } .welcome { position: static; width: auto; margin: 0 0 20px; padding: 0; } .hero #hero .view { height: auto; display: block; } .hero .knobs { top: auto; bottom: 14px; right: auto; left: 14px; } }
 @media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 28px 16px; } .path p { font-size: 15px; } .hero .view canvas { width: 230%; margin-left: -130%; } .hero .view::before { content: none; } body { font-size: 17px; } h2 { margin-top: 52px; } .menu { position: static; } .menu .cols { grid-template-columns: 1fr; left: 4vw; right: 4vw; width: auto; top: auto; } .bar button { margin-left: 0; }
   .view { overflow-x: auto; padding: 14px; } .view canvas { width: 640px; } .view::before { content: "Slide the picture sideways, or turn your phone."; position: sticky; left: 0; display: block; width: max-content; font-size: 14px; color: var(--soft); }
   .knobs label { flex-wrap: wrap; width: 100%; } input[type="range"] { width: 100%; height: 36px; } .next { flex-direction: column; gap: 16px; } }

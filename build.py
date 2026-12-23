@@ -149,7 +149,7 @@ def others(rows, quiz):
     small = lambda s: "".join(f'<li>{x[0].upper() + x[1:]} <a href="lessons/{s}/index.html">{title(s)}</a></li>\n' for x in re.findall(r"^- \*\*Do:\*\* (.+)$", read(ROOT / "lessons" / s / "lesson.md"), re.M))
     tries = "".join(f'<h3>{p}</h3>\n<ul class="tries">{"".join(small(s) for s, _, _ in L)}</ul>\n' for p, _, L in PATHS)
     for f, about in [("problems", "Ten longer problems in quantum physics, magnetism and light, solved step by step."), ("projects", "Projects and small experiments in physics with things from home."), ("teach", "How to use these lessons in class, with times, goals and matching textbook sections."), ("about", "How these lessons were made, the research behind them, and what has not been tested.")]:
-        text = read(ROOT / f"{f}.md"); page(dict(PAGES)[f], about, space(pandoc(text.replace("@COUNT", str(len(ORDER))).replace("@EXPERIMENTS", tries))).replace("<p>@TABLE</p>", table), f)
+        text = read(ROOT / f"{f}.md"); page(dict(PAGES)[f], about, space(pandoc(text.replace("@COUNT", str(len(ORDER))).replace("@EXPERIMENTS", tries).replace("@TABLE", "<!--TABLE-->"))).replace("<!--TABLE-->", table), f)
 
 def preview(out):
     """All pages in one file, for reading inside the Claude app. Not part of the site."""

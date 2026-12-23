@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-A hydrogen atom has one electron. When the atom sits at one energy, its electron cloud stands still. So how can it shine?
+A neon sign glows orange-red, some street lamps yellow: each kind of atom has its own colours. Yet an atom at one energy has an electron cloud that stands still. So how can it shine?
 :::
 
 ## See it
@@ -40,7 +40,7 @@ A charge that swings back and forth is an antenna. It sends out light at the fre
 
 <details><summary>Check your guess</summary>
 
-The cloud breathes in and out, but equally in every direction. Its centre never leaves the nucleus, so there is no swinging dipole and no light of this kind.
+The cloud breathes in and out, but equally in every direction. Its centre never leaves the nucleus, so no charge swings from side to side, and there is no light of this kind.
 
 </details>
 :::
@@ -50,11 +50,13 @@ The cloud breathes in and out, but equally in every direction. Its centre never 
 
 Three ideas are enough.
 
-**One energy, a still cloud.** A state of energy $E$ changes in time only through a phase. The phase disappears when you work out where the electron is likely to be.
+**One energy, a still cloud.** A state of energy $E$ changes in time only through its *phase*, which turns like the hand of a clock. That hand drops out when you work out where the electron is likely to be.
 
 **Two energies, a beat.** Two states turn their phases at different rates. Their overlap goes in and out of step at the difference of the two rates, just as two close musical notes make a beat. The beat frequency is $(E_2 - E_1)/h$, which is exactly the frequency of the light.
 
 **Only lopsided beats shine.** The strongest kind of light needs the centre of the charge to move. This happens only between states whose shapes differ in the right way: $\ell$ must change by exactly 1, and $m$ by 0 or 1 in size. These are the *selection rules*.
+
+**Each atom, its own colours.** Every kind of atom has its own set of energies, and so its own colours. That is why starlight can tell what a star is made of. Helium was seen this way in sunlight, in 1868, before it was found on Earth.
 
 ### Two more swings
 
@@ -202,6 +204,7 @@ $1/(2\pi\times1.6\times10^{-9})=1.0\times10^8$ Hz. The light itself has $2.5\tim
 - R. Fitzpatrick, *Quantum Mechanics*, [Transitions in Hydrogen](https://farside.ph.utexas.edu/teaching/qmech/Quantum/node122.html). The size of the 2p to 1s dipole, the emission rate and the 1.6 ns lifetime.
 - OpenStax, *University Physics*, volume 3, [section 8.1](https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom) (hydrogen states) and [section 8.5](https://openstax.org/books/university-physics-volume-3/pages/8-5-atomic-spectra-and-x-rays) (spectra and the rule for $\ell$).
 - NIST, [Strong Lines of Hydrogen](https://pml.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm). Measured wavelengths: 121.57 nm and 656.28 nm.
+- Wikipedia, [Neon lamp](https://en.wikipedia.org/wiki/Neon_lamp), [Sodium-vapor lamp](https://en.wikipedia.org/wiki/Sodium-vapor_lamp), [Spectral line](https://en.wikipedia.org/wiki/Spectral_line) and [Helium](https://en.wikipedia.org/wiki/Helium). The colours of atoms, and what they tell.
 - @BOOK Stationary states (from p. 31) and the hydrogen atom (from p. 60).
 
 ## Go further

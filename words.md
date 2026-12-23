@@ -1,6 +1,7 @@
 # One line for each word: - word | lesson folder | meaning. Add "| find: a, b" if the lesson says it another way, "| find: -" if it never does.
 - Absorption | how-atoms-make-light | An atom or crystal takes in light and goes up in energy. | find: -
 - Air mass | why-the-sky-is-blue | How much air light crosses, compared with coming straight down.
+- Airy function | the-belt-of-light | The shape of a wave pressed against a wall by an even push. It wiggles near the wall and fades away farther off.
 - Amplitude | two-ways-at-once | The height of a wave. In quantum physics it can also turn, like a clock hand. Its square gives the chance.
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
 - Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel. | find: coated lens, coating

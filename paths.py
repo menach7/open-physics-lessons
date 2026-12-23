@@ -109,5 +109,7 @@ PATHS = [
    f'<circle cx="100" cy="75" r="50" fill="{C}" opacity=".18"/><path d="' + "M" + " ".join(f"{100+(54+7*math.cos(12*a*3.14159265/90))*math.cos(a*3.14159265/90):.1f},{75+(54+7*math.cos(12*a*3.14159265/90))*math.sin(a*3.14159265/90):.1f}" for a in range(181)) + f'" fill="none" stroke="{R}" stroke-width="3"/>'),
   ("getting-light-into-a-ring", "A thin fibre passes light in without touching. Closest is not best.",
    f'<circle cx="100" cy="62" r="44" fill="{C}" opacity=".18"/><circle cx="100" cy="62" r="34" fill="none" stroke="{V}" stroke-width="5"/><path d="M10 122H190" stroke="{I}" stroke-width="3"/>' + wave("M14 122q7 -12 14 0t14 0 14 0 14 0", R, 3)),
+  ("the-belt-of-light", "Light circling in a ball fills a thin belt just under the surface.",
+   f'<circle cx="100" cy="75" r="56" fill="{C}" opacity=".18"/><circle cx="100" cy="75" r="56" fill="none" stroke="{I}" stroke-width="2"/><ellipse cx="100" cy="75" rx="56" ry="15" fill="none" stroke="{V}" stroke-width="11" opacity=".75"/>'),
  ]),
 ]

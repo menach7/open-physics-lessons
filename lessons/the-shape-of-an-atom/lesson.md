@@ -44,7 +44,7 @@ Now choose n = 2, ℓ = 1, m = 1 and look at the small circle. The cloud stands 
 
 ## The physics
 
-**The nucleus is the box.** In the lesson on the small box, walls let only some waves fit. Here the pull of the nucleus does the job, in three directions. So there are three whole numbers instead of one.
+**The nucleus is the box.** In the lesson on the small box, walls let only some waves fit. Here the pull of the nucleus does the job, in three directions. So there are three whole numbers instead of one. Light in a glass ball is named by three too: [The belt of light](../the-belt-of-light/index.html).
 
 **Going round must close.** After one full turn the wave has to meet itself. That makes $m$ whole.
 

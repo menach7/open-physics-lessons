@@ -213,6 +213,36 @@ for gap, mhz in [(200e-9, 0), (best, 0), (900e-9, 0), (best, 3.0)]:     # nothin
     say(f"left + lost, {gap * 1e9:.0f} nm, {mhz} MHz", ring(gap, mhz)[1] + ki * ring(gap, mhz)[2], 1, 1e-9)
 say("problem 1, left when leaking 3 times as fast", ((1 - 3) / (1 + 3))**2, 0.25); say("problem 2, closer (nm)", 117.5 * math.log(3), 129)
 
+# the-belt-of-light
+def airy(x):     # the power series, as in the figure
+    f = a = 1.0; g = b = x
+    for n in range(1, 40):
+        a *= x**3 / ((3 * n - 1) * 3 * n); b *= x**3 / (3 * n * (3 * n + 1)); f += a; g += b
+    return 0.3550280538878172 * f - 0.2588194037928068 * g
+say("Ai(0)", airy(0), 0.3550, 1e-3); say("highest Ai, at -1.0188", airy(-1.0188), 0.5357, 1e-3); say("first zero of Ai, plus one", 1 + airy(-2.3381), 1, 1e-4)
+index, radius, wave_ = 1.45, 50e-6, 1550e-9
+edge = wave_ / (2 * pi * math.sqrt(index**2 - 1))
+def order(a):     # nu = l + 1/2 that fits, for the Airy zero a
+    nu = 280.0
+    for _ in range(40):
+        nu = 2 * pi * radius * index / wave_ - a * (nu / 2)**(1 / 3) + index / math.sqrt(index**2 - 1)
+    return nu
+for q, a, l in [(1, 2.338, 283), (2, 4.088, 274), (3, 5.521, 267)]:
+    say(f"l for q = {q}", round(order(a) - 0.5), l, 0.002)
+say("2 pi R n / lambda", 2 * pi * radius * index / wave_, 294, 0.002); say("reach outside the glass (um)", edge * 1e6, 0.235, 0.005); say("depth scale (um)", radius / (2**(1 / 3) * 283.5**(2 / 3)) * 1e6, 0.926, 0.01)
+depth = [i / 1000 for i in range(0, 6001)]; bright = [airy((d + 0.235) / 0.926 - 2.338)**2 for d in depth]; top = max(bright)
+over = [d for d, v in zip(depth, bright) if v >= top / 2]
+say("brightest depth (um)", depth[bright.index(top)], 1.0, 0.03); say("belt depth (um)", over[-1] - over[0], 1.5, 0.02)
+say("belt height (um)", 2 * radius * math.sqrt(math.log(2) / 283) * 1e6, 4.9, 0.02)
+for q, a in [(1, 2.338), (2, 4.088), (3, 5.521)]:     # no jump at the edge of the glass: the field a hair inside and a hair outside
+    inside = lambda d: airy((d + 0.235) / 0.926 - a)
+    say(f"no jump at the glass edge, q = {q}", 1 + abs(inside(1e-7) - inside(0) * math.exp(-1e-7 / 0.235)) / abs(inside(0)), 1, 1e-5)
+    print("   slope inside / slope outside:", round((inside(1e-4) - inside(-1e-4)) / 2e-4 / (inside(0) / 0.235), 3))
+say("neighbouring lines at 1% (GHz)", 0.01 * c / wave_ / 283 / 1e9, 6.8, 0.01)
+def split(e, m, l=283): return -e / 6 * (1 - 3 * m * m / l**2)
+say("stretched: the equator belt is highest", float(split(0.01, 283) == max(split(0.01, 283 - p) for p in range(6))), 1, 0)
+say("problem 1, belt height at 100 um", 4.9 * math.sqrt(2), 7.0, 0.02); say("problem 2, spacing (GHz)", 0.005 * 193e12 / 283 / 1e9, 3.4, 0.01)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

@@ -116,7 +116,7 @@ The tooth itself is only $\lambda/Q=0.016$ pm wide. The shift is two hundred wid
 
 ### What this picture leaves out
 
-In a real sphere the light fills a thin belt under the surface, and there are many shapes of belt, each with its own comb. The light travels slightly inside the edge, so the best value for $R$ is a little smaller than the bead.
+In a real sphere the light fills a thin belt under the surface, and there are many shapes of belt, each with its own comb. The light travels slightly inside the edge, so the best value for $R$ is a little smaller than the bead. [The belt of light](../the-belt-of-light/index.html) shows these shapes, and why.
 
 ## Say it back
 

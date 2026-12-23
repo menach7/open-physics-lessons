@@ -8,6 +8,7 @@ from paths import PATHS
 
 ROOT = pathlib.Path(__file__).resolve().parent
 REPO = "https://github.com/menach7/follow-the-physics"  # adds "Report a mistake" to every page
+URL = "https://menach7.github.io/follow-the-physics/"  # where the site is published; used for the sitemap
 AUTHOR = "Menachem Guttmann"
 SITE = "Follow the physics"
 FULL = SITE + ": an open source lesson"
@@ -152,6 +153,12 @@ def others(rows, quiz):
     for f, about in [("problems", "Ten longer problems in quantum physics, magnetism and light, solved step by step."), ("projects", "Projects and small experiments in physics with things from home."), ("teach", "How to use these lessons in class, with times, goals and matching textbook sections."), ("about", "How these lessons were made, the research behind them, and what has not been tested.")]:
         text = read(ROOT / f"{f}.md"); page(dict(PAGES)[f], about, space(pandoc(text.replace("@COUNT", str(len(ORDER))).replace("@EXPERIMENTS", tries).replace("@TABLE", "<!--TABLE-->"))).replace("<!--TABLE-->", table), f)
 
+def sitemap():
+    """The list of pages that search engines read."""
+    pages = [f.relative_to(ROOT).as_posix() for f in [*sorted(ROOT.glob("*.html")), *sorted(ROOT.glob("lessons/*/index.html"))]]
+    urls = "".join(f"<url><loc>{URL}{'' if p == 'index.html' else p}</loc></url>\n" for p in pages)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+
 def preview(out):
     """All pages in one file, for reading inside the Claude app. Not part of the site."""
     def inline(f):
@@ -169,5 +176,5 @@ d.addEventListener("click",e=>{{const a=e.target.closest("[data-go]");if(a){{e.p
 
 if __name__ == "__main__":
     with ThreadPoolExecutor(8) as pool: quiz = dict(zip(ORDER, pool.map(lesson, ORDER)))
-    home(ROWS); others(ROWS, quiz)
+    home(ROWS); others(ROWS, quiz); sitemap()
     if len(sys.argv) > 1: preview(sys.argv[1])

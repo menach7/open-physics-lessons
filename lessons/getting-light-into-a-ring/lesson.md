@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-Total reflection keeps the light in the ring. So how does it get in, and why is closest not best?
+How do many messages share one fibre, each in its own colour? On a chip, a tiny ring beside a light path can pick one colour out and let the rest pass. But total reflection keeps light inside a ring. So how does it get in, and why is closest not best?
 :::
 
 ## See it
@@ -52,15 +52,17 @@ Then move **Colour**. A few megahertz away, the ring hardly takes the light.
 
 **In and out by the same door.** The gap that lets light in also lets it out. From far away little gets in. Very close, light gets in easily but leaves before it can build up.
 
-**The best gap.** The ring holds most when it leaks back to the fibre as fast as it loses light by itself. This is *critical coupling*. Farther away the ring is *undercoupled*. Closer it is *overcoupled*.
+**The best gap.** The ring holds most when it leaks back to the fibre as fast as it loses light by itself. This is *critical coupling*. Farther away the ring is *undercoupled*. Closer it is *overcoupled*. A wine glass made to sing with a wet finger is like this: the finger both feeds the ringing and drains it, so one pressure is best.
 
 **Why the end of the fibre goes dark.** Past the ball, two waves travel on: the light that passed by, and the light coming back out of the ring. At the best gap they are equal and opposite, so they cancel. The light is not blocked. It goes into the ring, and ends as heat and scattered light there.
 
+**With a second light path** on the far side of the ring, most of the light of the ring's own colour comes out there instead of ending as heat. Chips use such rings to take one message off a stream of light, or to add one.
+
 **54 watts from 1 milliwatt.** With 1 mW in the fibre, about 54 W goes round the ring. It is not free. It is 82 nanoseconds' worth of the arriving light, saved up, just as [between two mirrors](../light-between-two-mirrors/index.html).
 
-**Turn it up.** A strong light warms the ring and moves its line: [A ring that warms itself](../a-ring-that-warms-itself/index.html).
+**Turn it up.** A strong light warms the ring and moves the colour it takes: [A ring that warms itself](../a-ring-that-warms-itself/index.html).
 
-### The dip in the fibre
+### Colour by colour
 
 ::::: two
 ::: fig
@@ -70,7 +72,7 @@ Then move **Colour**. A few megahertz away, the ring hardly takes the light.
 :::
 
 ::: txt
-Scan the colour of the light and watch the end of the fibre. Where the ring takes light, there is a dip.
+Scan the colour of the light and watch the end of the fibre. Where the ring takes light, less comes out. On a graph this is a notch, called a *dip*. The narrow range of colours the ring takes is its *line*.
 
 **Guess first.** You bring the fibre closer than the best gap. Does the dip get narrower or wider?
 
@@ -196,8 +198,10 @@ The leak falls by $e$ for each 117.5 nm, and it is 3 times the best. So the fibr
 - L. Ding and others, [a fibre taper beside a small disk](https://arxiv.org/abs/1206.3698) (2010). The leak falls off exponentially with the gap; the dip on either side of critical coupling.
 - G. Perin and others, [small glass spheres with ultraviolet light](https://arxiv.org/abs/2211.03391) (2022). The gap moves the ring from undercoupled to overcoupled.
 - Wikipedia, [Optical ring resonators](https://en.wikipedia.org/wiki/Optical_ring_resonators).
+- Wikipedia, [Optical add-drop multiplexer](https://en.wikipedia.org/wiki/Optical_add-drop_multiplexer). Adding and dropping single colours on a shared fibre.
+- M. Bahadori and others, [microring resonators in silicon photonic interconnects](https://lightwave.ee.columbia.edu/sites/default/files/content/docs/Papers/2018/mb_2018.pdf) (2018). Rings as add-drop filters on chips.
 
 ## Go further
 
-- **Do:** make a wine glass sing with a wet finger, then press harder and softer. There is a best pressure in between: the finger both feeds the ringing and drains it.
+- **Do:** make a wine glass sing with a wet finger, then press harder and softer. Listen for the best pressure.
 - **Read:** Wikipedia, [Evanescent field](https://en.wikipedia.org/wiki/Evanescent_field). The reach outside glass, and other uses of it.

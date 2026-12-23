@@ -23,7 +23,7 @@
 <main id="main">
 <div class="name"><h1>Getting light into a ring</h1><p class="topic" data-path="ring" style="--p-light:#0063ad;--p-dark:#66b8ff;--panel-light:#e4f0fa;--panel-dark:#0c2a4d"><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13.5" r="10"/><path d="M2 28h28"/><circle cx="23.5" cy="7" r="4" fill="currentColor" stroke="none"/></svg>Evanescent coupling and critical coupling</p><p class="soft">About 30 minutes. Best after <a href="../light-in-circles/index.html">Light in circles</a> and <a href="../light-that-cannot-get-out/index.html">Light that cannot get out</a>.</p></div>
 <div class="open"><div class="lead">
-<p>Total reflection keeps the light in the ring. So how does it get in, and why is closest not best?</p>
+<p>How do many messages share one fibre, each in its own colour? On a chip, a tiny ring beside a light path can pick one colour out and let the rest pass. But total reflection keeps light inside a ring. So how does it get in, and why is closest not best?</p>
 </div>
 <h2 id="see-it">See it</h2>
 
@@ -56,11 +56,12 @@ Check your guess
 <h2 id="the-physics">The physics</h2>
 <p><strong>The light reaches out.</strong> Just outside the glass there is still a fading field, as in <a href="../light-that-cannot-get-out/index.html">Light that cannot get out</a>. It reaches a few hundred nanometres. A second piece of glass within that reach picks some of it up.</p>
 <p><strong>In and out by the same door.</strong> The gap that lets light in also lets it out. From far away little gets in. Very close, light gets in easily but leaves before it can build up.</p>
-<p><strong>The best gap.</strong> The ring holds most when it leaks back to the fibre as fast as it loses light by itself. This is <em><button type="button" class="word" popovertarget="word-0">critical coupling</button></em>. Farther away the ring is <em><button type="button" class="word" popovertarget="word-2">undercoupled</button></em>. Closer it is <em><button type="button" class="word" popovertarget="word-1">overcoupled</button></em>.</p>
+<p><strong>The best gap.</strong> The ring holds most when it leaks back to the fibre as fast as it loses light by itself. This is <em><button type="button" class="word" popovertarget="word-0">critical coupling</button></em>. Farther away the ring is <em><button type="button" class="word" popovertarget="word-2">undercoupled</button></em>. Closer it is <em><button type="button" class="word" popovertarget="word-1">overcoupled</button></em>. A wine glass made to sing with a wet finger is like this: the finger both feeds the ringing and drains it, so one pressure is best.</p>
 <p><strong>Why the end of the fibre goes dark.</strong> Past the ball, two waves travel on: the light that passed by, and the light coming back out of the ring. At the best gap they are equal and opposite, so they cancel. The light is not blocked. It goes into the ring, and ends as heat and scattered light there.</p>
+<p><strong>With a second light path</strong> on the far side of the ring, most of the light of the ring’s own colour comes out there instead of ending as heat. Chips use such rings to take one message off a stream of light, or to add one.</p>
 <p><strong>54 watts from 1 milliwatt.</strong> With 1 mW in the fibre, about 54 W goes round the ring. It is not free. It is 82 nanoseconds’ worth of the arriving light, saved up, just as <a href="../light-between-two-mirrors/index.html">between two mirrors</a>.</p>
-<p><strong>Turn it up.</strong> A strong light warms the ring and moves its line: <a href="../a-ring-that-warms-itself/index.html">A ring that warms itself</a>.</p>
-<h3 id="the-dip-in-the-fibre">The dip in the fibre</h3>
+<p><strong>Turn it up.</strong> A strong light warms the ring and moves the colour it takes: <a href="../a-ring-that-warms-itself/index.html">A ring that warms itself</a>.</p>
+<h3 id="colour-by-colour">Colour by colour</h3>
 <div class="two">
 <div class="fig">
 <div id="fig2">
@@ -69,7 +70,7 @@ Check your guess
 <p><span class="soft">Left: the light left in the fibre, for each colour. Right: how much the ring holds, for each gap.</span></p>
 </div>
 <div class="txt">
-<p>Scan the colour of the light and watch the end of the fibre. Where the ring takes light, there is a dip.</p>
+<p>Scan the colour of the light and watch the end of the fibre. Where the ring takes light, less comes out. On a graph this is a notch, called a <em>dip</em>. The narrow range of colours the ring takes is its <em>line</em>.</p>
 <p><strong>Guess first.</strong> You bring the fibre closer than the best gap. Does the dip get narrower or wider?</p>
 <details>
 <summary>
@@ -151,10 +152,12 @@ Worked answer
 <li>L. Ding and others, <a href="https://arxiv.org/abs/1206.3698">a fibre taper beside a small disk</a> (2010). The leak falls off exponentially with the gap; the dip on either side of critical coupling.</li>
 <li>G. Perin and others, <a href="https://arxiv.org/abs/2211.03391">small glass spheres with ultraviolet light</a> (2022). The gap moves the ring from undercoupled to overcoupled.</li>
 <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Optical_ring_resonators">Optical ring resonators</a>.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Optical_add-drop_multiplexer">Optical add-drop multiplexer</a>. Adding and dropping single colours on a shared fibre.</li>
+<li>M. Bahadori and others, <a href="https://lightwave.ee.columbia.edu/sites/default/files/content/docs/Papers/2018/mb_2018.pdf">microring resonators in silicon photonic interconnects</a> (2018). Rings as add-drop filters on chips.</li>
 </ul>
 <h2 id="go-further">Go further</h2>
 <ul>
-<li><strong>Do:</strong> make a wine glass sing with a wet finger, then press harder and softer. There is a best pressure in between: the finger both feeds the ringing and drains it.</li>
+<li><strong>Do:</strong> make a wine glass sing with a wet finger, then press harder and softer. Listen for the best pressure.</li>
 <li><strong>Read:</strong> Wikipedia, <a href="https://en.wikipedia.org/wiki/Evanescent_field">Evanescent field</a>. The reach outside glass, and other uses of it.</li>
 </ul>
 

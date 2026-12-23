@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-An ordinary bit is 0 or 1. A quantum bit, or qubit, can lean anywhere in between. Does it then hold endless information? No. Read it, and you get 0 or 1. The art is in what you do *before* you read.
+An ordinary bit is 0 or 1. A quantum bit, or qubit, can lean anywhere in between, yet reading it still gives only 0 or 1. So how can it ever do better than an ordinary bit?
 :::
 
 ## See it

@@ -49,6 +49,19 @@
       deal.hidden = false; all("button", deal).forEach((b) => b.addEventListener("click", () => give(b.dataset.from))); give("all");
     }
 
+    // A word with a dotted line opens its meaning, under it or, when there is no room, above it. Escape or a tap elsewhere closes it, and so does scrolling.
+    all(".meaning").forEach((box) => {
+      const word = one(`[popovertarget="${box.id}"]`);
+      box.addEventListener("toggle", (e) => {
+        word.setAttribute("aria-expanded", e.newState === "open");
+        if (e.newState !== "open") { if (document.activeElement === document.body) word.focus({ preventScroll: true }); return; }
+        const at = word.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+        box.style.left = Math.max(12, Math.min(root.clientWidth - w - 12, at.left)) + "px";
+        box.style.top = (at.bottom + h + 16 < innerHeight ? at.bottom + 8 : Math.max(8, at.top - h - 8)) + "px";
+      });
+    });
+    addEventListener("scroll", () => all(".meaning").forEach((box) => { if (box.matches(":popover-open")) box.hidePopover(); }), { passive: true });
+
     // Long equations that slide sideways can be reached with the keyboard.
     const wide = () => all('math[display="block"]').forEach((m) => { if (m.scrollWidth > m.clientWidth + 1) m.setAttribute("tabindex", "0"); else m.removeAttribute("tabindex"); });
     wide(); addEventListener("resize", wide);

@@ -9,7 +9,7 @@ A mistake or an unclear sentence? Open an issue and say which lesson and what is
 | `lessons/<name>/lesson.md` | The words, maths, questions and problems |
 | `lessons/<name>/figure.js` | The pictures, drawn with the kit in `lab.js` (its options are listed at the top) |
 | `paths.py` | The list of lessons, their order, one line and one small picture for each |
-| `words.md` | The word list: one line for each word |
+| `words.md` | The word list: one line for each word. See **Words** below |
 | `problems.md`, `projects.md`, `teach.md`, `about.md` | Four of the pages. The list of small experiments is collected from the **Do:** lines of the lessons |
 | `build.py` | Makes all the `.html` files. Do not edit those by hand |
 | `check.py` | Works out the numbers again, and checks links and structure |
@@ -45,5 +45,16 @@ python3 check.py
 - A figure is light on a light page and dark on a dark one. Take colours from the kit (`k.ink`, `k.violet`, ...), and paint your own pictures with `Lab.tone`. Look at it in both, and check that words such as "the white arrow" or "the dark part" are true on both.
 - **Sources** has at least two that anyone can open. **Go further** has at least two things to play with, watch, read or do.
 - Short sentences and everyday words. Explain a new word where it first appears, and add it to `words.md`.
+
+## Words
+
+Each line of `words.md` is `- word | lesson folder | meaning`. `build.py` makes the first use of the word in that lesson a button with a dotted line under it. A tap opens the meaning. It does this by itself: write nothing special in the lesson.
+
+- It takes the first use that is visible at once, or else the first in a folded answer. It skips headings, links, maths, figures and questions.
+- It finds the word as written, plural included. If the lesson says it another way, add a fourth part with the phrases to look for, separated by commas: `- Absorption | some-lesson | Taking in light. | find: absorb, takes in light`. Those are then used instead of the word.
+- A phrase must mean the same as the word. Look at what got the dotted line: a common word such as "mode" or "state" may mean something else there.
+- If the lesson never says it, write `| find: -`. The word is then on the Words page only.
+- The build stops if a word or its `find:` phrases are not in the lesson, so a changed sentence cannot lose a word unseen.
+- Try not to put more than three such words in one paragraph.
 
 By adding something you agree to share it under the same licences: MIT for code, CC BY 4.0 for lessons.

@@ -1,28 +1,28 @@
-# One line for each word: - word | lesson folder | meaning
-- Absorption | how-atoms-make-light | An atom or crystal takes in light and goes up in energy.
+# One line for each word: - word | lesson folder | meaning. Add "| find: a, b" if the lesson says it another way, "| find: -" if it never does.
+- Absorption | how-atoms-make-light | An atom or crystal takes in light and goes up in energy. | find: -
 - Air mass | why-the-sky-is-blue | How much air light crosses, compared with coming straight down.
 - Amplitude | two-ways-at-once | The height of a wave. In quantum physics it can also turn, like a clock hand. Its square gives the chance.
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
-- Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel.
+- Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel. | find: coated lens, coating
 - Back voltage | one-machine-two-jobs | The voltage that a turning motor makes against its battery.
 - Band | why-metal-conducts | A range of energies that electrons in a crystal can have, made of very many steps close together.
 - Band gap | why-metal-conducts | A range of energies in which a crystal has no places for electrons.
-- Bell's limit | two-spins-one-answer | The best match that any plan made in advance could give. Entangled pairs go past it.
+- Bell's limit | two-spins-one-answer | The best match that any plan made in advance could give. Entangled pairs go past it. | find: certain limits
 - Birefringence | one-crystal-two-speeds | A crystal in which light has two speeds, depending on the direction in which it vibrates.
 - Bohr magneton | a-current-is-a-magnet | The strength of one electron's own magnet, about $9.3\times10^{-24}$ joules per tesla.
 - Bohr radius | the-shape-of-an-atom | The natural size of a hydrogen atom, 0.053 nm.
 - Boson | no-two-alike | A particle whose wave stays the same when two of them swap. Photons are bosons, and like to be together.
-- Brewster's angle | a-filter-that-lets-more-through | The angle at which one kind of polarised light is not reflected at all.
-- Circular polarisation | one-crystal-two-speeds | Light whose direction of vibration turns round like a screw.
+- Brewster's angle | a-filter-that-lets-more-through | The angle at which one kind of polarised light is not reflected at all. | find: one angle
+- Circular polarisation | one-crystal-two-speeds | Light whose direction of vibration turns round like a screw. | find: light that goes round
 - Critical angle | light-that-cannot-get-out | The slant beyond which light inside glass cannot leave it.
 - Cross section | why-the-sky-is-blue | An area that says how much light or how many particles something catches.
 - Curie temperature | why-iron-remembers | The temperature above which iron loses its order. For iron it is 770 °C.
 - Current | a-current-is-a-magnet | Charge on the move.
-- Decay length | through-the-wall | The distance over which a wave in a wall falls to about a third.
+- Decay length | through-the-wall | The distance over which a wave in a wall falls to about a third. | find: -
 - Diamagnetism | pulled-in-or-pushed-out | The weak push away from a magnet that every material feels.
 - Diffraction | squeeze-light-and-it-spreads | The spreading of a wave behind a gap or an edge.
 - Diode | light-from-a-junction | A part that lets current through one way only.
-- Dipole | which-jumps-shine | Two opposite charges, or two opposite poles, a little apart.
+- Dipole | which-jumps-shine | Two opposite charges, or two opposite poles, a little apart. | find: -
 - Dispersion | why-glass-splits-colours | Different colours travel at different speeds in a material.
 - Domain | why-iron-remembers | A region in iron in which all the small magnets point the same way.
 - Doping | light-from-a-junction | Putting a few other atoms into a crystal to give it extra electrons or holes.
@@ -30,35 +30,35 @@
 - Electron volt (eV) | light-comes-in-lumps | A small amount of energy: what an electron gains from 1 volt. $1.6\times10^{-19}$ joules.
 - Energy step | why-a-small-box-has-steps | One of the energies that a trapped particle can have. Also called an energy level.
 - Entanglement | two-spins-one-answer | Two particles share one state, and neither has a state of its own.
-- Evanescent wave | light-that-cannot-get-out | The part of the light that leaks a short way out of glass and carries no energy away.
+- Evanescent wave | light-that-cannot-get-out | The part of the light that leaks a short way out of glass and carries no energy away. | find: evanescent
 - Excited state | how-atoms-make-light | Any state above the lowest one.
 - Exclusion principle | no-two-alike | No two electrons can be in the same state. Also called Pauli's rule.
-- Fermi energy | no-two-alike | The energy of the highest filled place in a metal at absolute zero.
+- Fermi energy | no-two-alike | The energy of the highest filled place in a metal at absolute zero. | find: -
 - Fermion | no-two-alike | A particle whose wave changes sign when two of them swap. Electrons are fermions.
 - Ferromagnet | why-iron-remembers | A material, such as iron, whose small magnets hold one another in line.
-- Finesse | light-in-circles | How sharp the colours of a ring or cavity are, compared with the distance between them.
+- Finesse | light-in-circles | How sharp the colours of a ring or cavity are, compared with the distance between them. | find: spacing divided by the full width
 - Flux | a-magnet-that-falls-slowly | How much of a field goes through a loop.
 - Frequency | light-comes-in-lumps | How many times something repeats in one second. Measured in hertz (Hz).
 - Generator | one-machine-two-jobs | A machine that turns motion into electricity.
-- Gradient force | holding-a-bead | The pull of light on a small bead towards the brightest place.
+- Gradient force | holding-a-bead | The pull of light on a small bead towards the brightest place. | find: pulled to it
 - Ground state | why-a-small-box-has-steps | The lowest energy a system can have.
-- Lifetime | how-atoms-make-light | The average time an atom stays up before it drops and gives light.
+- Lifetime | how-atoms-make-light | The average time an atom stays up before it drops and gives light. | find: lasts
 - Hole | light-from-a-junction | An empty place in an almost full band. It moves like a positive charge.
-- Hysteresis | why-iron-remembers | The magnetism of iron depends on what happened to it before.
+- Hysteresis | why-iron-remembers | The magnetism of iron depends on what happened to it before. | find: iron stays as it was
 - Identical particles | no-two-alike | Particles so alike that swapping them changes nothing you can measure.
 - Induction | a-magnet-that-falls-slowly | A changing field drives a current.
 - Infrared | a-spring-that-never-rests | Light with waves longer than red. We feel it as warmth.
 - Interference | two-ways-at-once | Waves that meet add up in some places and cancel in others.
 - Junction | light-from-a-junction | The place where a crystal with extra electrons meets one with holes.
-- Larmor frequency | why-a-spin-goes-round | How often a spin goes round in a magnetic field each second.
+- Larmor frequency | why-a-spin-goes-round | How often a spin goes round in a magnetic field each second. | find: rate set by the field alone
 - Laser | light-that-copies-itself | A source in which light makes copies of itself between two mirrors.
 - Lenz's rule | a-magnet-that-falls-slowly | A current driven by a changing field always works against the change.
 - Load | a-current-from-light | Whatever takes the power from a cell or a battery, such as a resistor or a lamp.
-- Magnetic field | a-current-is-a-magnet | What fills the space round a magnet or current. It turns compass needles. Measured in tesla (T).
+- Magnetic field | a-current-is-a-magnet | What fills the space round a magnet or current. It turns compass needles. Measured in tesla (T). | find: field
 - Magnetic moment | a-current-is-a-magnet | The strength and direction of a small magnet or current loop.
-- Magnetic resonance | why-a-spin-goes-round | Turning spins over with a weak field that repeats at just the right rate. Hospitals use it to see inside the body.
-- Malus's rule | a-filter-that-lets-more-through | The light behind a polarising filter goes as the square of the cosine of the angle.
-- Mode | light-in-circles | One pattern of a wave that fits its place and keeps its shape.
+- Magnetic resonance | why-a-spin-goes-round | Turning spins over with a weak field that repeats at just the right rate. Hospitals use it to see inside the body. | find: MRI
+- Malus's rule | a-filter-that-lets-more-through | The light behind a polarising filter goes as the square of the cosine of the angle. | find: goes as the square
+- Mode | light-in-circles | One pattern of a wave that fits its place and keeps its shape. | find: -
 - Momentum | you-cannot-pin-it-down | Mass times speed. For light it is Planck's constant divided by the wavelength.
 - Nanometre (nm) | why-a-small-box-has-steps | A millionth of a millimetre. An atom is a few tenths of that wide.
 - Node | the-shape-of-an-atom | A place where a standing wave is always zero.
@@ -69,21 +69,21 @@
 - Photoelectric effect | light-comes-in-lumps | Light knocks electrons out of a metal.
 - Photon | light-comes-in-lumps | The smallest amount of light of one colour. It carries the energy $hf$.
 - Planck's constant | light-comes-in-lumps | The number that joins frequency and energy, $h=6.63\times10^{-34}$ joule seconds. $\hbar$ is $h/2\pi$.
-- Polarisation | a-filter-that-lets-more-through | The direction in which light vibrates.
+- Polarisation | a-filter-that-lets-more-through | The direction in which light vibrates. | find: polarisation, polarised, polarising
 - Population inversion | light-that-copies-itself | More atoms high than low. A laser needs it.
 - Precession | why-a-spin-goes-round | The axis of a top, or of a spin in a field, swings round in a circle.
-- Probability | two-ways-at-once | The chance of something, from 0 (never) to 1 (always).
-- Quality factor (Q) | light-in-circles | How well something keeps ringing. High Q means small loss.
-- Quantum | light-comes-in-lumps | A smallest amount that cannot be divided. From the Latin word for "how much".
-- Radiation pressure | holding-a-bead | The push of light on whatever it hits.
-- Reduced mass | a-spring-that-never-rests | The single mass that stands in for two bodies moving against each other.
+- Probability | two-ways-at-once | The chance of something, from 0 (never) to 1 (always). | find: chance
+- Quality factor (Q) | light-in-circles | How well something keeps ringing. High Q means small loss. | find: number usually quoted
+- Quantum | light-comes-in-lumps | A smallest amount that cannot be divided. From the Latin word for "how much". | find: lumps
+- Radiation pressure | holding-a-bead | The push of light on whatever it hits. | find: pushes
+- Reduced mass | a-spring-that-never-rests | The single mass that stands in for two bodies moving against each other. | find: one mass
 - Refraction | why-glass-splits-colours | Light bends when it goes from one material into another.
 - Refractive index | why-glass-splits-colours | How many times slower light is in a material than in empty space.
 - Resonance | light-in-circles | A small push at just the right rhythm builds up to something large.
 - Scattering | why-the-sky-is-blue | Light that hits something small and goes off in other directions.
 - Selection rule | which-jumps-shine | A rule that says which jumps in an atom can give light.
 - Semiconductor | why-metal-conducts | A crystal with a small gap. It conducts a little, and more when warm.
-- Solar cell | a-current-from-light | A junction that turns light into electric power.
+- Solar cell | a-current-from-light | A junction that turns light into electric power. | find: cell
 - Spectrum | how-atoms-make-light | The light from something, sorted by colour.
 - Spin | spin-has-two-answers | A turning that belongs to a particle and never stops. An electron's spin has two answers: up or down.
 - Split ring | one-machine-two-jobs | A ring in two halves that reverses the current in a motor's coil twice a turn. Also called a commutator.
@@ -96,33 +96,33 @@
 - Total internal reflection | light-that-cannot-get-out | Light inside glass that hits the surface at a flat slant and all turns back.
 - Torque | turned-or-pulled | A twist. It turns things instead of moving them along.
 - Tunnelling | through-the-wall | A particle turns up behind a wall that it does not have the energy to climb.
-- Uncertainty rule | you-cannot-pin-it-down | The sharper the place, the wider the spread of momentum. Their product is never below $\hbar/2$.
+- Uncertainty rule | you-cannot-pin-it-down | The sharper the place, the wider the spread of momentum. Their product is never below $\hbar/2$. | find: smaller the spot
 - Wave function | two-ways-at-once | The wave that describes a quantum particle. Its square gives the chance of finding it.
 - Wave packet | how-still-waves-move | A short lump of waves that moves along like a particle.
-- Wave plate | one-crystal-two-speeds | A slice of crystal that delays one part of the light and so changes its polarisation.
+- Wave plate | one-crystal-two-speeds | A slice of crystal that delays one part of the light and so changes its polarisation. | find: such sheets
 - Wavelength | why-glass-splits-colours | The distance from one crest of a wave to the next. For light it sets the colour.
 - Whispering gallery | light-in-circles | Light, or sound, that runs round the inside of a curved wall.
 - Work function | light-comes-in-lumps | The least energy needed to pull an electron out of a metal.
-- Zeeman effect | why-a-spin-goes-round | A magnetic field splits one energy into several.
+- Zeeman effect | why-a-spin-goes-round | A magnetic field splits one energy into several. | find: two energies
 - Zero-point energy | a-spring-that-never-rests | The energy that is left in the lowest state and cannot be taken out.
 - Beam splitter | one-photon-two-roads | A half-mirror. It lets through half of the light and reflects the other half.
-- Black body | why-hot-things-glow | A thing that absorbs all light that falls on it. When hot, it glows in a way that depends only on its temperature.
+- Black body | why-hot-things-glow | A thing that absorbs all light that falls on it. When hot, it glows in a way that depends only on its temperature. | find: black one
 - Bond | why-atoms-hold-together | Two atoms that have less energy together than apart, usually because they share electrons.
 - Overlap | why-atoms-hold-together | How much two waves cover the same place. Without overlap there is no bond.
-- Planck's curve | why-hot-things-glow | How the light of a hot dark thing is shared out among the colours.
+- Planck's curve | why-hot-things-glow | How the light of a hot dark thing is shared out among the colours. | find: curve
 - Interferometer | one-photon-two-roads | A device that sends light along two roads and brings it together again, to compare the roads.
 - Magnetic force (Lorentz force) | a-force-that-only-turns | The push of a magnetic field on a moving charge. It points sideways and never changes the speed.
 - Cyclotron | a-force-that-only-turns | A machine that speeds up particles while a magnetic field keeps them going round.
 - Magnetic bottle | a-force-that-only-turns | A field that is weak in the middle and strong at both ends, and so holds charged particles.
 - Superconductor | metal-without-resistance | A material that, when cold enough, carries current without any loss and throws out magnetic field.
 - Meissner effect | metal-without-resistance | A superconductor pushes out the magnetic field that was in it when it was warm.
-- Electron pair (Cooper pair) | metal-without-resistance | Two electrons in a superconductor that act as one. All pairs share one wave.
-- Flux quantum | metal-without-resistance | The smallest lump of magnetic field that a superconducting ring can hold, $h/2e$.
+- Electron pair (Cooper pair) | metal-without-resistance | Two electrons in a superconductor that act as one. All pairs share one wave. | find: a pair
+- Flux quantum | metal-without-resistance | The smallest lump of magnetic field that a superconducting ring can hold, $h/2e$. | find: lumps
 - Quantum bit (qubit) | the-quantum-bit | Anything with two states that can also be in a mix of both. Reading it gives one plain bit.
 - Gate | the-quantum-bit | One step that turns a quantum bit in a fixed way.
 - Bloch sphere | the-quantum-bit | The ball on which the state of a quantum bit is drawn as an arrow.
 - Electric field | what-waves-in-light | How hard, and which way, a charge would be pushed at each place.
-- Electromagnetic wave | what-waves-in-light | An electric and a magnetic field that keep each other going through space. Radio, light and X-rays are such waves.
+- Electromagnetic wave | what-waves-in-light | An electric and a magnetic field that keep each other going through space. Radio, light and X-rays are such waves. | find: two fields keep each other going
 - Focal length | how-a-lens-makes-a-picture | The distance behind a lens at which light from far away comes together.
-- Real image | how-a-lens-makes-a-picture | A picture that can be caught on a screen, because the light really meets there.
+- Real image | how-a-lens-makes-a-picture | A picture that can be caught on a screen, because the light really meets there. | find: picture
 - Lens | how-a-lens-makes-a-picture | Curved glass that brings all the light from one point together again in one point.

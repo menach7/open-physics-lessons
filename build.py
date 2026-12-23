@@ -83,16 +83,63 @@ def quizzes(t):
         return out + "</div>"
     return re.sub(r'<div class="quiz">(.*?)</ul>\s*</div>', one, t, flags=re.S)
 
-def names(slug):
-    """The words of one lesson, folded away before its sources."""
-    rows = [(w, m) for w, s, m in ROWS if s == slug]
-    return ('<details class="names"><summary>Words in this lesson</summary><dl class="words">' + "".join(f"<div><dt>{w}</dt><dd>{short(m)}</dd></div>" for w, m in rows) + "</dl></details>\n") if rows else ""
+VOID = {"area", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+NOT_IN = {"h1", "h2", "h3", "h4", "h5", "h6", "a", "summary", "button", "math", "script", "style", "svg", "code", "pre"}
+
+def texts(page):
+    """The stretches of running text in a piece of a page where a word may become a button, as (start, end, folded). Left out:
+    headings, links, summaries, maths, quizzes and figures. folded: the text sits in an answer that is closed at first."""
+    open_, at = [], 0
+    for tag in [*re.finditer(r"<(/?)([a-zA-Z][\w-]*)([^>]*?)(/?)>", page), None]:
+        end = tag.start() if tag else len(page)
+        if end > at and not any(out for _, out in open_): yield at, end, any(n == "details" for n, _ in open_)
+        if not tag: return
+        at = tag.end()
+        close, name, attrs, empty = tag.groups()
+        if close:
+            while open_ and open_.pop()[0] != name: pass
+        elif not empty and name not in VOID:
+            open_.append((name, name in NOT_IN or bool(re.search(r'class="(?:quiz|fig)\b', attrs))))
+
+def phrases(word, find):
+    """What to look for in a lesson: the find: list, or else the word itself and what it has in brackets."""
+    if find: return [] if find == ["-"] else find
+    return [x for x in [re.sub(r"\s*\(.*?\)", "", word), *re.findall(r"\((.*?)\)", word)] if len(x) > 1]
+
+def pattern(phrase):
+    """The phrase as whole words, plural included. Capitals matter only for signs such as eV."""
+    body = r"\s+".join(re.escape(x).replace("'", "['’]") for x in phrase.split())
+    return re.compile(rf"(?<![\w-]){body}(?:s|es)?(?![\w-])", 0 if re.search(r"\B[A-Z]", phrase) else re.I)
+
+def mark(body, slug):
+    """Make the first use of each of a lesson's words a button that opens its meaning: the first that is visible at once, or
+    else the first in a folded answer. Longer phrases go first, so that "band gap" is not taken by "band". Gives back the text,
+    the boxes to put at the end of the page, and the words that were not found."""
+    spots, rows = list(texts(body[:body.index('<h2 id="sources">')])), [r for r in ROWS if r[1] == slug]
+    taken, lost = [], []
+    for i, (word, _, meaning, find) in sorted(enumerate(rows), key=lambda r: -max(map(len, phrases(r[1][0], r[1][3])), default=0)):
+        wanted = [pattern(x) for x in phrases(word, find)]
+        if not wanted: continue
+        hits = [(folded, a + h.start(), a + h.end()) for a, b, folded in spots for w in wanted for h in w.finditer(body[a:b])]
+        hits = [h for h in hits if not any(h[1] < z and h[2] > a for a, z, _ in taken)]
+        if not hits: lost.append(word); continue
+        _, a, z = min(hits)
+        taken.append((a, z, i))
+    boxes = "".join(f'<div popover class="meaning" id="word-{i}"><b>{rows[i][0]}</b> <span>{short(rows[i][2])}</span> <a href="../../words.html">All words</a></div>\n' for _, _, i in sorted(taken))
+    for a, z, i in sorted(taken, reverse=True):
+        before, after = re.search(r"[^\w\s>;&]*$", body[:a])[0], re.match(r"(?:’s)?[^\w\s<&]*", body[z:])[0]      # brackets and stops stay on the word's line
+        button = f'<button type="button" class="word" popovertarget="word-{i}">{body[a:z]}</button>'
+        if before or after: button = f'<span class="keep">{before}{button}{after}</span>'
+        body = body[:a - len(before)] + button + body[z + len(after):]
+    return body, boxes, lost
 
 def lesson(slug):
     i, folder, f, root = ORDER.index(slug), ROOT / "lessons" / slug, FACTS[slug], "../../"
     link = lambda j, before: f'<a href="../{ORDER[j]}/index.html">{before}{title(ORDER[j])}</a>' if 0 <= j < len(ORDER) else "<span></span>"
     body = quizzes(paint(space(pandoc(read(folder / "lesson.md").replace("@BOOK", BOOK))), f["colour"]))
-    assert body.count('<h2 id="sources">') == 1, slug; body = body.replace('<h2 id="sources">', names(slug) + '<h2 id="sources">')
+    assert body.count('<h2 id="sources">') == 1, slug
+    body, boxes, lost = mark(body, slug)
+    if lost: LOST.append(f"{slug}: {', '.join(lost)}")
     needs = " and ".join(f'<a href="../{n}/index.html">{title(n)}</a>' for n in f["needs"])
     box = (f'<aside class="goals" aria-label="About this lesson"><p>Afterwards you can:</p><ul>'
            + "".join(f"<li>{g}</li>" for g in f["goals"]) + "</ul></aside>")
@@ -105,8 +152,8 @@ def lesson(slug):
     at = body.index('<h2 id="see-it">'); end = body.index("<h2", at + 5); see = body[at:end].strip(); wrap = '<h2 id="see-it">See it</h2>\n<div class="two">'
     assert see.startswith(wrap) and see.endswith("</div>"), slug
     (folder / "index.html").write_text(head(root, f"{f['title']}: {f['topic']}", f"{topic(slug)}: {LINE[slug]} A free lesson with pictures you can move.", f"lessons/{slug}/index.html", f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
-        + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<div class="name"><div><h1>{f["title"]}</h1><p class="topic">{topic(slug)}</p></div>{when}</div>\n<div class="open">{body[:cut]}\n<h2 id="see-it">See it</h2>\n{see[len(wrap):-6]}\n{box}</div>\n{body[end:]}\n{leads}'
-        + f'<nav class="next" aria-label="Before and next">{link(i - 1, "Before: ")}{link(i + 1, "Next: ")}</nav>\n</main>\n{foot(root)}\n<script src="{root}lab.js"></script>\n<script src="figure.js"></script>\n</body>\n</html>\n', encoding="utf-8")
+        + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<div class="name"><h1>{f["title"]}</h1><p class="topic">{topic(slug)}</p>{when}</div>\n<div class="open">{body[:cut]}\n<h2 id="see-it">See it</h2>\n{see[len(wrap):-6]}\n{box}</div>\n{body[end:]}\n{leads}'
+        + f'<nav class="next" aria-label="Before and next">{link(i - 1, "Before: ")}{link(i + 1, "Next: ")}</nav>\n{boxes}</main>\n{foot(root)}\n<script src="{root}lab.js"></script>\n<script src="figure.js"></script>\n</body>\n</html>\n', encoding="utf-8")
     return "".join(re.findall(r'<div class="quiz".*?</details></div>', body, re.S))
 
 # What the other pages are called in a browser tab and in search results
@@ -118,14 +165,22 @@ def page(name, about, body, here, kind="", script=""):
         head("", SEARCH.get(here, name), about, "" if here == "home" else f"{here}.html") + f'<body>\n{top("", here).replace("Skip to the lesson", "Skip to the page")}\n<main id="main"{kind}>\n{body}\n</main>\n{foot("")}\n{script}</body>\n</html>\n', encoding="utf-8")
 
 def words():
-    """words.md: one line for each word, "- word | lesson folder | meaning"."""
-    rows = sorted((tuple(x.strip() for x in l[2:].split("|", 2)) for l in read(ROOT / "words.md").splitlines() if l.startswith("- ")), key=lambda r: r[0].lower())
-    for w, s, _ in rows: assert s in ORDER, (w, s)
-    return rows
+    """words.md: one line for each word, "- word | lesson folder | meaning". The word's first use in that lesson becomes a button
+    that shows the meaning. If the lesson says it another way, add "| find: absorb, takes in light": those phrases are looked for
+    instead of the word. "| find: -" leaves the word on the Words page only."""
+    rows = []
+    for line in read(ROOT / "words.md").splitlines():
+        if not line.startswith("- "): continue
+        line, *find = re.split(r"\|\s*find:", line[2:])
+        w, s, m = (x.strip() for x in line.split("|", 2))
+        assert s in ORDER, (w, s)
+        rows.append((w, s, m, [x.strip() for x in ",".join(find).split(",") if x.strip()]))
+    return sorted(rows, key=lambda r: r[0].lower())
 
 ROWS = words()
-MEANING = dict(zip([m for _, _, m in ROWS], re.findall(r"<li>(.*?)</li>", pandoc("\n".join("- " + m for _, _, m in ROWS)), re.S)))      # one pandoc run for all of them
+MEANING = dict(zip([r[2] for r in ROWS], re.findall(r"<li>(.*?)</li>", pandoc("\n".join("- " + r[2] for r in ROWS)), re.S)))      # one pandoc run for all of them
 short = MEANING.get
+LOST = []      # words whose lesson does not say them: the build fails on these
 
 def said(slug):
     """Every word of a lesson up to its sources, once each, so the home page search looks inside lessons."""
@@ -135,7 +190,7 @@ def said(slug):
     return set(re.findall(r"[^\W\d_]{3,}", text.lower()))
 
 def home(rows):
-    find = lambda s, line: html.escape(" ".join([title(s), topic(s), line, *FACTS[s]["goals"], *(w for w, q, _ in rows if q == s), *sorted(said(s))]).lower(), quote=True)
+    find = lambda s, line: html.escape(" ".join([title(s), topic(s), line, *FACTS[s]["goals"], *(r[0] for r in rows if r[1] == s), *sorted(said(s))]).lower(), quote=True)
     body = "".join(f'<section><h2>{p}</h2>\n<p>{d}</p>\n<ol class="path">\n' + "\n".join(
         f'<li data-find="{find(s, line)}" data-lesson="{s}"><svg viewBox="0 0 200 150" aria-hidden="true">{svg}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p class="topic">{topic(s)}</p><p>{line}</p></li>' for s, line, svg in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
     page(FULL, "Free short lessons on quantum physics, magnetism and light, with pictures you can move.", f'''<div class="hero"><div class="welcome"><h1>Follow the physics</h1><p class="sub">An open source lesson</p>
@@ -146,7 +201,7 @@ def home(rows):
 
 def others(rows, quiz):
     letter, out = "", '<h1>Words</h1>\n<p class="lead">The words these lessons use, in plain language. Each one links to the lesson that shows it.</p>\n<p class="search"><label for="find">Find a word</label> <input id="find" type="search" autocomplete="off" spellcheck="false"> <span id="found" role="status"></span></p>\n<dl class="words">'
-    for w, s, m in rows:
+    for w, s, m, _ in rows:
         out += f'<div data-find="{html.escape((w + " " + m).lower(), quote=True)}"><dt>{w}</dt><dd>{short(m)} <a href="lessons/{s}/index.html">{title(s)}</a></dd></div>\n'
     page("Words", "A plain-language list of words in quantum physics, magnetism and optics.", out + "</dl>", "words")
     blocks = "".join(f'<section data-lesson="{s}"><h2><a href="lessons/{s}/index.html">{title(s)}</a></h2>{quiz[s]}</section>\n' for s in ORDER)
@@ -200,5 +255,6 @@ d.addEventListener("click",e=>{{const a=e.target.closest("[data-go]");if(a){{e.p
 
 if __name__ == "__main__":
     with ThreadPoolExecutor(8) as pool: quiz = dict(zip(ORDER, pool.map(lesson, ORDER)))
+    if LOST: sys.exit("words.md: not said in the lesson. Add '| find: the words it uses', or '| find: -' for none.\n" + "\n".join(sorted(LOST)))
     home(ROWS); others(ROWS, quiz); missing(); sitemap()
     if len(sys.argv) > 1: preview(sys.argv[1])

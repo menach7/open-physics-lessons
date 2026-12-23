@@ -52,6 +52,8 @@ More electrons come out each second, but not one of them is faster. Brightness s
 
 **There is a price for leaving.** The metal holds its electrons. The least energy needed to free one is the *work function* $\phi$. What is left over is movement.
 
+**Seeing single photons.** A *photomultiplier* starts with exactly this effect. A photon frees an electron from a thin coating, and that electron is multiplied until it can be counted. A night-vision tube does the same and shows the result on a glowing screen. Light of too long a wave frees nothing, however bright, so such a tube is blind beyond a certain colour. A camera chip uses a relative: the electron is lifted inside the crystal and stays there, as in [A current from light](../a-current-from-light/index.html).
+
 ### The straight line that settled it
 
 ::::: two
@@ -186,6 +188,7 @@ $$v=\sqrt{\frac{2K}{m}}=\sqrt{\frac{2\times0.60\times1.602\times10^{-19}}{9.11\t
 - HyperPhysics, [Photoelectric effect](http://hyperphysics.phy-astr.gsu.edu/hbase/mod2.html). Early measurements on sodium.
 - Nobel Prize, [Albert Einstein, Physics 1921](https://www.nobelprize.org/prizes/physics/1921/einstein/facts/). The prize was given for this law.
 - NIST, [value of the Planck constant](https://physics.nist.gov/cgi-bin/cuu/Value?h).
+- Wikipedia, [Photomultiplier tube](https://en.wikipedia.org/wiki/Photomultiplier_tube), [Image intensifier](https://en.wikipedia.org/wiki/Image_intensifier) and [Charge-coupled device](https://en.wikipedia.org/wiki/Charge-coupled_device). Where the effect is used.
 - @BOOK Introduction (from p. 3).
 
 ## Go further

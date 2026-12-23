@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-Light from a lamp goes everywhere, in many colours, like a crowd leaving a station. Laser light marches in step. The trick is that light can make more light of exactly its own kind.
+Light from a lamp goes everywhere, in many colours, like a crowd leaving a station. Laser light marches in step. How can light make more light of exactly its own kind?
 :::
 
 ## See it
@@ -69,10 +69,14 @@ The third was Einstein's idea, in 1917. It is what the letters S and E stand for
 Heat always leaves more atoms low than high. Even at an enormous temperature it only gets close to half and half. So a hot gas can swallow light, or at best let it through. It can never make it grow.
 
 A laser needs a trick: a third state. Lift atoms to a high state from which they quickly fall into a middle one, and stay there a while. There they pile up.
-
-**What if** exactly half were up? Then the light goes through as if nothing were there.
 :::
 :::::
+
+### What the marching is good for
+
+- **Straight.** Lenses focus the beam to a tiny spot, to cut steel or to seal leaking blood vessels in an eye.
+- **One colour.** One glass fibre carries many messages at once, each on its own colour.
+- **In step.** Split the beam, send one half out and back, and compare the two. Bright and dark swap as the far end moves, which measures distance to a fraction of a wave.
 
 ## The maths
 
@@ -196,6 +200,7 @@ Only about 5% in a metre. Good mirrors make up for weak growth.
 - HyperPhysics, [Characteristics of laser light](http://hyperphysics.phy-astr.gsu.edu/hbase/optmod/qualig.html).
 - Wikipedia, [Einstein coefficients](https://en.wikipedia.org/wiki/Einstein_coefficients).
 - Nobel Prize, [Physics 1964](https://www.nobelprize.org/prizes/physics/1964/summary/). Townes, Basov and Prokhorov.
+- Wikipedia, [Laser cutting](https://en.wikipedia.org/wiki/Laser_cutting), [Laser coagulation](https://en.wikipedia.org/wiki/Laser_coagulation), [Wavelength-division multiplexing](https://en.wikipedia.org/wiki/Wavelength-division_multiplexing) and [Length measurement](https://en.wikipedia.org/wiki/Length_measurement). The three uses.
 - *The Feynman Lectures on Physics*, volume I, [chapter 42](https://www.feynmanlectures.caltech.edu/I_42.html), section 5. Einstein's argument.
 
 ## Go further

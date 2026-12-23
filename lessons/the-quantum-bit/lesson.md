@@ -55,6 +55,8 @@ No. Reading left the arrow up or down. The second H then makes it half and half 
 
 **So where is the gain?** A quantum computer does *not* try all answers and pick the right one. It lets the waves of wrong answers cancel and those of right answers add. We know how to do this only for some problems.
 
+**What is it wanted for?** Breaking some of today's codes is one such problem, which is why new codes are being brought in. Another use is to imitate molecules and work out how they behave. Neither works usefully yet: real machines have handled only small molecules, and cannot break any code in use.
+
 ### Making the right answer grow
 
 ::::: two
@@ -190,6 +192,8 @@ $k\approx\tfrac\pi4\times32=25$. $\beta=\arcsin(1/32)=1.79°$, and $\sin^2(51\ti
 
 - P. Hu, Y. Li and C. Singh, [Investigating and improving student understanding of the basics of quantum computing](https://doi.org/10.1103/PhysRevPhysEducRes.20.020108) (2024). It shaped the first question.
 - Wikipedia, [Bloch sphere](https://en.wikipedia.org/wiki/Bloch_sphere), [Grover's algorithm](https://en.wikipedia.org/wiki/Grover%27s_algorithm) and [No-cloning theorem](https://en.wikipedia.org/wiki/No-cloning_theorem).
+- NIST, [the first post-quantum encryption standards](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards), 2024. The new codes.
+- Wikipedia, [Quantum computing](https://en.wikipedia.org/wiki/Quantum_computing) and [Quantum computational chemistry](https://en.wikipedia.org/wiki/Quantum_computational_chemistry). What it is wanted for, and what it cannot do yet.
 - @BOOK Spin (from p. 66). The quantum bit is treated there as a spin.
 
 ## Go further

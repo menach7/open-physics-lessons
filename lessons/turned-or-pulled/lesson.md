@@ -125,7 +125,7 @@ Doubling $z$ divides them by $2^3=8$ and $2^4=16$.
 
 ### What this picture leaves out
 
-A magnetised body also carries hidden angular momentum, because its electrons spin. Then a torque does not only swing it. It can also make it go round sideways, like a tilted top. For a compass needle the effect is far too small to see. For a single spin it is everything: see [Why a spin goes round](../why-a-spin-goes-round/index.html).
+A magnetised body also has some turning inside it, because its electrons spin. Then a torque does not only swing it. It can also make it go round sideways, like a tilted top. For a compass needle the effect is far too small to see. For a single spin it is everything: see [Why a spin goes round](../why-a-spin-goes-round/index.html).
 
 ## Say it back
 

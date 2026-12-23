@@ -23,7 +23,7 @@ Water waves are moving water. Sound is moving air. But light crosses empty space
 :::
 
 ::: txt
-The arrows are *fields*: they say how hard a charge would be pushed if it were there.
+The arrows are *fields*: the electric arrow gives the push on any charge put there, the magnetic one only on a charge that moves.
 
 **Guess first.** The picture looks like a snake. Is a ray of light a wiggly thing that is so wide?
 

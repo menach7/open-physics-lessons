@@ -46,7 +46,7 @@ Yes, if the gap is thinner than a wavelength. The light that "only reaches out t
 
 ## The physics
 
-**Too slanted to leave.** In air the crests are further apart than in glass. Along the surface they have to match. Past a certain slant, even a ray lying flat cannot match any more.
+**Too slanted to leave.** In air the crests are further apart than in glass. Along the surface they have to match. Past a certain slant, even a ray lying flat cannot match any more. All the light turns back in: this is *total internal reflection*.
 
 **But the field does not stop dead.** Just outside the surface there is still light, which fades within a fraction of a wavelength. It carries no energy away. It is called an *evanescent* wave, which means "vanishing".
 

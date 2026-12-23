@@ -47,7 +47,7 @@ It moves, but it does not swing. The chance flows from the middle to both sides 
 
 **Each energy is a clock.** A wave of energy $E$ has a hand that turns $E/h$ times a second. A single hand turning cannot be seen: it does not change the chance anywhere.
 
-**Two clocks can be compared.** They turn at different rates, so sometimes they point the same way and sometimes opposite ways. *That* changes where the waves add and where they cancel. The pattern repeats at the **difference** of the two rates.
+**Two clocks can be compared.** Mix two states (a *superposition*) and their hands turn at different rates, so sometimes they point the same way and sometimes opposite ways. *That* changes where the waves add and where they cancel. The pattern repeats at the **difference** of the two rates.
 
 **Nothing is lost.** The swing does not die down. Left alone, it goes on for ever. The chance of finding each of the two energies stays the same all the time.
 
@@ -61,7 +61,7 @@ It moves, but it does not swing. The chance flows from the middle to both sides 
 :::
 
 ::: txt
-At ± 0 there is only one step, and the chance stands still. Mix in a few neighbours and you see a wide blur. Mix **many** and a lump appears. It runs to the wall, bounces and runs back, like a ball.
+At ± 0 there is only one step, and the chance stands still. Mix in a few neighbours and you see a wide blur. Mix **many** and a lump appears, a *wave packet*. It runs to the wall, bounces and runs back, like a ball.
 
 So a moving ball is not a sharp energy. It is a crowd of energies, very close together.
 

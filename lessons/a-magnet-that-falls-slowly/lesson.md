@@ -45,7 +45,7 @@ No. If the magnet stops, the currents stop, and then nothing holds it. It settle
 
 ## The physics
 
-**A changing field drives a current.** When the magnet comes near a ring of the pipe, the field through that ring grows. That pushes the charges in the copper round the ring. When the magnet leaves, the field shrinks and pushes them the other way.
+**A changing field drives a current.** When the magnet comes near a ring of the pipe, the field through that ring grows. That pushes the charges in the copper round the ring. When the magnet leaves, the field shrinks and pushes them the other way. Currents like these, circling inside a piece of metal, are called *eddy currents*.
 
 **The current is a magnet too.** From [A current is a magnet](../a-current-is-a-magnet/index.html): a loop of current has a north and a south. The ring below the magnet pushes it up. The ring above pulls it up.
 

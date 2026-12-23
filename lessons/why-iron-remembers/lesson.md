@@ -47,7 +47,7 @@ No. It is still almost full. To turn it round, the field has to go well past zer
 
 ## The physics
 
-**Copying wins over shaking, or loses.** Lining up saves energy. Heat scatters at random. Below the Curie temperature copying wins and the whole piece agrees. Above it, each atom goes its own way.
+**Copying wins over shaking, or loses.** Lining up saves energy. Heat scatters at random. Below the Curie temperature copying wins and the whole piece agrees. Above it, each atom goes its own way. A material that orders itself like this, as iron does, is a *ferromagnet*.
 
 **Flipping back is costly.** A single atom that turns against its neighbours is pulled straight back. A whole patch has to turn together. Without a strong push that does not happen, so iron stays as it was.
 

@@ -46,7 +46,7 @@ More. It has fewer spins, but it is much easier to turn. Half the radius gives f
 
 ## The physics
 
-**Angular momentum is never lost.** A skater who pulls in their arms spins faster. Here the "arms" are the electrons.
+**Angular momentum is never lost.** Sit on a swivel chair holding a spinning wheel, and turn the wheel over: the chair starts to turn. Here the wheel is the electrons' spins, and the chair is the rod.
 
 **Magnetism and turning are tied together.** An electron is a small magnet *because* it carries angular momentum. You cannot turn one over without the other. This is the promise made in [A current is a magnet](../a-current-is-a-magnet/index.html).
 

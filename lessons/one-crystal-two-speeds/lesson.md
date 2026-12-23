@@ -50,7 +50,7 @@ The images fade in turn. When one is gone, the other is brightest, a quarter tur
 
 **A crystal is not the same in all directions.** In calcite, flat groups of atoms are stacked like plates. Light that swings along the plates shakes the electrons more easily than light that swings across them. More shaking means slower light, as in [Why glass splits colours](../why-glass-splits-colours/index.html).
 
-**So there are two rays.** The *ordinary* one has the same speed whichever way it goes. The *extraordinary* one has a speed that depends on its direction.
+**So there are two rays.** The *ordinary* one has the same speed whichever way it goes. The *extraordinary* one has a speed that depends on its direction. Having two speeds like this is called *birefringence*.
 
 **One direction is special.** Along the *axis* of the crystal both speeds are the same, and the doubling disappears.
 

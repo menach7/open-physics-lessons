@@ -65,7 +65,7 @@
 - Open-circuit voltage | a-current-from-light | The voltage of a cell with nothing connected, when no current leaves it.
 - Orbital | the-shape-of-an-atom | The shape of the cloud that one electron makes in an atom.
 - Paramagnetism | pulled-in-or-pushed-out | The pull towards a magnet of materials with unpaired electrons.
-- Phase | how-atoms-make-light | Where a wave is in its cycle, like the direction of a clock hand.
+- Phase | two-ways-at-once | Where a wave is in its cycle, like the direction of a clock hand.
 - Photoelectric effect | light-comes-in-lumps | Light knocks electrons out of a metal.
 - Photon | light-comes-in-lumps | The smallest amount of light of one colour. It carries the energy $hf$.
 - Planck's constant | light-comes-in-lumps | The number that joins frequency and energy, $h=6.63\times10^{-34}$ joule seconds. $\hbar$ is $h/2\pi$.
@@ -89,7 +89,7 @@
 - Split ring | one-machine-two-jobs | A ring in two halves that reverses the current in a motor's coil twice a turn. Also called a commutator.
 - Spontaneous emission | light-that-copies-itself | An atom drops and gives light by itself, at a random moment.
 - Standing wave | why-a-small-box-has-steps | A wave that stays in place and only grows and shrinks there.
-- State | spin-has-two-answers | All there is to know about a quantum system at one moment.
+- State | two-ways-at-once | All there is to know about a quantum system at one moment.
 - Stimulated emission | light-that-copies-itself | Passing light makes an atom drop and give an exact copy of it.
 - Superposition | how-still-waves-move | A sum of two or more states. It is a state too.
 - Susceptibility | pulled-in-or-pushed-out | How strongly a material answers a magnetic field. Negative means it is pushed out.

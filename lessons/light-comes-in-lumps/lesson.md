@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Shine light on clean metal and electrons can jump out. You would expect bright light to throw them out harder. It does not. Only the colour matters.
+Shine light on clean metal and electrons can jump out. This is the *photoelectric effect*. You would expect bright light to throw them out harder. It does not. Only the colour matters.
 :::
 
 ## See it
@@ -31,7 +31,7 @@ No. More red light means more photons, but each one is still too weak. No electr
 
 </details>
 
-Now slide the wavelength down. At about 504 nm, a blue-green, electrons start to appear, even in dim light. Go on to shorter waves and they come out faster.
+Now slide the wavelength (the distance from crest to crest) down. At about 504 nm, a blue-green, electrons start to appear, even in dim light. Go on to shorter waves and they come out faster.
 
 **One more guess.** The light is blue and electrons are coming out. What does more brightness do?
 

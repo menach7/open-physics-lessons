@@ -61,7 +61,7 @@ No. The lower band is exactly full. The next free place is across the gap, far o
 :::
 
 ::: txt
-Heat can throw a few electrons across a gap. How many depends steeply on the width of the gap.
+Heat can throw a few electrons across a gap between bands, the *band gap*. How many depends steeply on the width of the gap.
 
 In silicon the gap is 1.12 eV and a few make it. That is a semiconductor: poor on its own, but easy to control. In diamond (5.5 eV) and in the silica of glass (about 9 eV) you would wait for ever.
 
@@ -168,7 +168,7 @@ What makes a metal a metal?
 
 <details><summary>Worked answer</summary>
 
-$1239.8/1.12=1107$ nm. Longer waves pass straight through. Silicon looks like metal to our eyes, but to an infrared camera it is clear as glass.
+$1239.8/1.12=1107$ nm. Longer waves pass straight through. Silicon looks like metal to our eyes, but an infrared camera can see straight through it.
 
 </details>
 :::

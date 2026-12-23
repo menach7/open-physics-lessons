@@ -44,7 +44,7 @@ No. Reading left the arrow up or down. The second H then makes it half and half 
 
 ## The physics
 
-**Anything with two states will do.** A spin that is up or down. A photon on [one of two roads](../one-photon-two-roads/index.html). A tiny superconducting circuit. The picture with the arrow is the same for all.
+**Anything with two states will do.** A spin that is up or down. A photon on [one of two roads](../one-photon-two-roads/index.html). A tiny superconducting circuit. The picture with the arrow is the same for all. The ball the arrow is drawn on is called the *Bloch sphere*.
 
 **One read, one bit.** The arrow has endless directions, but you cannot see it. Reading asks a single question with [two possible answers](../spin-has-two-answers/index.html), and the arrow jumps to the answer. The rest is lost. You cannot copy the bit first, either (step 4 below).
 

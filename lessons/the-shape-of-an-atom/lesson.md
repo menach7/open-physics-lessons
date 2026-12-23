@@ -26,7 +26,7 @@ Pictures of atoms show balls, dumb-bells and rings. These are not orbits, and no
 Three whole numbers name each picture. Change them one at a time.
 
 - **n** sets the size and the energy.
-- **ℓ** counts the cuts through the middle, flat or cone-shaped, where the wave changes sign.
+- **ℓ** counts the cuts through the middle, flat or cone-shaped, where the wave changes sign. A place like this, where the wave is always zero, is a *node*.
 - **m** says how many times the wave repeats on the way round the axis. That many of the cuts turn with the wave, so the still cloud does not show them.
 
 **Guess first.** Choose n = 3, ℓ = 0. How many empty shells will there be inside?
@@ -47,7 +47,7 @@ Now choose n = 2, ℓ = 1, m = 1 and look at the small circle. The cloud stands 
 
 **Going round must close.** After one full turn the wave has to meet itself. That makes $m$ whole.
 
-**Turning keeps the electron out.** With $\ell>0$ the electron has angular momentum. Close to the nucleus it would have to turn ever faster, and it does not have the energy. So the middle is empty.
+**Turning keeps the electron out.** With $\ell>0$ the electron has angular momentum, an amount of turning. Close to the nucleus it would have to turn ever faster, and it does not have the energy. So the middle is empty.
 
 ### The valley the electron lives in
 
@@ -113,7 +113,7 @@ For the largest allowed $\ell=n-1$ the root is $1/\sqrt n$, so for large $n$ the
 
 ### What this picture leaves out
 
-Hydrogen has one electron. In larger atoms the electrons push on each other, and the shapes are only approximately these. Spin and small relativistic shifts are left out too. A single atom in a gas also has no built-in "up": the axis is set by how you prepare or measure it.
+Hydrogen has one electron. In larger atoms the electrons push on each other, and the shapes are only approximately these. The electron's spin, a turning of its own, is left out too, and so are small relativistic shifts. A single atom in a gas also has no built-in "up": the axis is set by how you prepare or measure it.
 
 ## Say it back
 

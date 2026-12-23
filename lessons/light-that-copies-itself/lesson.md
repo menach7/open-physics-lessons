@@ -48,12 +48,12 @@ No. It stays where it was at threshold. Every extra lifted atom is brought down 
 **Three things can happen** between an atom and light of the right colour.
 
 - A low atom **takes in** a photon and goes up.
-- A high atom drops **by itself**, at a random time and in a random direction.
+- A high atom drops **by itself**, at a random time and in a random direction. This is *spontaneous emission*.
 - A high atom drops because a photon **passes by**. The new photon is a perfect copy: same colour, same direction, same step.
 
 The third was Einstein's idea, in 1917. It is what the letters S and E stand for in *laser*: stimulated emission.
 
-**More up than down.** Light passing through is copied by the high atoms and swallowed by the low ones, equally well. So it grows only if more atoms are high than low.
+**More up than down.** Light passing through is copied by the high atoms and swallowed by the low ones, equally well. So it grows only if more atoms are high than low, which is called *population inversion*.
 
 **Mirrors do the rest.** One pass adds only a few percent. The mirrors send the light back again and again, often a hundred times or more. Only light that goes straight along the line survives, so the beam is narrow.
 

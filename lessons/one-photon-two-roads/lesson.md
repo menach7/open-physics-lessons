@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-A half-mirror sends half of the light one way and half the other. Send it a single photon. Which road does the photon take? The answer decides where it can end up.
+A half-mirror, or *beam splitter*, sends half of the light one way and half the other. Send it a single photon. Which road does the photon take? The answer decides where it can end up.
 :::
 
 ## See it
@@ -23,7 +23,7 @@ A half-mirror sends half of the light one way and half the other. Send it a sing
 :::
 
 ::: txt
-The photon meets a half-mirror, then two ordinary mirrors, then a second half-mirror where the roads meet again.
+The photon meets a half-mirror, then two ordinary mirrors, then a second half-mirror where the roads meet again. A device like this is called an *interferometer*.
 
 **Guess first.** Take the second half-mirror out. Where do the photons click?
 

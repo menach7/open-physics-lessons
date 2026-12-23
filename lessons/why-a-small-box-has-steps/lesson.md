@@ -45,9 +45,9 @@ They move up by four, and the gaps between them grow by four too. A tighter fit 
 
 ## The physics
 
-**A particle is described by a wave.** A shorter wave means more momentum, and so more energy.
+**A particle is described by a wave.** A shorter wave means more momentum (mass times speed), and so more energy.
 
-**Walls choose the waves.** Only a whole number of half waves fits between two walls, just as on a guitar string. Every other wave cancels itself.
+**Walls choose the waves.** Only a whole number of half waves fits between two walls, just as on a guitar string. Every other wave cancels itself. A wave that does fit stays in place: it is a *standing wave*.
 
 **So walls choose the energies.** This is all that "quantised" means here. Nothing about the electron itself comes in steps. The box does it.
 
@@ -61,7 +61,7 @@ The same idea gives real colours. In a quantum dot, a crystal a few billionths o
 :::
 
 ::: txt
-On the lowest step the electron is most likely in the middle. On the second step the middle is the one place where it is *never* found.
+On the lowest step, the *ground state*, the electron is most likely in the middle. On the second step the middle is the one place where it is *never* found.
 
 **Now raise the step number.** The humps crowd together. Look at any wide piece of the box and the chance is the same everywhere. That is what you expect of a ball bouncing back and forth. Large steps lead back to everyday physics.
 :::

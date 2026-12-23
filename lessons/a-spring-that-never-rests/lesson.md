@@ -47,7 +47,7 @@ Yes, if you squint. The chance still has bumps, but on average it follows the da
 
 **The steps are all equal.** In a box the steps get wider as you go up. In an atom they get closer. On a spring they are all the same: Planck's constant times the frequency of the spring.
 
-**The lowest step is not zero.** To sit still in the middle, the particle would need an exact place and an exact speed, and no wave has both. The best it can do is a small tremble, with half a step of energy.
+**The lowest step is not zero.** To sit still in the middle, the particle would need an exact place and an exact speed, and no wave has both. The best it can do is a small tremble, with half a step of energy, called the *zero-point energy*. The tremble is a spread of places and speeds; the cloud itself stands still.
 
 **Why this is everywhere.** Pull almost anything a little out of balance and it is pulled back in proportion. So near its resting place almost everything is a spring: the atoms in a molecule, a crystal, even light in a box.
 

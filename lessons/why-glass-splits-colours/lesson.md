@@ -45,9 +45,9 @@ A few thin lines with dark between them. Mercury atoms send out only certain col
 
 ## The physics
 
-**Light is slower in glass.** The *index* $n$ says how much: in glass with $n=1.5$ light moves at two thirds of its usual speed. Where it changes speed at a slant, it bends.
+**Light is slower in glass.** The *refractive index* $n$ says how much: in glass with $n=1.5$ light moves at two thirds of its usual speed. Where it changes speed at a slant, it bends. This is *refraction*.
 
-**Blue is slower than red.** So blue bends more. The difference is small, about one per cent of the index, but over a metre you can see it.
+**Blue is slower than red.** So blue bends more. The difference is small, about one per cent of the index, but over a metre you can see it. A speed that depends on the colour is called *dispersion*.
 
 **Why slower at all?** The light shakes the electrons in the glass, and they send out light of their own, a little late. The sum of the two lags behind. The closer the light's rhythm is to the electrons' own, the more they join in.
 

@@ -43,7 +43,7 @@ Red. Its waves are longer, and what counts is how the gap compares with the wave
 
 ## The physics
 
-**Every point in the gap sends out light.** Think of a wave of water coming through a harbour mouth. It fans out on the other side. Light does the same.
+**Every point in the gap sends out light.** Think of a wave of water coming through a harbour mouth. It fans out on the other side. Light does the same. This spreading is called *diffraction*.
 
 **Straight on, all parts agree.** The paths from every point of the gap are equally long, so all the waves arrive in step. That is the bright middle.
 

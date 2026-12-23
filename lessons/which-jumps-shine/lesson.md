@@ -49,7 +49,7 @@ Round in a circle, always the same length. Light sent out along the axis is circ
 
 **Two states lean if they disagree.** On one side the two waves add, on the other they cancel. This needs one wave that keeps its sign when you go to the opposite side, and one that changes it. So $\ell$ must go from even to odd, or back.
 
-**One step at a time.** The lean is a simple shape: one side heavy, one side light. It can bridge only a difference of one, so $\ell$ changes by exactly 1 and $m$ by 0, 1 or −1.
+**One step at a time.** The lean is a simple shape: one side heavy, one side light. It can bridge only a difference of one, so $\ell$ changes by exactly 1 and $m$ by 0, 1 or −1. Rules like these are called *selection rules*.
 
 - $m$ stays the same: the centre goes **up and down** along the axis.
 - $m$ changes by one: the centre goes **round** the axis.

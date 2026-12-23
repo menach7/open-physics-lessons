@@ -49,11 +49,11 @@ Nothing. The two patches simply add. In between, the stripes fade little by litt
 
 **Each electron lands once.** You never find half an electron. The dot is always whole, and you cannot predict where the next one will fall.
 
-**The chance comes from a wave.** Each way of getting to a place has an *amplitude*, a number with a size and a phase. If nothing records which way was taken, you add the amplitudes first and square afterwards. Two ways can then cancel.
+**The chance comes from a wave.** Each way of getting to a place has an *amplitude*, a number with a size and a phase. The phase says where the wave is in its cycle, like the direction of a clock hand. If nothing records which way was taken, you add the amplitudes first and square afterwards. Two ways can then cancel. This adding and cancelling is called *interference*, and the wave that gives the amplitudes is the *wave function*.
 
 **A record kills the stripes.** If the two ways leave different marks anywhere in the world, they no longer cancel. It does not matter whether a person reads the mark.
 
-This is what "two states at once" means. It is not one or the other with us not knowing which. If it were, the patches would add and there would be no empty stripes.
+This is what "two states at once" means, where a *state* is all there is to know about the electron at one moment. It is not one or the other with us not knowing which. If it were, the patches would add and there would be no empty stripes.
 
 ### Where the ways cancel
 

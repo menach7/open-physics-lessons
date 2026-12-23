@@ -31,7 +31,7 @@ No. Each one is a state of definite energy, and its cloud stands still. That is 
 
 </details>
 
-Now choose *1s + 2p*. The electron is in both states at once. On one side of the nucleus the two waves add up; on the other side they cancel. The sides swap, over and over, and the cloud sloshes up and down.
+Now choose *1s + 2p*. The electron is in both states at once: the lowest one, 1s, and a higher one, 2p, called an *excited state*. On one side of the nucleus the two waves add up; on the other side they cancel. The sides swap, over and over, and the cloud sloshes up and down.
 
 A charge that swings back and forth is an antenna. It sends out light at the frequency of the swing.
 
@@ -65,7 +65,7 @@ Three ideas are enough.
 ::: txt
 **Round instead of up and down.** Choose *1s + 2p, m = 1*. You are now looking down on the atom from above. When $m$ changes by 1, the centre of the cloud goes round in a circle. Seen from above, the light is circularly polarised.
 
-**Red instead of ultraviolet.** Choose *2p + 3d*. The two energies are closer, 1.89 eV apart instead of 10.20 eV, so the real beat is slower: 2.2 femtoseconds. The wave is longer, 656 nm. This is the red line you see in a hydrogen lamp.
+**Red instead of ultraviolet.** Choose *2p + 3d*. The two energies are closer, 1.89 eV apart instead of 10.20 eV, so the real beat is slower: 2.2 femtoseconds. The wave is longer, 656 nm. This is the red line in the *spectrum* of a hydrogen lamp, its light sorted by colour.
 
 **What if** the two states had the same energy? Then there is no beat, the cloud stands still, and no light comes out.
 

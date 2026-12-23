@@ -85,7 +85,7 @@ At 300 K and 1 T, $x=0.0022$.
 
 For small $x$, $\tanh x\approx x$. With $n$ magnets in each cubic metre,
 $$M=n\mu_B\,\frac{\mu_BB}{k_BT},\qquad\chi=\frac{\mu_0M}{B}=\frac{\mu_0n\mu_B^2}{k_BT}.$$
-Half the temperature, twice the magnetism.
+The number $\chi$, the *susceptibility*, says how strongly a material answers the field. Half the temperature, twice the magnetism.
 
 ### 3. The force
 

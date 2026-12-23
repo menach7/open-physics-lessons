@@ -65,7 +65,7 @@ Nothing. The motion along the field goes on as before, while the rest goes round
 :::
 
 ::: txt
-Here the field is weak in the middle and strong at the ends.
+Here the field is weak in the middle and strong at the ends. Such a field is called a *magnetic bottle*.
 
 **Guess first.** The charge spirals towards the strong end. What happens there?
 

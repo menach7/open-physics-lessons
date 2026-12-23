@@ -49,7 +49,7 @@ It starts well, then falls behind and undoes its own work. The arrow never gets 
 
 **A field gives a torque.** It tries to line the magnet up, as in [Turned or pulled](../turned-or-pulled/index.html).
 
-**But a spin already turns.** A torque changes the angular momentum, and this change points *sideways*, not down. So the arrow moves sideways. A moment later the torque has turned too. The tip runs round for ever.
+**But a spin already turns.** A torque changes the angular momentum, and this change points *sideways*, not down. So the arrow moves sideways. A moment later the torque has turned too. The tip runs round for ever. This going round is called *precession*.
 
 **A small push in step does a lot.** It is like a child on a swing. The field that turns the spin over can be ten thousand times weaker than the steady one.
 

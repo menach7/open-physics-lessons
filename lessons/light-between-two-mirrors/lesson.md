@@ -82,6 +82,10 @@ So a mirror moved by much less than a wavelength already shifts the lines. With 
 :::
 :::::
 
+### Where such pairs are used
+
+A [laser](../light-that-copies-itself/index.html) is built between two of them. So are the 4 km arms of gravitational-wave detectors. There the light goes to and fro about 300 times, so when a mirror moves a tiny bit, the wave shifts about 300 times as much as in a single trip. For both arms, see [One photon, two roads](../one-photon-two-roads/index.html).
+
 ## The maths
 
 ::::: two
@@ -195,6 +199,7 @@ Solve $\pi\sqrt R/(1-R)=1000$. This gives $R=0.9969$, about 99.7%.
 ## Sources
 
 - Wikipedia, [Fabry-Pérot interferometer](https://en.wikipedia.org/wiki/Fabry%E2%80%93P%C3%A9rot_interferometer). Full transmission, stored light and why nothing comes back.
+- LIGO, [LIGO's interferometer](https://www.ligo.caltech.edu/page/ligos-ifo). The 4 km arms and about 300 trips.
 - Wikipedia, [Free spectral range](https://en.wikipedia.org/wiki/Free_spectral_range). The spacing of the lines and the finesse.
 
 ## Go further

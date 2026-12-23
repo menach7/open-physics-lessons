@@ -17,7 +17,7 @@
 
   /* Figure 1: the sample between the poles of a magnet (left), and the average spin of one of its particles, enlarged (right).
      SX, SY: the middle of the sample. */
-  const SX = 230, SY = 250;
+  const SX = 230, SY = 236;
   const oval = (x, rx, ry, a0, a1) => Array.from({ length: 25 }, (_, i) => { const a = a0 + (a1 - a0) * i / 24; return [x + rx * Math.cos(a), SY + ry * Math.sin(a)]; });
 
   function magnet(k, s) {
@@ -25,8 +25,8 @@
     // the iron, with the poles above and below the sample: the field points from N to S, so up
     k.box(30, 50, 45, 396, k.soft); k.box(30, 50, 280, 52, k.soft); k.box(30, 394, 280, 52, k.soft);
     for (const [y, pole] of [[102, "S"], [352, "N"]]) { k.box(150, y, 160, 42, k.ink, 1); name(pole, SX, y + 29, { c: k.paper, bold: true, size: 22 }); }
-    k.arrow(162, 346, 162, 150, k.soft, 3); k.line([[298, 346], [298, 274]], k.soft, 3); k.arrow(298, 228, 298, 150, k.soft, 3);      // the field, where it is: between the pole faces
-    name("field", 129, 256, { c: k.soft });
+    k.arrow(162, 346, 162, 150, k.soft, 3); k.line([[298, 346], [298, 260]], k.soft, 3); k.arrow(298, 214, 298, 150, k.soft, 3);      // the field, where it is: between the pole faces
+    name("field", 129, 242, { c: k.soft });
     name("magnet", 40, 476, { align: "left" });
     if (s.p) name("(an MRI scanner has a far larger one)", 118, 476, { align: "left", c: k.soft, size: 17 });
     // the coil, behind the sample
@@ -47,7 +47,7 @@
       name(s.p ? "radio" : "micro-", 400, SY - 5); name("waves", 400, SY + 18);
       name(s.p ? "coil" : "one-turn coil", SX, SY - 62);
     }
-    (s.p ? ["water in", "a tube"] : ["crystal with", "unpaired", "electrons"]).forEach((str, i) => name(str, SX, (s.p ? 318 : 314) + 18 * i));
+    (s.p ? ["water in", "a tube"] : ["crystal with", "unpaired", "electrons"]).forEach((str, i) => name(str, SX, (s.p ? 304 : 298) + 18 * i));
   }
 
   Lab("fig1", { h: 540, animate: true, warm: 2.5, label: "A spin goes round a magnetic field: the sample between the poles of a magnet, and the average spin of one particle enlarged",

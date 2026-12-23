@@ -55,17 +55,17 @@ Almost nothing. At the horizon the light crosses about 38 times as much air as f
 ::: fig
 <div id="fig2"></div>
 
-[One molecule in sunlight. Slowed down enormously. The wave that comes to you is drawn taller where more power goes. "Across the page" means towards you and away from you.]{.soft}
+[One molecule in sunlight. Slowed down enormously. The wave that comes to you is drawn taller where more power goes. The eye marks where you look from.]{.soft}
 :::
 
 ::: txt
-Sunlight swings the electron in every direction across the beam: up and down, and also towards you and away.
+Sunlight swings the electron in every direction across the beam: up and down the page, and also in and out of it.
 
 **Guess first.** You look from the side, at 90° to the sunlight. Is the light that reaches you still mixed, as sunlight is?
 
 <details><summary>Check your guess</summary>
 
-No. A swinging electron sends no light along the line on which it swings. From the side, one of the two swings points straight at you. Only the other one sends you light. So the light vibrates in one direction: it is *polarised*.
+No. From the side, the up-and-down swing points straight at the eye, so it sends no light there. Only the in-and-out swing does. So the light vibrates in one direction: it is *polarised*.
 
 </details>
 
@@ -115,7 +115,7 @@ It is 1 overhead and 38 at the horizon, not endless, since the Earth is round.
 
 ### 6. Which way
 
-The swing across the page always sends you its full light. The swing in the page sends the share $\cos^2a$, where $a$ is the angle from the beam. So the brightness goes as $1+\cos^2a$, and the polarised share is
+The swing in and out of the page always sends you its full light. The swing up and down the page sends the share $\cos^2a$, where $a$ is the angle from the beam. So the brightness goes as $1+\cos^2a$, and the polarised share is
 $$\frac{1-\cos^2a}{1+\cos^2a}=\frac{\sin^2a}{1+\cos^2a}.$$
 :::
 :::::

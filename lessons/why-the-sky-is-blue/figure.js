@@ -50,7 +50,7 @@
       const p = k.plot({ x: 540, y: 55, w: 320, h: 220, xr: [400, 700], yr: [0, 10], xl: "wavelength (nm)", yl: "scattered power (700 nm = 1)", xt: [400, 500, 600, 700], yt: [1, 5, 10] });
       p.curve(power, k.gold); k.dot(p.X(s.l), p.Y(power(s.l)), 9, c); k.text(power(s.l).toFixed(1) + " × as much as 700 nm", 850, 90, { align: "right", bold: true });
       k.text("Light that reaches you, from the electron swinging", 30, 380, { bold: true });
-      [["across the page", 1], ["up and down the page", share]].forEach(([n, v], i) => { const y = 418 + 36 * i; k.text(n, 30, y, { size: 19 }); k.box(290, y - 16, 470, 20, k.wash); k.box(290, y - 16, 470 * v, 20, k.violet); k.text(v.toFixed(2), 780, y, { size: 19 }); });
+      [["in and out of the page", 1], ["up and down the page", share]].forEach(([n, v], i) => { const y = 418 + 36 * i; k.text(n, 30, y, { size: 19 }); k.box(290, y - 16, 470, 20, k.wash); k.box(290, y - 16, 470 * v, 20, k.violet); k.text(v.toFixed(2), 780, y, { size: 19 }); });
       k.text("Polarised: " + Math.round(100 * pol(s.a)) + "%", 30, 505, { bold: true, size: 26 });
     } });
 })();

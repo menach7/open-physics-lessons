@@ -363,6 +363,21 @@ say("sound in air (m/s)", math.sqrt(1.4 * 101325 / 1.204), 343, 0.003); say("sou
 say("distance for each second of wait (km)", 1 / (1 / 3.5 - 1 / 6), 8.4, 0.001); say("distance for a wait of 25 s (km)", 25 / (1 / 3.5 - 1 / 6), 210, 0.001)
 say("problem 1, distance (km)", 10 / (1 / 3.5 - 1 / 6), 84, 0.001); say("problem 2, speed ratio", math.sqrt(2 * 0.75 / 0.5), 1.73, 0.002)
 
+# stretch-squeeze-and-slide: a bar 1 m x 10 cm x 5 cm with built-in ends, 200 N on its middle
+M, Z = 200 * 1.0 / 8, 0.1 * 0.05**2 / 6
+say("bar stretch, steel, millionths", M / Z / 200e9 * 1e6, 3.0)
+say("bar stretch, aluminium, millionths", M / Z / 68e9 * 1e6, 8.8)
+say("bar stretch, soft rubber", M / Z / 0.01e9, 0.06)
+say("rubber stretches this many times more than steel", 200 / 0.01, 20000)
+say("aluminium stretches this many times more than steel", 200 / 68, 3, 0.05)
+ex, ey, exy = 300, -100, 150
+mean, r = (ex + ey) / 2, math.hypot((ex - ey) / 2, exy)
+say("main stretch, the larger", mean + r, 350)
+say("main stretch, the smaller", mean - r, -150)
+say("main direction, degrees", math.degrees(math.atan2(2 * exy, ex - ey) / 2), 18.4)
+say("problem 1: stretch from a slide of 0.002", 0.002 / 2, 0.001)
+say("problem 2: stretch at 30 degrees", 500 * math.cos(math.radians(30))**2 + 100 * math.sin(math.radians(30))**2, 400)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

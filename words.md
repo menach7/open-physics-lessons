@@ -6,8 +6,8 @@
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
 - Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel. | find: coated lens, coating
 - Back voltage | one-machine-two-jobs | The voltage that a turning motor makes against its battery.
-- Band gap | why-metal-conducts | A range of energies in which a crystal has no places for electrons.
 - Band | why-metal-conducts | A range of energies that electrons in a crystal can have, made of very many steps close together.
+- Band gap | why-metal-conducts | A range of energies in which a crystal has no places for electrons.
 - Beam splitter | one-photon-two-roads | A half-mirror. It lets through half of the light and reflects the other half.
 - Bell's limit | two-spins-one-answer | The best match that any plan made in advance could give. Entangled pairs go past it. | find: certain limits
 - Birefringence | one-crystal-two-speeds | A crystal in which light has two speeds, depending on the direction in which it vibrates.
@@ -50,11 +50,11 @@
 - Fermion | no-two-alike | A particle whose wave changes sign when two of them swap. Electrons are fermions.
 - Ferromagnet | why-iron-remembers | A material, such as iron, whose small magnets hold one another in line.
 - Finesse | light-in-circles | How sharp the colours of a ring or cavity are, compared with the distance between them. | find: spacing divided by the full width
-- Flux quantum | metal-without-resistance | The smallest lump of magnetic field that a superconducting ring can hold, $h/2e$. | find: lumps
 - Flux | a-magnet-that-falls-slowly | How much of a field goes through a loop.
+- Flux quantum | metal-without-resistance | The smallest lump of magnetic field that a superconducting ring can hold, $h/2e$. | find: lumps
 - Focal length | how-a-lens-makes-a-picture | The distance behind a lens at which light from far away comes together.
-- Frequency comb | a-ruler-made-of-light | Light made of many colours at exactly even steps in frequency, like the marks on a ruler. | find: comb
 - Frequency | light-comes-in-lumps | How many times something repeats in one second. Measured in hertz (Hz).
+- Frequency comb | a-ruler-made-of-light | Light made of many colours at exactly even steps in frequency, like the marks on a ruler. | find: comb
 - Gate | the-quantum-bit | One step that turns a quantum bit in a fixed way.
 - Generator | one-machine-two-jobs | A machine that turns motion into electricity.
 - Gradient force | holding-a-bead | The pull of light on a small bead towards the brightest place. | find: pulled to it
@@ -83,8 +83,8 @@
 - Magnetic resonance | why-a-spin-goes-round | Turning spins over with a weak field that repeats at just the right rate. Hospitals use it to see inside the body. | find: MRI
 - Malus's rule | a-filter-that-lets-more-through | The light behind a polarising filter goes as the square of the cosine of the angle. | find: goes as the square
 - Meissner effect | metal-without-resistance | A superconductor pushes out the magnetic field that was in it when it was warm.
-- Mode splitting | a-ring-that-feels-a-speck | One colour that fits turning into two close ones, when something joins two waves that had the same colour. | find: split
 - Mode | light-in-circles | One pattern of a wave that fits its place and keeps its shape. | find: -
+- Mode splitting | a-ring-that-feels-a-speck | One colour that fits turning into two close ones, when something joins two waves that had the same colour. | find: split
 - Momentum | you-cannot-pin-it-down | Mass times speed. For light it is Planck's constant divided by the wavelength.
 - Nanometre (nm) | why-a-small-box-has-steps | A millionth of a millimetre. An atom is a few tenths of that wide.
 - Node | the-shape-of-an-atom | A place where a standing wave is always zero.
@@ -103,8 +103,8 @@
 - Precession | why-a-spin-goes-round | The axis of a top, or of a spin in a field, swings round in a circle.
 - Probability | two-ways-at-once | The chance of something, from 0 (never) to 1 (always). | find: chance
 - Quality factor (Q) | light-in-circles | How well something keeps ringing. High Q means small loss. | find: number usually quoted
-- Quantum bit (qubit) | the-quantum-bit | Anything with two states that can also be in a mix of both. Reading it gives one plain bit.
 - Quantum | light-comes-in-lumps | A smallest amount that cannot be divided. From the Latin word for "how much". | find: lumps
+- Quantum bit (qubit) | the-quantum-bit | Anything with two states that can also be in a mix of both. Reading it gives one plain bit.
 - Radiation pressure | holding-a-bead | The push of light on whatever it hits. | find: pushes
 - Real image | how-a-lens-makes-a-picture | A picture that can be caught on a screen, because the light really meets there. | find: picture
 - Reduced mass | a-spring-that-never-rests | The single mass that stands in for two bodies moving against each other. | find: one mass
@@ -114,6 +114,7 @@
 - Scattering | why-the-sky-is-blue | Light that hits something small and goes off in other directions.
 - Selection rule | which-jumps-shine | A rule that says which jumps in an atom can give light.
 - Semiconductor | why-metal-conducts | A crystal with a small gap. It conducts a little, and more when warm.
+- Shear | stretch-squeeze-and-slide | A slide of one layer past the next, which changes the angles of a square. | find: shear
 - Shear modulus | what-waves-in-sound | How hard a stuff resists a change of shape.
 - Solar cell | a-current-from-light | A junction that turns light into electric power. | find: cell
 - Soliton | a-ruler-made-of-light | A pulse that keeps its shape as it travels, because two effects that would spread and squeeze it balance.
@@ -124,9 +125,12 @@
 - Standing wave | why-a-small-box-has-steps | A wave that stays in place and only grows and shrinks there.
 - State | two-ways-at-once | All there is to know about a quantum system at one moment.
 - Stimulated emission | light-that-copies-itself | Passing light makes an atom drop and give an exact copy of it.
+- Strain | stretch-squeeze-and-slide | How much longer a bit of a thing gets, as a share of its length. A squeeze counts below zero. | find: strain
+- Strain gauge | stretch-squeeze-and-slide | A thin zigzag of metal, glued to a thing, whose resistance grows when the thing stretches. | find: strain gauge
 - Superconductor | metal-without-resistance | A material that, when cold enough, carries current without any loss and throws out magnetic field.
 - Superposition | how-still-waves-move | A sum of two or more states. It is a state too.
 - Susceptibility | pulled-in-or-pushed-out | How strongly a material answers a magnetic field. Negative means it is pushed out.
+- Tensor | stretch-squeeze-and-slide | A set of numbers that belong together and change by a fixed rule when you turn your view. | find: tensor
 - Torque | turned-or-pulled | A twist. It turns things instead of moving them along.
 - Total internal reflection | light-that-cannot-get-out | Light inside glass that hits the surface at a flat slant and all turns back.
 - Transverse wave | what-waves-in-sound | A wave in which each bit moves sideways to the way the wave goes. | find: transverse wave, across wave

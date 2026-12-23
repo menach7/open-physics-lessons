@@ -566,3 +566,11 @@ def t():      # a quake under the ground sends rings out, and they reach a house
     star = "M" + " ".join(f"{f(62 + (7 if i % 2 else 17) * math.cos(i * pi / 8))} {f(122 + (7 if i % 2 else 17) * math.sin(i * pi / 8))}" for i in range(16)) + "Z"
     return stroke("M12 62H228", I, 6) + stroke("M158 62V36L184 16L210 36V62", I, 6) + rings + f'<path d="{star}" fill="{R}"/>'
 PICTURES["what-waves-in-sound"] = t()
+def t():      # a circle pulled into a leaning oval, its two directions, and the zigzag of a gauge
+    ux, uy = math.cos(math.radians(-24)), math.sin(math.radians(-24))
+    X, Y = 120, 75
+    s = f'<circle cx="{X}" cy="{Y}" r="50" fill="none" stroke="{I}" stroke-width="3" stroke-dasharray="7 7" opacity=".6"/>'
+    s += f'<ellipse cx="{X}" cy="{Y}" rx="84" ry="42" fill="{P}" opacity=".22" transform="rotate(-24 {X} {Y})"/><ellipse cx="{X}" cy="{Y}" rx="84" ry="42" fill="none" stroke="{P}" stroke-width="6" transform="rotate(-24 {X} {Y})"/>'
+    s += stroke(f"M{f(X - 84 * ux)} {f(Y - 84 * uy)}L{f(X + 84 * ux)} {f(Y + 84 * uy)}M{f(X + 42 * uy)} {f(Y - 42 * ux)}L{f(X - 42 * uy)} {f(Y + 42 * ux)}", C, 3)
+    return s + stroke("M96 65H144V75H96V85H144", I, 4)
+PICTURES["stretch-squeeze-and-slide"] = t()

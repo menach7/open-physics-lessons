@@ -79,5 +79,6 @@ PATHS = [
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),
+  ("stretch-squeeze-and-slide", "Any small change of shape is two stretches."),
  ]),
 ]

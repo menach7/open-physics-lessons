@@ -19,7 +19,7 @@ Send one colour into a ring and dozens of others can come out, evenly spaced. Ho
 ::: fig
 <div id="fig1"></div>
 
-[A glass ring 1 mm across, with $Q=10^8$. How far the comb reaches is a simple rule, not a simulation, and the heights and the way it fills up are only a sketch.]{.soft}
+[A glass ring 1 mm across, with $Q=10^8$. How far the comb reaches is a simple rule, not a simulation, and the heights and the way it fills up are only a sketch. The set-up is a drawing, not to scale.]{.soft}
 :::
 
 ::: txt
@@ -45,13 +45,25 @@ Turn **Power** up past 1. Then make the ring more even.
 
 **Then they make more.** The new colours fit the ring too, so they build up, and take part in the same swap. Each new one sits a whole number of steps from the pump.
 
+::::: two
+::: fig
+<div id="fig2"></div>
+
+[The curve: how far the ring's own colour is from the even mark. Dashed: half a line width. The same simple rule as above.]{.soft}
+:::
+
+::: txt
 **Why it stops.** The ring's own colours are not quite evenly spaced. Far from the pump an even mark misses the ring's colour, and no light can build up there.
+
+New light builds up where the curve is below the dashed line. Make the ring more even and watch that stretch grow.
+:::
+:::::
 
 ### Measure a colour
 
 ::::: two
 ::: fig
-<div id="fig2"></div>
+<div id="fig3"></div>
 
 [Teeth of the comb near 193.4 THz, and a laser whose colour you want.]{.soft}
 :::

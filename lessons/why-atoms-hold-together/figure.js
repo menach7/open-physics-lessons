@@ -38,7 +38,7 @@
       k.line([[70, p.Y(0)], [590, p.Y(0)]], k.soft, 2, [7, 6]); p.curve((x) => (x < 0.02 ? 99 : E(x / A0, -1, s.z)), k.cyan); p.curve((x) => (x < 0.02 ? 99 : E(x / A0, 1, s.z)), k.violet);
       k.ring(p.X(0.106), p.Y(-2.79), 10, k.gold, 3); k.dot(p.X(R * A0), p.Y(e), 7, k.violet); k.text("out of step", 420, p.Y(3.2), { size: 18 }); k.dot(406, p.Y(3.2) - 6, 6, k.cyan); k.text("in step", 420, p.Y(-1.9), { size: 18 }); k.dot(406, p.Y(-1.9) - 6, 6, k.violet);
       k.text("deepest: " + (-e).toFixed(2) + " eV", 640, 74, { bold: true }); k.text("at " + (R * A0).toFixed(3) + " nm", 640, 100); k.ring(650, 128, 7, k.gold, 3); k.text("measured", 666, 134, { size: 18, c: k.soft });
-      const bar = (x, v, c, n) => { const h = v * 7; k.box(x, 290 - Math.max(0, h), 60, Math.abs(h), c, 0.85); k.text((v > 0 ? "+" : "−") + Math.abs(v).toFixed(1), x + 30, h > 0 ? 282 - h : 308 - h, { align: "center", size: 18 }); n.forEach((l, i) => k.text(l, x + 30, 424 + 20 * i, { align: "center", size: 17, c: k.soft })); };
-      k.line([[640, 290], [860, 290]], k.soft, 2); k.text("change (eV)", 640, 162, { size: 17, c: k.soft }); bar(660, (q.T - 0.5) * HA, k.red, ["motion"]); bar(780, (q.V + 1) * HA, k.green, ["attraction"]);
+      const bar = (x, v, c, n) => { const h = v * 7; k.box(x, 290 - Math.max(0, h), 60, Math.abs(h), c, 0.85); k.text((v > 0 ? "+" : "−") + Math.abs(v).toFixed(1), x + 30, h > 0 ? 282 - h : 308 - h, { align: "center", size: 18 }); n.forEach((l, i) => k.text(l, x + 30, 430 + 20 * i, { align: "center", size: 17, c: k.soft })); };
+      k.line([[640, 290], [860, 290]], k.soft, 2); k.text("change (eV)", 750, 455, { align: "center", size: 17, c: k.soft }); bar(660, (q.T - 0.5) * HA, k.red, ["motion"]); bar(780, (q.V + 1) * HA, k.green, ["attraction"]);
     } });
 })();

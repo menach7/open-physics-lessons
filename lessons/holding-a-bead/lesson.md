@@ -20,7 +20,7 @@ Light has no weight, yet it pushes. The push is so small that you never feel it.
 ::: fig
 <div id="fig1"></div>
 
-[Light rises through a bead in water. The middle of the beam is brightest. Thicker lines carry more light. The red arrow is the sideways push on the bead, worked out ray by ray.]{.soft}
+[Light rises through a bead in water. The middle of the beam is brightest. Thicker lines carry more light. The red arrow is the sideways push on the bead, worked out ray by ray. The light also pushes the bead up, against the upper glass, which holds it there; a bubble floats up there by itself. The set-up is a drawing, not to scale.]{.soft}
 :::
 
 ::: txt
@@ -51,6 +51,12 @@ It is pushed out. In a bubble light is faster than in the water around it. It be
 **The bright side wins.** Every ray through the bead is bent and pushes it. Rays from the bright side push harder. The sum points to the brightest place.
 
 **Focus holds it in all directions.** Behind a strong lens the brightest place is a single point. The bead is pulled to it from every side, also from above and below. This is an *optical tweezer*. Arthur Ashkin built it, and won a share of the 2018 Nobel Prize for it.
+
+::: fig
+<div id="fig3"></div>
+
+[A drawing, not to scale.]{.soft}
+:::
 
 ### The bead never sits still
 

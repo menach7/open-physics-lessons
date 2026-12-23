@@ -54,6 +54,10 @@ No. The quantum curve is rounder. At 45° planned pairs give the same answer in 
 
 **No message is sent.** Each side sees only a random list of ups and downs. Turning the far magnet does not change that list at all. The match shows only when the two lists are brought together, and that travels no faster than light.
 
+### The limit as a game
+
+Two players agree on any plan, then stop talking. A third tosses a coin for each of them and shows it to that player only. Both then say "yes" or "no". They win if their answers are the same, except after two heads: then the answers must differ. No plan wins more than three rounds in four. With entangled pairs they would win 85%.
+
 ### Past the limit
 
 ::::: two
@@ -62,13 +66,15 @@ No. The quantum curve is rounder. At 45° planned pairs give the same answer in 
 :::
 
 ::: txt
-Give each side two directions to choose from. That makes four combinations. Add up how well the answers match in them, with one minus sign, and call the total $S$.
+The same limit can be put as one number. $S$ is a score for how well the two lists fit. Give each side two directions to choose from, which makes four combinations. In each, count $+1$ for equal answers and $-1$ for different ones, and take the average. Add three of these averages, take away the fourth and drop the sign: that is $S$.
 
 For any plan made in advance, $S$ is never more than **2**. The maths takes four lines, and you can check it.
 
 Spread the directions out and quantum theory climbs over the line, to 2.83.
 
 In 2015 a team in Delft did it with electrons 1.3 km apart, choosing the directions too late for any signal to cross. They found $2.42\pm0.20$.
+
+**Secret keys.** Two people who share such pairs can make a secret key from their answers, for locking messages. Anyone who listens in spoils the fit, $S$ falls, and the two notice. Quantum key systems are sold today. This kind, with entangled pairs, has been shown in research: a satellite sent the pairs to two ground stations 1,120 km apart.
 :::
 :::::
 
@@ -190,6 +196,8 @@ Yes. It is above 2, though not at the best angle.
 - B. Hensen and others, [Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres](https://doi.org/10.1038/nature15759), *Nature*, 2015. Free copy: [arXiv](https://arxiv.org/abs/1508.05949).
 - Stanford Encyclopedia of Philosophy, [Bell's theorem](https://plato.stanford.edu/entries/bell-theorem/).
 - *The Feynman Lectures on Physics*, volume III, [chapter 18](https://www.feynmanlectures.caltech.edu/III_18.html).
+- Wikipedia, [Quantum key distribution](https://en.wikipedia.org/wiki/Quantum_key_distribution). Keys from entangled pairs.
+- Chinese Academy of Sciences, [entanglement-based key distribution over 1,120 km](https://english.cas.cn/newsroom/cas_media/202006/t20200617_238907.shtml) (2020).
 - @BOOK Two systems together (from p. 72) and spin (from p. 66).
 
 ## Go further
@@ -197,4 +205,4 @@ Yes. It is above 2, though not at the best angle.
 - **Read:** [The quantum bit](../the-quantum-bit/index.html). What you can build from spins like these.
 - **Play:** [QuVis](https://www.st-andrews.ac.uk/physics/quvis/), University of St Andrews. Look for the simulations on entanglement and hidden variables.
 - **Watch:** [Quantum physics II](https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/), MIT, Barton Zwiebach. The lectures on tensor products and Bell.
-- **Do:** play the limit as a game for three. Two players agree on any plan, then stop talking. The third tosses a coin for each player and shows it to that player only. Both say "yes" or "no". You win if your answers are the same, except after two heads: then they must differ. No plan wins more than three rounds in four. Quantum pairs would win 85%.
+- **Do:** play the game for three, described above, with two friends. Try any plan you like and count the wins.

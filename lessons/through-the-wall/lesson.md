@@ -20,7 +20,7 @@ A ball without enough energy never crosses a hill. An electron without enough en
 ::: fig
 <div id="fig1"></div>
 
-[Exact solution for a flat wall 5 eV high. The moving curve is the wave. The shaded curve is the chance of finding the electron. The bumps on the left come from the wave meeting its own reflection. *One electron* is a lump of many energies round the chosen one. The fast ones get through more easily, and a few even lie above the wall, so its share is not the same as for the steady stream.]{.soft}
+[Exact solution for a flat wall 5 eV high. The moving curve is the wave. The shaded curve is the chance of finding the electron. The bumps on the left come from the wave meeting its own reflection. *One electron* is a lump of many energies round the chosen one. The fast ones get through more easily, and a few even lie above the wall, so its share is not the same as for the steady stream. The strip above shows one thing such a wall can be: a narrow empty gap between two pieces of metal.]{.soft}
 :::
 
 ::: txt
@@ -57,6 +57,8 @@ No. The wave on the right has the same length as on the left, so the energy is t
 ::::: two
 ::: fig
 <div id="fig2"></div>
+
+[A scanning tunnelling microscope. Not to scale: a real tip is far bigger than its last atoms. Violet: the electron wave leaking out of the metal surface. The meter's needle moves in powers of ten.]{.soft}
 :::
 
 ::: txt

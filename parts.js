@@ -28,6 +28,13 @@
       const box = [[x - 47, y - 20], [x + 47, y - 20], [x + 47, y + 20], [x - 47, y + 20]];
       k.area(box, k.paper); k.line([...box, box[0]], k.ink, 2.5); k.text(label, x, y + 7, { align: "center", bold: true, size: 19 });
     },
+    /* A meter with a needle, centred on x, y, of radius R. q: from 0 (left) to 1 (right). */
+    meter(k, x, y, R, q) {
+      k.dot(x, y, R, k.paper); k.ring(x, y, R, k.ink, 2.5);
+      const base = y + R * 0.45, turn = (v) => [Math.cos(Math.PI * (1.25 + 0.5 * v)), Math.sin(Math.PI * (1.25 + 0.5 * v))];
+      for (let i = 0; i <= 4; i++) { const [a, b] = turn(i / 4); k.line([[x + R * 1.02 * a, base + R * 1.02 * b], [x + R * 1.17 * a, base + R * 1.17 * b]], k.soft, 2); }
+      const [a, b] = turn(Math.max(0, Math.min(1, q))); k.line([[x, base], [x + R * 1.05 * a, base + R * 1.05 * b]], k.red, 3); k.dot(x, base, 3.5, k.ink);
+    },
     /* Where an enlarged view comes from: a frame from (l, t) to (r, b), and a line from its right corners to the points a and z. */
     frame(k, [l, t, r, b], a, z) {
       k.line([[r, t], a], k.soft, 1.5); k.line([[r, b], z], k.soft, 1.5);

@@ -52,10 +52,7 @@
     for (const e of s.el) { const [x, y] = M(EX + 5 + e.x * (GAP - 10) / GAP, EY + Math.max(-52, Math.min(52, e.y))); k.dot(x, y, 6.5 * Math.sqrt(f), e.vx < 0 ? k.red : k.ink); }
     const [bx, by] = M(555, 420), [mx, my] = M(350, 420), R = 34;                                                // battery whose voltage can be set, and current meter
     Lab.parts.battery(k, bx, by, volts(s.v));
-    k.dot(mx, my, R, k.paper); k.ring(mx, my, R, k.ink, 2.5);
-    const base = my + R * 0.45, turn = (q) => [Math.cos(Math.PI * (1.25 + 0.5 * q)), Math.sin(Math.PI * (1.25 + 0.5 * q))];
-    for (let i = 0; i <= 4; i++) { const [a, b] = turn(i / 4); k.line([[mx + R * 1.02 * a, base + R * 1.02 * b], [mx + R * 1.17 * a, base + R * 1.17 * b]], k.soft, 2); }
-    const [a, b] = turn(Math.min(1, s.I / 10)); k.line([[mx, base], [mx + R * 1.05 * a, base + R * 1.05 * b]], k.red, 3); k.dot(mx, base, 3.5, k.ink);
+    Lab.parts.meter(k, mx, my, R, s.I / 10);
     const name = (str, x, y, align = "center") => { const [u, v] = M(x, y); k.text(str, u, v, { c: k.soft, size: 19, align }); };
     name("lamp", 632, 62, "right"); name("collector", 672, 118); name("metal", 232, 118); name("sealed tube, no air inside", 450, 342);
     k.text("battery", bx, by + 42, { align: "center", c: k.soft, size: 19 }); k.text("current meter", mx, my + R + 21, { align: "center", c: k.soft, size: 19 });

@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Ask a compass needle how far it leans to the north, and any answer is possible. Ask an electron, along any direction you like, and it says only "up" or "down".
+Ask a compass needle how far it leans to the north, and any answer is possible. Ask an electron, along any direction you like, and it says only "up" or "down". The head that reads a hard disk works by asking twice.
 :::
 
 ## See it
@@ -53,7 +53,7 @@ Whether the answers were there all along is a harder question, which takes pairs
 
 **A direction is a mix of two answers.** A spin that points sideways is not "neither". It is an equal mix of up and down, and also a clean "right".
 
-**The average looks like an arrow.** Ask many identical spins and average the ups and downs. The averages along three directions make an ordinary arrow. This is why a large magnet behaves like an arrow, though each electron gives only yes or no.
+**In a hard disk.** The reading head has two very thin magnetic layers. The first passes mostly electrons of one spin, and the second asks them again. Layers magnetised the same way are your two magnets at 0°: much current. Opposite ways are 180°: little. Each bit on the disk is a tiny magnet that swings one layer, so the current reads the bit. Real layers sort only partly, so the current changes by a share, not from all to nothing. You cannot watch this happen at home.
 
 ### Where the ordinary arrow went
 
@@ -67,7 +67,6 @@ Each atom says only "up" or "down". But take the **average** over many atoms and
 
 So the arrow you know from compasses has not vanished. It is what is left when you average over very many yes-or-no answers.
 
-**What if** you could ask only one atom? Then you would learn almost nothing about its angle. One "up" is possible at every angle except exactly 180°.
 :::
 :::::
 
@@ -194,6 +193,7 @@ $1000\cos^2 60°=250$ say "up" and 750 say "down". The average is $(250-750)/100
 - Wikipedia, [Stern–Gerlach experiment](https://en.wikipedia.org/wiki/Stern%E2%80%93Gerlach_experiment), and Nobel Prize, [Otto Stern, Physics 1943](https://www.nobelprize.org/prizes/physics/1943/stern/facts/).
 - OpenStax, *University Physics*, volume 3, [section 8.3](https://openstax.org/books/university-physics-volume-3/pages/8-3-electron-spin).
 - *The Feynman Lectures on Physics*, volume III, [chapter 6](https://www.feynmanlectures.caltech.edu/III_06.html). Turning a spin one-half.
+- Wikipedia, [Spin valve](https://en.wikipedia.org/wiki/Spin_valve), [Tunnel magnetoresistance](https://en.wikipedia.org/wiki/Tunnel_magnetoresistance) and [Disk read-and-write head](https://en.wikipedia.org/wiki/Disk_read-and-write_head). The two layers that read a disk.
 - @BOOK Spin (from p. 66).
 
 ## Go further

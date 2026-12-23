@@ -1,5 +1,7 @@
 # Follow the physics: an open source lesson
 
+**Read the lessons: <https://menach7.github.io/follow-the-physics/>**
+
 Short lessons on quantum physics, magnetism and light, with pictures you can move. Free, with nothing to install and nothing collected about you.
 
 There are 43 lessons on five paths:

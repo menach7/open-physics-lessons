@@ -45,10 +45,12 @@ def foot(root):
     return (f'<footer><p>Free to use, share and change with credit: text and figures <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. '
             f'{AUTHOR}. <a href="{root}about.html">How this was made</a>{report}</p></footer>')
 
-def head(root, name, about, more=""):
+def head(root, name, about, path, more=""):
     q = lambda t: html.escape(t, quote=True)
     return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{q(name if name == FULL else name + " | " + SITE)}</title>\n'
             f'<meta name="description" content="{q(about)}">\n<meta property="og:title" content="{q(name)}">\n<meta property="og:description" content="{q(about)}">\n'
+            f'<link rel="canonical" href="{URL}{path}">\n<meta property="og:url" content="{URL}{path}">\n<meta property="og:type" content="website">\n'
+            f'<meta property="og:image" content="{URL}share.png">\n<meta name="twitter:card" content="summary_large_image">\n'
             f'<link rel="icon" href="{ICON}">\n<link rel="stylesheet" href="{root}site.css">\n<script src="{root}site.js"></script>\n{more}</head>\n')
 
 def space(t):
@@ -100,14 +102,14 @@ def lesson(slug):
     cut = body.index("</div>", body.index('class="lead"')) + 6
     at = body.index('<h2 id="see-it">'); end = body.index("<h2", at + 5); see = body[at:end].strip(); wrap = '<h2 id="see-it">See it</h2>\n<div class="two">'
     assert see.startswith(wrap) and see.endswith("</div>"), slug
-    (folder / "index.html").write_text(head(root, f["title"], LINE[slug], f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
+    (folder / "index.html").write_text(head(root, f["title"], LINE[slug], f"lessons/{slug}/index.html", f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
         + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<div class="name"><h1>{f["title"]}</h1>{when}</div>\n<div class="open">{body[:cut]}\n<h2 id="see-it">See it</h2>\n{see[len(wrap):-6]}\n{box}</div>\n{body[end:]}\n{leads}'
         + f'<nav class="next" aria-label="Before and next">{link(i - 1, "Before: ")}{link(i + 1, "Next: ")}</nav>\n</main>\n{foot(root)}\n<script src="{root}lab.js"></script>\n<script src="figure.js"></script>\n</body>\n</html>\n', encoding="utf-8")
     return "".join(re.findall(r'<div class="quiz".*?</details></div>', body, re.S))
 
 def page(name, about, body, here, kind="", script=""):
     (ROOT / f"{here}.html" if here != "home" else ROOT / "index.html").write_text(
-        head("", name, about) + f'<body>\n{top("", here).replace("Skip to the lesson", "Skip to the page")}\n<main id="main"{kind}>\n{body}\n</main>\n{foot("")}\n{script}</body>\n</html>\n', encoding="utf-8")
+        head("", name, about, "" if here == "home" else f"{here}.html") + f'<body>\n{top("", here).replace("Skip to the lesson", "Skip to the page")}\n<main id="main"{kind}>\n{body}\n</main>\n{foot("")}\n{script}</body>\n</html>\n', encoding="utf-8")
 
 def words():
     """words.md: one line for each word, "- word | lesson folder | meaning"."""
@@ -119,8 +121,15 @@ ROWS = words()
 MEANING = dict(zip([m for _, _, m in ROWS], re.findall(r"<li>(.*?)</li>", pandoc("\n".join("- " + m for _, _, m in ROWS)), re.S)))      # one pandoc run for all of them
 short = MEANING.get
 
+def said(slug):
+    """Every word of a lesson up to its sources, once each, so the home page search looks inside lessons."""
+    whole = read(ROOT / "lessons" / slug / "lesson.md").split("---", 2)[2]
+    text = whole.split("\n## Sources")[0] + " ".join(re.findall(r"^- \*\*Do:\*\* .+$", whole, re.M))             # the home experiments sit after the sources
+    text = re.sub(r"\$\$.*?\$\$|\$[^$\n]*\$|\]\([^)]*\)|\{[^}\n]*\}", " ", text, flags=re.S)
+    return set(re.findall(r"[^\W\d_]{3,}", text.lower()))
+
 def home(rows):
-    find = lambda s, line: html.escape(" ".join([title(s), line, *FACTS[s]["goals"], *(w for w, q, _ in rows if q == s)]).lower(), quote=True)
+    find = lambda s, line: html.escape(" ".join([title(s), line, *FACTS[s]["goals"], *(w for w, q, _ in rows if q == s), *sorted(said(s))]).lower(), quote=True)
     body = "".join(f'<section><h2>{p}</h2>\n<p>{d}</p>\n<ol class="path">\n' + "\n".join(
         f'<li data-find="{find(s, line)}" data-lesson="{s}"><svg viewBox="0 0 200 150" aria-hidden="true">{svg}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p>{line}</p></li>' for s, line, svg in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
     page(FULL, "Free short lessons on quantum physics, magnetism and light, with pictures you can move.", f'''<div class="hero"><div class="welcome"><h1>Follow the physics</h1><p class="sub">An open source lesson</p>
@@ -153,9 +162,14 @@ def others(rows, quiz):
     for f, about in [("problems", "Ten longer problems in quantum physics, magnetism and light, solved step by step."), ("projects", "Projects and small experiments in physics with things from home."), ("teach", "How to use these lessons in class, with times, goals and matching textbook sections."), ("about", "How these lessons were made, the research behind them, and what has not been tested.")]:
         text = read(ROOT / f"{f}.md"); page(dict(PAGES)[f], about, space(pandoc(text.replace("@COUNT", str(len(ORDER))).replace("@EXPERIMENTS", tries).replace("@TABLE", "<!--TABLE-->"))).replace("<!--TABLE-->", table), f)
 
+def missing():
+    """404.html, which GitHub shows for an address with no page. It can appear at any depth, so its links are full ones."""
+    text = head(URL, "Page not found", "This page does not exist.", "404.html") + f'<body>\n{top(URL, "")}\n<main id="main">\n<h1>Page not found</h1>\n<p><a href="{URL}">Go to the home page</a> and pick a lesson.</p>\n</main>\n{foot(URL)}\n</body>\n</html>\n'
+    (ROOT / "404.html").write_text(text.replace("Skip to the lesson", "Skip to the page"), encoding="utf-8")
+
 def site_pages():
     """Every built page. The google*.html file only proves to Google who owns the site."""
-    return [f for f in sorted(ROOT.glob("*.html")) if not f.name.startswith("google")] + sorted(ROOT.glob("lessons/*/index.html"))
+    return [f for f in sorted(ROOT.glob("*.html")) if not f.name.startswith(("google", "404"))] + sorted(ROOT.glob("lessons/*/index.html"))
 
 def sitemap():
     """The list of pages that search engines read."""
@@ -180,5 +194,5 @@ d.addEventListener("click",e=>{{const a=e.target.closest("[data-go]");if(a){{e.p
 
 if __name__ == "__main__":
     with ThreadPoolExecutor(8) as pool: quiz = dict(zip(ORDER, pool.map(lesson, ORDER)))
-    home(ROWS); others(ROWS, quiz); sitemap()
+    home(ROWS); others(ROWS, quiz); missing(); sitemap()
     if len(sys.argv) > 1: preview(sys.argv[1])

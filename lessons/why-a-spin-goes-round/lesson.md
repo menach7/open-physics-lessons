@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Push the top of a spinning toy and it does not fall over. It goes sideways. A spin in a magnetic field does the same, billions of times a second. Every MRI scan listens to it.
+Push the top of a spinning toy and it does not fall over. It goes sideways. An electron's spin in a magnetic field does the same, billions of times a second. Protons do it too, more slowly, and every MRI scan listens to them.
 :::
 
 ## See it

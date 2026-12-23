@@ -115,7 +115,7 @@ For water, $\chi=-9.0\times10^{-6}$ and $\rho=1000$ kg/m³, so $B\,dB/dz=1370$ T
 
 ### What this picture leaves out
 
-In metals the free electrons add effects of their own. That is why aluminium is pulled in, and why its pull hardly depends on temperature. Graphite is so strong because its electrons can go round large rings, and only when the field goes straight through its layers. The frog was not harmed.
+In metals the free electrons add effects of their own. That is why aluminium is pulled in, and why its pull hardly depends on temperature. Graphite is so strong because its electrons can go round large rings, and only when the field goes straight through its layers. The frog was not harmed. The sum in step 4 gives the right answer only because quantum physics fixes the size of the electron cloud; in purely classical physics the push would cancel exactly.
 
 ## Say it back
 

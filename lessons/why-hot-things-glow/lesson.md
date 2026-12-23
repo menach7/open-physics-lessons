@@ -47,7 +47,7 @@ Now press **Old theory**. That was the best sum of 1900 without lumps. It fits o
 
 ## The physics
 
-**Everything glows.** You do too, with about 850 watts, almost all of it near 9.5 µm. You do not freeze, because the walls glow back at you. Heat cameras see this light.
+**Everything glows.** You do too, with about 850 watts, all of it infrared, strongest near 9.5 µm. You do not freeze, because the walls glow back at you. Heat cameras see this light.
 
 **Hotter means more light, and bluer.** Twice the temperature gives sixteen times the power, and the peak moves to half the wavelength. This holds for iron, coal and stars alike, as long as the thing is dark, that is, it absorbs what falls on it.
 

@@ -112,7 +112,7 @@ To break a pair takes an energy of about $3.5\,k_BT_c$. For niobium, $T_c=9.25$ 
 
 ### What this picture leaves out
 
-The first picture is for a plate that lets no field in at all. The materials that work at 92 K do let some in, as thin threads, once the field is strong. The threads get stuck, so a real magnet floats *lower* or higher depending on how you cooled the plate, and it stays put sideways too. Why these materials superconduct at such high temperatures is still an open question. Even a perfect superconductor stops working in a very strong field.
+The first picture is for a plate that lets no field in at all. The materials that work at 92 K do let some in, as thin threads, once the field is strong. The threads get stuck, so a real magnet floats *lower* or higher depending on how you cooled the plate, and it stays put sideways too. The first picture also holds the magnet upright. Over a perfect plate a free magnet would tip onto its side; in real materials the stuck threads keep it as it is. Why these materials superconduct at such high temperatures is still an open question. Even a perfect superconductor stops working in a very strong field.
 
 ## Say it back
 

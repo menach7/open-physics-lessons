@@ -109,7 +109,7 @@ With that many, nobody sees the lumps.
 
 ### What this picture leaves out
 
-A photon is not a little ball that flies along a line. "One lump" is a statement about how much energy light can give or take at one place. How light travels is still ruled by waves. Extremely strong lasers can also make an electron take several photons at once, which this lesson ignores.
+A photon is not a little ball that flies along a line. "One lump" is a statement about how much energy light can give or take at one place. How light travels is still ruled by waves. Extremely strong lasers can also make an electron take several photons at once, which this lesson ignores. A real measurement of the stopping voltage also contains the voltage between the two different metals used, which shifts the line but not its slope, so $h$ is safe.
 
 ## Say it back
 

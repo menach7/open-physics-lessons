@@ -4,13 +4,13 @@ time: 30
 needs: the-shape-of-an-atom how-still-waves-move
 colour: ψ=violet Ψ=violet
 goals:
-- Say why an atom at one energy stands still.
+- Say why the cloud of an atom at one energy stands still.
 - Work out the colour from two energies.
 - Tell a mix that shines from one that stays dark.
 ---
 
 ::: lead
-A hydrogen atom has one electron. When the atom sits at one energy, nothing about its electron cloud moves. So how can it shine?
+A hydrogen atom has one electron. When the atom sits at one energy, its electron cloud stands still. So how can it shine?
 :::
 
 ## See it
@@ -49,7 +49,7 @@ The cloud breathes in and out, but equally in every direction. Its centre never 
 
 Three ideas are enough.
 
-**One energy, no motion.** A state of energy $E$ changes in time only through a phase. The phase disappears when you work out where the electron is likely to be.
+**One energy, a still cloud.** A state of energy $E$ changes in time only through a phase. The phase disappears when you work out where the electron is likely to be.
 
 **Two energies, a beat.** Two states turn their phases at different rates. Their overlap goes in and out of step at the difference of the two rates, just as two close musical notes make a beat. The beat frequency is $(E_2 - E_1)/h$, which is exactly the frequency of the light.
 
@@ -67,7 +67,7 @@ Three ideas are enough.
 
 **Red instead of ultraviolet.** Choose *2p + 3d*. The two energies are closer, 1.89 eV apart instead of 10.20 eV, so the real beat is slower: 2.2 femtoseconds. The wave is longer, 656 nm. This is the red line you see in a hydrogen lamp.
 
-**What if** the two states had the same energy? Then there is no beat, nothing moves, and no light comes out.
+**What if** the two states had the same energy? Then there is no beat, the cloud stands still, and no light comes out.
 
 [Every choice takes 4 seconds on screen, whatever its real speed. The *2p + 3d* picture is 28 Bohr radii wide, because these states are larger.]{.soft}
 :::
@@ -150,7 +150,7 @@ Light from an atom has the frequency of the beat between two of its states.
 ::: quiz
 An atom sits in the 2p state. What changes with time?
 
-- The electron goes round the nucleus. -> The cloud has a shape, but it stands still.
+- The electron goes round the nucleus. -> The cloud has a shape, and the shape stands still, even in states where the wave goes round.
 - Nothing that you could see. => Only a phase turns, and it drops out of the chance.
 - The cloud shrinks slowly towards the nucleus. -> A state of definite energy keeps its shape for as long as it is left alone.
 :::

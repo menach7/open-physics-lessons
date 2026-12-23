@@ -105,7 +105,7 @@ Each term is a sine that vanishes at both ends. This is why an electron on one s
 
 On step 1 the mean position is $L/2$ and
 $$\langle x^2\rangle=\frac2L\int_0^Lx^2\sin^2\frac{\pi x}{L}dx=L^2\left(\frac13-\frac1{2\pi^2}\right),$$
-so $\Delta x=L\sqrt{\tfrac1{12}-\tfrac1{2\pi^2}}=0.181\,L$. The momentum is $+\hbar\pi/L$ or $-\hbar\pi/L$ in equal parts, so $\Delta p=\pi\hbar/L$. Together,
+so $\Delta x=L\sqrt{\tfrac1{12}-\tfrac1{2\pi^2}}=0.181\,L$. The mean momentum is zero, and all the energy is motion, so $\langle p^2\rangle=2mE_1=(\pi\hbar/L)^2$. That gives $\Delta p=\pi\hbar/L$. Together,
 $$\Delta x\,\Delta p=0.568\,\hbar\;>\;\tfrac12\hbar .$$
 The lowest step is close to the limit that the uncertainty principle allows. Squeeze $\Delta x$ and $\Delta p$ has to grow, and energy with it.
 
@@ -147,8 +147,8 @@ Why can an electron in a box never have zero energy?
 ::: quiz
 In step 2 the electron is never found at the middle. How does it get from one side to the other?
 
-- It does not travel. Its wave is on both sides at once. => A state of definite energy stands still. "Going across" is a picture for a small ball, not for this.
-- It jumps over the middle. -> Nothing in the state moves or jumps. The wave is on both sides all the time.
+- It does not travel. Its wave is on both sides at once. => In a state of definite energy the chance stands still. "Going across" is a picture for a small ball, not for this.
+- It jumps over the middle. -> The chance does not move or jump. The wave is on both sides all the time.
 - It never crosses. It stays on the side where it started. -> Then it would be found on one side only. It is found on either side equally often.
 :::
 

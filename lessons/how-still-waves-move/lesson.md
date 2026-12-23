@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-An electron with one sharp energy never moves. Yet things do move. The secret is to have two energies at once.
+An electron with one sharp energy has a cloud that stands still. Yet things do move. The secret is to have two energies at once.
 :::
 
 ## See it
@@ -61,7 +61,7 @@ It moves, but it does not swing. The chance flows from the middle to both sides 
 :::
 
 ::: txt
-At ± 0 there is only one step, and nothing moves. Mix in a few neighbours and you see a wide blur. Mix **many** and a lump appears. It runs to the wall, bounces and runs back, like a ball.
+At ± 0 there is only one step, and the chance stands still. Mix in a few neighbours and you see a wide blur. Mix **many** and a lump appears. It runs to the wall, bounces and runs back, like a ball.
 
 So a moving ball is not a sharp energy. It is a crowd of energies, very close together.
 

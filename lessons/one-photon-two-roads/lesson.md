@@ -53,7 +53,7 @@ Yes, for one photon in four. Closing a road lets photons arrive where none came 
 
 ## The physics
 
-**One photon, one click.** You never get half a click at each detector. In 1986 this was tested with light sent out one photon at a time: the two detectors do not click together.
+**One photon, one click.** You never get half a click at each detector. In 1986 this was tested with light sent out one photon at a time: the two detectors almost never clicked together, far less often than waves would allow.
 
 **But both roads count.** If the photon simply took one road, chosen at random, the second half-mirror would split it again, half and half. That never gives a silent detector. So "it took one road, we just don't know which" is wrong. So is "it broke into two halves": half a photon is never found.
 

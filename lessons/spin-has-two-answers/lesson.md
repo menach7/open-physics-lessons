@@ -5,7 +5,7 @@ needs: turned-or-pulled
 goals:
 - Say what is strange about two spots where a smear was expected.
 - Work out the chance of each answer for any angle.
-- Use three magnets to argue that the answer was not there before the question.
+- Use three magnets to show that asking sideways wipes out the upright answer.
 ---
 
 ::: lead
@@ -41,6 +41,8 @@ Turn the second magnet to 90°. Now it is half and half, atom by atom, at random
 Half of them. The sideways question wiped out the first answer. You cannot know up-down and left-right at the same time.
 
 </details>
+
+Whether the answers were there all along is a harder question, which takes pairs of spins to settle: see [Two spins, one answer](../two-spins-one-answer/index.html).
 :::
 :::::
 
@@ -150,7 +152,7 @@ Atoms that said "up" meet a magnet lying on its side, at 90°. What do they do?
 After that sideways magnet, the atoms meet an upright one again. Some now say "down". What does this tell us?
 
 - They had been "down" all along, and the first magnet missed it. -> Put the upright magnet straight after the first one and not a single atom says "down".
-- The sideways question wiped out the upright answer. => An atom cannot hold an answer to both questions at once.
+- The sideways question wiped out the upright answer. => After the sideways answer, the upright one is no longer certain.
 - The magnets are not very precise. -> Better magnets give the same result: half and half.
 :::
 

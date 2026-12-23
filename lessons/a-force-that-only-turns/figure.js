@@ -29,8 +29,10 @@
     draw(k, s) {
       const X = (z) => 450 + 390 * z, y0 = 205, B = (z) => 1 + (s.M - 1) * Math.min(1.15, z * z), sa = Math.sin(s.a * D), w = sa * Math.sqrt(s.M - 1), zm = Math.cos(s.a * D) / w, hold = zm <= 1;
       const zs = Array.from({ length: 121 }, (_, i) => -1.15 + i * 2.3 / 120); for (let i = 0; i < 9; i++) { const h = 150 * Math.cos(Math.PI * i / 8); k.line(zs.map((z) => [X(z), y0 - h / Math.sqrt(B(z))]), k.line_, 2.5); }
-      const out = hold ? 1e9 : Math.asin(1 / zm) / w, tot = hold ? 0 : 2 * out + 0.5, T = hold ? s.u : (s.u % tot) - out, z = (t) => (hold || Math.abs(t) < out ? zm * Math.sin(w * t) : Math.sign(t) * (1 + (Math.abs(t) - out) * Math.sqrt(Math.max(0, 1 - sa * sa * s.M)))), r = (t) => 62 * sa / Math.sqrt(B(z(t))), ph = (t) => 34 * t;
-      const N = 420, back = 2.2, tr = []; for (let i = 0; i <= N; i++) { const t = T - back + back * i / N; if (hold ? t >= 0 : t >= -out - 0.2) tr.push([X(z(t)) + 0.22 * r(t) * Math.sin(ph(t)), y0 - r(t) * Math.cos(ph(t))]); }
+      const out = hold ? 1e9 : Math.asin(1 / zm) / w, tot = hold ? 0 : 2 * out + 0.5, T = hold ? s.u : (s.u % tot) - out, z = (t) => (hold || Math.abs(t) < out ? zm * Math.sin(w * t) : Math.sign(t) * (1 + (Math.abs(t) - out) * Math.sqrt(Math.max(0, 1 - sa * sa * s.M)))), r = (t) => 62 * sa / Math.sqrt(B(z(t)));
+      // turning rate follows the field: ph = 12 × ∫B dt; past the ends it carries on at the rate it had there
+      const turned = (t) => t + (s.M - 1) * zm * zm * (t / 2 - Math.sin(2 * w * t) / (4 * w)), ph = (t) => 12 * (hold || Math.abs(t) < out ? turned(t) : Math.sign(t) * (turned(out) + s.M * (Math.abs(t) - out)));
+      const N = 1400, back = 2.2, tr = []; for (let i = 0; i <= N; i++) { const t = T - back + back * i / N; if (hold ? t >= 0 : t >= -out - 0.2) tr.push([X(z(t)) + 0.22 * r(t) * Math.sin(ph(t)), y0 - r(t) * Math.cos(ph(t))]); }
       k.line(tr, k.cyan, 2.5); const e = tr[tr.length - 1] || [X(z(T)), y0]; k.dot(e[0], e[1], 10, k.violet);
       if (hold) [-1, 1].forEach((d) => k.line([[X(d * zm), 60], [X(d * zm), 350]], k.gold, 2, [7, 7]));
       k.text("weak field", 450, 40, { align: "center", size: 18, c: k.soft }); k.text("strong", 866, 40, { align: "right", size: 18, c: k.soft }); k.text("strong", 34, 40, { size: 18, c: k.soft });

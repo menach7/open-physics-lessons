@@ -134,7 +134,7 @@ An orbital is a standing wave held by the nucleus. Three directions, three whole
 ::: quiz
 What does the cloud show?
 
-- The path of the electron, blurred because it is fast. -> There is no path to blur. In these states nothing moves.
+- The path of the electron, blurred because it is fast. -> There is no path to blur. In these states the cloud does not change, though the wave can go round.
 - The chance of finding the electron at each place. => Look many times, at many atoms in the same state, and the dots fill in this cloud.
 - An electron spread out like jelly, a bit of it everywhere. -> Whenever you look you find a whole electron in one place. The cloud is about where.
 :::

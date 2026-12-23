@@ -85,7 +85,7 @@ In ordinary light all angles are equally common. The average of $\cos^2$ is $\fr
 ### 2. Three filters
 
 Middle at $\alpha$, last at 90°:
-$$\frac{I}{I_0}=\frac12\cos^2\alpha\,\cos^2(90°-\alpha)=\frac12\cos^2\alpha\sin^2\alpha=\frac18\sin^22\alpha .$$
+$$\frac{I}{I_0}=\frac12\cos^2\alpha\,\cos^2(90°-\alpha)=\frac12\cos^2\alpha\sin^2\alpha=\frac18\sin^2 2\alpha .$$
 The best is $\frac18$, at 45°.
 
 ### 3. Many small steps

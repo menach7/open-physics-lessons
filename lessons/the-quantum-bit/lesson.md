@@ -116,7 +116,7 @@ Turning the prize upside down mirrors the arrow at the "others" direction. Mirro
 $$P=\sin^2\big((2k+1)\beta\big).$$
 It is nearly 1 when $(2k+1)\beta\approx\pi/2$. For large $N$, $\beta\approx1/\sqrt N$, so
 $$k\approx\frac\pi4\sqrt N.$$
-For $N=4$, $\beta=30°$, and a single step gives $\sin^290°=1$.
+For $N=4$, $\beta=30°$, and a single step gives $\sin^2 90°=1$.
 :::
 :::::
 
@@ -172,7 +172,7 @@ In the search, why is one step too many a bad thing?
 
 <details><summary>Worked answer</summary>
 
-$\cos^230°=0.75$. About 750 zeros, give or take $\sqrt{1000\times0.75\times0.25}\approx14$. The chance belongs to the state. The count is what you happen to get.
+$\cos^2 30°=0.75$. About 750 zeros, give or take $\sqrt{1000\times0.75\times0.25}\approx14$. The chance belongs to the state. The count is what you happen to get.
 
 </details>
 :::

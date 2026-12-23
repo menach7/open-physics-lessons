@@ -329,6 +329,8 @@ def wrong(where, what):
 
 parts = ["## See it", "## The physics", "## The maths", "### What this picture leaves out", "## Say it back", "## Check yourself", "## Try it on paper", "## Sources", "## Go further"]
 lessons = sorted(root.glob("lessons/*/lesson.md")); names = {f.parent.name for f in lessons}
+for f in lessons:                                              # sin^290° would print as sin to the power 290: write sin^2 90°
+    for m in re.findall(r"[\^_]\d{2,}\S{0,8}", " ".join(re.findall(r"\$\$.+?\$\$|\$[^$]+\$", f.read_text(encoding="utf-8"), re.S))): wrong(f.parent.name, "two digits in a power or index without braces: " + m)
 for f in lessons:
     t, slug, code = f.read_text(encoding="utf-8"), f.parent.name, (f.parent / "figure.js").read_text(encoding="utf-8")
     at = [t.find("\n" + p + "\n") for p in parts]

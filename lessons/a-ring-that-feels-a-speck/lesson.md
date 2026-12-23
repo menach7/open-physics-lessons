@@ -19,7 +19,7 @@ A speck too small for any light microscope to show its shape can split one colou
 ::: fig
 <div id="fig1"></div>
 
-[A polystyrene speck on a glass ball of radius 50 µm, light of 1550 nm, $Q=10^8$. A real wave has hundreds of lumps, not 16. Arrow: the dip of the wave drawn.]{.soft}
+[A polystyrene speck on a glass ball of radius 50 µm, light of 1550 nm. $Q$ tells how long light stays in the ball: $Q=10^8$ means some 16 million swings before most of it is gone. A real wave has hundreds of lumps, not 16. Arrow: the dip of the wave drawn.]{.soft}
 :::
 
 ::: txt
@@ -39,13 +39,13 @@ Grow the speck, and switch between the two waves.
 
 ## The physics
 
-**Two waves that stand still.** The two ways round add up to lumps that do not travel. There are two ways to place them: with a crest at the speck, or with a gap there.
+**Two waves that stand still.** The two ways round add up to lumps that do not travel. There are two ways to place them: with a crest at the speck, or with a gap there. A mug does this too: tap the rim opposite the handle, then 45 degrees round from there, and you hear two slightly different notes. The handle is the speck.
 
 **One moves, one stays.** A speck is extra glass-like stuff in the light's way. It lowers the frequency of the wave that has a crest there. The other wave does not move at all. So one line becomes two.
 
-**The distance tells the size.** A bigger speck pulls harder, and it grows with the speck's volume: twice as wide, eight times the splitting.
+**The distance tells the size.** The pull grows with the speck's volume: twice as wide, eight times the splitting.
 
-**A good ruler.** A small change of temperature moves both dips together, so the distance between them hardly changes. Watching one dip shift would not give that safety. A virus or other small particle can be sized this way.
+**A good ruler.** A change of temperature moves both dips together, so the distance between them hardly changes. In 2009 a glass ring on a chip sized single particles this way, of polystyrene and of potassium chloride, down to 30 nanometres in radius, smaller than a flu virus.
 
 ### How small can it be?
 
@@ -181,5 +181,5 @@ $r=50\times(5.0/2.03)^{1/3}=67.5$ nm in radius.
 
 ## Go further
 
-- **Do:** tap a mug at the rim, opposite the handle and then 45 degrees round from it. You hear two slightly different notes. The handle is the speck.
+- **Read:** Wikipedia, [Whispering-gallery wave](https://en.wikipedia.org/wiki/Whispering-gallery_wave). Rings that hold light or sound, and what they sense.
 - **Read:** Wikipedia, [Rayleigh scattering](https://en.wikipedia.org/wiki/Rayleigh_scattering). Why small specks throw away so little light, and larger ones so much more.

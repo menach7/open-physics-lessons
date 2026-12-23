@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-An atom has many states, but most pairs of them make almost no light. You can tell which pairs shine from their shapes alone, before working out a single number.
+The green of the polar lights comes from oxygen atoms that wait most of a second before they shine. An ordinary jump takes a few billionths of a second. Why can some jumps hardly shine? The shapes of the two states tell.
 :::
 
 ## See it
@@ -46,14 +46,16 @@ Round in a circle, always the same length. Light sent out along the axis is circ
 
 ## The physics
 
-**One state never leans.** Every single state is the same on opposite sides. So on its own it has no swinging centre.
+**Two states lean if they disagree.** One state alone is the same on opposite sides, so its centre does not swing. Mix two, and on one side the waves can add while on the other they cancel. This needs one wave that keeps its sign when you go to the opposite side, and one that changes it. So $\ell$ must go from even to odd, or back.
 
-**Two states lean if they disagree.** On one side the two waves add, on the other they cancel. This needs one wave that keeps its sign when you go to the opposite side, and one that changes it. So $\ell$ must go from even to odd, or back.
+It is like a small boat: shift your weight from side to side and it makes ripples. Stretch both arms out at once and it hardly makes any.
 
 **One step at a time.** The lean is a simple shape: one side heavy, one side light. It can bridge only a difference of one, so $\ell$ changes by exactly 1 and $m$ by 0, 1 or −1. Rules like these are called *selection rules*.
 
 - $m$ stays the same: the centre goes **up and down** along the axis.
 - $m$ changes by one: the centre goes **round** the axis.
+
+**Back to the green light.** Oxygen has eight electrons, but the same symmetry rules it. The two states of its green jump look alike from opposite sides, like *s* and *d* in the figure, so their mix cannot lean. Only a much weaker kind of light can leave, after a long wait. Low down, where the air is dense, another particle hits the atom first and takes the energy. So the green glow comes from high up.
 
 ### Every pair at once
 
@@ -65,15 +67,15 @@ Round in a circle, always the same length. Light sent out along the axis is circ
 :::
 
 ::: txt
-The empty squares are the dark pairs. They are not forbidden for ever. An atom in such a state waits for a weaker kind of light. In hydrogen, 2p lasts 1.6 billionths of a second. 2s has no lower p state to go to, and lasts about a tenth of a second.
+The empty squares are the dark pairs. An atom can still leave such a state, but slowly. In hydrogen, 2p lasts 1.6 billionths of a second. 2s has no lower p state to go to, and lasts about a tenth of a second.
 
 ### Three traps
 
 **A cloud that changes shape need not shine.** Look at the centre, not at the shape.
 
-**The same energy means no beat.** In simple hydrogen, 2s and 2p have the same energy. Mix them and the cloud leans to one side by 3 Bohr radii, and *stays* there. An electric field makes exactly such mixes, and this is why hydrogen's second level splits so strongly in a field.
+**The same energy means no beat.** In simple hydrogen, mix 2s and 2p and the cloud leans by 3 Bohr radii and *stays* there. An electric field makes such mixes, and this splits hydrogen's second level strongly.
 
-**A film run backwards looks right but is not.** For an up-and-down swing you cannot tell. For a circle you can: it goes round the wrong way, and the light would have the wrong handedness. The sign in $e^{-iEt/\hbar}$ matters.
+**A film run backwards looks right but is not.** An up-and-down swing looks the same. A circle goes round the wrong way, and the light would have the wrong handedness. The sign in $e^{-iEt/\hbar}$ matters.
 :::
 :::::
 
@@ -206,6 +208,8 @@ The first line is $2B$. The second is $6B-2B=4B$, twice as much: 230.5 GHz, a wa
 - R. Fitzpatrick, *Quantum Mechanics*, [Selection rules](https://farside.ph.utexas.edu/teaching/qmech/Quantum/node121.html) and [Transitions in hydrogen](https://farside.ph.utexas.edu/teaching/qmech/Quantum/node122.html).
 - Wikipedia, [Table of spherical harmonics](https://en.wikipedia.org/wiki/Table_of_spherical_harmonics) (the shapes), [Stark effect](https://en.wikipedia.org/wiki/Stark_effect) (hydrogen in an electric field) and [Rotational spectroscopy](https://en.wikipedia.org/wiki/Rotational_spectroscopy) (molecules).
 - OpenStax, *University Physics*, volume 3, [section 8.5](https://openstax.org/books/university-physics-volume-3/pages/8-5-atomic-spectra-and-x-rays). The rule for $\ell$.
+- Wikipedia, [Aurora](https://en.wikipedia.org/wiki/Aurora). The green and red of the polar lights, their waiting times, and why dense air stops them.
+- NIST Atomic Spectra Database, [the green line of oxygen](https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=O+I&low_w=557&upp_w=558&unit=1&format=1&line_out=0&en_unit=1&output=0&A_out=0&f_out=on&show_av=2&allowed_out=1&forbid_out=1&conf_out=on&term_out=on&J_out=on). Its two states and how weak the jump is.
 - @BOOK Angular momentum (from p. 53).
 
 ## Go further

@@ -50,7 +50,11 @@ No. It gets larger. The single smooth bell is the best there is. Every other sha
 
 **A small place needs many waves.** To make a wave that lives in one spot, add many wavelengths. They agree at the spot and cancel everywhere else. The smaller the spot, the wider the range of wavelengths, and so of speeds.
 
-**This is about the electron, not about our tools.** It is often said that looking at the electron disturbs it. It does, but that is not the point here. There is no wave with a sharp place *and* a sharp speed, so there is nothing for a better tool to find.
+**This is about the electron, not about our tools.** Looking at an electron does disturb it, but that is not the point. No wave has a sharp place *and* a sharp speed, so there is nothing for a better tool to find.
+
+**Why an atom does not collapse.** The nucleus pulls the electron in. Squeeze it closer and its speeds spread, so its energy of motion grows faster than the pull pays back. The atom has the size where the total is smallest.
+
+**The same rule for light.** A short flash must hold many colours. Send more flashes each second down a fibre and each must be shorter, so they need a wider band of colours.
 
 ### A wave left alone spreads
 
@@ -66,7 +70,7 @@ A wave made of many speeds cannot stay together. Its fast parts run ahead and it
 
 Start with a **narrow** wave and it spreads quickly. Start with a **wide** one and it hardly changes, but it was wide to begin with. In between there is a best choice.
 
-**What if** it were a grain of dust? The rule is the same, but the grain is so heavy that its speed is uncertain by next to nothing. That is why nobody ever noticed this in a stone.
+**What if** it were a grain of dust? It is so heavy that its speed is uncertain by next to nothing. That is why nobody noticed this in a stone.
 :::
 :::::
 
@@ -193,6 +197,7 @@ So the shortest flashes cannot have a pure colour. The same mathematics as for t
 - OpenStax, *University Physics*, volume 3, [section 7.2](https://openstax.org/books/university-physics-volume-3/pages/7-2-the-heisenberg-uncertainty-principle).
 - *The Feynman Lectures on Physics*, volume III, [chapter 2](https://www.feynmanlectures.caltech.edu/III_02.html). The size of an atom from the uncertainty rule.
 - HyperPhysics, [The uncertainty principle](http://hyperphysics.phy-astr.gsu.edu/hbase/uncer.html).
+- Wikipedia, [Bandwidth-limited pulse](https://en.wikipedia.org/wiki/Bandwidth-limited_pulse) and [Spectral efficiency](https://en.wikipedia.org/wiki/Spectral_efficiency). Short flashes and wide bands.
 - @BOOK The uncertainty rule (from p. 28), the free particle (from p. 35) and wave packets (from p. 94).
 
 ## Go further

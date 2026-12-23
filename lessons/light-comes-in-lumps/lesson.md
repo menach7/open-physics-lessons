@@ -20,7 +20,7 @@ Shine light on clean metal and electrons can jump out. This is the *photoelectri
 ::: fig
 <div id="fig1"></div>
 
-[Each streak is one photon. In this drawing every photon with enough energy frees one electron. In a real metal only a small share do. Metals here are in a vacuum.]{.soft}
+[Each streak is one photon. In this drawing every photon with enough energy frees one electron. In a real metal only a small share do. Electrons come out with different speeds. A red dot is one that the voltage turns back. Atoms are drawn to scale; the light and the freed electrons are not.]{.soft}
 :::
 
 ::: txt
@@ -41,6 +41,8 @@ Now slide the wavelength (the distance from crest to crest) down. At about 504 n
 More electrons come out each second, but not one of them is faster. Brightness sets how many. Colour sets how fast.
 
 </details>
+
+Now make the **voltage** negative. The collector pushes the electrons back, and the slowest turn round first. When even the fastest cannot cross, the current stops. So that voltage tells you their energy. With sodium at 400 nm it stops at about −0.65 V, and the fastest electrons keep 0.64 eV.
 :::
 :::::
 

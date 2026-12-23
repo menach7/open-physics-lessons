@@ -83,6 +83,12 @@ i = 1 / 1.4864**2 - 1 / 1.6584**2; n2 = 2 / (1 / 1.4864**2 + 1 / 1.6584**2); say
 hc = h * c / e * 1e9                                             # eV nm
 say("hc (eV nm)", hc, 1239.8); say("sodium limit (nm)", hc / 2.46, 504); say("zinc limit (nm)", hc / 4.31, 288); say("slope h/e", h / e, 4.14e-15); say("smooth wave waits (s)", 2.46 * e / (pi * 1e-20), 13, 0.04)
 say("pointer photons", 1e-3 / (hc / 650 * e), 3.3e15); say("violet photons", 0.005 / (hc / 405 * e), 1.0e16); say("fastest electrons (m/s)", math.sqrt(2 * (hc / 405 - 2.46) * e / me), 4.6e5)
+say("sodium at 400 nm, fastest electrons (eV)", 1239.84 / 400 - 2.46, 0.64); say("voltage that stops them, on the slider's 0.05 V steps", math.ceil((1239.84 / 400 - 2.46) / 0.05) * 0.05, 0.65)
+# the enlarged surface in figure 1: each atom's nearest neighbour in the drawn cut, from the row, layer and shift in figure.js (angstrom)
+cuts = re.findall(r"row: ([\d.]+), layer: ([\d.]+), shift: ([\d.]+)", (pathlib.Path(__file__).parent / "lessons/light-comes-in-lumps/figure.js").read_text(encoding="utf-8"))
+assert len(cuts) == 3, "light-comes-in-lumps/figure.js: three crystals expected"
+for metal, (row, layer, shift), want in zip(["sodium", "zinc", "copper"], [map(float, x) for x in cuts], [3.72, 2.91, 2.56]):
+    say(metal + " nearest neighbours", min(math.hypot(i * row + (j % 2) * shift, j * layer) for i in range(-3, 4) for j in range(3) if i or j), want)
 # two-ways-at-once
 broglie = lambda V: h / math.sqrt(2 * me * e * V) * 1e9          # nm
 say("wavelength at 1 V (nm)", broglie(1), 1.226); say("stripes at 1 m (mm)", broglie(600) / 272 * 1e3, 0.18, 0.03); say("stripes at 2 m, 100 V (mm)", broglie(100) / 272 * 2e3, 0.90); say("C60 wavelength (m)", h / (720 * 1.6605e-27 * 200), 2.8e-12)

@@ -66,6 +66,7 @@
 - Interference | two-ways-at-once | Waves that meet add up in some places and cancel in others.
 - Interferometer | one-photon-two-roads | A device that sends light along two roads and brings it together again, to compare the roads.
 - Junction | light-from-a-junction | The place where a crystal with extra electrons meets one with holes.
+- Line | a-ring-that-warms-itself | A narrow range of colour that a ring, or another resonator, takes in. | find: line
 - Kerr effect | a-ring-that-warms-itself | Bright light raises the refractive index of the material it is in, at once.
 - Larmor frequency | why-a-spin-goes-round | How often a spin goes round in a magnetic field each second. | find: rate set by the field alone
 - Laser | light-that-copies-itself | A source in which light makes copies of itself between two mirrors.

@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Turn up the light, and the line leans over. Why does it matter from which side you come?
+A glass ring takes in light only in narrow ranges of colour. Each is called a *line*. Strong light warms the ring and moves the line. How can that hold the ring on a laser, all by itself?
 :::
 
 ## See it
@@ -23,7 +23,9 @@ Turn up the light, and the line leans over. Why does it matter from which side y
 :::
 
 ::: txt
-A little of the light in the ring turns to heat. Warm glass slows light more, so the ring's own colour moves to longer waves.
+It is like a bent metal ruler: push it through and it snaps at one place, push back and it snaps at another.
+
+A little of the light in the ring turns to heat. Warm glass slows light more, so the line moves to longer waves.
 
 **Guess first.** You sweep the laser one way, and then back. Do you draw the same curve twice?
 
@@ -39,13 +41,13 @@ Sweep both ways. Then turn **Power** down and do it again.
 
 ## The physics
 
-**Going to longer waves, you push the line.** The laser meets the line from its short side. The ring takes light, warms, and the line moves away ahead of the laser. The light builds up for a long way, then the laser passes the top and the ring lets go all at once.
+**Going to longer waves, you push the line.** The laser meets the line from its short side. The ring warms and the line moves on ahead, so the light builds up for a long way and then lets go all at once.
 
-**Coming back, you meet it for a moment.** From the long side, the line moves towards the laser. They rush past each other: the ring fills suddenly, and then only follows the cold line.
+**Coming back, you meet it for a moment.** From the long side the line moves towards the laser. They rush past each other: the ring fills suddenly, then follows the cold line.
 
-**It can hold itself on the laser.** On the pushing side, a small drift corrects itself. If the laser creeps towards the line, more light gets in, the ring warms, and the line moves away again. On the other side the same drift runs away.
+**It holds itself on the laser.** On the pushing side a small slip corrects itself. If the laser creeps towards the line, the ring warms and the line moves away again. No electronics are needed, though a long slow drift still wins. On the other side the same slip runs away. Combs of colours are usually started on the pushing side: [A ruler made of light](../a-ruler-made-of-light/index.html). Combs that make short pulses sit on the other side, which is harder to reach.
 
-**Another effect, much faster.** Bright light also changes the glass directly: the *Kerr effect*. It gives the same leaning line, but at once. Heat takes microseconds to milliseconds, so in a slow sweep the heat usually wins. The Kerr effect also lets a ring make new colours: [A ruler made of light](../a-ruler-made-of-light/index.html).
+**Another effect, much faster.** Bright light also changes the glass at once: the *Kerr effect*. It leans the line the same way, and it is what makes a comb's new colours. Heat is far slower, yet in a slow sweep it usually wins.
 
 ### Why it holds or slips
 
@@ -172,6 +174,7 @@ The width is 0.0155 pm, which is $0.0155/11.5=0.00134$ degrees. One hundredth of
 ## Sources
 
 - T. Carmon, L. Yang and K. J. Vahala, "Dynamical thermal behavior and thermal self-stability of microcavities", *Optics Express* 12, 4742 (2004), [open article](https://opg.optica.org/oe/fulltext.cfm?uri=oe-12-20-4742).
+- T. Herr and others, [Temporal solitons in optical microresonators](https://arxiv.org/abs/1211.0733) (2012). Which side of the line combs and pulses are made on.
 - Wikipedia, [Kerr effect](https://en.wikipedia.org/wiki/Kerr_effect). The index that grows with brightness, and its size in glasses.
 - Wikipedia, [Fused quartz](https://en.wikipedia.org/wiki/Fused_quartz). How much silica swells with warmth.
 

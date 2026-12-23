@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Put a clear piece of calcite on this page and every word appears twice. Vikings may have used such a crystal to find the sun behind clouds. The crystal is not cut in two. It simply has two speeds for light.
+Put a clear piece of calcite on this page and every word appears twice. Vikings may have used such a crystal to find the sun behind clouds. How can one crystal show two of everything?
 :::
 
 ## See it
@@ -65,9 +65,13 @@ The images fade in turn. When one is gone, the other is brightest, a quarter tur
 :::
 
 ::: txt
-Draw a round-bellied oval, with the crystal's two extreme indices as its half widths. Cut it across the direction of the light. The length of the cut in the picture gives the index of the extraordinary ray. The width *out of* the picture is always the same and belongs to the ordinary ray.
+One oval gives both speeds, whichever way the light goes. First, picture a squashed ball whose half widths are the two extreme *indices*: how many times slower light is than in empty space. Second, slice it through the middle, square to the light. The half width of the slice in the picture is the index of the extraordinary ray. The one *out of* the picture never changes: the ordinary ray's.
 
-**What if** the crystal is very thin, and the light goes straight across the axis? Then there are not two images. But one swing arrives a little later than the other. With just the right thickness, straight swinging turns into light that goes round. Some of the glasses in 3D cinemas use such sheets.
+**A very thin sheet**, with the light crossing square to the axis, shows no double image, but one swing comes out later than the other. At the right thickness, straight swinging turns into light that goes round. Many 3D cinema glasses use such sheets:
+
+1. The screen shows two pictures, one circling one way, one the other.
+2. In each lens a thin sheet turns the circling back into straight swinging, one picture upright and the other level.
+3. A filter behind the sheet lets one through and stops the other, the opposite way round in the two lenses. Each eye gets its own picture.
 :::
 :::::
 
@@ -191,6 +195,7 @@ $10\tan6.2°=1.1$ mm. That is enough to see with the naked eye, and it is why th
 - HyperPhysics, [Birefringent materials](http://hyperphysics.phy-astr.gsu.edu/hbase/phyopt/biref.html).
 - Refractiveindex.info, measured values for [calcite](https://refractiveindex.info/?shelf=main&book=CaCO3&page=Ghosh-o).
 - Wikipedia, [Index ellipsoid](https://en.wikipedia.org/wiki/Index_ellipsoid).
+- Wikipedia, [Polarized 3D system](https://en.wikipedia.org/wiki/Polarized_3D_system). What is in the glasses.
 
 ## Go further
 

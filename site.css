@@ -15,7 +15,7 @@ body { margin: 0; background: var(--paper); color: var(--ink);
   font: 18px/1.55 "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
 a { color: var(--violet); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
-[data-path] :focus-visible { outline-color: var(--p); }
+[data-path]:focus-visible, [data-path] :focus-visible { outline-color: var(--p); }
 .bar { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 14px 4vw; border-bottom: 1px solid var(--line); }
 .bar a { color: var(--ink); text-decoration: none; }
 .bar a:hover { text-decoration: underline; }
@@ -58,14 +58,21 @@ table { border-collapse: collapse; margin: 0 0 16px; }
 th, td { text-align: left; padding: 6px 22px 6px 0; border-bottom: 1px solid var(--line); }
 .menu { position: relative; background: none; padding: 0; margin: 0; }
 .menu summary { font-weight: 400; }
-.menu .cols { position: absolute; z-index: 2; top: 36px; left: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(86vw, 1320px); gap: 28px; padding: 20px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
-.menu p { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: 600; }
-.menu .sign { width: 22px; height: 22px; }
+/* The menu: the paths at the left, the lessons of the open one beside them. */
+.menu .paths { position: absolute; z-index: 3; top: 36px; left: 0; width: min(88vw, 860px); min-height: calc(var(--rows) * 32px + 40px); max-height: calc(100vh - 90px); overflow: auto; padding: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 40px rgb(0 0 0 / .18); }
+.paths details { background: none; border-radius: 0; padding: 0; margin: 0; max-width: none; }
+.paths summary { display: flex; align-items: center; gap: 12px; width: 250px; padding: 8px 12px; border-radius: 7px; list-style: none; }
+.paths summary::-webkit-details-marker { display: none; }
+.paths summary:hover { background: var(--panel); }
+.paths details[open] > summary { background: var(--panel); font-weight: 600; }
+.paths .sign { width: 26px; height: 26px; }
+.paths details > div { position: absolute; left: 290px; right: 20px; top: 18px; columns: 2; column-gap: 28px; }
+.paths a { break-inside: avoid; line-height: 1.3; }
 h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .menu a { display: block; padding: 4px 0; font-size: 16px; }
 .bar a[aria-current] { color: var(--violet); text-decoration: underline; text-decoration-thickness: 2px; }
 .next { display: flex; justify-content: space-between; gap: 40px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 21px; }
-.path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 24px; max-width: none; margin: 12px 0 24px; padding: 0; list-style: none; }
+.path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 22px; max-width: none; margin: 12px 0 24px; padding: 0; list-style: none; }
 .path svg { display: block; width: 100%; aspect-ratio: 8 / 5; background: var(--paper); border: 1px solid color-mix(in srgb, var(--p) 30%, var(--panel)); border-radius: 10px; }
 /* The pictures on the tiles (pictures.py) are drawn for these two backgrounds. */
 @media screen { :root[data-theme="dark"] .path li svg { --paper: #0c0e1e; --ink: #f4f5ff; --red: #ff6177; --cyan: #39c5e3; } }
@@ -83,10 +90,22 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .go { pointer-events: auto; display: inline-block; padding: 10px 20px; border-radius: 6px; background: #ffd166; color: #14162b; font-weight: 600; text-decoration: none; }
 .go:hover { background: #ffe09a; }
 .hero .knobs { position: absolute; right: 16px; top: 12px; margin: 0; }
-.home section[data-path] { position: relative; background: var(--panel); border-radius: 14px; padding: 26px min(28px, 4vw) 12px; margin: 28px max(-28px, -4vw) 0; }
-.home section > .sign { position: absolute; left: min(28px, 4vw); top: 30px; width: 40px; height: 40px; }
-.home section h2 { margin: 0 0 4px; }
-.home section h2, .home section > p { padding-left: 54px; }
+/* The home page: the list of paths stays in view at the left, the chosen path's panel is at the right. */
+.all { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 20px; align-items: start; }
+.cards { position: sticky; top: 8px; display: grid; gap: 6px; max-height: calc(100vh - 16px); overflow: auto; padding: 4px; }
+.cards a { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border: 2px solid transparent; border-radius: 12px; background: var(--panel); color: var(--ink); text-decoration: none; line-height: 1.25; }
+.cards a:hover, .cards a[aria-current] { border-color: var(--p); }
+.cards a.none { opacity: .55; }
+.cards b { display: block; font-size: 17px; }
+.cards i { font-style: normal; }
+.cards small { display: block; font-size: 14px; font-weight: 600; color: var(--p); }
+.home section[data-path] { background: var(--panel); border-radius: 14px; padding: 20px 24px 8px; margin: 4px 0 20px; }
+@media screen { .all.one section:not(.on) { display: none; } }
+.head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.head .sign { width: 44px; height: 44px; }
+.head h2 { margin: 0; font-size: 28px; }
+.head p { margin: 0; font-size: 17px; }
+.head .count { margin-left: auto; font-weight: 600; color: var(--p); white-space: nowrap; }
 .path li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
 .path li.done a::before { content: "✓ "; color: var(--p); }
 [hidden] { display: none !important; }
@@ -148,16 +167,18 @@ footer p { max-width: none; }
 .open .goals { margin-top: 16px; align-self: start; }
 .two:has(> .fig) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; }
 .name .topic .sign { width: 22px; height: 22px; }
-@media (max-width: 640px) { .home section[data-path] { margin-top: 24px; border-radius: 0; } }
-@media (max-width: 1100px) { .path { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 1100px) { .menu .cols { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .home section[data-path] { margin: 0 -4vw; padding: 18px 4vw 8px; border-radius: 0; } .head .count { display: none; } .head .sign { width: 36px; height: 36px; } .head h2 { font-size: 26px; } }
+@media (max-width: 1100px) { .path { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .all { display: block; } .cards { position: static; max-height: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .cards a { flex-direction: column; justify-content: center; gap: 4px; padding: 10px 4px; text-align: center; } .cards i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .cards b { font-size: 16px; text-transform: capitalize; } .cards small { font-size: 13px; } }
+@media (max-width: 760px) { .menu { position: static; } .menu .paths { left: 4vw; right: 4vw; width: auto; top: auto; min-height: 0; max-height: none; } .paths summary { width: auto; } .paths details > div { position: static; columns: 1; padding: 4px 12px 10px 50px; } }
 /* A short window, as on a small laptop: less blank space above and inside the figure, so that it and its sliders fit on one screen. */
 @media (min-width: 901px) and (max-height: 800px) { body[data-lesson] .bar { padding-block: 5px; } .name { margin: 6px 0 2px; } .name h1 { font-size: 38px; } .open > .fig .view { padding-block: 4px; } .open > .fig .row { margin: 5px 0; } .open > .fig .row:first-child { margin-top: 0; } .open > .fig .knobs { row-gap: 2px; } }
 @media (max-width: 900px) { .name .topic { order: 0; } }     /* on a phone: title, physics name, minutes */
-@media (max-width: 900px) { .two:has(> .fig), .open { grid-template-columns: minmax(0, 1fr); gap: 0; } .two:has(> .fig) { gap: 24px; } .open > *, .open > .fig { grid-column: 1; grid-row: auto; } .open > .fig { margin-bottom: 20px; } .open h2 { margin: 20px 0 10px; } .name h1 { font-size: 36px; } .path { grid-template-columns: repeat(3, minmax(0, 1fr)); } .two, .start, .open { grid-template-columns: minmax(0, 1fr); gap: 24px; } h1 { font-size: 38px; } }
+@media (max-width: 900px) { .two:has(> .fig), .open { grid-template-columns: minmax(0, 1fr); gap: 0; } .two:has(> .fig) { gap: 24px; } .open > *, .open > .fig { grid-column: 1; grid-row: auto; } .open > .fig { margin-bottom: 20px; } .open h2 { margin: 20px 0 10px; } .name h1 { font-size: 36px; } .two, .start, .open { grid-template-columns: minmax(0, 1fr); gap: 24px; } h1 { font-size: 38px; } }
 @media (max-width: 900px) { .hero { display: block; } .welcome { position: static; width: auto; margin: 0 0 20px; padding: 0; } .hero #hero .view { height: auto; display: block; } .hero .knobs { top: auto; bottom: 14px; right: auto; left: 14px; } }
-@media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 28px 16px; } .path p { font-size: 15px; } .hero .view canvas { width: 230%; margin-left: -130%; } .hero .view::before { content: none; } body { font-size: 17px; } h2 { margin-top: 52px; } .menu { position: static; } .menu .cols { grid-template-columns: 1fr; left: 4vw; right: 4vw; width: auto; top: auto; } .bar button { margin-left: 0; }
+@media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .path p { font-size: 15px; } .hero .view canvas { width: 230%; margin-left: -130%; } .hero .view::before { content: none; } body { font-size: 17px; } h2 { margin-top: 52px; } .bar button { margin-left: 0; }
   .view { overflow-x: auto; padding: 14px; } .view canvas { width: 640px; } .view::before { content: "Slide the picture sideways, or turn your phone."; position: sticky; left: 0; display: block; width: max-content; font-size: 14px; color: var(--soft); }
   .knobs label { flex-wrap: wrap; width: 100%; } input[type="range"] { width: 100%; height: 36px; } .next { flex-direction: column; gap: 16px; } }
-@media print { .view { background: none; padding: 0; } .bar, .skip, .row, .next, .hero .view, .go, .search, footer, .view::before { display: none; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; }
+@media print { .view { background: none; padding: 0; } .bar, .skip, .row, .next, .hero .view, .go, .search, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; }
   .quiz summary { list-style: none; } }

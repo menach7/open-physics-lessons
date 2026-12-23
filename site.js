@@ -1,4 +1,4 @@
-/* Light/dark switch, search, and the ticks for finished lessons. All of it stays in the reader's browser. */
+/* Light/dark switch, the paths on the home page, search, and the ticks for finished lessons. All of it stays in the reader's browser. */
 (function () {
   const root = document.documentElement;
   let saved = null;
@@ -27,13 +27,60 @@
       if (slug && right.size === all(".quiz").length) { done[slug] = 1; try { localStorage.setItem("done", JSON.stringify(done)); } catch (e) { /* not saved */ } }
     }, true);
 
-    const find = one("#find"), items = all("[data-find]");
-    if (find) find.addEventListener("input", () => {
-      const want = find.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
-      items.forEach((x) => { x.hidden = !want.every((w) => x.dataset.find.includes(w)); n += !x.hidden; });
-      all("main section").forEach((x) => { x.hidden = !x.querySelector("[data-find]:not([hidden])"); });
-      one("#found").textContent = !want.length ? "" : n ? n + " found" : "Nothing found. Try a shorter word.";
-    });
+    // The home page shows one path at a time, named in the address (index.html#ring). Without this script every path shows.
+    const box = one(".all"), cards = all(".cards a"), paths = box ? all("section", box) : [];
+    const find = one("#find"), items = all(box ? ".path li" : "[data-find]");
+    let chosen = "", want = [];
+    const named = () => { const h = location.hash.slice(1); if (paths.some((s) => s.id === h)) chosen = h; else if (!h) chosen = paths[0].id; chosen ||= paths[0].id; };
+    const count = (n, one_, many) => n + " " + (n === 1 ? one_ : many);
+    const show = () => {
+      box.classList.toggle("one", !want.length);      // a search looks through every path
+      paths.forEach((s, i) => {
+        const card = cards[i], total = all(".path li", s).length, found = all(".path li:not([hidden])", s).length, ticked = all(".path li.done", s).length;
+        s.hidden = !found; s.classList.toggle("on", s.id === chosen);
+        card.classList.toggle("none", !found);
+        if (!want.length && s.id === chosen) card.setAttribute("aria-current", "true"); else card.removeAttribute("aria-current");
+        card.querySelector("small").textContent = want.length ? count(found, "match", "matches") : ticked ? ticked + " of " + total + " done" : count(total, "lesson", "lessons");
+      });
+    };
+    if (box) {
+      cards.forEach((card) => card.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;      // a new tab, as for any link
+        e.preventDefault();
+        const id = card.getAttribute("href").slice(1), s = document.getElementById(id);
+        if (location.hash !== "#" + id) try { history.pushState(null, "", "#" + id); } catch (x) { /* the one-file preview has no address */ }
+        chosen = id; show();
+        const top = s.getBoundingClientRect().top;
+        if (!s.hidden && (top < 0 || top > innerHeight / 2)) s.scrollIntoView();      // on a phone the panel is below the list
+      }));
+      ["popstate", "hashchange"].forEach((what) => addEventListener(what, () => { named(); show(); }));
+      named(); show();
+      if (location.hash === "#" + chosen && performance.getEntriesByType("navigation")[0]?.type === "navigate") document.getElementById(chosen).scrollIntoView();
+    }
+
+    // Search. The home page's words are in a file of their own (find.js), fetched when the box is first used.
+    if (find) {
+      let asked = false, failed = false;
+      const load = () => {
+        const file = find.dataset.words; if (!file || window.FIND || asked) return; asked = true;
+        const s = document.createElement("script"); s.src = file;
+        s.onload = s.onerror = () => { failed = !window.FIND; search(); };
+        document.head.append(s);
+      };
+      // If the file cannot be had, the words on the page are searched instead.
+      const words = (x) => x.dataset.find ?? window.FIND?.[x.dataset.lesson] ?? x.textContent.toLowerCase();
+      const search = () => {
+        const q = find.value.toLowerCase().split(/\s+/).filter(Boolean);
+        if (q.length && find.dataset.words && !window.FIND && !failed) { load(); one("#found").textContent = "Searching…"; return; }
+        want = q; let n = 0;
+        items.forEach((x) => { x.hidden = !want.every((w) => words(x).includes(w)); n += !x.hidden; });
+        if (box) show();
+        one("#found").textContent = !want.length ? "" : n ? n + " found" : "Nothing found. Try a shorter word.";
+      };
+      find.addEventListener("focus", load);
+      find.addEventListener("input", search);
+      if (find.value) search();
+    }
 
     // Practice: five questions, no two from one lesson. Without this script the page simply lists them all.
     const deal = one("#deal"), stock = one("#stock"), hand = one("#hand");

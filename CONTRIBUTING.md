@@ -8,10 +8,11 @@ A mistake or an unclear sentence? Open an issue and say which lesson and what is
 |---|---|
 | `lessons/<name>/lesson.md` | The words, maths, questions and problems |
 | `lessons/<name>/figure.js` | The pictures, drawn with the kit in `lab.js` (its options are listed at the top) |
-| `paths.py` | The list of lessons, their order, one line and one small picture for each |
+| `paths.py` | The paths, each with its colour and sign, and their lessons in order with one line for each |
+| `pictures.py` | One picture for each lesson, for its tile on the home page |
 | `words.md` | The word list: one line for each word. See **Words** below |
 | `problems.md`, `projects.md`, `teach.md`, `about.md` | Four of the pages. The list of small experiments is collected from the **Do:** lines of the lessons |
-| `build.py` | Makes all the `.html` files. Do not edit those by hand |
+| `build.py` | Makes all the `.html` files and `find.js`, the words the home page search looks in. Do not edit those by hand |
 | `check.py` | Works out the numbers again, and checks links and structure |
 
 ## Rebuild
@@ -45,6 +46,26 @@ python3 check.py
 - A figure is light on a light page and dark on a dark one. Take colours from the kit (`k.ink`, `k.violet`, ...), and paint your own pictures with `Lab.tone`. Look at it in both, and check that words such as "the white arrow" or "the dark part" are true on both.
 - **Sources** has at least two that anyone can open. **Go further** has at least two things to play with, watch, read or do.
 - Short sentences and everyday words. Explain a new word where it first appears, and add it to `words.md`.
+
+## A lesson's picture
+
+A new lesson needs its folder in `paths.py` and a picture in `pictures.py`; the build stops without the picture. It is the inside of an `<svg viewBox="0 0 240 150">`, added at the end of the file, and a few shapes are enough:
+
+```python
+PICTURES["my-lesson"] = '<circle cx="120" cy="75" r="45" fill="var(--p)"/><path d="M20 135H220" stroke="var(--ink)" stroke-width="4"/>'
+```
+
+- Show one thing seen in the lesson, large. No words or labels. The tile is small, so draw lines at least 3 wide.
+- Colours: `var(--p)` is the path's colour, `var(--ink)` apparatus, `var(--cyan)` glass or a second thing, `var(--red)` a third, `var(--paper)` the background. A fixed colour is only for a thing that has one, such as a rainbow or the ground.
+- An `id` inside it starts with the lesson's folder name.
+- Keep it under 12 kB, and look at it on the light page and on the dark one.
+
+## A new path
+
+Two entries in `paths.py`: its lessons in `PATHS`, and its mark in `MARKS`: the colour on the light page, on the dark page, the panel behind it on the light page, on the dark page, and a sign (the inside of a 32 x 32 `<svg>`). The build stops without the mark. The home page, the menu and the other pages take it from there.
+
+- Text in the path's colour must have a contrast of 4.5 on its panel, light and dark.
+- The last word of the path's name is its address, `index.html#ring`, so no two paths end in the same word.
 
 ## Words
 

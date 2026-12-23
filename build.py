@@ -26,6 +26,8 @@ read = lambda f: f.read_text(encoding="utf-8")
 
 for p, _, _ in PATHS:
     if p not in MARKS: sys.exit(f'paths.py: the path "{p}" has no colour and sign. Add its line to MARKS, at the top of paths.py.')
+for x in (x for _, _, L in PATHS for x in L):
+    if len(x) != 2: sys.exit(f"paths.py: {x[0]}: a lesson is its folder and one line, nothing more. Its picture goes in pictures.py.")
 KEY = {p: p.split()[-1].lower() for p, _, _ in PATHS}      # "Follow the ring" is index.html#ring
 if len(set(KEY.values())) < len(KEY): sys.exit("paths.py: two paths end in the same word, which is their address on the home page. Rename one.")
 PATH = {s: p for p, _, L in PATHS for s, _ in L}
@@ -53,9 +55,12 @@ def pandoc(text, *more):
 def top(root, here=""):
     """The bar at the top of every page. root: the way back to the home page's folder."""
     now = lambda s: ' aria-current="page"' if s == here else ""
-    cols = "".join(f'<div><p {colours(p)}>{sign(p)}{p}</p>' + "".join(f'<a href="{root}lessons/{s}/index.html"{now(s)}>{title(s)}</a>' for s, _ in L) + "</div>" for p, _, L in PATHS)
+    shown = PATH.get(here, PATHS[0][0])      # the menu opens on the path of the lesson you are in
+    groups = "".join(f'<details name="menu-path" {colours(p)}{" open" if p == shown else ""}><summary>{sign(p)}{p}</summary><div>'
+                     + "".join(f'<a href="{root}lessons/{s}/index.html"{now(s)}>{title(s)}</a>' for s, _ in L) + "</div></details>" for p, _, L in PATHS if L)
+    rows = (max(len(L) for _, _, L in PATHS) + 1) // 2
     return (f'<a class="skip" href="#main">Skip to the lesson</a>\n<nav class="bar" aria-label="Site"><a href="{root}index.html"{now("home")}>Home</a>'
-            f'<details class="menu"><summary>All lessons</summary><div class="cols">{cols}</div></details>'
+            f'<details class="menu"><summary>All lessons</summary><div class="paths" style="--rows:{rows}">{groups}</div></details>'
             + "".join(f'<a href="{root}{f}.html"{now(f)}>{n}</a>' for f, n in PAGES) + '<button id="theme" type="button">Light or dark</button></nav>')
 
 def foot(root):
@@ -206,14 +211,21 @@ def said(slug):
     return set(re.findall(r"[^\W\d_]{3,}", text.lower()))
 
 def home(rows):
-    find = lambda s, line: html.escape(" ".join([title(s), topic(s), line, *FACTS[s]["goals"], *(r[0] for r in rows if r[1] == s), *sorted(said(s))]).lower(), quote=True)
-    body = "".join(f'<section id="{KEY[p]}" {colours(p)}>{sign(p)}<h2>{p}</h2>\n<p>{d}</p>\n<ol class="path">\n' + "\n".join(
-        f'<li data-find="{find(s, line)}" data-lesson="{s}"><svg viewBox="0 0 240 150" aria-hidden="true">{PICTURES[s]}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p class="topic">{topic(s)}</p><p>{line}</p></li>' for s, line in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
+    words = {s: " ".join([title(s), topic(s), LINE[s], *FACTS[s]["goals"], *(r[0] for r in rows if r[1] == s), *sorted(said(s))]).lower() for s in ORDER}
+    (ROOT / "find.js").write_text("// What the home page's search looks in, for each lesson. Made by build.py; fetched when the search box is first used.\nwindow.FIND = "
+                                  + json.dumps(words, ensure_ascii=False) + ";\n", encoding="utf-8")
+    cards = "".join(f'<a href="#{KEY[p]}" {colours(p)}>{sign(p)}<span><b>{p.replace("Follow the ", "<i>Follow the </i>", 1)}</b><small>{len(L)} lessons</small></span></a>\n' for p, _, L in PATHS if L)
+    body = "".join(f'<section id="{KEY[p]}" {colours(p)}><div class="head">{sign(p)}<div><h2>{p}</h2>\n<p>{d}</p></div><p class="count">{len(L)} lessons</p></div>\n<ol class="path">\n' + "\n".join(
+        f'<li data-lesson="{s}"><svg viewBox="0 0 240 150" aria-hidden="true">{PICTURES[s]}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p class="topic">{topic(s)}</p><p>{line}</p></li>' for s, line in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
     page(FULL, "Free short lessons on quantum physics, magnetism and light, with pictures you can move.", f'''<div class="hero"><div class="welcome"><h1>{SITE}</h1><p class="sub">An open source lesson</p>
 <p class="lead">Short lessons on quantum physics, magnetism and light, with pictures you can move. Each one starts with what you see, then the physics, then the maths.</p>
 <p><a class="go" href="lessons/{ORDER[0]}/index.html">Start with the first lesson</a></p></div><div id="hero"></div></div>
-<p class="search"><label for="find">Find a lesson</label> <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="laser, spin, rainbow"> <span id="found" role="status"></span></p>
-{body}<p class="soft">Start anywhere. Each path goes from left to right. Stop before the maths and you still have the idea. A tick means you got every question in that lesson right; it is kept only in your browser.</p>''', "home", ' class="home"', '<script src="lab.js"></script>\n<script src="hero.js"></script>\n')
+<p class="search"><label for="find">Find a lesson</label> <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="laser, spin, rainbow" data-words="find.js"> <span id="found" role="status"></span></p>
+<div class="all"><nav class="cards" aria-label="Paths">
+{cards}</nav>
+<div>
+{body}</div></div>
+<p class="soft">Start anywhere. Each path goes from left to right. Stop before the maths and you still have the idea. A tick means you got every question in that lesson right; it is kept only in your browser.</p>''', "home", ' class="home"', '<script src="lab.js"></script>\n<script src="hero.js"></script>\n')
 
 def others(rows, quiz):
     letter, out = "", '<h1>Words</h1>\n<p class="lead">The words these lessons use, in plain language. Each one links to the lesson that shows it.</p>\n<p class="search"><label for="find">Find a word</label> <input id="find" type="search" autocomplete="off" spellcheck="false"> <span id="found" role="status"></span></p>\n<dl class="words">'
@@ -260,6 +272,7 @@ def preview(out):
         t = read(f)
         t = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: f"<style>{read((f.parent / m[1]).resolve())}</style>", t)
         t = re.sub(r'<script src="([^"]+)"></script>', lambda m: f"<script>{read((f.parent / m[1]).resolve())}</script>", t)
+        t = re.sub(r'<input id="find"[^>]*data-words="([^"]+)"[^>]*>', lambda m: f"{m[0]}<script>{read(f.parent / m[1])}</script>", t)      # no files to fetch in here
         return re.sub(r'href="(?!http|#|data:)([^"]+)"', lambda m: f'href="#" data-go="{(f.parent / m[1]).resolve().relative_to(ROOT).as_posix()}"', t)
     pages = {f.relative_to(ROOT).as_posix(): inline(f) for f in site_pages()}
     data = json.dumps(pages).replace("</", "<\\/")

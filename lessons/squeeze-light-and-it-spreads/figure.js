@@ -8,6 +8,15 @@
   const onScreen = (x) => FAR * Math.tan(FAN * Math.atan(x * 1e-3 / L));       // where a place x mm from the middle is drawn
   const framed = onScreen(SEEN);
 
+  /* Light on a dark ground, as one picture one pixel thick, stretched to size. Bars side by side would leave false lines, and here a
+     dark line means cancelling. bright(u), u from 0 to 1 along the picture: the brightness there. */
+  function lit(k, colour, x, y, w, h, n, bright, down) {
+    const pic = document.createElement("canvas"); pic.width = down ? 1 : n; pic.height = down ? n : 1;
+    const g = pic.getContext("2d"), img = g.createImageData(pic.width, pic.height), full = colour.match(/[\d.]+/g).map(Number), dark = [11, 13, 28];      // dark: #0b0d1c
+    for (let i = 0; i < n; i++) { const a = Math.min(1, bright((i + 0.5) / n) ** 0.5); for (let j = 0; j < 3; j++) img.data[4 * i + j] = Math.round(dark[j] + (full[j] - dark[j]) * a); img.data[4 * i + 3] = 255; }
+    g.putImageData(img, 0, 0); k.g.drawImage(pic, x, y, w, h);
+  }
+
   function setup(k, s) {
     const c = Lab.colour(s.l), end = GX + FAR, g = 2 + 0.07 * s.w;             // g: the gap as drawn, not to scale
     const name = (str, x, y, o) => k.text(str, x, y, { c: k.soft, size: 18, align: "center", ...o });
@@ -33,7 +42,7 @@
     name("plate with", GX - 12, CY + HALF - 30, { align: "right" }); name("a gap", GX - 12, CY + HALF - 8, { align: "right" });
     // the screen, edge on, lit as the panel says
     k.box(end - 1, CY - HALF, 14, 2 * HALF, "#0b0d1c");
-    for (let y = -HALF; y < HALF; y += 1.5) { const x = L * 1000 * Math.tan(Math.atan(y / FAR) / FAN); k.box(end + 1, CY + y, 10, 1.9, c, Math.min(1, I(s, x) ** 0.5)); }
+    lit(k, c, end + 1, CY - HALF, 10, 2 * HALF, 2 * HALF, (u) => I(s, L * 1000 * Math.tan(Math.atan((2 * u - 1) * HALF / FAR) / FAN)), true);
     name("screen", end - 4, CY + HALF + 56, { c: k.ink, align: "center" });
   }
 
@@ -47,7 +56,7 @@
       Lab.parts.frame(k, [GX + FAR - 4, CY - framed, GX + FAR + 16, CY + framed], [392, 6], [392, 534]);
       k.line([[392, 6], [888, 6], [888, 534], [392, 534], [392, 6]], k.soft, 1.5);
       k.text("the screen, seen from the front", 408, 36, { bold: true, size: 19 });
-      k.box(408, 80, 464, 110, "#0b0d1c"); for (let x = -SEEN; x < SEEN; x += 0.35) k.box(X(x), 80, 1.5, 110, c, Math.min(1, I(s, x) ** 0.5));
+      lit(k, c, 408, 80, 464, 110, 928, (u) => I(s, (2 * u - 1) * SEEN));
       for (const q of [-1, 1]) for (const y of [68, 190]) k.line([[X(q * sh) + 2 * q, y], [X(q * sh) + 2 * q, y + 12]], k.ink, 2);      // above and below, not over the light
       k.text("straight lines would stay in here", 640, 64, { c: k.soft, size: 18, align: "center" });
       const p = k.plot({ x: 408, y: 250, w: 464, h: 170, xr: [-SEEN, SEEN], yr: [0, 1.05], yl: "brightness", xl: "place on the screen (mm)", xt: [-80, -40, 0, 40, 80] }); p.curve((x) => I(s, x), k.violet, 3, [], 1200);

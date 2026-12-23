@@ -19,6 +19,7 @@
 - Bohr radius | the-shape-of-an-atom | The natural size of a hydrogen atom, 0.053 nm.
 - Bond | why-atoms-hold-together | Two atoms that have less energy together than apart, usually because they share electrons.
 - Boson | no-two-alike | A particle whose wave stays the same when two of them swap. Photons are bosons, and like to be together.
+- Bragg angle | sound-that-bends-light | The slant at which the weak reflections from a row of even stripes all arrive in step. | find: Bragg angle
 - Brewster's angle | a-filter-that-lets-more-through | The angle at which one kind of polarised light is not reflected at all. | find: one angle
 - Bulk modulus | what-waves-in-sound | How hard a stuff resists a change of size.
 - Circular polarisation | one-crystal-two-speeds | Light whose direction of vibration turns round like a screw. | find: light that goes round

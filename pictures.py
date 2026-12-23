@@ -595,3 +595,7 @@ def t():      # the table of a cube crystal: three colours, the rest empty
             s += f'<path d="{box}" fill="{col}"/>' if col else stroke(box, I, 1)
     return s
 PICTURES["how-few-numbers-a-crystal-needs"] = t()
+def t():      # stripes of sound, a beam in, a straight beam and a bent one out
+    s = "".join(stroke(f"M84 {y}H156", P, 7) for y in (26, 50, 74, 98, 122))
+    return s + stroke("M14 44L120 74L226 104", R, 6) + stroke("M120 74L226 40", R, 6)
+PICTURES["sound-that-bends-light"] = t()

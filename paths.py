@@ -83,5 +83,6 @@ PATHS = [
   ("three-speeds-in-one-crystal", "Some crystals have two directions with no double image."),
   ("squeezed-plastic-shows-colours", "Bend a clear ruler and see where it is stressed."),
   ("how-few-numbers-a-crystal-needs", "Turn a block: if it looks the same, it must answer the same."),
+  ("sound-that-bends-light", "Stripes of sound send a laser beam a new way."),
  ]),
 ]

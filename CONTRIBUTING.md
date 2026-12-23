@@ -40,7 +40,8 @@ python3 check.py
 - Every figure has `say` (what the picture shows now, in one or two sentences) and one or two tasks in `find` that can really be reached with the sliders.
 - Colour is never the only sign of anything.
 - `colour: B=violet` at the top of `lesson.md` prints that symbol in the colour it has in the figures. Use violet, cyan, red or gold.
-- Draw with the kit where you can. It has light and dark, print, a 3D camera, waves on water (`Lab.ripples`) and the clouds of hydrogen (`Lab.atom`).
+- Draw with the kit where you can. It has print, a 3D camera, waves on water (`Lab.ripples`) and the clouds of hydrogen (`Lab.atom`).
+- A figure is light on a light page and dark on a dark one. Take colours from the kit (`k.ink`, `k.violet`, ...), and paint your own pictures with `Lab.tone`. Look at it in both, and check that words such as "the white arrow" or "the dark part" are true on both.
 - **Sources** has at least two that anyone can open. **Go further** has at least two things to play with, watch, read or do.
 - Short sentences and everyday words. Explain a new word where it first appears, and add it to `words.md`.
 

@@ -1,9 +1,15 @@
 /* The drawing kit behind the lesson figures.
-   Lab(id, { h, controls, animate, init(s), step(s, dt), change(s, name), draw(k, s, t) })
+   Lab(id, { h, controls, animate, init(s), step(s, dt), change(s, name), paint(s), draw(k, s, t) })
    say(s): one or two sentences that describe the picture as it is now, read out by screen readers after each change.
    find: [[task, (s) => reached]]: small tasks under the figure that tick themselves off.
    warm: seconds to run before the first picture. turn: true lets the reader turn a 3D picture by dragging or with the arrow keys (s.yaw, s.pitch).
-   Every figure is drawn on a dark stage 900 units wide. s holds the control values.
+   Every figure is 900 units wide. s holds the control values.
+   The stage follows the page: light on a light page, dark on a dark page, white on paper. So take colours from k (k.ink, k.soft,
+   k.paper, k.violet, ...), never fixed ones. For a picture painted pixel by pixel, Lab.tone(d, j, a, b) writes one pixel at d[j]:
+   the stage colour tinted by a (violet) and b (cyan), each 0 to 1. A picture of real light on a screen in a dark room may stay
+   dark, as a small window in the stage, never as the whole stage.
+   paint(s): remakes pictures kept outside draw() (a canvas of the figure's own) when the colours change. It must not reset
+   anything the reader set or counted.
 
    draw() does not paint. It fills a list of shapes (k.line, k.dot, k.text, ...). The kit paints the list. That is why every
    figure can draw itself in when it first appears, and can flow from the old picture to the new one when a control changes. */

@@ -8,7 +8,7 @@
   const RED = (a) => "rgba(230, 40, 60, " + a.toFixed(3) + ")", BLUE = (a) => "rgba(40, 110, 220, " + a.toFixed(3) + ")";
   const num = (x) => x < 10 ? x.toFixed(1) : x.toFixed(0);
 
-  Lab("fig1", { h: 520, animate: true, label: "A wave in the ground runs along a fibre: between two marks it stretches some parts and squeezes others, and only the sum is heard",
+  Lab("fig1", { h: 520, foot: true, animate: true, label: "A wave in the ground runs along a fibre: between two marks it stretches some parts and squeezes others, and only the sum is heard",
     say: (s) => "In " + GROUND[s.g].name + " a sound of " + s.f + " hertz is " + num(wl(s)) + " metres long. With marks " + (+s.G).toFixed(1) + " metres apart the signal is worth " + felt(s.G, wl(s)).toFixed(1) + " metres of even stretch.",
     find: [["Make a loud sound that the fibre does not hear.", (s) => Math.round(s.G / wl(s)) >= 1 && Math.abs(s.G / wl(s) - Math.round(s.G / wl(s))) < 0.02],
       ["At 20 Hz in soil, make the signal as large as it can be.", (s) => s.g === 0 && s.f === 20 && Math.abs(Math.sin(Math.PI * s.G / wl(s))) > 0.995]],
@@ -53,7 +53,7 @@
       k.text("sum between the marks, now", 220, 272, { align: "center", c: k.soft, size: 17 });
       k.line([[bx, 284], [bx, 316]], k.soft, 2);
       k.box(Math.min(bx, bx + now * bw), 288, Math.abs(now) * bw, 24, now > 0 ? RED(0.8) : BLUE(0.8));
-      k.text("signal: like " + peak.toFixed(1) + " m of glass stretched evenly", 220, 366, { align: "center", bold: true, size: 19 });
+      k.foot("signal: like " + peak.toFixed(1) + " m of glass stretched evenly");
       k.text("the wave is drawn far slower than real", 220, 458, { align: "center", c: k.soft, size: 16 });
       /* ---- the signal against the distance between the marks ---- */
       const top = [4, 8, 16, 32].find((v) => v >= 1.1 * felt(Math.min(30, L / 2), L)) || 32;   // the scale follows the wave, so the shape shows
@@ -66,7 +66,7 @@
   const blur = (T) => C * T * 1e-9 / (2 * N);                                          // m
   const noise = (T) => 0.12 * Math.sqrt(100 / T), WEAK = 0.45;
   const G = (() => { let seed = 5; const r = () => (seed = (seed * 48271) % 2147483647) / 2147483647; return Array.from({ length: 201 }, () => Math.sqrt(-2 * Math.log(r())) * Math.cos(2 * Math.PI * r())); })();
-  Lab("fig2", { h: 440, label: "Two sources seen by the fibre: a long flash blurs them into one, a short flash leaves the weak one lost in noise",
+  Lab("fig2", { h: 404, foot: true, label: "Two sources seen by the fibre: a long flash blurs them into one, a short flash leaves the weak one lost in noise",
     say: (s) => "A flash " + s.T + " nanoseconds long blurs over " + blur(s.T).toFixed(1) + " metres. The two sources are " + s.D + " metres apart.",
     find: [["Lift the weak source clear of the noise.", (s) => WEAK / noise(s.T) >= 3],
       ["Tell two sources 10 m apart, both clear of the noise.", (s) => s.D === 10 && blur(s.T) < 9 && WEAK / noise(s.T) >= 3]],
@@ -81,7 +81,7 @@
       for (const [m, name, y] of [[a, "strong source", 46], [b, "weak source", 66]]) { k.line([[p.X(m), 80], [p.X(m), 300]], k.soft, 1.5, [4, 6]); k.text(name, p.X(m), y, { align: m < 50 ? "right" : "left", size: 17, c: k.soft }); }
       /* the stretch of fibre that answers at one moment, drawn to the same scale */
       k.box(p.X(50) - (p.X(w) - p.X(0)) / 2, 362, p.X(w) - p.X(0), 14, RED(0.75));
-      k.text("a flash of " + s.T + " ns gathers echoes from " + w.toFixed(1) + " m at once", p.X(50), 402, { align: "center", bold: true, size: 20 });
-      k.text("noise " + (sd / WEAK).toFixed(2) + " of the weak source", p.X(50), 430, { align: "center", c: k.soft, size: 17 });
+      k.foot("a flash of " + s.T + " ns gathers echoes from " + w.toFixed(1) + " m at once", "noise " + (sd / WEAK).toFixed(2) + " of the weak source");
+
     } });
 })();

@@ -3,7 +3,7 @@
   const nw = 1.33, kinds = [["Plastic bead", 1.59], ["Glass bead", 1.45], ["Air bubble", 1]], beam = (x) => Math.exp(-2 * (x / 1.5) ** 2);       // lengths in bead radii
   function bend(b, nb) { const m = b * nw / nb, A = Math.asin(b); return Math.abs(m) >= 1 ? -Math.sign(b) * (Math.PI - 2 * Math.abs(A)) : 2 * (A - Math.asin(m)); }
   function push(X, nb) { let f = 0, all = 0; for (let i = 0; i < 400; i++) { const b = (i + 0.5) / 200 - 1, w = beam(X + b); f += w * Math.sin(bend(b, nb)); all += w; } return f / 400 * 2; }
-  Lab("fig1", { h: 540, label: "A laser, a lens and a bead in water between two glasses, and the rays through the bead enlarged",
+  Lab("fig1", { h: 522, foot: true, label: "A laser, a lens and a bead in water between two glasses, and the rays through the bead enlarged",
     say: (s) => { const f = push(s.x, kinds[s.n][1]); return kinds[s.n][0] + ", " + (Math.abs(s.x) < 0.05 ? "in the middle of the beam. There is no sideways push." : Math.abs(s.x).toFixed(1) + " radii to the " + (s.x > 0 ? "right" : "left") + " of the middle. The light pushes it " + (f * s.x < 0 ? "back towards the brightest place." : "out of the beam.")); },
     find: [["Find the place where the sideways push is zero.", (s) => Math.abs(s.x) < 0.05], ["Push something out of the beam.", (s) => push(s.x, kinds[s.n][1]) * s.x > 0.01]],
    
@@ -36,7 +36,7 @@
       }
       g.restore(); k.ring(cx, cy, r, k.ink, 2);
       const f = push(s.x, nb), L = 370 * f; if (Math.abs(f) > 0.01) k.arrow(X, Y, X + L, Y, k.red, 9); else k.dot(X, Y, 8, k.red);
-      k.box(398, 478, 444, 48, k.wash); k.text(Math.abs(f) < 0.01 ? "No sideways push" : f * s.x < 0 ? "Pulled back to the bright middle" : "Pushed out of the light", cx, 510, { align: "center", bold: true, size: 22 });
+      k.foot(Math.abs(f) < 0.01 ? "No sideways push" : f * s.x < 0 ? "Pulled back to the bright middle" : "Pushed out of the light");
     } });
 
   /* The tight focus of the text: a drawing only. */
@@ -54,7 +54,7 @@
 
   const kT = 4.05, gam = 9.42;                                       // kT in pN nm at 20 °C; drag in pN s / mm, so rate = stiffness / drag per ms
   const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
-  Lab("fig2", { h: 400, animate: true, warm: 4, label: "The jitter of a bead held by light",
+  Lab("fig2", { h: 400, foot: true, animate: true, warm: 4, label: "The jitter of a bead held by light",
     say: (s) => "Light at " + s.p + " times. The stiffness is " + 5 * s.p + " piconewtons per micrometre and the bead jitters by about " + Math.sqrt(kT / (0.005 * s.p)).toFixed(0) + " nanometres.",
     find: [["Hold the bead to within 10 nm.", (s) => Math.sqrt(kT / (0.005 * s.p)) < 10]],
    
@@ -71,6 +71,6 @@
       k.g.save(); k.g.beginPath(); k.g.rect(70, 40, 820, 290); k.g.clip(); k.line(s.tr.map(([h, x]) => [p.X(t += h), p.Y(x)]), k.violet, 1.5);
       const top = 1 / (sd * Math.sqrt(2 * Math.PI)), w = 200 / 0.057; s.bins.forEach((c, i) => { const x = (i - 30) * 3; if (s.n) k.box(630, p.Y(x + 1.5), c / s.n / 3 * w, p.Y(0) - p.Y(3) - 1, k.violet, 0.6); });
       k.line(Array.from({ length: 121 }, (_, i) => { const x = -90 + 1.5 * i; return [630 + w * top * Math.exp(-x * x / 2 / sd / sd), p.Y(x)]; }), k.red, 2.5); k.g.restore();
-      k.text("calculated", 640, 28, { size: 17, c: k.soft }); k.text("spread " + sd.toFixed(0) + " nm", 640, 362, { bold: true }); k.text("stiffness " + 5 * s.p + " pN/µm", 640, 388, { c: k.soft, size: 18 });
+      k.text("calculated", 640, 28, { size: 17, c: k.soft }); k.foot("spread " + sd.toFixed(0) + " nm", ["stiffness " + 5 * s.p + " pN/µm", k.soft]);
     } });
 })();

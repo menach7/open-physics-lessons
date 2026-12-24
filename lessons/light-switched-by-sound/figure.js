@@ -10,7 +10,7 @@
   const START = 0.75, TMAX = 300;                                                  // the edge starts START beam widths below; ns shown
   const clock = (t) => Math.min(TMAX, ((t % 8) / 6) * TMAX);                       // one run takes 6 s, then rests 2 s
 
-  Lab("fig1", { h: 520, animate: true, warm: 3, label: "Sound switched on in a crystal: its front edge crosses the laser beam and the new beam lights up",
+  Lab("fig1", { h: 520, foot: true, animate: true, warm: 3, label: "Sound switched on in a crystal: its front edge crosses the laser beam and the new beam lights up",
     say: (s) => "A beam " + (+s.d).toFixed(2) + " millimetres wide in " + STUFF[s.m].name + ": the new beam takes " + rise(s).toFixed(1) + " nanoseconds to rise.",
     find: [["Switch in less than 10 ns.", (s) => rise(s) < 10], ["Make the switching take more than 100 ns.", (s) => rise(s) > 100]],
     controls: [{ name: "m", label: "Material", options: ["Tellurium dioxide", "Glass"], value: 0 },
@@ -40,7 +40,7 @@
       k.dot(190, 320, 4, k.ink); k.dot(190, 354, 4, k.ink); k.line([[190, 354], ns > 0 ? [190, 322] : [210, 328]], k.ink, 3); k.line([[190, 354], [190, 370]], k.ink, 2);
       k.text(ns > 0 ? "switch: on" : "switch: off", 216, 342, { size: 17, c: k.soft });
       if (up) k.text("sound maker", 236, y2 + 14, { size: 17, c: k.soft }); else k.text("sound maker", 196, y1 - 30, { size: 17, c: k.soft });
-      k.text("new colour: laser " + (up ? "+" : "−") + " 80 MHz", 220, 462, { align: "center", bold: true, size: 19 });
+      k.foot("new colour: laser " + (up ? "+" : "−") + " 80 MHz", "rise from 10% to 90%: " + rise(s).toFixed(rise(s) < 20 ? 1 : 0) + " ns");
       Lab.parts.frame(k, [cx - 14, cy - 14, cx + 14, cy + 14], [466, 56], [466, 300]);
       /* ---- the edge of the sound crossing the beam, 1.5 mm of crystal from top to bottom ---- */
       const L0 = 466, R0 = 890, zy = 178, PX = 160 * 1000;                          // pixels per metre
@@ -61,11 +61,11 @@
       p.curve((x) => below(-START * d + v * x * 1e-9, d), k.red, 3.5);
       for (const q of [0.1, 0.9]) k.line([[p.X(0), p.Y(q)], [p.X(TMAX), p.Y(q)]], k.soft, 1, [5, 5]);
       k.dot(p.X(ns), p.Y(e), 7, k.red); k.text("ns", p.X(TMAX) + 30, p.Y(0) + 20, { size: 15, c: k.soft });
-      k.text("rise from 10% to 90%: " + rise(s).toFixed(rise(s) < 20 ? 1 : 0) + " ns", 660, 512, { align: "center", bold: true, size: 20 });
+
     } });
 
   /* ---- fig2: the colour. Angles drawn far larger than real ---- */
-  Lab("fig2", { h: 440, animate: true, label: "The arrows of light and sound close into a triangle, and the two beams beat on a detector",
+  Lab("fig2", { h: 420, foot: true, animate: true, label: "The arrows of light and sound close into a triangle, and the two beams beat on a detector",
     say: (s) => "Sound of " + s.f + " megahertz running " + (s.a ? "away from" : "towards") + " the light makes the new beam " + (s.a ? "lower" : "higher") + " by " + s.f + " megahertz.",
     find: [["Make the light lower by 100 MHz.", (s) => s.a === 1 && s.f === 100]],
     controls: [{ name: "a", label: "Sound runs", options: ["Towards the light", "Away from it"], value: 0 },
@@ -88,7 +88,7 @@
       p.curve((x) => 1 + Math.cos(2 * Math.PI * x / T), k.cyan, 3.5);
       const now = (t * 6) % 50; k.dot(p.X(now), p.Y(1 + Math.cos(2 * Math.PI * now / T)), 7, k.cyan);
       k.text("both beams on one detector", 700, 30, { align: "center", bold: true, size: 20 });
-      k.text("it flickers " + s.f + " million times a second", 700, 364, { align: "center", size: 19 });
-      k.text("the new beam is " + (up ? "higher" : "lower") + " by " + s.f + " MHz", 700, 396, { align: "center", bold: true, size: 21 });
+
+      k.foot("the new beam is " + (up ? "higher" : "lower") + " by " + s.f + " MHz", "it flickers " + s.f + " million times a second");
     } });
 })();

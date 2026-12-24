@@ -15,7 +15,7 @@
   /* Threshold current, kA/cm2, in two parts: to fill the layer until it is clear, and to add the gain that repays the losses. */
   const parts = (d, al) => { const c = 1.602e-19 * d * 1e-4 / 2e-9 / 1e3; return { fill: c * 1.5e18, gain: c * 48 / (share(d, al) * 2.5e-16) }; };
 
-  Lab("fig1", { h: 640, animate: true, warm: 1.5, label: "A laser chip cut open; the energy steps across its layers with the caught electrons and holes; and the light's strength across them",
+  Lab("fig1", { h: 612, foot: true, animate: true, warm: 1.5, label: "A laser chip cut open; the energy steps across its layers with the caught electrons and holes; and the light's strength across them",
     say: (s) => "A layer " + (+s.d).toFixed(2) + " micrometres thick with " + s.al + " percent aluminium outside: " + (+s.al ? "electrons and holes are held, and " + Math.round(100 * share(+s.d, +s.al)) + " percent of the light is in the layer." : "one material: nothing holds the electrons or the light."),
     find: [["Hold at least half of the light inside the layer.", (s) => share(+s.d, +s.al) >= 0.5], ["With no aluminium, make the layer 0.40 µm or more. Is anything held?", (s) => +s.al === 0 && +s.d >= 0.4]],
     controls: [{ name: "d", label: "Thickness of the layer", min: 0.02, max: 0.5, step: 0.01, value: 0.1, show: (v) => (+v).toFixed(2) + " µm" },
@@ -50,10 +50,10 @@
       const f = profile(d, al);
       k.line(Array.from({ length: 391 }, (_, i) => { const y = -1 + 2 * i / 390; return [g.X(y), g.Y(f(y))]; }), RED, 3.5);
       k.text("the layer", g.X(half) + 6, g.Y(1.08), { size: 15 });
-      k.text(held ? Math.round(100 * G) + "% of the light is in the layer" : "one material: nothing holds electrons or light", 450, 628, { align: "center", bold: true, size: 20 });
+      k.foot(held ? Math.round(100 * G) + "% of the light is in the layer" : "one material: nothing holds electrons or light");
     } });
 
-  Lab("fig2", { h: 420, label: "The current a chip laser needs against the thickness of its thin layer, in two parts",
+  Lab("fig2", { h: 396, foot: true, label: "The current a chip laser needs against the thickness of its thin layer, in two parts",
     say: (s) => { const p = parts(+s.d, 30); return "A layer " + (+s.d).toFixed(3) + " micrometres thick needs " + (p.fill + p.gain).toFixed(2) + " kiloamps on each square centimetre."; },
     find: [["Find the thickness that needs the least current.", (s) => Math.abs(+s.d - 0.055) <= 0.008]],
     controls: [{ name: "d", label: "Thickness of the layer", min: 0.02, max: 0.5, step: 0.005, value: 0.2, show: (v) => (+v).toFixed(3) + " µm" }],
@@ -63,6 +63,6 @@
       curve((p) => p.fill, CYAN, 2.5, [7, 5]); curve((p) => p.gain, GOLD, 2.5, [2, 4]); curve((p) => p.fill + p.gain, RED, 3.5);
       const p = parts(+s.d, 30); k.dot(g.X(+s.d), g.Y(Math.min(8, p.fill + p.gain)), 8, k.ink);
       k.line([[560, 66], [590, 66]], RED, 3.5); k.text("all of it", 598, 72, { size: 16 }); k.line([[560, 90], [590, 90]], CYAN, 2.5, [7, 5]); k.text("to fill the layer", 598, 96, { size: 16 }); k.line([[560, 114], [590, 114]], GOLD, 2.5, [2, 4]); k.text("to repay the losses", 598, 120, { size: 16 });
-      k.text((p.fill + p.gain).toFixed(2) + " kA/cm², " + Math.round(100 * share(+s.d, 30)) + "% of the light in the layer", 450, 408, { align: "center", bold: true, size: 20 });
+      k.foot((p.fill + p.gain).toFixed(2) + " kA/cm², " + Math.round(100 * share(+s.d, 30)) + "% of the light in the layer");
     } });
 })();

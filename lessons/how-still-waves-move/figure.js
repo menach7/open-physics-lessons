@@ -43,7 +43,7 @@
     } });
 
   const n0 = 15, w1 = 2 * Math.PI / 4 / (2 * n0), M = 300;
-  Lab("fig2", { h: 380, animate: true, label: "A lump made of many steps bouncing in a box",
+  Lab("fig2", { h: 326, foot: true, animate: true, label: "A lump made of many steps bouncing in a box",
     say: (s) => (s.n < 0.4 ? "Hardly more than one step is in the mix. " : "About " + Math.round(4 * s.n) + " steps are mixed. ") + (s.n < 0.6 ? "The electron is a blur over the whole box." : "A lump about " + (100 / (2 * Math.PI * s.n) * 2).toFixed(0) + " percent of the box wide runs to and fro, spreads, and much later comes together again."),
     find: [["Make a lump you can follow with your eyes.", (s) => s.n >= 2], ["Let it blur, and wait a minute for a lump to come back.", (s) => s.n >= 1.5 && s.time > 58]],
     controls: [{ name: "n", label: "Spread of steps", min: 0, max: 4, step: 0.1, value: 0, show: (v) => "± " + v.toFixed(1) }],
@@ -53,6 +53,6 @@
       for (let i = 0; i <= M; i++) { const x = i / M; let re = 0, im = 0; s.c.forEach((g, j) => { if (g < 1e-3) return; const n = j + 1, a = -w1 * n * n * s.time - n * Math.PI * 0.2, q = g * psi(n, x); re += q * Math.cos(a); im += q * Math.sin(a); }); P.push(re * re + im * im); }
       top = 4.4 * Math.max(0.6, s.n) + 0.6; const pts = P.map((p, i) => [X(i / M), y - 240 * Math.min(1.05, p / top)]);
       k.area([[X(0), y], ...pts, [X(1), y]], k.violet, 0.4); k.line(pts, k.violet, 2.5); k.line([[X(0), 40], [X(0), y], [X(1), y], [X(1), 40]], k.ink, 5);
-      k.text("trips there and back: " + (s.time / 4).toFixed(1), 60, 338, { bold: true }); k.text("the whole pattern returns after 30, and a mirror image after 15", 60, 370, { c: k.soft, size: 18 });
+      k.foot("trips there and back: " + (s.time / 4).toFixed(1), ["the whole pattern returns after 30, and a mirror image after 15", k.soft]);
     } });
 })();

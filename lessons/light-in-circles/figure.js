@@ -25,13 +25,13 @@
       k.line([[566, 350], [611, 350]], k.red, 3.5); k.text("first lap", 626, 357); k.line([[566, 384], [611, 384]], k.violet, 2); k.text("the next seven", 626, 391);
     } });
 
-  Lab("fig2", { h: 400, label: "The comb of colours that fit",
+  Lab("fig2", { h: 400, foot: true, label: "The comb of colours that fit",
     say: (s) => "With " + s.r + " percent kept after each lap, the lines are " + (Math.PI * Math.sqrt(s.r / 100) / (1 - s.r / 100)).toFixed(0) + " times narrower than the space between them.",
     find: [["Make the lines at least 50 times narrower than their spacing.", (s) => Math.PI * Math.sqrt(s.r / 100) / (1 - s.r / 100) >= 50]],
    
     controls: [{ name: "r", label: "Kept after each lap", min: 50, max: 99, step: 1, value: 80, show: (v) => v + "%" }],
     draw(k, s) {
       const r = s.r / 100, p = k.plot({ x: 60, y: 60, w: 800, h: 260, xr: [292.5, 296.5], yr: [0, 1.05], xl: "waves in one lap", yl: "light stored (share of the best)", xt: [293, 294, 295, 296], yt: [0, 0.5, 1] });
-      p.curve((w) => strength(w, r) * (1 - r) ** 2, k.violet, 2.5, [], 1600); k.text("spacing / width = " + (Math.PI * Math.sqrt(r) / (1 - r)).toFixed(0), 860, 36, { align: "right", bold: true });
+      p.curve((w) => strength(w, r) * (1 - r) ** 2, k.violet, 2.5, [], 1600); k.foot("spacing / width = " + (Math.PI * Math.sqrt(r) / (1 - r)).toFixed(0));
     } });
 })();

@@ -75,7 +75,7 @@
   /* ---- fig2: a wide lamp and two slits, 1 m from the lamp and 1 m from the screen ---- */
   const LAM = 550e-9;
   const vis = (d, w) => { const q = Math.PI * d * 1e-3 * w * 1e-3 / LAM; return Math.abs(Math.sin(q) / q); };
-  Lab("fig2", { h: 440, label: "A lamp of some width lights two slits; the stripes of each point of the lamp, and their sum",
+  Lab("fig2", { h: 368, foot: true, label: "A lamp of some width lights two slits; the stripes of each point of the lamp, and their sum",
     say: (s) => "Lamp " + (+s.w).toFixed(2) + " mm wide, slits " + (+s.d).toFixed(2) + " mm apart. The stripes are " + Math.round(100 * vis(s.d, s.w)) + " percent clear.",
     find: [["Wash the stripes out: under 10% clear.", (s) => vis(s.d, s.w) < 0.1], ["Now, without touching the slits, bring them back: over 60%.", (s) => s.washed === +s.d && vis(s.d, s.w) > 0.6]],
     controls: [{ name: "w", label: "Width of the lamp", min: 0.1, max: 3, step: 0.05, value: 0.4, show: (v) => (+v).toFixed(2) + " mm" },
@@ -98,7 +98,7 @@
       g.curve(sum, k.ink, 4, null, 300);
       k.text("thin lines: from the top, middle and bottom of the lamp", 660, 320, { align: "center", c: k.soft, size: 17 });
       k.text("thick: all of it together", 660, 344, { align: "center", c: k.soft, size: 17 });
-      k.text("stripes " + Math.round(100 * V) + "% clear", 450, 396, { align: "center", bold: true, size: 26 });
-      k.text("lamp to slits and slits to screen: 1 m each, green light", 450, 428, { align: "center", c: k.soft, size: 17 });
+      k.foot("stripes " + Math.round(100 * V) + "% clear", ["lamp to slits and slits to screen: 1 m each, green light", k.soft]);
+
     } });
 })();

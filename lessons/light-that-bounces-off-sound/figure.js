@@ -9,7 +9,7 @@
   const RED = (a) => "rgba(230, 40, 60, " + a.toFixed(3) + ")";
   const line = (f, f0) => 1 / (1 + ((f - f0) / 0.015) ** 2);          // a line 30 MHz wide, GHz
 
-  Lab("fig1", { h: 520, animate: true, warm: 1, label: "A fibre in a dam wall with a screen showing the pitch of its echo, and the glass inside with one faint sound wave",
+  Lab("fig1", { h: 514, foot: true, animate: true, warm: 1, label: "A fibre in a dam wall with a screen showing the pitch of its echo, and the glass inside with one faint sound wave",
     say: (s) => "Stripes of sound " + (+s.L).toFixed(3) + " micrometres apart, running " + (s.d ? "towards" : "away from") + " the light. " + Math.round(100 * share(+s.L)) + " percent of the best echo comes back.",
     find: [["Find the sound that sends the light back.", (s) => share(+s.L) > 0.99], ["Make the echo come back with a higher pitch than the light sent in.", (s) => share(+s.L) > 0.99 && s.d === 1]],
     controls: [{ name: "L", label: "Stripes apart", min: 0.3, max: 0.8, step: 0.004, value: 0.4, show: (v) => (+v).toFixed(3) + " µm" },
@@ -57,13 +57,11 @@
       k.text("light that comes back, from " + SENDS + " stripes", 678, 366, { align: "center", size: 18, c: k.soft });
       k.box(498, 380, 360, 20, k.soft, 0.22); k.box(498, 380, 360 * S, 20, k.gold, 0.95);
       k.text(Math.round(100 * S) + "% of the most", 678, 426, { align: "center", size: 18 });
-      if (found) {
-        k.text("echoes in step", 678, 462, { align: "center", bold: true, size: 22 });
-        k.text("pitch " + (s.d ? "up" : "down") + " by " + fB.toFixed(2) + " GHz", 678, 492, { align: "center", bold: true, size: 22 });
-      } else k.text(S > 0.5 ? "not quite in step" : "the echoes spoil each other", 678, 470, { align: "center", size: 20, c: k.soft });
+      if (found) k.foot("pitch " + (s.d ? "up" : "down") + " by " + fB.toFixed(2) + " GHz", "echoes in step");
+      else k.foot(S > 0.5 ? "not quite in step" : "the echoes spoil each other");
     } });
 
-  Lab("fig2", { h: 400, label: "The line in the echo's pitch from one place on the fibre, moved by stretching and by warming",
+  Lab("fig2", { h: 336, foot: true, label: "The line in the echo's pitch from one place on the fibre, moved by stretching and by warming",
     say: (s) => "Stretched " + s.o + " millionths and warmed " + s.w + " degrees: the line has moved by " + moved(s.o, s.w).toFixed(0) + " megahertz.",
     find: [["Move the line by 25 MHz by stretching only.", (s) => s.w === 0 && Math.abs(moved(s.o, s.w) - 25) < 0.3], ["Now move it by 25 MHz by warming only.", (s) => s.o === 0 && Math.abs(moved(s.o, s.w) - 25) < 0.3]],
     controls: [{ name: "o", label: "Stretch", min: 0, max: 1000, step: 10, value: 200, show: (v) => v + " millionths" },
@@ -74,7 +72,7 @@
       p.curve((f) => 1 / (1 + (f / 15) ** 2), k.soft, 2, [6, 5], 320);
       p.curve((f) => 1 / (1 + ((f - d) / 15) ** 2), k.red, 3.5, null, 320);
       if (d > 4) k.arrow(p.X(0), p.Y(1.08), p.X(d), p.Y(1.08), k.ink, 3);
-      k.text("moved by " + d.toFixed(0) + " MHz", 460, 344, { align: "center", bold: true, size: 24 });
-      k.text("the same as " + Math.round(d / 0.05) + " millionths of stretch alone, or " + d.toFixed(0) + " °C alone", 460, 380, { align: "center", size: 18, c: k.soft });
+      k.foot("moved by " + d.toFixed(0) + " MHz", ["the same as " + Math.round(d / 0.05) + " millionths of stretch alone, or " + d.toFixed(0) + " °C alone", k.soft]);
+
     } });
 })();

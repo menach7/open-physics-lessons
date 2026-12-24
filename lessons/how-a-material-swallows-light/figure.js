@@ -71,7 +71,7 @@
   /* one dark line: the share through at x widths from its middle, for the amount a of material */
   const through = (a, x) => Math.exp(-a / (1 + x * x));
   const half = (a) => Math.sqrt(Math.max(0, a / -Math.log((1 + Math.exp(-a)) / 2) - 1));       // half the width at half the depth; 1 for a thin layer
-  Lab("fig2", { h: 420, label: "One dark line in the colours that get through, for more and more material",
+  Lab("fig2", { h: 420, foot: true, label: "One dark line in the colours that get through, for more and more material",
     say: (s) => { const a = 10 ** s.u; return "Amount " + a.toFixed(a < 10 ? 1 : 0) + ". In the middle " + (100 * through(a, 0)).toFixed(0) + " percent gets through, and the line is " + half(a).toFixed(1) + " times as wide as that of a thin layer."; },
     find: [["Make the line black in the middle and three times as wide as a thin layer's.", (s) => through(10 ** s.u, 0) < 0.01 && Math.abs(half(10 ** s.u) - 3) < 0.15]],
     controls: [{ name: "u", label: "Amount of material", min: -1, max: 2, step: 0.01, value: -0.3, show: (v) => (10 ** v).toFixed(10 ** v < 10 ? 1 : 0) }],
@@ -80,8 +80,8 @@
       const g = k.plot({ x: 70, y: 40, w: 780, h: 250, xr: [-12, 12], yr: [0, 1.1], xt: [-12, -9, -6, -3, 0, 3, 6, 9, 12], yt: [0, 0.5, 1], xl: "colour: steps from the middle of the line", yl: "share that gets through" });
       g.curve((x) => through(a, x), k.violet, 3.5, null, 480);
       k.line([[g.X(-w), g.Y(mid)], [g.X(w), g.Y(mid)]], k.red, 3); for (const x of [-w, w]) k.line([[g.X(x), g.Y(mid) - 8], [g.X(x), g.Y(mid) + 8]], k.red, 3);
-      k.text("middle: " + (100 * T0 >= 0.5 ? (100 * T0).toFixed(0) : "under 1") + "% gets through", 260, 362, { align: "center", bold: true, size: 22 });
-      k.text("width: " + w.toFixed(1) + " × a thin layer's", 660, 362, { align: "center", bold: true, size: 22 });
+      k.foot("middle: " + (100 * T0 >= 0.5 ? (100 * T0).toFixed(0) : "under 1") + "% gets through", "width: " + w.toFixed(1) + " × a thin layer's");
+
       k.text("red bar: the width of the line, halfway down", 460, 400, { align: "center", c: k.soft, size: 17 });
     } });
 })();

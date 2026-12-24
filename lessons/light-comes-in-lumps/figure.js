@@ -74,7 +74,7 @@
     for (const e of s.el) { const x = sx - 1.25 * SPEED * Math.sqrt(e.E) * e.t; if (x > left - 20) k.dot(x, cy + h * 0.6 * e.o + 1.25 * e.vy * e.t, 7.5, k.ink); }
   }
 
-  Lab("fig1", { h: 500, animate: true, warm: 2.5, label: "The whole experiment, with the metal's surface enlarged",
+  Lab("fig1", { h: 478, foot: true, animate: true, warm: 2.5, label: "The whole experiment, with the metal's surface enlarged",
     say: (s) => metals[s.m][0] + " under light of " + s.nm + " nanometres, brightness " + s.b + ", collector at " + volts(s.v) + ". " + verdict(s),
     find: [["Find the longest wavelength that frees electrons from sodium.", (s) => s.m === 0 && s.nm >= 500 && s.nm <= 503], ["Free electrons, then stop the current with the voltage.", (s) => fastest(s) > 0.3 && share(s) === 0]],
     controls: [{ name: "m", label: "Metal", options: metals.map((x) => x[0]), value: 0 },
@@ -95,7 +95,7 @@
       k.dot(X, Y, R, k.paper); k.g.save(); k.g.beginPath(); k.g.arc(X, Y, R, 0, 7); k.g.clip(); surface(k, s, t, X + 12, Y, X - R, X + R, R, 11); k.g.restore(); k.ring(X, Y, R, k.ink, 3);
       k.text(metals[s.m][0] + ", enlarged", X, 440, { align: "center", bold: true, size: 19 }); k.text(m.free === 1 ? "one free electron for each atom" : "two free electrons for each atom", X, 465, { align: "center", c: k.soft, size: 18 });
       const bar = (y, name, v, c) => { k.text(name, 24, y, { c: k.soft, size: 18 }); k.text(v.toFixed(2) + " eV", 24 + W, y, { align: "right", bold: true, size: 18 }); const b = [[24, y + 7], [24 + u * v, y + 7], [24 + u * v, y + 18], [24, y + 18]]; k.area(b, c, 1); k.line([...b, b[0]], k.soft, 1); };
-      bar(396, "one photon brings", E, hue(s.nm)); bar(437, "leaving costs", phi, m.c); k.text(verdict(s), 24, 486, { bold: true });
+      bar(396, "one photon brings", E, hue(s.nm)); bar(437, "leaving costs", phi, m.c); k.foot(verdict(s));
     } });
 
   Lab("fig2", { h: 440, label: "Energy of the fastest electrons against frequency",

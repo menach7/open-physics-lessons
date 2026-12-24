@@ -99,6 +99,8 @@ $$\delta=2(\alpha-\beta).$$
 It enters with momentum $(0,1)$ and leaves with $(-\sin\delta,\cos\delta)$, times $n_wP/c$. The bead receives the difference:
 $$F_x=\frac{n_wP}c\sin\delta,\qquad F_z=\frac{n_wP}c(1-\cos\delta).$$
 For a ray on the right side $F_x$ points right. Two equal rays at $\pm b$ cancel. If the right one is brighter, the bead moves right, towards the light. With $n_b<n_w$, $\delta$ changes sign.
+
+This is for a ray that comes straight up, and $F_z$ then always points up. In a sharp focus the rays come in at a slant. When the bead sits just above the focus, it makes the spreading rays straighter. The light then leaves with more momentum upwards than it came with, so the bead is pushed back down.
 :::
 
 ::: txt

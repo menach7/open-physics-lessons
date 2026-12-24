@@ -72,6 +72,7 @@ say("reach outside (nm)", 633 / (2 * pi * b), 285); say("gap 100 nm", T(100), 0.
 say("fibre limit", math.asin(1.445 / 1.45) / deg, 85.2)
 # light-in-circles
 L = 2 * pi * 50e-6; tau = 1e8 * 1.55e-6 / (2 * pi * c)
+say("85 percent of the wave height, as a share of the power", 0.85 ** 2, 0.72, 0.01)
 say("waves in a lap", L * 1.45 / 1.55e-6, 294); say("spacing (GHz)", c / 1.45 / L / 1e9, 658); say("spacing (nm)", 1.55e-6**2 / 1.45 / L * 1e9, 5.3)
 say("stays for (ns)", tau * 1e9, 82); say("path (m)", c / 1.45 * tau, 17); say("laps", c / 1.45 * tau / L, 54000)
 # holding-a-bead, one-crystal-two-speeds
@@ -864,7 +865,13 @@ say("fig2: clear at the band edge at 1.3e18, not yet at 1.2e18", float(_edge(1.2
 say("figure: light that has left the laser moves away from it (1 = yes)", float("Math.sin(x * 0.11 - 7 * t) * Math.sin(x * 0.037 - 4 * t)" in _f12 and (0.11 - 0.037) * (7 - 4) > 0 and (0.11 + 0.037) * (7 + 4) > 0), 1, 1e-9)
 say("figure: the flash outside is as fast as inside", (110 / 0.18) / (304 * 2), 1, 0.02)
 _f13 = (pathlib.Path(__file__).resolve().parent / "lessons/a-laser-on-a-chip/figure.js").read_text(encoding="utf-8")
-say("figure: same threshold and slope", float("const ITH = 26.4, SLOPE = 1.04" in _f13), 1, 1e-9)
+say("figure: same threshold and slope", float("ith: 26.4, slope: 1.04," in _f13), 1, 1e-9)
+# the violet chip: typical start 26 mA and 1.1 mW for each mA (Shape Optics Technologies, 405 nm laser diode)
+say("figure: the violet chip has the seller's typical start and slope (1 = yes)", float("ith: 26, slope: 1.1," in _f13), 1, 1e-9)
+say("violet photon over infrared photon, energy", 870 / 405, 2, 0.1)
+say("violet chip: photons out for each extra electron", 1.1 / (1239.84 / 405), 1 / 3, 0.1)
+say("violet chip light at 60 mA, mW (graph goes to 40)", 0.004 * 26 + 1.1 * (60 - 26), 37.5, 0.01)
+say("violet chip: first whole mA that gives 30 mW", next(I for I in range(27, 61) if 0.004 * 26 + 1.1 * (I - 26) >= 30), 54, 1e-9)
 
 # light-held-in-a-sandwich: light held, current needed, walls and efficiency
 _gam = lambda d: (lambda D: D * D / (2 + D * D))(2 * math.pi * d / 0.85 * math.sqrt(3.6 ** 2 - 3.4 ** 2))

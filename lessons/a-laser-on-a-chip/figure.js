@@ -2,21 +2,22 @@
   "use strict";
   let GOLD, CYAN, RED, VIO;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
   const hash = (i) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
-  /* Threshold 26.4 mA and slope 1.04 mW for each mA above it (both ends together), from the numbers in the lesson. */
-  const ITH = 26.4, SLOPE = 1.04, power = (I) => (I <= ITH ? 0.004 * I : 0.004 * ITH + SLOPE * (I - ITH));
-  const mw = (I) => power(I).toFixed(I > 0 && power(I) < 0.1 ? 2 : 1);      // a weak glow is not "0.0 mW"
+  /* For each chip: the current where it starts, ith (mA), and the light for each mA above that, slope (mW per mA, all of it).
+     Gallium arsenide: from the numbers in the lesson. Gallium nitride: the typical values of a small 405 nm chip, see Sources. */
+  const power = (I, c) => (I <= c.ith ? 0.004 * I : 0.004 * c.ith + c.slope * (I - c.ith));
+  const mw = (I, c) => power(I, c).toFixed(I > 0 && power(I, c) < 0.1 ? 2 : 1);      // a weak glow is not "0.0 mW"
   /* Atoms seen from the side, to scale. a: distance along the row before it repeats (nm); step: height of one double layer;
      bond: height of the upright bond; shift: sideways position of each double layer, in thirds of a. */
-  const chips = [{ name: "gallium arsenide", nm: 870, beam: "red", other: "arsenic", c: "cyan", a: 0.692, step: 0.326, bond: 0.245, shift: [0, 1, 2], kind: "layers repeat every third" },
-    { name: "gallium nitride", nm: 405, beam: "violet", other: "nitrogen", c: "red", a: 0.552, step: 0.259, bond: 0.196, shift: [0, 1], kind: "layers repeat every second" }];
+  const chips = [{ name: "gallium arsenide", ith: 26.4, slope: 1.04, nm: 870, beam: "red", other: "arsenic", c: "cyan", a: 0.692, step: 0.326, bond: 0.245, shift: [0, 1, 2], kind: "layers repeat every third" },
+    { name: "gallium nitride", ith: 26, slope: 1.1, nm: 405, beam: "violet", other: "nitrogen", c: "red", a: 0.552, step: 0.259, bond: 0.196, shift: [0, 1], kind: "layers repeat every second" }];
 
   Lab("fig1", { h: 642, foot: true, animate: true, warm: 1.5, label: "A laser chip on a metal block; its junction seen from the side, with its atoms; the light given out against the current; and its colours",
-    say: (s) => chips[+s.m].name + ", " + s.I + " milliamps: " + mw(+s.I) + " milliwatts, " + (+s.I === 0 ? "dark." : +s.I > ITH ? "a beam of one narrow colour." : "a weak glow of many colours."),
-    find: [["Find the current where the laser starts.", (s) => +s.I >= 27 && +s.I <= 28], ["Get 30 mW of light or more.", (s) => power(+s.I) >= 30]],
+    say: (s) => chips[+s.m].name + ", " + s.I + " milliamps: " + mw(+s.I, chips[+s.m]) + " milliwatts, " + (+s.I === 0 ? "dark." : +s.I > chips[+s.m].ith ? "a beam of one narrow colour." : "a weak glow of many colours."),
+    find: [["Find the current where the laser starts.", (s) => +s.I >= 27 && +s.I <= 28], ["Get 30 mW of light or more.", (s) => power(+s.I, chips[+s.m]) >= 30]],
     controls: [{ name: "I", label: "Current", min: 0, max: 60, step: 1, value: 10, show: (v) => v + " mA" }, { name: "m", label: "Crystal", options: ["Gallium arsenide", "Gallium nitride"], value: 0 }],
     draw(k, s, t) {
       ({ gold: GOLD, cyan: CYAN, red: RED, violet: VIO } = k);
-      const I = +s.I, on = I > ITH, c = chips[+s.m], strong = on ? Math.min(1, (I - ITH) / 30) : 0;
+      const I = +s.I, c = chips[+s.m], ITH = c.ith, on = I > ITH, strong = on ? Math.min(1, (I - ITH) / 30) : 0;
       /* ---- the set-up ---- */
       k.box(40, 140, 120, 60, k.soft, 0.55); k.line([[40, 140], [160, 140], [160, 200], [40, 200], [40, 140]], k.ink, 1.5);
       k.box(92, 124, 58, 16, k.ink); if (I > 0) k.box(92, 131, 58, 3, k[c.beam], 0.3 + 0.7 * I / 60);
@@ -51,12 +52,12 @@
       k.dot(782, 228, 7, GOLD); k.text("gallium", 796, 234, { size: 15 }); k.dot(782, 252, 5.5, k[c.c]); k.text(c.other, 796, 258, { size: 15 });
       /* ---- light against current ---- */
       const g = k.plot({ x: 70, y: 376, w: 350, h: 200, xr: [0, 60], yr: [0, 40], xt: [0, 20, 40, 60], yt: [0, 10, 20, 30, 40], xl: "current (mA)", yl: "light out (mW)" });
-      k.line(Array.from({ length: 121 }, (_, i) => [g.X(i / 2), g.Y(power(i / 2))]), k[c.beam], 3); k.dot(g.X(I), g.Y(power(I)), 7, k.ink);
+      k.line(Array.from({ length: 121 }, (_, i) => [g.X(i / 2), g.Y(power(i / 2, c))]), k[c.beam], 3); k.dot(g.X(I), g.Y(power(I, c)), 7, k.ink);
       /* ---- its colours ---- */
       const wide = c.nm === 870 ? 40 : 20;
       const h = k.plot({ x: 530, y: 376, w: 330, h: 200, xr: [c.nm - wide, c.nm + wide], yr: [0, 1.1], xt: [c.nm - wide, c.nm, c.nm + wide], yt: [0, 1], xl: "wavelength (nm)", yl: "strength (each at its own scale)" });
       k.line(Array.from({ length: 331 }, (_, i) => { const nm = c.nm - wide + 2 * wide * i / 330, w = on ? wide * 0.02 : wide * 0.45; return [h.X(nm), h.Y(I === 0 ? 0 : Math.exp(-(((nm - c.nm) / w) ** 2)))]; }), k[c.beam], 3);
-      k.foot(mw(I) + " mW: " + (I === 0 ? "dark" : on ? "a beam of one narrow colour" : "a weak glow, every way, many colours"));
+      k.foot(mw(I, c) + " mW: " + (I === 0 ? "dark" : on ? "a beam of one narrow colour" : "a weak glow, every way, many colours"));
     } });
 
   /* ---- fig2: what the chip does to each colour, for so many electrons ---- */

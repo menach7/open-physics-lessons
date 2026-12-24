@@ -2,10 +2,10 @@
   "use strict";
   const strength = (w, r) => 1 / ((1 - r) ** 2 + 4 * r * Math.sin(Math.PI * w) ** 2);
   Lab("fig1", { h: 540, animate: true, label: "A glass ball the width of a thick hair, and a wave that runs round it, lap after lap",
-    say: (s) => { const r = s.r / 100, p = strength(s.w, r) * (1 - r) ** 2; return s.w.toFixed(2) + " waves in one lap, " + s.r + " percent kept after each. " + (Math.abs(s.w - Math.round(s.w)) < 0.001 ? "Every lap is in step, and the light builds up to its best." : "The laps are out of step. The light reaches " + (100 * p).toFixed(1) + " percent of the best."); },
+    say: (s) => { const r = s.r / 100, p = strength(s.w, r) * (1 - r) ** 2; return s.w.toFixed(2) + " waves in one lap, " + s.r + " percent of the wave's height kept each lap. " + (Math.abs(s.w - Math.round(s.w)) < 0.001 ? "Every lap is in step, and the light builds up to its best." : "The laps are out of step. The light reaches " + (100 * p).toFixed(1) + " percent of the best."); },
     find: [["Put every lap in step.", (s) => Math.abs(s.w - Math.round(s.w)) < 0.001], ["Be a tenth of a wave off and still keep half the strength.", (s) => Math.abs(Math.abs(s.w - Math.round(s.w)) - 0.1) < 0.011 && strength(s.w, s.r / 100) * (1 - s.r / 100) ** 2 >= 0.5]],
    
-    controls: [{ name: "w", label: "Waves in one lap", min: 6, max: 12, step: 0.05, value: 8.3, show: (v) => v.toFixed(2) }, { name: "r", label: "Kept after each lap", min: 50, max: 98, step: 1, value: 85, show: (v) => v + "%" }],
+    controls: [{ name: "w", label: "Waves in one lap", min: 6, max: 12, step: 0.05, value: 8.3, show: (v) => v.toFixed(2) }, { name: "r", label: "Wave height kept each lap", min: 50, max: 98, step: 1, value: 85, show: (v) => v + "%" }],
     draw(k, s, t) {
       /* left, to scale: 50 units are 0.1 mm. The ball has the radius of the lesson on a speck, 50 um; a hair is 17 to 181 um wide */
       const name = (str, x, y, o) => k.text(str, x, y, { c: k.soft, size: 18, align: "center", ...o });
@@ -26,10 +26,10 @@
     } });
 
   Lab("fig2", { h: 400, foot: true, label: "The comb of colours that fit",
-    say: (s) => "With " + s.r + " percent kept after each lap, the lines are " + (Math.PI * Math.sqrt(s.r / 100) / (1 - s.r / 100)).toFixed(0) + " times narrower than the space between them.",
+    say: (s) => "With " + s.r + " percent of the wave's height kept each lap, the lines are " + (Math.PI * Math.sqrt(s.r / 100) / (1 - s.r / 100)).toFixed(0) + " times narrower than the space between them.",
     find: [["Make the lines at least 50 times narrower than their spacing.", (s) => Math.PI * Math.sqrt(s.r / 100) / (1 - s.r / 100) >= 50]],
    
-    controls: [{ name: "r", label: "Kept after each lap", min: 50, max: 99, step: 1, value: 80, show: (v) => v + "%" }],
+    controls: [{ name: "r", label: "Wave height kept each lap", min: 50, max: 99, step: 1, value: 80, show: (v) => v + "%" }],
     draw(k, s) {
       const r = s.r / 100, p = k.plot({ x: 60, y: 60, w: 800, h: 260, xr: [292.5, 296.5], yr: [0, 1.05], xl: "waves in one lap", yl: "light stored (share of the best)", xt: [293, 294, 295, 296], yt: [0, 0.5, 1] });
       p.curve((w) => strength(w, r) * (1 - r) ** 2, k.violet, 2.5, [], 1600); k.foot("spacing / width = " + (Math.PI * Math.sqrt(r) / (1 - r)).toFixed(0));

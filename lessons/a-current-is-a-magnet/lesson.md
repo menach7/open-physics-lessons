@@ -108,6 +108,8 @@ $$m=I\pi r^2=\frac{evr}2=\frac e{2m_e}\,L,\qquad L=m_evr .$$
 The radius has dropped out. The moment is proportional to the angular momentum, and points the other way because the electron is negative. With $L=\hbar$,
 $$\mu_B=\frac{e\hbar}{2m_e}=9.27\times10^{-24}\ \text{A m}^2,$$
 the Bohr magneton, the natural unit for the magnetism of atoms.
+
+Spin does not follow this rule: an electron's spin has only $\hbar/2$ along any axis, and yet gives about one whole $\mu_B$, twice what the rule says.
 :::
 :::::
 
@@ -148,11 +150,11 @@ Far from a small loop, on its axis, you double the distance. How strong is the f
 :::
 
 ::: quiz
-An electron rests near a strong, steady magnet. What does the magnet's field do to it?
+A bar magnet has no battery. What keeps its field going?
 
-- It pulls it to the north pole. -> A steady magnetic field acts on *moving* charge.
-- It does not push it anywhere. => Give it some speed and it feels a push, at right angles to its motion. (A strongly uneven field does tug a little on its spin. That is another lesson.)
-- It pushes it along the field lines. -> Even on a moving charge, the push is never along the field.
+- Its atoms' own electrons, each acting as a tiny loop. => Neighbours cancel inside, and only the edge is left, as if a current ran round it.
+- Heat from the room. -> Heat does the opposite: it shakes the small loops out of line.
+- A current left over from when it was made, slowly dying. -> Nothing runs down, and nothing has to feed it. It is how the atoms are built.
 :::
 
 ## Try it on paper

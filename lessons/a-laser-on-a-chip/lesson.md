@@ -19,7 +19,7 @@ The light of a red laser pointer comes from a crystal no larger than a grain of 
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the set-up, not to scale. Top right: the junction from one end of the chip to the other, not to scale; under it a few of its atoms, enlarged far more, with their own scale. As much light leaves at the left end, not drawn; the graph counts both ends. Below: light given out against the current, and its colours. The 870 nm light cannot be seen; it is drawn red. Both crystals are drawn with the current curve of gallium arsenide; a real nitride chip needs more.]{.soft}
+[Top left: the set-up, not to scale. Top right: the junction from one end of the chip to the other, not to scale; under it a few of its atoms, enlarged far more, with their own scale. As much light leaves at the left end, not drawn; the graph counts both ends. Below: light given out against the current, and its colours. The 870 nm light cannot be seen; it is drawn red. Each crystal has its own curve; the violet one is from a seller's data.]{.soft}
 :::
 
 ::: txt
@@ -43,7 +43,7 @@ Raise the current, then change the crystal.
 
 **Poor mirrors, huge gain.** The crystal is split cleanly at both ends. Each cut face sends back about a third of the light. That is enough, because the gain is so large.
 
-**The gap sets the colour.** An electron drops across the *gap*, an energy that belongs to the crystal. Gallium arsenide gives 870 nm, just past red. Gallium nitride, with a little indium mixed in, gives the violet 405 nm.
+**The gap sets the colour.** An electron drops across the *gap*, an energy that belongs to the crystal. Gallium arsenide gives 870 nm, just past red. Gallium nitride, with a little indium mixed in, gives the violet 405 nm. A violet photon carries about twice the energy of the infrared one, so each electron could give about twice the light power. The small violet chip in the figure gets out only about one photon for every three extra electrons, so its line is hardly steeper.
 
 ### Light in a thread, on a disc, on a face
 
@@ -77,7 +77,7 @@ Add electrons. A window opens just above the gap where light grows instead.
 ::: txt
 ### 1. Threshold
 
-Light of photon energy $hf$ grows if $E_g<hf<F_c-F_v$, where $F_c-F_v$ measures how full the two sides are. The laser starts when the gain $g$ repays the losses:
+Light of photon energy $hf$ grows if $E_g<hf<F_c-F_v$, where $F_c-F_v$ measures how full the two sides are ($F_c$ and $F_v$ are called *quasi-Fermi levels*). The laser starts when the gain $g$ repays the losses:
 $$g=\alpha+\frac1L\ln\frac1R,\qquad R=\left(\frac{n-1}{n+1}\right)^2.$$
 Here $n$ is the refractive index, about 3.6, so $R=32\%$.
 :::
@@ -93,7 +93,7 @@ Above threshold nearly every extra electron gives a photon: take 92 in 100. Of t
 
 ### What this picture leaves out
 
-The 26 mA is for a chip with extra layers round the thin one, as real chips have; two plain layers would need more than an ampere. See [the next lesson](../light-held-in-a-sandwich/index.html). Heat raises the threshold. The beam spreads wide, because the opening it leaves by is about as small as the wave, as in [Squeeze light and it spreads](../squeeze-light-and-it-spreads/index.html).
+The 26 mA is for a chip with extra layers round the thin one, as real chips have; two plain layers would need more than an ampere. See [the next lesson](../light-held-in-a-sandwich/index.html). Heat raises the threshold. The beam spreads wide, because the opening it leaves by is about as small as the wave, as in [Squeeze light and it spreads](../squeeze-light-and-it-spreads/index.html). The violet chip is sold as a 20 mW chip with a limit of 35 mW, so a real one would not be driven to the top of the graph.
 
 ## Say it back
 
@@ -149,7 +149,7 @@ $10+\frac{1}{0.06}\ln\frac{1}{0.32}=10+19=29$ per cm.
 :::
 
 ::: txt
-**2.** How much light does the chip in the figure give at 45 mA?
+**2.** How much light does the gallium arsenide chip in the figure give at 45 mA?
 
 <details><summary>Worked answer</summary>
 
@@ -164,6 +164,7 @@ $1.04\times(45-26.4)=19$ mW.
 - Wikipedia, [Laser diode](https://en.wikipedia.org/wiki/Laser_diode). The junction, threshold, the cut faces and the uses.
 - Wikipedia, [Gallium arsenide](https://en.wikipedia.org/wiki/Gallium_arsenide) and [Gallium nitride](https://en.wikipedia.org/wiki/Gallium_nitride). Gaps and crystals.
 - K. Papatryfonos and others, [optical constants of gallium arsenide](https://refractiveindex.info/?shelf=main&book=GaAs&page=Papatryfonos), at refractiveindex.info. The index near the gap.
+- Shape Optics Technologies, [405 nm laser diode](https://sot.com.sg/405nm-laser-diode/). The violet chip's starting current and slope (typical values).
 - Ioffe Institute, [gallium arsenide](http://www.ioffe.ru/SVA/NSM/Semicond/GaAs/bandstr.html). The bands, for the second figure.
 - Wikipedia, [Vertical-cavity surface-emitting laser](https://en.wikipedia.org/wiki/Vertical-cavity_surface-emitting_laser). The dots for faces.
 

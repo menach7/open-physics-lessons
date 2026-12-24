@@ -2,7 +2,7 @@
 title: Light that copies itself
 topic: how lasers work
 time: 30
-needs: how-atoms-make-light
+needs: how-atoms-make-light why-hot-things-glow
 colour: n=violet q=red I=red u=red
 goals:
 - Name the three things that can happen between an atom and light.
@@ -91,7 +91,7 @@ $$u=\frac{A}{B_{12}\,e^{hf/k_BT}-B_{21}} .$$
 
 ### 2. Compare with Planck
 
-The light in a hot box is known:
+The light in a hot box is known from [Planck's law](../why-hot-things-glow/index.html):
 $$u=\frac{8\pi hf^3}{c^3}\,\frac1{e^{hf/k_BT}-1}.$$
 The two agree at every temperature only if
 $$B_{12}=B_{21}=B,\qquad\frac AB=\frac{8\pi hf^3}{c^3}.$$
@@ -118,7 +118,7 @@ $$R_1R_2\,e^{2gL}\ge1\quad\Rightarrow\quad g\ge\frac1{2L}\ln\frac1{R_1R_2}.$$
 ### 6. Pumping harder
 
 Let $n$ be the number of high atoms (few are low), $q$ the number of photons, $P$ the pump, $\tau$ the time an atom stays up, $\tau_c$ the time a photon stays between the mirrors, and $G$ the strength of copying:
-$$\dot n=P-\frac n\tau-Gnq,\qquad\dot q=Gnq-\frac q{\tau_c}.$$
+$$\frac{dn}{dt}=P-\frac n\tau-Gnq,\qquad\frac{dq}{dt}=Gnq-\frac q{\tau_c}.$$
 When things are steady and there is light, the second equation gives $n=1/G\tau_c$: a fixed number, whatever the pump. The first then gives
 $$q=\tau_c\left(P-P_0\right),\qquad P_0=\frac1{G\tau\tau_c}.$$
 Nothing below $P_0$, a straight line above it.

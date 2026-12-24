@@ -33,7 +33,7 @@ After each lap the wave lands exactly on itself. Crest meets crest, and the laps
 
 </details>
 
-**One more guess.** Raise the share that is **kept after each lap**. What happens when you are slightly off a whole number?
+**One more guess.** Raise the share of the wave's height that is **kept after each lap**. What happens when you are slightly off a whole number?
 
 <details><summary>Check your guess</summary>
 
@@ -99,6 +99,7 @@ At a whole number of waves, $S=1/(1-\rho)^2$. Halfway between, $S=1/(1+\rho)^2$.
 
 $S$ falls to half its peak where $4\rho\sin^2(\varphi/2)=(1-\rho)^2$, that is at $\varphi\approx\pm(1-\rho)/\sqrt\rho$. The spacing divided by the full width is
 $$F=\frac{2\pi}{2(1-\rho)/\sqrt\rho}=\frac{\pi\sqrt\rho}{1-\rho}.$$
+Light's power goes as the square of its height, so 85% of the height is 72% of the power.
 
 ### 5. Quality
 

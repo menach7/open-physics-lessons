@@ -48,7 +48,7 @@ Graphite. It is pushed out about fifty times more strongly than water, so a thin
 
 **Pushed out: every material does this.** Bring a magnet near and the field in the electron clouds changes. As in the copper pipe, small currents arise that work against the change. In an atom nothing slows them down, so they last as long as the field does. They push away from the magnet. This is *diamagnetism*. It is weak, and it does not care about temperature.
 
-**Pulled in: only some do.** If an atom has an electron without a partner, it is a small magnet already. A field turns some of these the same way, and they are pulled in. This is *paramagnetism*. When it is there, it usually wins.
+**Pulled in: only some do.** If an atom has an electron without a partner, it is a small magnet already. A field turns some of these the same way, and they are pulled in. This is *paramagnetism*. When it is there, it usually wins. Aluminium is pulled in by its free electrons instead, and cooling hardly changes that pull.
 
 **Held together: a very few.** In iron the small magnets hold one another in line. See [Why iron remembers](../why-iron-remembers/index.html).
 
@@ -116,7 +116,7 @@ For water, $\chi=-9.0\times10^{-6}$ and $\rho=1000$ kg/m³, so $B\,dB/dz=1370$ T
 
 ### What this picture leaves out
 
-In metals the free electrons add effects of their own. That is why aluminium is pulled in, and why its pull hardly depends on temperature. Graphite is so strong because its electrons can go round large rings, and only when the field goes straight through its layers. The frog was not harmed. The sum in step 4 gives the right answer only because quantum physics fixes the size of the electron cloud; in purely classical physics the push would cancel exactly.
+In metals the free electrons add effects of their own, which this lesson does not work out. Graphite is so strong because its electrons can go round large rings, and only when the field goes straight through its layers. The frog was not harmed. The sum in step 4 gives the right answer only because quantum physics fixes the size of the electron cloud; in purely classical physics the push would cancel exactly.
 
 ## Say it back
 
@@ -155,7 +155,7 @@ You cool a material that is *pulled in* because of unpaired electrons. What happ
 
 - It grows. => Heat shakes the small magnets less, so more of them follow the field.
 - It gets weaker. -> Cooling helps order. It is heat that spoils it.
-- It stays the same. -> That is true for materials that are pushed out.
+- It stays the same. -> That is nearly true for aluminium, whose free electrons do the pulling, and for materials that are pushed out. Here the electrons without partners are small magnets, and heat shakes them.
 :::
 
 ## Try it on paper

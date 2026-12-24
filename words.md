@@ -199,6 +199,7 @@
 - Symmetry | how-few-numbers-a-crystal-needs | A turn or flip that leaves a thing looking as it did before. | find: looks the same
 - Tempered glass | squeezed-plastic-shows-colours | Glass cooled quickly, so that stress is locked in and makes it strong. | find: tempered
 - Tensor | stretch-squeeze-and-slide | A set of numbers that belong together and change by a fixed rule when you turn your view. | find: tensor
+- Threshold | a-laser-on-a-chip | The least current, or pumping, at which a laser starts.
 - Time-domain reflectometer | echoes-in-a-cable | A box that sends a pulse down a cable and times its echoes. | find: time-domain reflectometer
 - Torque | turned-or-pulled | A twist. It turns things instead of moving them along.
 - Total internal reflection | light-that-cannot-get-out | Light inside glass that hits the surface at a flat slant and all turns back.

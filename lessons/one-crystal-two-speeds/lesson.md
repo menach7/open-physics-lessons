@@ -81,6 +81,8 @@ One oval gives both speeds, whichever way the light goes. First, picture a squas
 ::: txt
 ### 1. Two answers in one material
 
+$\mathbf E$ is the field that pushes the electrons. $\mathbf D$ counts the field together with their answer. Along a direction in which the electrons give way more easily, the same push gives a larger $\mathbf D$, and the light is slower.
+
 In calcite the field $\mathbf E$ and the response $\mathbf D$ are linked differently along the axis ($z$) and across it:
 $$D_x=\varepsilon_0n_o^2E_x,\quad D_y=\varepsilon_0n_o^2E_y,\quad D_z=\varepsilon_0n_e^2E_z,$$
 with $n_o=1.658$ and $n_e=1.486$ in yellow light.

@@ -97,7 +97,7 @@ $$r=c\,(t-t_0),\qquad c=1500\ \text{m/s}.$$
 
 With a share $s$ of the blood carrying oxygen, the ratio of the loudness at 750 and 850 nm is
 $$R=\frac{518\,s+1405\,(1-s)}{1058\,s+691\,(1-s)},$$
-from how strongly each kind swallows each colour. So
+The four numbers say how strongly blood swallows light: 518 (750 nm) and 1058 (850 nm) with oxygen, 1405 and 691 without, for each centimetre and each mole of haemoglobin in a litre. So
 $$s=\frac{1405-691R}{887+367R}.$$
 $R$ is 0.49 at full oxygen, 0.83 at 70%, and 2.03 with none.
 :::

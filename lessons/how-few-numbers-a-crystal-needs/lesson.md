@@ -102,6 +102,8 @@ A squeeze $e$ along the press, at an angle $\theta$ to a cube edge, splits the t
 $$\Delta n=\tfrac12n^3e\,\sqrt{(p_{11}-p_{12})^2\cos^{2}2\theta+(2p_{44})^2\sin^{2}2\theta}.$$
 For gallium arsenide $2p_{44}$ is 5.8 times as large as $p_{11}-p_{12}$. With $e=0.0001$ and 2 mm of block, one swing falls behind by 102 nm at 0° and 586 nm at 45°. In glass it is 45 nm at every angle.
 
+At 0° only $p_{11}-p_{12}$ counts, at 45° only $p_{44}$. In glass this is the $C$ of the [last lesson](../squeezed-plastic-shows-colours/index.html), told in strain. There the sides are free, so a stress $\sigma$ makes the strains along and across differ by $(1+\nu)\,\sigma/Y$, where $Y$ is the stiffness of the glass (Young's modulus). So $C=n^3(p_{12}-p_{11})(1+\nu)/2Y$. For silica ($n=1.46$, $\nu=0.17$, $Y=73$ GPa) that is $3.7\times10^{-12}$ per pascal.
+
 ### 4. The stretched fibre
 
 For silica, $p_{11}=0.121$, $p_{12}=0.270$, $p_{44}=-0.075$. Stretched by 0.001 with its sides held, its index drops by 0.00019 for light swinging along and 0.00043 across. A free fibre also gets thinner, by $\nu=0.17$ times the stretch. Then light along the fibre sees $\Delta n/n=-p_e\,\varepsilon$, with
@@ -180,7 +182,7 @@ $1.468\times0.78\times1.0\ \mu\text{m}=1.15$ µm. The 10 m does not matter: only
 
 ## Sources
 
-- L. Mercadé and others, [Vertical engineering for large stimulated Brillouin scattering](https://arxiv.org/abs/2011.02186), arXiv. The numbers $p_{11},p_{12},p_{44}$ and $\nu$ of silica.
+- L. Mercadé and others, [Vertical engineering for large stimulated Brillouin scattering](https://arxiv.org/abs/2011.02186), arXiv. The numbers $p_{11},p_{12},p_{44}$, $\nu$ and the stiffness of silica.
 - T. Gérodou and others, [Acousto-optic phase modulation on GaAs/AlGaAs](https://arxiv.org/abs/2611.24530), arXiv. The numbers of gallium arsenide at 1150 nm.
 - RefractiveIndex.INFO, [GaAs, Skauli](https://refractiveindex.info/?shelf=main&book=GaAs&page=Skauli). Its index.
 - M. Silva-López and others, [Strain and temperature sensitivity of a polymer optical fiber](https://publications.aston.ac.uk/id/eprint/38465/1/Strain_and_temperature_sensitivity_of_a_single-mode.pdf), Optics Letters. The formula for a stretched fibre.

@@ -41,6 +41,8 @@ Turn **Power** up past 1. Then make the ring more even.
 
 **Two in, two out.** Two photons of the pump vanish, and two new ones appear: one a step higher in frequency, one the same step lower. Together they carry just what the pump photons had.
 
+**What makes them swap?** Strong light raises the index of the glass a little, at once. Two colours together make a beat, so the index beats too, and a beating index puts new colours on the light that passes. This is the [Kerr effect](../a-ring-that-warms-itself/index.html).
+
 **Why it starts only above a threshold.** The new light leaks out of the ring, as all light there does. Below a certain brightness it leaks faster than it is made.
 
 **Then they make more.** The new colours fit the ring too, so they build up, and take part in the same swap. Each new one sits a whole number of steps from the pump.
@@ -53,7 +55,7 @@ Turn **Power** up past 1. Then make the ring more even.
 :::
 
 ::: txt
-**Why it stops.** The ring's own colours are not quite evenly spaced. Far from the pump an even mark misses the ring's colour, and no light can build up there.
+**Why it stops.** The ring's own colours are not quite evenly spaced, since the index of glass is not the same for every colour, and each colour runs a little deeper or closer to the edge. Far from the pump an even mark misses the ring's colour, and no light can build up there.
 
 New light builds up where the curve is below the dashed line.
 

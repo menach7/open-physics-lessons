@@ -115,7 +115,7 @@ In a slice of thickness $d$ the two swings get out of step by $\Delta n\,d$. Wit
 
 ### 5. Six numbers
 
-Tilted any way, the egg is $\sum B_{ij}x_ix_j=1$, with $B=1/n^2$ along its own axes. $B_{ij}=B_{ji}$, so there are six numbers. A squeeze changes them, which is what the next lessons use.
+Tilted any way, the egg is $\sum B_{ij}x_ix_j=1$, with $B=1/n^2$ along its own axes. $B_{ij}=B_{ji}$, so there are six numbers. A squeeze changes them, which is what the next lessons use. In a flat cut, a $B_{12}$ that is not zero means that the oval is turned, by an angle $\varphi$ with $\tan2\varphi=2B_{12}/(B_{11}-B_{22})$.
 :::
 :::::
 

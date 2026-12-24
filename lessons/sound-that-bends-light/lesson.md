@@ -96,7 +96,7 @@ with $\theta$ inside the crystal, $\lambda$ the wavelength of the light in air a
 $$\eta=\frac{X^2\,\sin^2\sqrt{X^2+Y^2}}{X^2+Y^2},$$
 with $X=\dfrac{\pi}{2}\sqrt{P/P_{100}}$ for sound power $P$, and $Y=\pi L\,\delta\theta/\Lambda$ for a tilt $\delta\theta$ inside the crystal. All the light is bent by
 $$P_{100}=\frac{\lambda^2H}{2M_2L}.$$
-$M_2$ says how strongly a material couples sound to light. With $M_2=35\times10^{-15}$ s³/kg, a path $L=20$ mm and a sound beam $H=2$ mm high, $P_{100}=0.57$ W. Half that bends 80%. At full power the first dark tilt is 5.1 mrad outside.
+$M_2$ says how strongly a material couples sound to light. It is $n^6p^2/\rho v^3$, where $p$ is one number from the crystal's [table](../how-few-numbers-a-crystal-needs/index.html), here $p_{13}$, and $\rho$ is the density. For tellurium dioxide, $n=2.26$, $p_{13}=0.34$ and $\rho=6000$ kg/m³ give the value used here. With $M_2=35\times10^{-15}$ s³/kg, a path $L=20$ mm and a sound beam $H=2$ mm high, $P_{100}=0.57$ W. Half that bends 80%. At full power the first dark tilt is 5.1 mrad outside.
 :::
 :::::
 
@@ -173,6 +173,7 @@ $X=(\pi/2)\sqrt{0.1}=0.50$ and $\eta=\sin^2X=0.23$, or 23%.
 - ISOMET, [Acousto-optic modulation](https://wiki.physics.wisc.edu/yavuz/images/f/fe/AO_Modulation_isomet.pdf), application note. Speed of sound in tellurium dioxide; share bent against power.
 - Wikipedia, [Acousto-optic modulator](https://en.wikipedia.org/wiki/Acousto-optic_modulator). The angle, and the power needed.
 - J. B. Khurgin, [Optical isolation by temporal modulation](https://arxiv.org/abs/2211.11604), arXiv. $M_2$ of tellurium dioxide.
+- MT-Berlin, [TeO₂ for acousto-optics](https://mt-berlin.com/frames_ao/descriptions/teo2.htm) and [crystal data](https://mt-berlin.com/frames_cryst/descriptions/teo2_pmo.htm). $p_{13}$, the index and the density of tellurium dioxide.
 - [US patent 5,268,911](https://patents.google.com/patent/US5268911A/en). $M_2$ of glass (fused silica).
 - RefractiveIndex.INFO, [TeO₂](https://refractiveindex.info/?shelf=main&book=TeO2&page=Uchida-o) and [SiO₂](https://refractiveindex.info/?shelf=main&book=SiO2&page=Malitson). The two indices.
 - M. Koechlin and others, [Laser lithography with acousto-optic deflection](https://pubmed.ncbi.nlm.nih.gov/19725679/), Review of Scientific Instruments. A laser writer steered this way.

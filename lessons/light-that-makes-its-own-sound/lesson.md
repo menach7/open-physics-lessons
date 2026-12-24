@@ -89,7 +89,7 @@ With 0.2 dB/km, 20 km count as 13.1 km.
 ::: txt
 ### 3. The threshold
 
-The loop takes off near $G=21$:
+The loop takes off near $G=21$, because $e^{21}$ is about a billion. That is enough to raise the very faint light that the glass's own warmth sends back until it rivals the laser. So
 $$P\approx\frac{21A}{gL_{eff}}.$$
 With $A=80$ µm², $g=2.5\times10^{-11}$ m/W and 20 km, $P\approx5.1$ mW. For 1 km, 69 mW.
 

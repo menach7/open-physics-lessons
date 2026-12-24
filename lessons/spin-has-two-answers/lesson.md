@@ -83,6 +83,8 @@ $$|\psi\rangle=c_\uparrow|{\uparrow}\rangle+c_\downarrow|{\downarrow}\rangle,\qq
 
 In units of $\hbar/2$ the spin along $x$, $y$, $z$ is
 $$\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$
+Read $\sigma_z$ like this: it leaves "up" as it is and turns the sign of "down". Those are its two sure answers, $+1$ and $-1$. $\sigma_x$ swaps up and down, so its sure states are equal mixtures of both.
+
 Along a direction tilted by $\theta$ from $z$ towards $x$,
 $$\sigma_\theta=\sigma_z\cos\theta+\sigma_x\sin\theta=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}.$$
 Its square is 1, so its only possible values are $+1$ and $-1$. Every direction has just two answers.

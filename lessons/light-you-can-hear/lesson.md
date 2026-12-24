@@ -87,7 +87,7 @@ Find the longest flash that still keeps nine tenths of the peak.
 
 With $F$ the light energy on each square centimetre and $\mu$ how strongly the stuff swallows light (in a very thin layer, the share swallowed is $\mu$ times the thickness), the heat in each cubic centimetre is $\mu F$. The pressure it sets up is
 $$p_0=\Gamma\mu F,\qquad \Gamma=\frac{\beta c^2}{C_p},$$
-with $\beta$ how much the stuff swells with warming, $c$ the speed of sound and $C_p$ the heat it takes to warm it. For blood $\Gamma$ is about 0.2 and, near 800 nm, $\mu$ about 4.4 per cm. A flash of 1 mJ/cm² gives 4.4 mJ per cm³, a warming of 1.1 thousandths of a degree, and $p_0=880$ Pa.
+with $\beta$ how much the stuff swells with warming, $c$ the speed of sound and $C_p$ the heat it takes to warm it. For blood $\Gamma$ is about 0.2 and, near 800 nm, $\mu$ about 4.4 per cm. A flash of 1 mJ/cm² gives 4.4 mJ per cm³, a warming of 1.1 thousandths of a degree, and $p_0=880$ Pa. (1 mJ in each cm³ is 1000 J in each m³, and that is 1000 Pa.)
 :::
 
 ::: txt

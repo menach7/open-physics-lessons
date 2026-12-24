@@ -81,6 +81,11 @@ say("longest wave silicon takes in, nm", 1239.8 / 1.12, 1107, 0.001)
 say("comb stretch at 5 kHz, lines each side", math.floor(math.sqrt(1.934e6 / 5000)), 19, 0)
 say("comb stretch at 1.3 kHz, twice the start", math.floor(math.sqrt(1.934e6 / 1300)), 38, 0)
 say("comb stretch at 1.4 kHz, not yet twice", math.floor(math.sqrt(1.934e6 / 1400)), 37, 0)
+# education audit, batch E4: the bridges in the maths
+say("C of silica from its p numbers, 1e-12 per Pa", 1.46**3 * (0.270 - 0.121) * 1.17 / (2 * 73e9) * 1e12, 3.7, 0.01)
+say("M2 of tellurium dioxide, 1e-15 s3/kg", 2.26**6 * 0.34**2 / (6000 * 4200**3) * 1e15, 35, 0.02)
+say("e to the 21, in billions", math.exp(21) / 1e9, 1.32, 0.01)
+say("pressure from 4.4 mJ per cm3 in blood, Pa", 0.2 * 4.4e-3 / 1e-6, 880, 0.001)
 say("waves in a lap", L * 1.45 / 1.55e-6, 294); say("spacing (GHz)", c / 1.45 / L / 1e9, 658); say("spacing (nm)", 1.55e-6**2 / 1.45 / L * 1e9, 5.3)
 say("stays for (ns)", tau * 1e9, 82); say("path (m)", c / 1.45 * tau, 17); say("laps", c / 1.45 * tau / L, 54000)
 # holding-a-bead, one-crystal-two-speeds

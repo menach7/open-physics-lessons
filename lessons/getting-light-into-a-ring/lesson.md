@@ -98,7 +98,9 @@ Here $\kappa_i$ is the rate at which the ring loses energy by itself, and $\kapp
 
 ### 2. The stored light
 
-Let $|a|^2$ be the energy in the ring and $|s|^2$ the power arriving. With $\kappa=\kappa_i+\kappa_e$ and $\Delta$ the colour's distance from the ring's own (in radians per second),
+Let $|a|^2$ be the energy in the ring and $|s|^2$ the power arriving. With $\kappa=\kappa_i+\kappa_e$ and $\Delta$ the colour's distance from the ring's own (in radians per second).
+
+In each lap the wave in the ring loses a small share of its height and gains a little from the fibre. Many small steps, one after the other, make a smooth change. Energy goes as the height squared, so when the energy fades at the rate $\kappa$, the height $a$ fades at $\kappa/2$:
 $$\frac{da}{dt}=-\left(\frac\kappa2+i\Delta\right)a+\sqrt{\kappa_e}\,s .$$
 The fibre carries on with $s-\sqrt{\kappa_e}\,a$.
 

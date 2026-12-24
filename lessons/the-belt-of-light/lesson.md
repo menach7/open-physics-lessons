@@ -89,7 +89,7 @@ A belt is named by $q$, $l$ and $m$. There are $q$ lumps going inward and $l-|m|
 
 Near the wall the push is almost even. A wave pressed by an even push has the shape of the *Airy function*, $\mathrm{Ai}$. At depth $u$ under the surface the field is
 $$\mathrm{Ai}\!\left(\frac{u+0.235\ \mu\text{m}}{0.920\ \mu\text{m}}-a_q\right),$$
-where $a_q=2.338,\ 4.088,\ 5.521$ are where $\mathrm{Ai}(-a)=0$. The 0.235 µm is the reach of the field outside the glass, where it fades away.
+where $a_q=2.338,\ 4.088,\ 5.521$ are where $\mathrm{Ai}(-a)=0$. The 0.235 µm is the reach of the field outside the glass, where it fades away. Deep inside it fades too. A smaller circle is shorter, and too far in it is too short for that many waves: the light is turned back, and beyond that the field only fades, as [inside a wall](../through-the-wall/index.html).
 
 ### 3. Up and down
 

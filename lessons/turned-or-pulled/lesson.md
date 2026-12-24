@@ -38,7 +38,7 @@ It turns, and then it moves. Once it is lined up, its north end sits in slightly
 
 <details><summary>Check your guess</summary>
 
-Exactly at 180° nothing turns it, and it is pushed *away*, to the weaker side. The smallest tilt makes it swing round, and then it is pulled in. This is why two magnets that push apart in your fingers twist and snap together.
+Exactly at 180° nothing turns it, and it is pushed *away*, to the weaker side. The smallest tilt makes it swing round, and then it is pulled in. This is why two magnets that push apart in your fingers twist and snap together. Atoms in a beam do not swing round like this. In [Spin has only two answers](../spin-has-two-answers/index.html), half of them stay the wrong way round and are pushed out.
 
 </details>
 :::

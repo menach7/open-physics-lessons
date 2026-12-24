@@ -20,7 +20,7 @@ Copper does not stick to a magnet. Yet drop a strong magnet down a copper pipe a
 ::: fig
 <div id="fig1"></div>
 
-[In real time. The pipe is 1 m long and 14 mm across, and the magnet is 10 mm across, 10 mm long and weighs 6 grams. The speed is worked out for a point-like magnet in a thin wall, so expect a real one to differ somewhat.]{.soft}
+[In real time. The pipe is 1 m long and 14 mm across, and the magnet is 10 mm across, 10 mm long and weighs 6 grams. The speed is worked out for a point-like magnet in a thin wall, so expect a real one to differ somewhat. The grey field lines are those of a small magnet, and the frost marks the cold pipe.]{.soft}
 :::
 
 ::: txt

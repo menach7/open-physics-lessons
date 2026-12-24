@@ -193,6 +193,7 @@ $\tan\theta_B=1.333$ gives $\theta_B=53.1°$ from the upright line. The Sun is t
 - OpenStax, *University Physics*, volume 3, [section 1.7](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization).
 - HyperPhysics, [Polarization by a filter](http://hyperphysics.phy-astr.gsu.edu/hbase/phyopt/polcross.html).
 - Wikipedia, [Twisted nematic field effect](https://en.wikipedia.org/wiki/Twisted_nematic_field_effect). How a twisted layer between two filters switches a spot dark.
+- All About Vision, [Polarized sunglasses and LCD screens](https://www.allaboutvision.com/eyewear/sunglasses/lenses/polarized-lenses-and-lcd-screens/). Why a screen can look black, and that turning it helps.
 - *The Feynman Lectures on Physics*, volume I, [chapter 33](https://www.feynmanlectures.caltech.edu/I_33.html).
 - C. Singh and E. Marshman, [Review of student difficulties in upper-level quantum mechanics](https://arxiv.org/abs/1504.02056), 2015. Why step 4 says that two states are enough.
 

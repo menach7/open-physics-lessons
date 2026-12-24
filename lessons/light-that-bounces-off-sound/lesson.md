@@ -7,6 +7,7 @@ goals:
 - Say why some light comes back from a fibre with a new pitch.
 - Work out which sound sends it back.
 - Say how this finds stretch and warmth along kilometres of fibre.
+colour: Λ=violet λ=red
 ---
 
 ::: lead
@@ -39,7 +40,7 @@ For stripes half a wave of light apart, as long as the wave is inside the glass.
 
 <details><summary>Check your guess</summary>
 
-Lower, like a [siren](../light-switched-by-sound/index.html) going away. From a sound that comes towards the light, it is higher.
+Lower, like a [siren](../light-switched-by-sound/index.html) going away. From a sound that comes towards the light, it is higher. The lower one is called the *Stokes line*, the higher one the *anti-Stokes line*.
 
 </details>
 :::
@@ -176,6 +177,7 @@ $40/0.05=800$ millionths: 0.8 mm for each metre.
 - X. Bao and L. Chen, [Recent progress in Brillouin scattering based fiber sensors](https://www.mdpi.com/1424-8220/11/4/4152), Sensors, 2011. The glass's own hum as the source, the sound's life and the line's width, and dams.
 - Y. Muanenda, C. J. Oton and F. Di Pasquale, [Application of Raman and Brillouin scattering phenomena in distributed optical fiber sensing](https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2019.00155/full), Frontiers in Physics, 2019. About 11 GHz, and the move with stretch and warmth.
 - T. Kapa, A. Schreier and K. Krebber, [A 100-km BOFDA assisted by Raman amplification](https://www.mdpi.com/1424-8220/19/7/1527), Sensors, 2019. Watching dykes and high-voltage cables.
+- Wikipedia, [Brillouin scattering](https://en.wikipedia.org/wiki/Brillouin_scattering). The names Stokes and anti-Stokes.
 - Fosco Connect, [Nonlinear optical effects](https://www.fiberoptics4sale.com/blogs/wave-optics/nonlinear-optical-effects). The sound in pure glass: 5.96 km/s.
 - X. Gui and others, [Intelligent distributed optical fiber sensing in transportation infrastructures](https://arxiv.org/abs/2601.13891), arXiv, 2026. A fibre loose in a tube is not strained, so it gives the warmth alone.
 

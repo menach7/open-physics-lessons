@@ -7,6 +7,7 @@ goals:
 - Say what a superconductor does that a merely perfect metal would not.
 - Work out how high a small magnet floats.
 - Explain why the field through a superconducting ring comes in equal lumps.
+colour: Ψ=violet Φ=cyan
 ---
 
 ::: lead

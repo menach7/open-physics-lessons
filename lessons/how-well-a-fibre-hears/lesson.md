@@ -95,6 +95,7 @@ For 10 km that is 5.1 kHz, for 50 km 1.02 kHz.
 
 A wave of length $\Lambda=v/f$ stretches the fibre by a share $\varepsilon$ at most. Adding it up over a gauge length $G$, the largest signal is
 $$\varepsilon G\,\frac{|\sin(\pi G/\Lambda)|}{\pi G/\Lambda}.$$
+The shape $\sin x/x$ is called *sinc*.
 It is nothing when $G=\Lambda,2\Lambda,\dots$ and largest when $G=\Lambda/2,3\Lambda/2,\dots$
 
 **How faint?** If the noise turns the echo's arrow by 0.01 radians over 10 m, the smallest strain that shows is $1.1\times10^{-10}$.

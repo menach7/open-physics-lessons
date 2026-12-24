@@ -7,6 +7,7 @@ goals:
 - Say where the turning of the rod comes from.
 - Predict how the kick depends on the size of the rod.
 - Explain what the size of the kick says about spin.
+colour: J=cyan ω=red
 ---
 
 ::: lead

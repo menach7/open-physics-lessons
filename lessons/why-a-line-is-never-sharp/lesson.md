@@ -41,9 +41,9 @@ Change the gas, the temperature and how crowded the gas is.
 
 **Motion.** An atom flying towards you sends light that arrives a little bluer; one flying away, a little redder. This is the *Doppler shift*. Each atom gets its own shift, and all together they make a bell shape. Heavy atoms fly slower, so their line is narrower.
 
-**A short life.** An excited atom shines only for a short time. A tone that lasts only a moment has no exact pitch, and light is the same.
+**A short life.** An excited atom shines only for a short time. A tone that lasts only a moment has no exact pitch, and light is the same. This is *natural broadening*.
 
-**Knocks.** In a crowded gas, atoms bump into each other and break the wave. A broken wave has a less exact colour too.
+**Knocks.** In a crowded gas, atoms bump into each other and break the wave. A broken wave has a less exact colour too. This is *pressure broadening*, or collisional broadening.
 
 **Two kinds of width.** A short life and knocks widen *every* atom's line in the same way. Motion shifts *each* atom's line differently. The next lesson needs this difference.
 

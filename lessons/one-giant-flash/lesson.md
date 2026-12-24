@@ -25,7 +25,7 @@ Fill a bucket slowly, then tip it all at once. A small laser does the same with 
 ::: txt
 A lamp lifts atoms in a crystal rod to a higher energy step, the *store*. In an open laser the light starts as soon as there is a little more gain than loss, and then empties new atoms as fast as they come. So the store cannot get far past that limit.
 
-A *shutter* between the mirrors blocks the light. Now nothing empties the store.
+A *shutter* between the mirrors blocks the light. Now nothing empties the store. A laser that loses its light quickly has a low *quality factor*, Q. The shutter switches Q from low to high, so this is called *Q-switching*.
 
 **Guess first.** The shutter stays closed while the lamp fills the store to four times the limit. Then it opens. Is a quarter of the lifted atoms used, or nearly all?
 

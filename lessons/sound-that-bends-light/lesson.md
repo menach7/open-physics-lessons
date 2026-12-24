@@ -7,6 +7,7 @@ goals:
 - Say why sound in a crystal can send a light beam in a new direction.
 - Say why this happens at one angle only.
 - Work out the angle between the two beams from the pitch of the sound.
+colour: Λ=violet λ=red η=red
 ---
 
 ::: lead

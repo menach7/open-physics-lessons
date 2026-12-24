@@ -7,6 +7,7 @@ goals:
 - Say what is strange about two spots where a smear was expected.
 - Work out the chance of each answer for any angle.
 - Use three magnets to show that asking sideways wipes out the upright answer.
+colour: P=red
 ---
 
 ::: lead

@@ -7,6 +7,7 @@ goals:
 - Say how two extra layers hold electrons and holes.
 - Say how the same layers hold the light.
 - Say why there is a best thickness.
+colour: J=red
 ---
 
 ::: lead

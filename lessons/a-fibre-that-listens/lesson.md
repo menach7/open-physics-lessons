@@ -7,6 +7,7 @@ goals:
 - Say why a plain glass fibre sends light back.
 - Work out where a sound is from the time its echo takes.
 - Say why the turn of an echo's wave gives the size of a stretch.
+colour: φ=red
 ---
 
 ::: lead

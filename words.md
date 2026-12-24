@@ -5,6 +5,7 @@
 - Airy function | the-belt-of-light | The shape of a wave pressed against a wall by an even push. It wiggles near the wall and fades away farther off.
 - Amplitude | two-ways-at-once | The height of a wave. In quantum physics it can also turn, like a clock hand. Its square gives the chance.
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
+- Anti-Stokes line | light-that-bounces-off-sound | Light sent back with a higher pitch than the light sent in.
 - Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel. | find: coated lens, coating
 - Attenuation | how-far-light-can-go | The loss of strength of a wave as it travels. | find: attenuation
 - Average, written ⟨x⟩ | how-still-waves-move | The sum of what many tries give, divided by their number. | find: average
@@ -35,6 +36,7 @@
 - Circular polarisation | one-crystal-two-speeds | Light whose direction of vibration turns round like a screw. | find: light that goes round
 - Coaxial | a-wave-on-a-wire | A cable made of a wire inside a metal tube, with insulation between. | find: coaxial
 - Coherence length | how-long-light-remembers | How far light goes while keeping a steady beat; stripes need two ways closer in length than this. | find: coherence length
+- Commutator | turn-it-twice | AB minus BA: what is left over when two steps are taken in the other order.
 - Critical angle | light-that-cannot-get-out | The slant beyond which light inside glass cannot leave it.
 - Critical coupling | getting-light-into-a-ring | The ring leaks back to the fibre as fast as it loses light by itself. Then it holds the most.
 - Cross section | why-the-sky-is-blue | An area that says how much light or how many particles something catches.
@@ -132,6 +134,7 @@
 - Modulator | a-voltage-that-switches-light | A device that writes a signal onto a steady beam of light. | find: modulator
 - Momentum | you-cannot-pin-it-down | Mass times speed. For light it is Planck's constant divided by the wavelength.
 - Nanometre (nm) | why-a-small-box-has-steps | A millionth of a millimetre. An atom is a few tenths of that wide.
+- Natural broadening | why-a-line-is-never-sharp | The width of a line that comes from each atom shining only for a short time.
 - Noble-gas shorthand | no-two-alike | A short list of an atom's electrons: the filled ones are named by the noble gas that has just those. | find: noble-gas shorthand
 - Node | the-shape-of-an-atom | A place where a standing wave is always zero.
 - Numerical aperture | shapes-that-travel | How steeply a fibre can take light in; a larger one holds light more tightly. | find: numerical aperture
@@ -157,9 +160,10 @@
 - Polarising beam splitter | crystals-that-turn-light | A cube that lets one direction of swing of light through and sends the crosswise one sideways. | find: polarising beam splitter
 - Population inversion | light-that-copies-itself | More atoms high than low. A laser needs it.
 - Precession | why-a-spin-goes-round | The axis of a top, or of a spin in a field, swings round in a circle.
+- Pressure broadening | why-a-line-is-never-sharp | The width that comes from atoms bumping into each other. Also called collisional broadening.
 - Probability | two-ways-at-once | The chance of something, from 0 (never) to 1 (always). | find: chance
 - Pulse | echoes-in-a-cable | A short burst: a push that rises and falls once. | find: pulse
-- Q-switching | one-giant-flash | Holding a laser shut while its atoms fill up, then opening it for one short, strong flash. | find: -
+- Q-switching | one-giant-flash | Holding a laser shut while its atoms fill up, then opening it for one short, strong flash.
 - Quality factor (Q) | light-in-circles | How well something keeps ringing. High Q means small loss. | find: number usually quoted
 - Quantum | light-comes-in-lumps | A smallest amount that cannot be divided. From the Latin word for "how much". | find: lumps
 - Quantum bit (qubit) | the-quantum-bit | Anything with two states that can also be in a mix of both. Reading it gives one plain bit.
@@ -179,6 +183,7 @@
 - Shear | stretch-squeeze-and-slide | A slide of one layer past the next, which changes the angles of a square. | find: shear
 - Shear modulus | what-waves-in-sound | How hard a stuff resists a change of shape.
 - Shutter | one-giant-flash | Here: a switch between the mirrors that blocks or passes the light. | find: shutter
+- Sinc | how-well-a-fibre-hears | The shape sin x divided by x: a high middle with small ripples beside it.
 - Single-mode fibre | shapes-that-travel | A fibre with a core so thin that only one pattern of light fits. | find: single-mode
 - Slotted line | waves-that-stand-on-a-line | A line with a slit along it, so that a probe can read the voltage at each place. | find: slotted line
 - Solar cell | a-current-from-light | A junction that turns light into electric power. | find: cell
@@ -192,6 +197,7 @@
 - State | two-ways-at-once | All there is to know about a quantum system at one moment.
 - Stimulated Brillouin scattering | light-that-makes-its-own-sound | Strong light building the sound that sends it back, until most of it returns. | find: stimulated Brillouin scattering
 - Stimulated emission | light-that-copies-itself | Passing light makes an atom drop and give an exact copy of it.
+- Stokes line | light-that-bounces-off-sound | Light sent back with a lower pitch than the light sent in.
 - Store | one-giant-flash | Here: the atoms that have been lifted and are waiting to give light. | find: store
 - Strain | stretch-squeeze-and-slide | How much longer a bit of a thing gets, as a share of its length. A squeeze counts below zero. | find: strain
 - Strain gauge | stretch-squeeze-and-slide | A thin zigzag of metal, glued to a thing, whose resistance grows when the thing stretches. | find: strain gauge

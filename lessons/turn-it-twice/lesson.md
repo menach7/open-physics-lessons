@@ -103,7 +103,7 @@ This one line, with its two partners, fixes everything about angular momentum: t
 
 ### 4. What you cannot know together
 
-For any two quantities, $\Delta A\,\Delta B\ge\tfrac12|\langle[A,B]\rangle|$, where $\langle\ \rangle$ means the average over many tries. Here
+For any two quantities, $\Delta A\,\Delta B\ge\tfrac12|\langle[A,B]\rangle|$, where $\langle\ \rangle$ means the average over many tries, and $[A,B]=AB-BA$ is called the *commutator*. Here
 $$\Delta J_x\,\Delta J_y\ge\tfrac\hbar2|\langle J_z\rangle| .$$
 A spin that surely says "up" along $z$ must be unsure along $x$ and $y$.
 
@@ -192,6 +192,7 @@ The difference is $2i\sigma_z$. Swap the order of the first two and what is left
 - R. P. Feynman, *The Theory of Fundamental Processes* (1961), the part on rotations and angular momentum.
 - Wikipedia, [Rotation matrix](https://en.wikipedia.org/wiki/Rotation_matrix) and [Spinor](https://en.wikipedia.org/wiki/Spinor).
 - Wikipedia, [3D rotation group](https://en.wikipedia.org/wiki/3D_rotation_group), [Euler angles](https://en.wikipedia.org/wiki/Euler_angles) and [Rotation operator](https://en.wikipedia.org/wiki/Rotation_operator_(quantum_mechanics)). The order of turns, in machines and in quantum physics.
+- Wikipedia, [Commutator](https://en.wikipedia.org/wiki/Commutator). The name and the rule.
 - @BOOK Angular momentum (from p. 53).
 
 ## Go further

@@ -6,7 +6,26 @@
   /* A flat plate, len long and t thick, its middle at (x, y), turned by deg: 0 lies flat, 90 stands up. */
   const plate = (x, y, len, t, deg) => { const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + u * len / 2 * c - v * t / 2 * s, y + u * len / 2 * s + v * t / 2 * c]); };
   const closed = (p) => [...p, p[0]];
-  const box62 = (k, x, y, fill) => { const p = plate(x, y, 62, 44, 0); k.area(p, fill || k.paper); k.line(closed(p), k.ink, 2.5); };      // the case of a bench instrument
+  /* Light and shade, from above and a little from the left. White and black are light and its lack, so they are the same on every
+     page. They are areas and bands, never lines: a pale line gets a dark edge from the kit and would read as one more line. */
+  const sheen = (k, x, y, w, h) => {      // a soft top light on a flat case
+    k.shade(x, y, w, h, "#ffffff", (u) => 0.3 * (1 - 2.2 * u), 14, { down: true }); k.shade(x, y, w, h, "#000000", (u) => 0.16 * (2 * u - 1), 14, { down: true });
+  };
+  const round = (k, x, y, w, h, down) => {      // a round bar: light along one side, shade along the other
+    k.shade(x, y, w, h, "#ffffff", (u) => 0.5 * (1 - Math.abs(u - 0.3) / 0.3), 14, { down }); k.shade(x, y, w, h, "#000000", (u) => 0.32 * (u - 0.45) / 0.55, 14, { down });
+  };
+  /* The light a glass edge catches: along the inner side of the line `p`, towards the point m, `from` px in and w(u) px wide at
+     the share u of its length. It touches the edge it lies on: on its own it would be one more line, or a ray. */
+  const catchLight = (k, p, m, from, w, night, day) => {
+    const inner = [], outer = [];
+    p.forEach((q, i) => {
+      const [a, b] = [p[Math.max(0, i - 1)], p[Math.min(p.length - 1, i + 1)]], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; let nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L;
+      if ((m[0] - q[0]) * nx + (m[1] - q[1]) * ny < 0) { nx = -nx; ny = -ny; }
+      const e = from + w(i / (p.length - 1)); outer.push([q[0] + nx * from, q[1] + ny * from]); inner.push([q[0] + nx * e, q[1] + ny * e]);
+    });
+    k.area([...outer, ...inner.reverse()], "#ffffff", parseInt(k.paper.slice(1, 3), 16) < 128 ? night : day);      // a dark stage takes far less white
+  };
+  const box62 = (k, x, y, fill) => { const p = plate(x, y, 62, 44, 0); k.area(p, fill || k.paper); sheen(k, x - 31, y - 22, 62, 44); k.line(closed(p), k.ink, 2.5); };      // the case of a bench instrument
   Lab.parts = {
     /* The things on a bench. Each has one look in every lesson: flat colour, at most one lighter side and one darker edge.
        A mirror is a grey plate, a half-mirror thin glass; `face` (1 or -1) is the side its coating is on. */
@@ -18,7 +37,16 @@
       const p = plate(x, y, len, 10, deg), n = [-Math.sin(deg * Math.PI / 180), Math.cos(deg * Math.PI / 180)];
       k.area(p, k.glass, 0.25); k.line(closed(p), k.glass, 1.2); k.line(plate(x + 5 * face * n[0], y + 5 * face * n[1], len, 0, deg).slice(0, 2), k.glass, 4);
     },
-    glass(k, p) { k.area(p, k.glass, 0.18); k.line(closed(p), k.glassEdge, 1.5); },
+    glass(k, p) {
+      k.area(p, k.glass, 0.18);
+      const m = [0, 1].map((i) => p.reduce((s, q) => s + q[i], 0) / p.length);
+      const edges = p.map((a, i) => { const b = p[(i + 1) % p.length], mx = (a[0] + b[0]) / 2 - m[0], my = (a[1] + b[1]) / 2 - m[1]; return { a, b, lit: -(mx + my) / (Math.hypot(mx, my) || 1), long: Math.hypot(b[0] - a[0], b[1] - a[1]) }; })
+        .filter((e) => e.lit > 0.3 && e.long > 30).sort((e, f) => f.lit - e.lit);      // the edges that face the light
+      const along = (e, u0, u1) => Array.from({ length: 19 }, (_, i) => { const u = u0 + (u1 - u0) * i / 18; return [e.a[0] + (e.b[0] - e.a[0]) * u, e.a[1] + (e.b[1] - e.a[1]) * u]; });
+      edges.forEach((e) => catchLight(k, along(e, 0.02, 0.98), m, 0.6, () => 2.6, 0.13, 0.65));
+      if (edges.length) catchLight(k, along(edges[0], 0.12, 0.55), m, 0.6, (u) => 2.6 + 3.5 * Math.sin(Math.PI * u) ** 2, 0.1, 0.55);      // one glint
+      k.line(closed(p), k.glassEdge, 1.5);
+    },
     /* A bar magnet: N red, S blue, in every lesson. Middle at (x, y), len long and t thick; deg points from S to N. */
     magnet(k, x, y, len, t, deg = -90, letters = false) {
       const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180);
@@ -26,6 +54,8 @@
         const u = x + way * len / 4 * c, v = y + way * len / 4 * s; k.area(plate(u, v, len / 2, t, deg), col);
         if (letters) k.text(name, u, v + 7, { align: "center", bold: true, size: 18, c: k.paper });
       }
+      const up = c - s > 0 ? -1 : 1;      // the long side that faces the light
+      k.area(plate(x - up * s * t / 4, y + up * c * t / 4, len, t / 2, deg), "#ffffff", 0.16);
       k.line(closed(plate(x, y, len, t, deg)), k.ink, 1.2);
     },
     /* A lamp; glow from 0 (dark) to 1. */
@@ -38,7 +68,7 @@
     },
     /* A coil of copper wire seen edge on: n turns, the first with its top at y, w wide, `gap` apart. */
     winding(k, x, y, w, n, gap) {
-      for (let i = 0; i < n; i++) { const top = y + gap * i; k.box(x - w / 2, top, w, 14, k.copper); k.box(x - w / 2, top + 1, w, 3, k.copperLit); k.line([[x - w / 2, top + 14], [x + w / 2, top + 14]], k.copperEdge, 2); }
+      for (let i = 0; i < n; i++) { const top = y + gap * i; k.box(x - w / 2, top, w, 14, k.copper); round(k, x - w / 2, top, w, 14, true); k.line([[x - w / 2, top + 14], [x + w / 2, top + 14]], k.copperEdge, 2); }
     },
     /* Half of one turn of copper wire, or of a metal ring, seen a little from above: rx wide, ry deep, w thick. front: the half nearer to us. */
     turn(k, x, y, rx, ry, front, w = 8) {
@@ -47,12 +77,15 @@
     },
     /* A pipe cut along its length, from y0 to y1: its middle at x, r to the inner side of each wall, walls w thick, of the colour c. */
     pipe(k, x, y0, y1, r, w, c, edge = k.soft) {
-      for (const l of [x - r - w, x + r]) { k.box(l, y0, w, y1 - y0, c); k.line([[l, y0], [l + w, y0], [l + w, y1], [l, y1], [l, y0]], edge, 1); }
+      for (const l of [x - r - w, x + r]) { k.box(l, y0, w, y1 - y0, c); round(k, l, y0, w, y1 - y0, false); k.line([[l, y0], [l + w, y0], [l + w, y1], [l, y1], [l, y0]], edge, 1); }
     },
     /* A lens that gathers light, h tall, its middle at (x, y), bulging b to each side. */
     lens(k, x, y, h, b = 17) {
       const arc = (sg) => Array.from({ length: 41 }, (_, i) => { const u = i / 20 - 1; return [x + sg * b * (1 - u * u), y + u * h / 2]; });
-      k.area([...arc(1), ...arc(-1).reverse()], k.glass, 0.25); k.line(arc(1), k.glass, 2); k.line(arc(-1), k.glass, 2);
+      k.area([...arc(1), ...arc(-1).reverse()], k.glass, 0.25);
+      const rim = arc(-1).slice(2, 27);      // the side that faces the light; widest above the middle: one glint
+      catchLight(k, rim, [x, y], 0.8, (u) => 5 * Math.sin(Math.PI * u) ** 2, 0.2, 0.75);
+      k.line(arc(1), k.glass, 2); k.line(arc(-1), k.glass, 2);
     },
     /* A screen seen edge on, from y0 to y1; the light falls on its darker side, `face` -1 left or 1 right. */
     screen(k, x, y0, y1, face = -1) { k.box(x - 4, y0, 8, y1 - y0, k.line_); k.line([[x + 4 * face, y0], [x + 4 * face, y1]], k.ink, 2.5); },
@@ -86,7 +119,7 @@
     /* A battery whose voltage can be set: a box centred on x, y with the voltage written in it. 94 wide, 40 high. */
     battery(k, x, y, label) {
       const box = [[x - 47, y - 20], [x + 47, y - 20], [x + 47, y + 20], [x - 47, y + 20]];
-      k.area(box, k.paper); k.line([...box, box[0]], k.ink, 2.5); k.text(label, x, y + 7, { align: "center", bold: true, size: 19 });
+      k.area(box, k.paper); sheen(k, x - 47, y - 20, 94, 40); k.line([...box, box[0]], k.ink, 2.5); k.text(label, x, y + 7, { align: "center", bold: true, size: 19 });
     },
     /* A meter with a needle, centred on x, y, of radius R. q: from 0 (left) to 1 (right). */
     meter(k, x, y, R, q) {
@@ -111,7 +144,7 @@
       more.forEach((c, i) => run(x, b, 0.8, c, 3.2 + 1.4 * i, 1.8));
       for (const [l, name] of [[x0, "laser"], [b, "detector"]]) {
         const box = [[l, mid - 22], [l + 62, mid - 22], [l + 62, mid + 22], [l, mid + 22]];
-        k.area(box, k.paper); k.line([...box, box[0]], k.ink, 2.5); k.text(name, l + 31, mid + 46, { align: "center", c: k.soft, size: 18 });
+        k.area(box, k.paper); sheen(k, l, mid - 22, 62, 44); k.line([...box, box[0]], k.ink, 2.5); k.text(name, l + 31, mid + 46, { align: "center", c: k.soft, size: 18 });
       }
       k.dot(x0 + 31, mid, 9, k.gold);
       k.area(Array.from({ length: 17 }, (_, i) => { const u = Math.PI * (0.5 + i / 16); return [b + 30 + 15 * Math.cos(u), mid + 15 * Math.sin(u)]; }), k.ink, 1); k.line([[b + 30, mid], [b + 48, mid]], k.ink, 2.5);      // a light sensor, facing the fibre

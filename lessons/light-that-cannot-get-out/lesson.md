@@ -19,7 +19,7 @@ Dive into a pool, look up at a slant, and the surface turns into a perfect mirro
 ::: fig
 <div id="fig1"></div>
 
-[Light in glass meets the surface from below. The strength of each ray shows how much power it carries. The glow shows how far the light reaches into the air, drawn hugely enlarged.]{.soft}
+[Light in glass meets the surface from below: the wave itself, drawn as a narrow beam on a picture about 10 micrometres wide. Violet and blue are its two directions of swing. Past the limit, what is left outside only runs along the surface and dies away within a wavelength.]{.soft}
 :::
 
 ::: txt

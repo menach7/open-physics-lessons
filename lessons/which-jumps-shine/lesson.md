@@ -55,7 +55,17 @@ It is like a small boat: shift your weight from side to side and it makes ripple
 - $m$ stays the same: the centre goes **up and down** along the axis.
 - $m$ changes by one: the centre goes **round** the axis.
 
-**Back to the green light.** Oxygen has eight electrons, but the same symmetry rules it. The two states of its green jump look alike from opposite sides, like *s* and *d* in the figure, so their mix cannot lean. Only a much weaker kind of light can leave, after a long wait. Low down, where the air is dense, another particle hits the atom first and takes the energy. So the green glow comes from high up.
+::::: two
+::: fig
+<div id="fig3"></div>
+
+[The polar light, drawn. The heights are rough: they change from night to night.]{.soft}
+:::
+
+::: txt
+**Back to the green light.** Oxygen has eight electrons, but the same symmetry rules it. The two states of its green jump look alike from opposite sides, like *s* and *d* in the first figure, so their mix cannot lean. Only a much weaker kind of light can leave, after a long wait. Low down, where the air is dense, another particle hits the atom first and takes the energy. So the green glow comes from high up.
+:::
+:::::
 
 ### Every pair at once
 

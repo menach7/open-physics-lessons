@@ -32,6 +32,27 @@
       if (p.z || p.r) k.text("swing: " + Math.abs(p.z || p.r).toFixed(3) + " out of 1", 450, 508, { align: "center", c: k.soft });
     } });
 
+  /* the polar light with its height. Green at about 100 to 150 km, red from 150 km up (atoptics.co.uk, "Glowing gases: aurorae");
+     lower down an excited oxygen atom is hit before it can shine (collisional quenching, Wikipedia "Aurora") */
+  Lab("fig3", { h: 500, label: "The polar light seen from the side: green at about 100 to 150 kilometres up, red above, nothing lower down",
+    say: () => "Red light from above about 150 kilometres, green from about 100 to 150 kilometres. Lower down the air is so dense that an oxygen atom is hit before it can shine.",
+    draw(k) {
+      const Y = (h) => 420 - (h - 75) * 2.1, x0 = 120, x1 = 500, white = "#e8ebff", green = Lab.colour(557.7), red = Lab.colour(630);
+      k.box(x0, 20, x1 - x0, 460, "#0f1530");
+      for (let x = x0 + 26, i = 0; x < x1 - 20; x += 11, i++) {
+        const foot = 6 * Math.sin(i * 0.55), tall = 0.75 + 0.25 * Math.sin(i * 1.7);
+        for (let h = 100; h < 150; h += 5) k.box(x, Y(h + 5) + foot, 11, Y(h) - Y(h + 5), green, (0.9 - (h - 100) / 90) * tall);
+        for (let h = 150; h < 245; h += 5) k.box(x, Y(h + 5) + foot, 11, Y(h) - Y(h + 5), red, 0.95 * (1 - (h - 150) / 115) * tall);
+      }
+      for (const h of [100, 150, 200]) { k.line([[x0 - 10, Y(h)], [x0, Y(h)]], k.soft, 1.5); k.text(h + " km", x0 - 16, Y(h) + 6, { align: "right", size: 18, c: k.soft }); }
+      // low down: an oxygen atom, and the particle that reaches it first
+      k.dot(350, 436, 17, white); k.text("O", 350, 443, { align: "center", bold: true, size: 20, c: "#0f1530" });
+      k.dot(226, 436, 10, "#9aa4d6"); k.dot(244, 436, 10, "#9aa4d6"); k.arrow(262, 436, 324, 436, white, 3);
+      k.text("higher up: red", 520, Y(195), { bold: true, size: 20 }); k.text("from about 150 km", 520, Y(195) + 26, { size: 18, c: k.soft });
+      k.text("green: about 100 to 150 km", 520, Y(128), { bold: true, size: 20 }); k.text("an atom has time to shine", 520, Y(128) + 26, { size: 18, c: k.soft });
+      k.text("lower down: no light", 520, 430, { bold: true, size: 20 }); k.text("the atom is hit first", 520, 456, { size: 18, c: k.soft });
+    } });
+
   Lab("fig2", { h: 560, label: "Map of all pairs of s, p and d states",
     say: () => "A pair shines only when l differs by one and m by zero or one. Up and down: s with p m 0, 0.58; p m 0 with d m 0, 0.52; p m 1 with d m 1, 0.45. Round: s with p m 1, 0.41; p m 0 with d m 1, 0.32; p m 1 with d m 0, 0.18; p m 1 with d m 2, 0.45. All other pairs are dark.",
    

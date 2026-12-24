@@ -80,6 +80,7 @@ PATHS = [
  ]),
  ("Follow the laser", "From a material that swallows light to a laser on a chip.", [
   ("how-a-material-swallows-light", "Each slice takes the same share of the light."),
+  ("how-long-light-remembers", "Stripes need two ways of almost the same length."),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),

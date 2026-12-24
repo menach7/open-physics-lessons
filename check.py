@@ -620,6 +620,16 @@ say("amount for three times as wide, black in the middle", math.exp(-10 * math.l
 say("problem 1: three sheets of 40 per cent", 0.4 ** 3, 0.064)
 say("problem 2: half the dye", math.sqrt(0.1), 0.32)
 
+# how-long-light-remembers: length = lam^2 / spread; a wide lamp washes the stripes out at d = lam D / w
+say("white, 300 nm at 550, um", 550 ** 2 / 300 / 1000, 1, 0.02)
+say("green lamp, 20 nm, um", 550 ** 2 / 20 / 1000, 15, 0.02)
+say("sodium pair 0.6 nm: stripes come back after, mm", 589.3 ** 2 / 0.6 / 1e6, 0.58, 0.01)
+say("gas laser 1.5 GHz, m", 299792458 / 1.5e9, 0.2, 0.01)
+say("laser 1 MHz, m", 299792458 / 1e6, 300)
+say("lamp 1 mm at 1 m: slits, mm", 550e-9 * 1 / 1e-3 * 1e3, 0.55)
+say("problem 1: 10 nm at 850, um", 850 ** 2 / 10 / 1000, 72, 0.01)
+say("problem 2: sun 0.53 degrees, um", 550e-9 / math.radians(0.53) * 1e6, 59, 0.01)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

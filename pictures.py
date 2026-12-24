@@ -638,3 +638,8 @@ def t():      # dots thinning out on their way through a block
         s += "".join(stroke(f"M{x} {y}h.1", R, 16) for x in xs)
     return s
 PICTURES["how-a-material-swallows-light"] = t()
+def t():      # a steady wave and one whose beat wanders
+    a = [(x, 46 + 24 * math.sin(x / 11)) for x in range(20, 222, 3)]
+    b = [(x, 108 + 24 * math.sin(x / 11 + (0 if x < 80 else 2.2 if x < 150 else -1.4))) for x in range(20, 222, 3)]
+    return stroke(line(a), P, 7) + stroke(line(b), R, 7)
+PICTURES["how-long-light-remembers"] = t()

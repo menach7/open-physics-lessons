@@ -26,6 +26,7 @@
 - Brillouin scattering | light-that-bounces-off-sound | Light sent back by sound in a material, with its pitch moved by the pitch of the sound. | find: Brillouin scattering
 - Bulk modulus | what-waves-in-sound | How hard a stuff resists a change of size.
 - Circular polarisation | one-crystal-two-speeds | Light whose direction of vibration turns round like a screw. | find: light that goes round
+- Coherence length | how-long-light-remembers | How far light goes while keeping a steady beat; stripes need two ways closer in length than this. | find: coherence length
 - Critical angle | light-that-cannot-get-out | The slant beyond which light inside glass cannot leave it.
 - Critical coupling | getting-light-into-a-ring | The ring leaks back to the fibre as fast as it loses light by itself. Then it holds the most.
 - Cross section | why-the-sky-is-blue | An area that says how much light or how many particles something catches.
@@ -61,6 +62,7 @@
 - Flux | a-magnet-that-falls-slowly | How much of a field goes through a loop.
 - Flux quantum | metal-without-resistance | The smallest lump of magnetic field that a superconducting ring can hold, $h/2e$. | find: lumps
 - Focal length | how-a-lens-makes-a-picture | The distance behind a lens at which light from far away comes together.
+- Fourier transform | how-long-light-remembers | A sum that says which steady waves a signal is made of. | find: Fourier transform
 - Frequency | light-comes-in-lumps | How many times something repeats in one second. Measured in hertz (Hz).
 - Frequency comb | a-ruler-made-of-light | Light made of many colours at exactly even steps in frequency, like the marks on a ruler. | find: comb
 - Gate | the-quantum-bit | One step that turns a quantum bit in a fixed way.

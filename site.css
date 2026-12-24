@@ -151,10 +151,20 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .find li.done::before { content: "✓"; border: 0; top: 1px; left: 1px; color: var(--violet); font-weight: 700; }
 .quiz { max-width: 72ch; margin: 0 0 34px; }
 .quiz > p { margin: 0 0 8px; font-weight: 600; }
-.quiz details { margin: 6px 0; padding: 9px 16px; border-left: 5px solid transparent; }
-.quiz summary { font-weight: 400; }
-.quiz details[open] { border-left-color: var(--red); }
-.quiz details[data-ok][open] { border-left-color: var(--cyan); }
+/* A question's answers are choices: a letter in a ring, which turns into a tick or a cross when the answer is opened, with the reason
+   under it. They are plain <details>, so they work from the keyboard and without a script. */
+.quiz { counter-reset: choice; }
+.quiz details { counter-increment: choice; position: relative; margin: 8px 0; padding: 0; border: 1px solid var(--line); border-radius: 8px; }
+.quiz details:hover { border-color: var(--soft); }
+.quiz summary { display: block; list-style: none; padding: 10px 16px 10px 54px; font-weight: 400; border-radius: 8px; }
+.quiz summary::-webkit-details-marker { display: none; }
+.quiz summary:focus-visible { outline-offset: -3px; }      /* inside the choice, clear of the reason */
+.quiz summary::before { content: counter(choice, upper-alpha); position: absolute; left: 14px; top: 9px; box-sizing: border-box; width: 28px; height: 28px; border: 2px solid var(--soft); border-radius: 50%; background: var(--paper); text-align: center; font-size: 14px; font-weight: 700; line-height: 24px; }
+.quiz details[open] summary::before { content: "✗"; border-color: var(--red); color: var(--red); }
+.quiz details[data-ok][open] summary::before { content: "✓"; border-color: var(--cyan); color: var(--cyan); }
+.quiz details[open] { border-color: var(--red); }
+.quiz details[data-ok][open] { border-color: var(--cyan); }
+.quiz details p:last-child { margin: 0; padding: 0 16px 12px 54px; }
 .search { font-size: 18px; max-width: none; }
 .search label { font-weight: 600; margin-right: 8px; }
 input[type="search"] { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--soft); border-radius: 6px; padding: 7px 12px; width: 18em; max-width: 100%; }
@@ -227,5 +237,4 @@ footer p { max-width: none; }
 @media (min-width: 901px) { .all { grid-template-columns: 304px minmax(0, 1fr); } .cards { gap: 4px; grid-template-columns: minmax(0, 1fr); } .cards a { padding: 6px 12px; gap: 12px; border-radius: 10px; } .cards .sign { width: 26px; height: 26px; }
   .cards a > span { flex: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .cards b { font-size: 16px; white-space: nowrap; } .cards small { white-space: nowrap; } }
 @media (min-width: 860px) { .paths summary { padding-block: 5px; } }      /* and in the menu */
-@media print { .view { background: none; padding: 0; } .bar, .skip, .row, .panel, .next, .hero .view, .go, .goon, .search, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; }
-  .quiz summary { list-style: none; } }
+@media print { .view { background: none; padding: 0; } .bar, .skip, .row, .panel, .next, .hero .view, .go, .goon, .search, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; } }

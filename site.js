@@ -107,7 +107,10 @@
         stock.hidden = from !== "list"; if (from === "list") return;
         const from_ = mix(all("section", stock)).filter((s) => from === "all" || done[s.dataset.lesson]).slice(0, 5);
         from_.forEach((s) => { const q = mix(all(".quiz", s))[0], w = document.createElement("section"), a = s.querySelector("a").cloneNode(true), p = document.createElement("p"); p.className = "soft"; p.append("From ", a); w.append(q, p); hand.append(w); });
-        if (!from_.length) hand.textContent = "No finished lessons yet. A lesson is finished when you have found the right answer to all its questions.";
+        if (!from_.length) {
+          const first = one(".paths a"), a = document.createElement("a"), p = document.createElement("p"); a.href = first.getAttribute("href"); a.textContent = first.textContent;
+          p.append("No finished lessons yet. A lesson is finished when you have found the right answer to all its questions. The first one is ", a, "."); hand.append(p);
+        }
       };
       deal.hidden = false; all("button", deal).forEach((b) => b.addEventListener("click", () => give(b.dataset.from))); give("all");
     }

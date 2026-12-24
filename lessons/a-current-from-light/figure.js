@@ -70,7 +70,7 @@
     });
     const name = (str, x, y, o) => k.text(str, x, y, { size: 17, ...o });
     name("front layer", 44, TOP + 23); name("extra electrons", 44, TOP + 48); name("back layer", 44, BOT - 44); name("holes", 44, BOT - 19);
-    name("metal fingers", 8, 150, { c: k.soft }); k.line([[52, 156], [63, TOP - 10]], k.soft, 1);
+    name("metal", 8, 132, { c: k.soft }); name("fingers", 8, 150, { c: k.soft }); k.line([[44, 156], [62, TOP - 10]], k.soft, 1);      // two lines, clear of the light
     name("metal bars", 34, BOT + 34, { c: k.soft });
     if (s.l < EDGE && half(s.l) <= THICK) { const y = TOP + fOf(half(s.l)) * (BOT - TOP); k.line([[196, y], [306, y]], k.ink, 2, [6, 5]); name("half", 312, y + 6, { c: k.soft }); }
 

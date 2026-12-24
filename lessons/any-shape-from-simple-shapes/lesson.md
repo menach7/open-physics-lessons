@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Pluck a guitar string near its end and it sounds sharp. Pluck it in the middle and it sounds soft. It is the same note. What is different?
+Pluck a guitar string near its end and it sounds bright. Pluck it in the middle and it sounds mellow. It is the same note. What is different?
 :::
 
 ## See it
@@ -45,7 +45,7 @@ Move the finger, then add waves one by one.
 
 **The pluck chooses the mix.** A wave that stands still at the place you pull gets nothing. Pull in the middle and every even wave is missing. Pull one fifth along and every fifth one is.
 
-**So the sound differs.** Near the end, the higher waves get a larger share, and the note sounds sharper.
+**So the sound differs.** Near the end, the higher waves get a larger share, and the note sounds brighter.
 
 ### Where one plays, and where one listens
 
@@ -59,7 +59,7 @@ A phone uses the same idea for pictures. The JPEG method cuts a picture into squ
 ::: fig
 <div id="fig2"></div>
 
-[A copper rod, warm in its middle half, with both ends held in ice. Red: the temperature. Dashed: the first and third simple waves. Right: what is left of each.]{.soft}
+[A copper rod, warm in its middle half, with both ends held in ice. Red: the temperature, on the rod and in the graph. Dashed: the first and third simple waves. Right: what is left of each.]{.soft}
 :::
 
 ::: txt
@@ -85,13 +85,13 @@ For a string, $\partial^2y/\partial t^2=v^2\,\partial^2y/\partial x^2$. Try $y=X
 $$\frac{T''}{v^2T}=\frac{X''}{X}.$$
 The left side depends only on time and the right only on place, so both equal one constant. With both ends held, only
 $$X=\sin\frac{n\pi x}{L},\qquad n=1,2,3\ldots$$
-fit, and then $T=\cos(n\pi vt/L)$. This is *separation of variables*.
+fit, and then $T=\cos(n\pi vt/L)$ if the string is let go from rest. This is *separation of variables*.
 :::
 
 ::: txt
 ### 2. How much of each
 
-For a starting shape $f(x)$, multiply by one wave and average:
+For a starting shape $f(x)$, multiply by one wave and take twice the average:
 $$b_n=\frac{2}{L}\int_0^L f(x)\sin\frac{n\pi x}{L}\,dx.$$
 Pulled in the middle to height 1, the first five are 0.81, 0, −0.090, 0 and 0.032. Pulled one fifth along: 0.74, 0.30, 0.134, 0.047 and 0.
 
@@ -111,7 +111,7 @@ Why does the place of the pluck change the sound and not the note?
 
 <details><summary>One possible answer</summary>
 
-Every pluck makes the same set of simple waves, so the lowest one, which sets the note, stays. The place only changes how much of each there is.
+Every pluck mixes its sound from the same set of simple waves, and the lowest one, which sets the note, is always there. The place only changes how much of each there is, and leaves some out.
 
 </details>
 
@@ -125,7 +125,7 @@ Take a shape apart into simple waves, let each one live by its own simple rule, 
 Pull a string exactly in the middle. Which simple waves are missing?
 
 - the even ones: 2, 4, 6 and so on. => They stand still in the middle.
-- the odd ones. -> Those swing most in the middle, or with it.
+- the odd ones. -> Those swing most in the middle.
 - none. -> A wave with a still place in the middle cannot be started there.
 :::
 

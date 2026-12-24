@@ -20,7 +20,7 @@
   Lab("fig1", { h: 392, foot: true, label: "A transmitter, a 50 ohm cable, an added piece and a 200 ohm antenna, with a meter for the power that comes back; and the echoes from the two joints against time",
     say: (s) => (+s.L === 0 ? "No added piece: " : "A piece of " + s.Z + " ohms, " + (+s.L).toFixed(2) + " metres long: ") + share(joint(+s.Z, Math.PI * s.L)) + " percent of the power comes back.",
     find: [["Make nothing come back.", (s) => joint(+s.Z, Math.PI * s.L).m < 0.03],
-      ["Find a length at which an added piece changes nothing at all.", (s) => +s.L >= 0.95 && +s.Z > 50 && +s.Z < 200]],
+      ["Find a length at which a 100 ohm piece changes nothing at all.", (s) => +s.L >= 0.999 && +s.Z === 100]],
     controls: [{ name: "Z", label: "Piece impedance", min: 50, max: 200, step: 5, value: 100, show: (v) => v + " Ω" },
       { name: "L", label: "Piece length", min: 0, max: 1, step: 0.05, value: 0, show: (v) => (+v === 0 ? "none" : (+v).toFixed(2) + " m") }],
     draw(k, s) {
@@ -35,13 +35,13 @@
       k.line([[B, Y], [M, Y], [M, 34]], GOLD, 3); k.line([[M - 20, 20], [M, 40], [M + 20, 20]], k.ink, 2.5); k.line([[M, 40], [M, 20]], k.ink, 2.5);
       k.line([[B, Y + 14], [M, Y + 14], [M, Y + 28]], k.soft, 3); for (const [w, d] of [[14, 28], [9, 34], [4, 40]]) k.line([[M - w, Y + d], [M + w, Y + d]], k.ink, 2);
       k.text("antenna,", M + 28, 36, { size: 16 }); k.text("200 Ω", M + 28, 56, { size: 16 });
-      if (L > 0) Lab.parts.frame(k, [(A + B) / 2 - 16, Y - 20, (A + B) / 2 + 16, Y + 20], [500, 186], [500, 382]);
-      else Lab.parts.frame(k, [A - 16, Y - 20, A + 16, Y + 20], [500, 186], [500, 382]);
+      /* the box shows the 50 ohm cable just before the first joint */
+      k.line([[A - 42, Y - 20], [A - 10, Y - 20], [A - 10, Y + 20], [A - 42, Y + 20], [A - 42, Y - 20]], k.ink, 1.5); k.line([[A - 10, Y + 20], [500, 186]], k.soft, 1.5); k.line([[A - 42, Y + 20], [500, 382]], k.soft, 1.5);
       meter(k, 150, 268, q.m * q.m, "power that comes back");
       /* ---- the echoes against time ---- */
       k.box(500, 186, 385, 196, k.paper); k.line([[500, 186], [885, 186], [885, 382], [500, 382], [500, 186]], k.ink, 2);
       k.text("back in the cable, against time", 692, 208, { align: "center", bold: true, size: 17 });
-      const rows = [["1st echo", (u) => q.r1 * Math.cos(u), RED], ["2nd echo", (u) => q.second * Math.cos(u - 2 * Math.PI * L), CYAN], ["all echoes", (u) => q.m * Math.cos(u + q.ph), k.ink]];
+      const rows = L === 0 ? [["the echo", (u) => q.m * Math.cos(u + q.ph), RED]] : [["1st echo", (u) => q.r1 * Math.cos(u), RED], ["2nd echo", (u) => q.second * Math.cos(u - 2 * Math.PI * L), CYAN], ["all echoes", (u) => q.m * Math.cos(u + q.ph), k.ink]];
       rows.forEach(([name, f, c], i) => { const y = 242 + 54 * i;
         k.text(name, 514, y + 5, { c: k.soft, size: 16 }); k.line([[620, y], [870, y]], k.line_, 1.5);
         k.line(Array.from({ length: 151 }, (_, j) => [620 + 250 * j / 150, y - 38 * f(4 * Math.PI * j / 150)]), c, 3); });
@@ -52,7 +52,7 @@
   const at = (f) => { const q = joint(100, Math.PI * 0.5 * f / 100); return q.m * q.m; };
   Lab("fig2", { h: 387, foot: true, label: "The share of power that comes back from a piece of 100 ohms, half a metre long, at frequencies from 30 to 200 megahertz",
     say: (s) => "At " + s.f + " megahertz, " + (100 * at(+s.f)).toFixed(1) + " percent of the power comes back.",
-    find: [["Find a frequency at which the piece is no help at all.", (s) => +s.f >= 196],
+    find: [["Find a frequency at which the piece is no help at all.", (s) => +s.f === 200],
       ["Find the lowest frequency at which less than 10 percent comes back.", (s) => +s.f === 71]],
     controls: [{ name: "f", label: "Frequency", min: 30, max: 200, step: 1, value: 100, show: (v) => v + " MHz" }],
     draw(k, s) {

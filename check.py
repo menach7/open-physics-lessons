@@ -960,8 +960,10 @@ say("E4: lowest whole MHz with under 10 percent back", min(f for f in range(30, 
 say("E4: bare glass, one face", ((1.52 - 1) / 2.52) ** 2, 0.043, 0.02)
 say("E4: with magnesium fluoride", ((1.52 - 1.38 ** 2) / (1.52 + 1.38 ** 2)) ** 2, 0.013, 0.05)
 say("E4: ideal index on 1.52", math.sqrt(1.52), 1.23, 0.01)
+say("E4: the later echoes add to r", sum((1 - 1 / 9) / 3 / 9 ** i for i in range(40)), 1 / 3, 1e-9)
 say("E4: problem 1, ohms", math.sqrt(50 * 112.5), 75, 1e-9)
-say("E4: problem 2, index", math.sqrt(1.70), 1.30, 0.005)
+say("E4: problem 2, index", math.sqrt(1.70), 1.304, 0.001)
+say("E4: a wave at 100 MHz in the cable, metres", 2.0e8 / 100e6, 2.0, 1e-9)
 say("E4: problem 2, thickness nm", 550 / (4 * math.sqrt(1.70)), 105, 0.01)
 
 # settle-spread-or-travel: the times on the old cable, heat and ink, the problems, and the figure's step-by-step solver

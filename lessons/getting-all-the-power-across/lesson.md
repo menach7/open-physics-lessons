@@ -33,7 +33,7 @@ Yes, none at all. With a piece of 100 Ω that is a quarter of a wavelength long,
 
 </details>
 
-Give the piece a length, then change its impedance.
+Give the piece a length, then change its impedance. At 100 MHz a wave in the cable is 2.0 m long, so a quarter of it is 0.50 m.
 :::
 :::::
 
@@ -51,7 +51,7 @@ Making the parts of a path fit like this, so that nothing turns back, is called 
 
 ### The same trick with light
 
-Light also turns back where it goes from air into glass. Bare glass of index 1.52 sends back 4.3% at each face. Coat it with magnesium fluoride, index 1.38, a quarter of a wave thick, and only 1.3% comes back. That is the coating on camera lenses and many glasses, and the echoes cancel as they do in [a soap film](../colours-of-a-soap-film/index.html). An ultrasound probe has a matching layer on its face too.
+Light also turns back where it goes from air into glass. Bare glass of index 1.52 sends back 4.3% at each face. Coat it with magnesium fluoride, index 1.38, a quarter of a wave thick, and only 1.3% comes back, for the colour the coating is made for. Coatings of this kind are used on camera lenses and many glasses, and several layers cut the echo further. The echoes cancel as they do in [a soap film](../colours-of-a-soap-film/index.html). An ultrasound probe has a matching layer on its face too.
 
 ## One frequency
 
@@ -88,6 +88,10 @@ $$R_\text{in}=\frac{Z^2}{R}.$$
 No echo needs $R_\text{in}=Z_1$, the impedance of the cable. With $R=Z_2$,
 $$Z=\sqrt{Z_1Z_2}.$$
 For 50 and 200 Ω this is 100 Ω.
+
+And with echoes: each joint then sends back the same share $r=1/3$ of the voltage. The first echo is $r$. The later ones add to
+$$(1-r^2)\,r\,(1+r^2+r^4+\ldots)=r,$$
+all upside down against the first, so $r-r=0$. Each round trip in the piece multiplies by $r^2$, and all of these arrive in step.
 :::
 
 ::: txt
@@ -161,7 +165,7 @@ $Z=\sqrt{50\times112.5}=\sqrt{5625}=75$ Ω.
 
 <details><summary>Worked answer</summary>
 
-$n=\sqrt{1.70}=1.30$. The thickness is a quarter of the wavelength inside the coating, $550/(4\times1.30)=105$ nm.
+$n=\sqrt{1.70}=1.304$. The thickness is a quarter of the wavelength inside the coating, $550/(4\times1.304)=105$ nm.
 
 </details>
 :::

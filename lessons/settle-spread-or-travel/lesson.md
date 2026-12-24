@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-In 1858 a message of 98 words took 16 hours to cross the Atlantic by the first telegraph cable. A wave needs about fifteen thousandths of a second for the trip. What happened to the wave?
+In 1858 it took 16 hours to send 98 words through the first telegraph cable under the Atlantic. The cable was faulty, but even a sound one would have been slow: a wave needs about fifteen thousandths of a second for the trip, and the signal took seconds to build up. What happened to the wave?
 :::
 
 ## See it
@@ -19,7 +19,7 @@ In 1858 a message of 98 words took 16 hours to cross the Atlantic by the first t
 ::: fig
 <div id="fig1"></div>
 
-[Not to scale. A key joins a battery to 3000 km of cable in the sea. At the far end a tiny mirror turns with the current. Red: the voltage along the cable. Dashed: where it ends up. Right: three places, much enlarged.]{.soft}
+[Not to scale. A key joins a battery to 3000 km of cable in the sea. At the far end a tiny mirror turns with the current. Red: the voltage along the cable. Dashed: where it ends up. Right: three places, much enlarged. The instrument joins the core to the sea, so at 2 Ω/km the voltage there stays near zero; it reads the current. The current comes back through the sea.]{.soft}
 :::
 
 ::: txt
@@ -49,17 +49,17 @@ Change the resistance and run the time.
 
 ### Twice as long, four times as slow
 
-William Thomson, later Lord Kelvin, found the rule: on such a cable the signalling speed falls with the *square* of the length. He built a mirror instrument to read the faint currents. On a very long line with 2 Ω and 0.2 µF for each kilometre, a point 3000 km away reaches 10% of the battery's voltage after 0.67 s, and half after 4.0 s. At 1500 km each takes a quarter of that.
+William Thomson, later Lord Kelvin, found the rule: on such a cable the signalling speed falls with the *square* of the length. Each dot has to die away before the next one is sent, or the two run together. So a cable that answers four times as slowly carries a quarter of the words. He built a mirror instrument to read the faint currents. On a very long line with 2 Ω and 0.2 µF for each kilometre, a point 3000 km away reaches 10% of the battery's voltage after 0.67 s, and half after 4.0 s. At 1500 km each takes a quarter of that.
 
 The same square rules the thin wires inside a computer chip, so long ones are cut into pieces with amplifiers between them. It rules heat too: for heat to reach twice as deep into a roast takes about four times as long.
 
-## One bump, three rules
+## Three rules, side by side
 
 ::::: two
 ::: fig
 <div id="fig2"></div>
 
-[The same bump on a stretched string, as warmth in a copper rod, and a rubber skin at rest. The blue point is compared with the average of the two points beside it.]{.soft}
+[The same bump on a stretched string and as warmth in a copper rod, and a rubber band held up by a finger. The blue point is compared with the average of the two points beside it.]{.soft}
 :::
 
 ::: txt

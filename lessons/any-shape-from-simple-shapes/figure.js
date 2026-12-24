@@ -11,7 +11,7 @@
   Lab("fig1", { h: 562, foot: true, label: "A guitar with a finger pulling a string aside; the sizes of the simple waves; and the string taken apart into simple waves and added up again",
     say: (s) => "The string is pulled " + Math.round(100 * s.p) + " percent of the way along. The second simple wave has size " + size(2, +s.p).toFixed(2) + ". The first " + s.N + " waves together are within " + (100 * worst(+s.p, +s.N)).toFixed(1) + " percent of the shape.",
     find: [["Pull where the second simple wave is left out.", (s) => near0(size(2, +s.p))],
-      ["With the finger in the middle, add waves until the sum is within 2 percent of the shape everywhere.", (s) => Math.abs(s.p - 0.5) < 0.01 && worst(+s.p, +s.N) < 0.02]],
+      ["With the finger in the middle, add waves until the sum is less than 2 percent off everywhere.", (s) => Math.abs(s.p - 0.5) < 0.01 && worst(+s.p, +s.N) < 0.02]],
     controls: [{ name: "p", label: "Pull here", min: 0.05, max: 0.95, step: 0.05, value: 0.2, show: (v) => Math.round(100 * v) + "% along" },
       { name: "N", label: "Waves added", min: 1, max: 30, step: 1, value: 4, show: (v) => "1 to " + v }],
     draw(k, s) {
@@ -31,7 +31,7 @@
         k.box(x, 118 - Math.max(0, 70 * v), 14, Math.abs(70 * v), v < 0 ? CYAN : RED); k.text(n, x + 7, 170, { align: "center", c: k.soft, size: 15 }); }
       k.text("below the line: upside down", 790, 196, { align: "center", c: k.soft, size: 15 });
       /* ---- the string taken apart ---- */
-      k.line([[108, Y - 54], [632, Y - 54], [632, Y + 18], [108, Y + 18], [108, Y - 54]], k.ink, 1.5); k.line([[108, Y + 18], [20, 262]], k.soft, 1.5); k.line([[632, Y + 18], [660, 262]], k.soft, 1.5);
+      k.line([[108, Y - 84], [632, Y - 84], [632, Y + 18], [108, Y + 18], [108, Y - 84]], k.ink, 1.5); k.line([[108, Y + 18], [20, 262]], k.soft, 1.5); k.line([[632, Y + 18], [660, 262]], k.soft, 1.5);
       k.box(20, 262, 865, 290, k.paper); k.line([[20, 262], [885, 262], [885, 552], [20, 552], [20, 262]], k.ink, 2);
       k.text("the string, taken apart", 452, 286, { align: "center", bold: true, size: 17 });
       for (let n = 1; n <= 5; n++) { const y = 318 + 52 * (n - 1), v = size(n, p);
@@ -44,7 +44,7 @@
       k.line(Array.from({ length: 191 }, (_, i) => [bx(i / 190), by(sum(i / 190, p, N))]), k.ink, 2.5);
       k.text(N === 1 ? "wave 1 alone" : "waves 1 to " + N + " added", 670, 532, { align: "center", size: 16 });
       k.text("yellow: the pulled string", 670, 312, { align: "center", c: k.soft, size: 15 });
-      k.foot("the sum is within " + (100 * worst(p, N)).toFixed(1) + "% of the shape", "wave 2: " + (near0(size(2, p)) ? "none" : size(2, p).toFixed(2)));
+      const off = 100 * worst(p, N); k.foot("the sum is within " + off.toFixed(off > 1.9 && off < 2.1 ? 2 : 1) + "% of the shape", "wave 2: " + (near0(size(2, p)) ? "none" : size(2, p).toFixed(2)));
     } });
 
   /* ---- fig2: a copper rod of 10 cm, warm in its middle half, its ends held cold ---- */
@@ -59,7 +59,7 @@
     controls: [{ name: "t", label: "Time", min: 0, max: 20, step: 0.1, value: 0, show: (v) => (+v).toFixed(1) + " s" }],
     draw(k, s) {
       const t = +s.t;
-      k.box(80, 24, 500, 22, k.wash); k.box(205, 24, 250, 22, RED, Math.min(1, temp(0.5, t))); k.line([[80, 24], [580, 24], [580, 46], [80, 46], [80, 24]], k.ink, 2);
+      k.box(80, 24, 500, 22, k.wash); for (let i = 0; i < 50; i++) k.box(80 + 10 * i, 24, 10, 22, RED, Math.max(0, Math.min(1, temp((i + 0.5) / 50, t)))); k.line([[80, 24], [580, 24], [580, 46], [80, 46], [80, 24]], k.ink, 2);
       for (const x of [56, 580]) { k.box(x, 18, 24, 34, CYAN, 0.6); k.text("ice", x + 12, 72, { align: "center", c: k.soft, size: 15 }); }
       k.text("copper rod, 10 cm", 330, 72, { align: "center", c: k.soft, size: 15 });
       const p = k.plot({ x: 80, y: 120, w: 500, h: 230, xr: [0, 10], yr: [-0.45, 1.3], xt: [0, 2.5, 5, 7.5, 10], yt: [0, 0.5, 1], xl: "along the rod (cm)", yl: "temperature (1 = at the start)" });

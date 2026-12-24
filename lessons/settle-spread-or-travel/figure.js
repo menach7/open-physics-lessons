@@ -25,8 +25,8 @@
 
   Lab("fig1", { h: 520, foot: true, label: "A battery and key, 3000 kilometres of cable under the sea and an instrument with a mirror at the far end; the voltage along the cable; and three places with the average of the two outer ones",
     say: (s) => { const V = run(+s.r)[+s.u]; return "With " + OHMS[+s.r] + " ohms for each kilometre, " + words(time(+s.u)) + " after the key closes, the current at the far end is at " + Math.round(100 * V[N] / settled(+s.r, 1)) + " percent of its last value."; },
-    find: [["Make a sharp front, and catch it half way over.", (s) => +s.r === 0 && Math.abs(time(+s.u) - 0.0075) < 0.0026],
-      ["With the old cable, wait until nothing changes any more.", (s) => +s.r === 7 && time(+s.u) >= 2]],
+    find: [["Make a sharp front, and catch it half way over.", (s) => +s.r === 0 && Math.abs(time(+s.u) - 0.0075) < 0.0008],
+      ["At 2 Ω/km, wait until nothing changes any more.", (s) => +s.r === 7 && time(+s.u) >= 2]],
     controls: [{ name: "r", label: "Core resistance", min: 0, max: OHMS.length - 1, step: 1, value: 7, show: (v) => (OHMS[v] === 0 ? "none" : OHMS[v] + " Ω/km") },
       { name: "u", label: "Time", min: 0, max: 100, step: 1, value: 55, show: (v) => words(time(v)) }],
     draw(k, s) {
@@ -39,6 +39,9 @@
       k.line([[750, Y], [778, Y]], k.ink, 2); k.ring(796, Y, 18, k.ink, 2); const q = Math.max(0, Math.min(1.15, V[N] / settled(+s.r, 1))), th = 0.9 * q - 0.45; k.line([[796 - 12 * Math.sin(th), Y + 12 * Math.cos(th)], [796 + 12 * Math.sin(th), Y - 12 * Math.cos(th)]], k.ink, 4);
       k.line([[796, Y - 4], [870, Y - 40 + 60 * q]], RED, 2); k.dot(870, Y - 40 + 60 * q, 6, RED);
       k.text("mirror instrument", 796, Y + 40, { align: "center", c: k.soft, size: 16 });
+      /* the way back: the other side of the battery and of the instrument, both joined to the sea */
+      k.line([[66, Y + 17], [66, Y + 22], [184, Y + 22]], k.ink, 2); k.line([[796, Y + 18], [796, Y + 22], [746, Y + 22]], k.ink, 2);
+      for (const x of [184, 746]) k.line([[x, Y + 15], [x, Y + 26]], k.ink, 4);
       /* ---- the voltage along the cable ---- */
       const p = k.plot({ x: 80, y: 172, w: 520, h: 286, xr: [0, 3000], yr: [0, 1.15], xt: [0, 1000, 2000, 3000], yt: [0, 0.5, 1], xl: "distance from the battery (km)", yl: "voltage (1 = the battery)" });
       k.line(Array.from({ length: N + 1 }, (_, i) => [p.X(30 * i), p.Y(settled(+s.r, i / N))]), k.soft, 1.5, [6, 6]);
@@ -62,12 +65,12 @@
 
   /* ---- fig2: one bump, three rules ---- */
   const S0 = 0.03, bell = (x, s) => Math.exp(-x * x / (2 * s * s));      // metres
-  const D = 1.11e-4, KINDS = [{ name: "string", top: 4, unit: "ms" }, { name: "copper rod", top: 40, unit: "s" }, { name: "rubber skin", top: 40, unit: "s" }];
+  const D = 1.11e-4, KINDS = [{ name: "string", top: 4, unit: "ms" }, { name: "copper rod", top: 40, unit: "s" }, { name: "rubber band", top: 40, unit: "s" }];
   const width = (t) => Math.sqrt(S0 * S0 + 2 * D * t);
   const shape = (kind, t, x) => kind === 0 ? (bell(x - 100 * t / 1000, S0) + bell(x + 100 * t / 1000, S0)) / 2      // 100 m/s on the string
     : kind === 1 ? S0 / width(t) * bell(x, width(t)) : Math.max(0, 1 - Math.abs(x) / 0.5);
   const value = (s) => +s.t * KINDS[+s.m].top / 100;
-  Lab("fig2", { h: 367, foot: true, label: "One bump on a string, in a copper rod and on a rubber skin, with the middle point and the average of its neighbours",
+  Lab("fig2", { h: 367, foot: true, label: "One bump on a string and in a copper rod, and a rubber band held up by a finger, each with a point and the average of its neighbours",
     say: (s) => KINDS[+s.m].name + ": " + (+s.m === 2 ? "held in the middle, it stays as it is." : "after " + +value(s).toFixed(2) + " " + KINDS[+s.m].unit + " the middle is " + shape(+s.m, value(s), 0).toFixed(2) + " high."),
     find: [["Find when the bump in the copper rod is twice as wide.", (s) => +s.m === 1 && Math.abs(value(s) - 12.2) < 1.3],
       ["Find where nothing changes, however long you wait.", (s) => +s.m === 2 && +s.t >= 50]],
@@ -75,7 +78,7 @@
       { name: "t", label: "Time", min: 0, max: 100, step: 1, value: 0, show: (v, s) => +(v * KINDS[+s.m].top / 100).toFixed(2) + " " + KINDS[+s.m].unit }],
     draw(k, s) {
       const m = +s.m, t = value(s);
-      const p = k.plot({ x: 80, y: 40, w: 780, h: 216, xr: [-0.5, 0.5], yr: [0, 1.15], xt: [-0.5, -0.25, 0, 0.25, 0.5], yt: [0, 0.5, 1], xl: "along (m)", yl: ["height of the string", "temperature above the rest", "height of the skin"][m] });
+      const p = k.plot({ x: 80, y: 40, w: 780, h: 216, xr: [-0.5, 0.5], yr: [0, 1.15], xt: [-0.5, -0.25, 0, 0.25, 0.5], yt: [0, 0.5, 1], xl: "along (m)", yl: ["height of the string", "temperature above the rest", "height of the band"][m] });
       if (m < 2) k.line(Array.from({ length: 201 }, (_, i) => { const x = -0.5 + i / 200; return [p.X(x), p.Y(bell(x, S0))]; }), k.soft, 1.5, [5, 5]);
       k.line(Array.from({ length: 401 }, (_, i) => { const x = -0.5 + i / 400; return [p.X(x), p.Y(shape(m, t, x))]; }), RED, 3.5);
       if (m === 2) { k.arrow(p.X(0), p.Y(0.2), p.X(0), p.Y(0.93), k.ink, 3); k.text("a finger holds it here", p.X(0) + 16, p.Y(0.2), { size: 16 }); }
@@ -85,6 +88,6 @@
       const d = mid - mean, same = Math.abs(d) < 0.004;
       k.text("the blue point: " + mid.toFixed(2), 860, 66, { align: "right", size: 16 });
       k.text("its neighbours' average: " + mean.toFixed(2), 860, 90, { align: "right", size: 16 });
-      k.foot(m === 2 ? "no difference: at rest" : same ? "no difference here" : d > 0 ? "above the average" : "below the average", m === 0 ? "a difference changes its speed" : m === 1 ? "a difference changes its value" : "any difference has gone");
+      k.foot(m === 2 ? "no difference here: at rest" : same ? "no difference here" : d > 0 ? "above the average" : "below the average", m === 0 ? "a difference changes its speed" : m === 1 ? "a difference changes its value" : "no difference left, except at the finger");
     } });
 })();

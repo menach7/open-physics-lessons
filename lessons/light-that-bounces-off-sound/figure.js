@@ -60,7 +60,7 @@
       if (found) {
         k.text("echoes in step", 678, 462, { align: "center", bold: true, size: 22 });
         k.text("pitch " + (s.d ? "up" : "down") + " by " + fB.toFixed(2) + " GHz", 678, 492, { align: "center", bold: true, size: 22 });
-      } else k.text("the echoes spoil each other", 678, 470, { align: "center", size: 20, c: k.soft });
+      } else k.text(S > 0.5 ? "not quite in step" : "the echoes spoil each other", 678, 470, { align: "center", size: 20, c: k.soft });
     } });
 
   Lab("fig2", { h: 400, label: "The line in the echo's pitch from one place on the fibre, moved by stretching and by warming",

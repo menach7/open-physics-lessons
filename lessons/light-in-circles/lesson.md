@@ -19,7 +19,7 @@ Under the dome of St Paul's Cathedral in London you can whisper to the wall and 
 ::: fig
 <div id="fig1"></div>
 
-[A wave runs round the edge of a round piece of glass. Each lap is drawn over the one before. On the right: the strength of all laps added up.]{.soft}
+[A wave runs round the edge of a round piece of glass. Each lap is drawn over the one before. On the right: the strength of all laps added up. Left, to scale: a ball about 0.1 mm wide and a thick hair. A real ball of this size holds some 300 waves in one lap, not 6 to 12.]{.soft}
 :::
 
 ::: txt

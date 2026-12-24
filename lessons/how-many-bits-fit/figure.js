@@ -57,7 +57,7 @@
       /* ---- the set-up ---- */
       const box = (a, b, str) => { k.line([[a, y - 24], [b, y - 24], [b, y + 24], [a, y + 24], [a, y - 24]], k.ink, 2); k.text(str, (a + b) / 2, y + 6, { align: "center", size: 16 }); };
       box(20, 130, "film server"); k.line([[130, y], [170, y]], k.ink, 2); box(170, 260, "laser"); k.text("on and off", 215, y + 46, { align: "center", c: k.soft, size: 16 });
-      k.line([[260, y], [306, y]], light, 4); for (const d of [0, 14, 28]) k.ring(350 + d, y, 40, k.soft, 4); k.line([[306, y], [350, y]], k.soft, 4); k.line([[418, y], [640, y]], k.soft, 4);
+      k.line([[260, y], [310, y]], light, 4); for (const d of [0, 14, 28]) k.ring(350 + d, y, 40, k.soft, 4); k.line([[418, y], [640, y]], k.soft, 4);
       k.text(km(L) + " of fibre on a drum", 364, y - 52, { align: "center", c: k.soft, size: 16 });
       box(640, 750, "receiver"); k.line([[750, y], [778, y]], k.ink, 2);
       k.text("it reads", 830, y - 34, { align: "center", c: k.soft, size: 16 });
@@ -89,7 +89,7 @@
   const oneIn = (mean) => { const v = 2 * Math.exp(mean), f = (x) => (x < 10 ? x.toFixed(1) : Math.round(x)); return v < 1000 ? "1 bit in " + Math.round(v) : v < 1e6 ? "1 bit in " + f(v / 1e3) + " thousand" : v < 1e9 ? "1 bit in " + f(v / 1e6) + " million" : v < 1e12 ? "1 bit in " + f(v / 1e9) + " thousand million" : "under 1 bit in a million million"; };
   const SENT = "10110100111001011010";
 
-  Lab("fig2", { h: 420, foot: true, animate: true, label: "Twenty bit slots with the photons counted in each, and below them how likely each count is",
+  Lab("fig2", { h: 430, foot: true, animate: true, label: "Twenty bit slots with the photons counted in each, and below them how likely each count is",
     say: (s) => "With " + s.n + " photons on average in each flash, about " + oneIn(+s.n) + " is read wrongly.",
     find: [["Find the photons that leave about one wrong bit in a thousand million.", (s) => +s.n === 20 || +s.n === 21]],
     controls: [{ name: "n", label: "Photons", min: 1, max: 40, step: 1, value: 3, show: (v) => v + " in a flash" }],

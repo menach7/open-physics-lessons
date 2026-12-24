@@ -49,7 +49,7 @@ How many bits pass each second is the *bit rate*.
 
 ### Many colours, one fibre
 
-If one colour cannot go faster, send many at once, each with its own message: modern systems carry 160 colours. Long lines also use the light's phase and both directions of its swing, to put more bits in each flash.
+If one colour cannot go faster, send many at once, each with its own message: modern systems can carry 160 colours. Long lines also use the light's phase and both directions of its swing, to put more bits in each flash.
 
 ## Enough photons
 

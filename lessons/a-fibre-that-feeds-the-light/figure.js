@@ -22,13 +22,13 @@
       const thick = (mw) => Math.max(1, Math.min(14, 2 + 3.4 * Math.log10(mw / SIN)));
       /* ---- the box on the sea floor ---- */
       k.box(10, 24, 880, 150, k.cyan, 0.1); k.text("under the sea", 22, 44, { c: k.soft, size: 15 });
-      k.line([[200, 36], [700, 36], [700, 162], [200, 162], [200, 36]], k.ink, 2); k.text("amplifier box", 214, 58, { c: k.soft, size: 16 });
+      k.line([[200, 28], [700, 28], [700, 162], [200, 162], [200, 28]], k.ink, 2); k.text("amplifier box", 214, 58, { c: k.soft, size: 16 });
       k.line([[20, y], [420, y]], light, thick(SIN)); k.text("in: " + watts(SIN), 100, y - 16, { align: "center", size: 16 });
       k.line([[580, y], [880, y]], light, out < 1e-4 ? 1 : thick(out)); k.text("out: " + watts(out), 795, y - 16, { align: "center", size: 16, bold: true });
       k.line([[420, y], [580, y]], k.soft, 4); for (const d of [0, 16, 32]) k.ring(484 + d, y, 30, k.soft, 3.5);
-      k.text("erbium fibre", 500, 52, { align: "center", c: k.soft, size: 16 });
-      k.line([[208, 116], [358, 116], [358, 154], [208, 154], [208, 116]], k.ink, 2); k.text("pump: 980 nm", 283, 141, { align: "center", size: 15 });
-      if (pump > 0) k.line([[358, 135], [376, 135], [400, y + 2]], k.violet, 1 + pump / 16);
+      k.text("erbium fibre", 500, 46, { align: "center", c: k.soft, size: 16 });
+      k.line([[206, 116], [338, 116], [338, 154], [206, 154], [206, 116]], k.ink, 2); k.text("pump: 980 nm", 272, 141, { align: "center", size: 15 });
+      if (pump > 0) k.line([[338, 135], [372, 135], [400, y + 2]], k.violet, 1 + pump / 16);
       k.dot(400, y, 7, k.ink); k.text("joint", 400, y - 16, { align: "center", c: k.soft, size: 15 });
       /* ---- inside the fibre ---- */
       const cx = 190, cy = 350, R = 130;
@@ -55,7 +55,7 @@
     } });
 
   /* ---- fig2: across the ocean ---- */
-  const boxes = (L) => Math.round(SEA / L);
+  const boxes = (L) => Math.floor(SEA / L);
   const noise = (L, n) => -58 + F + LOSS * L + 10 * Math.log10(n);      // dBm in 0.1 nm, just after box number n
   const snr = (L) => 0 - noise(L, SEA / L);
 

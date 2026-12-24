@@ -61,7 +61,7 @@ Long sea cables carry such boxes at regular distances. Each is fed by an electri
 :::
 
 ::: txt
-Some raised atoms let go by themselves. Their light is not in step with the signal. It is noise, and every box adds some.
+Some raised atoms let go by themselves ([*spontaneous emission*](../light-that-copies-itself/index.html)). Their light is not in step with the signal. It is noise, and every box adds some.
 
 **Guess first.** You place the boxes further apart and turn each one up. Fewer boxes: is that better?
 
@@ -97,7 +97,7 @@ $P$ is the power of one colour in dBm, and the loss is that of one stretch. With
 
 ### What this picture leaves out
 
-The pump powers and the shape of the band in the first figure are a simple picture. A real amplifier gives each colour a somewhat different gain, and less when the signal is strong. The fibre adds troubles of its own when the light is strong, which is why one does not simply start with far more power.
+The pump powers and the shape of the band in the first figure are a simple picture. A real amplifier gives each colour a somewhat different gain, and less when the signal is strong. The share of raised atoms at which the fibre neither takes nor gives differs a little from colour to colour. The fibre adds troubles of its own when the light is strong, which is why one does not simply start with far more power.
 
 ## Say it back
 

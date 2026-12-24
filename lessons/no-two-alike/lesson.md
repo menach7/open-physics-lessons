@@ -20,7 +20,7 @@ Pour water into a glass and it all goes to the bottom. Pour electrons into an at
 ::: fig
 <div id="fig1"></div>
 
-[Each box is one shape of cloud, and an arrow is one electron, pointing "up" or "down". The curve shows the energy needed to pull the loosest electron off each element, from NIST.]{.soft}
+[Each box is one shape of cloud, and an arrow is one electron, pointing "up" or "down". The curve shows the energy needed to pull the loosest electron off each element, from NIST. Top right: the element as you would meet it, drawn, with colours as Wikipedia describes them.]{.soft}
 :::
 
 ::: txt

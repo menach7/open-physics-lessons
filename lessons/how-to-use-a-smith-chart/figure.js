@@ -83,8 +83,8 @@
       const a = P(end), b = P(here); k.dot(a[0], a[1], 9, k.ink); k.dot(b[0], b[1], 6, k.red);
       if (z && Math.hypot(z[0], z[1]) <= 40) {
         const x = Math.round(50 * z[1]);
-        k.text("circle " + z[0].toFixed(1) + " = " + Math.round(50 * z[0]) + " Ω", 30, 462, { c: k.cyan, size: 15, bold: true });
-        k.text("arc " + (x ? z[1].toFixed(1) + " = " + (x > 0 ? "coil " : "capacitor ") + Math.abs(x) + " Ω" : "0 = level line"), 210, 462, { c: k.gold, size: 15, bold: true });
+        k.text("circle " + Math.max(0, z[0]).toFixed(1) + " = " + Math.round(50 * z[0]) + " Ω", 30, 462, { c: k.cyan, size: 15, bold: true });
+        k.text("arc " + (x ? z[1].toFixed(Math.abs(z[1]) < 0.095 ? 2 : 1) + " = " + (x > 0 ? "coil " : "capacitor ") + Math.abs(x) + " Ω" : "0 = level line"), 210, 462, { c: k.gold, size: 15, bold: true });
       }
       k.foot("here: " + looks(z), "comes back " + share(here), "SWR " + swr(here));
     } });
@@ -94,7 +94,7 @@
   const fixed = (d, Xa) => { const z = toZ(back(END, d)); return { z, g: toG(z[0], z[1] + Xa / 50) }; };
   const value = (X) => (!X ? "nothing put in" : X > 0 ? "a coil of " + Math.round(X / (2 * PI * 0.1)) + " nH" : "a capacitor of " + Math.round(1e4 / (2 * PI * -X)) + " pF");      // at 100 MHz
   Lab("fig2", { h: 472, foot: true, label: "A line ending in a hundred ohms and a coil, with one more coil or capacitor put in series some way back, the swing of the voltage along the line, and the way walked on the Smith chart",
-    say: (s) => { const f = fixed(+s.d, +s.a); return "With " + value(+s.a) + " put in " + (+s.d).toFixed(2) + " metres from the end, " + share(f.g) + " of the power comes back."; },
+    say: (s) => { const f = fixed(+s.d, +s.a); return (+s.a ? "With " + value(+s.a) + " put in " + (+s.d).toFixed(2) + " metres from the end, " : "With nothing put in, ") + share(f.g) + " of the power comes back."; },
     find: [["Bring the echo to nothing with a coil.", (s) => +s.a > 0 && share(fixed(+s.d, +s.a).g) === "0%"],
       ["Do it with a capacitor.", (s) => +s.a < 0 && share(fixed(+s.d, +s.a).g) === "0%"]],
     controls: [{ name: "d", label: "1. Go back", min: 0, max: 1, step: 0.01, value: 0, show: (v) => (+v).toFixed(2) + " m" },
@@ -141,7 +141,7 @@
   Lab("fig3", { h: 420, foot: true, label: "The curve of an aerial on the Smith chart from 80 to 120 megahertz, and beside it the share of power that comes back at each frequency",
     say: (s) => { const [R, X] = aerial(+s.f); return "At " + s.f + " megahertz the aerial looks like " + looks([R / 50, X / 50]) + " and " + share(dot3(+s.f)) + " of the power comes back."; },
     find: [["Find the frequency where the aerial is best tuned.", (s) => Math.abs(+s.f - 100) < 0.6],
-      ["Go to both ends of the band where less than 11% comes back.", (s) => (s.seen || []).length > 0 && Math.min(...s.seen) <= 97 && Math.max(...s.seen) >= 103.5]],
+      ["Go to both ends of the band where the SWR is under 2.", (s) => (s.seen || []).length > 0 && Math.min(...s.seen) <= 97 && Math.max(...s.seen) >= 103.5]],
     controls: [{ name: "f", label: "Frequency", min: 80, max: 120, step: 0.5, value: 90, show: (v) => v + " MHz" }],
     change: (s, name) => { if (name === "") s.seen = []; if (comes(+s.f) < 1 / 9) (s.seen || (s.seen = [])).push(+s.f); },
     draw(k, s) {
@@ -156,7 +156,7 @@
       }
       middle(k, cx, cy);
       const q = P(g); k.dot(q[0], q[1], 8, k.red);
-      k.text("dashed: under 11% comes back", cx, 412, { align: "center", c: k.soft, size: 15 });
+      k.text("dashed: SWR 2", cx, 412, { align: "center", c: k.soft, size: 15 });
       const p = k.plot({ x: 510, y: 62, w: 360, h: 290, xr: [80, 120], yr: [0, 100], xt: [80, 90, 100, 110, 120], yt: [0, 25, 50, 75, 100], xl: "frequency (MHz)", yl: "power that comes back (%)" });
       k.line([[p.X(80), p.Y(100 / 9)], [p.X(120), p.Y(100 / 9)]], k.soft, 1.5, [5, 5]);
       k.line(trace.map((t, i) => [p.X(80 + i / 4), p.Y(100 * size(t) ** 2)]), k.violet, 3.5);

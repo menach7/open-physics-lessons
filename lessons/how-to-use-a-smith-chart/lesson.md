@@ -39,9 +39,9 @@ Set the end, then slide the probe.
 
 ## The physics
 
-**One dot for each end.** The numbers on the chart are shares of the cable's own 50 Ω, so one chart serves every cable. The middle is 1, which is 50 Ω. The right edge is an open end and the left edge a short.
+**One dot for each end.** The numbers on the chart are shares of the cable's own 50 Ω, so one chart serves every cable. The middle is 1, which is 50 Ω. The point at the far right is an open end, the one at the far left a short. Anywhere on the rim there is no resistance to take power in, so all of it comes back.
 
-**Circles and arcs.** Each circle holds one resistance, marked on the level line. Each arc holds one *reactance*, the ohms of a coil or a capacitor, marked round the edge. Coils are in the upper half, capacitors in the lower.
+**Circles and arcs.** Each circle holds one resistance, marked on the level line. Each arc holds one *reactance*, the ohms of a coil or a capacitor, marked round the edge. Coils are in the upper half, capacitors in the lower. The dot is where its circle and its arc cross. 100 Ω with a coil of 50 Ω is circle 2, arc 1. A minus sign means a capacitor.
 
 **Going along the cable turns the dot.** Towards the source it goes clockwise, towards the end the other way. Once round is half a wave, not a whole one. The echo makes the way there and back, so half a wave of cable changes its journey by a whole one.
 
@@ -67,7 +67,7 @@ Phillip Smith of Bell Telephone Laboratories published the chart in 1939, and ot
 
 <details><summary>Check your guess</summary>
 
-Yes: another coil of 50 Ω. At 0.25 m the line looks like 50 Ω and a capacitor of 50 Ω. The coil cancels the capacitor, and 50 Ω is left.
+Yes: another coil of 50 Ω. At 0.25 m the line looks like 50 Ω and a capacitor of 50 Ω. The coil cancels the capacitor, and 50 Ω is left. From there to the source there is no echo; between the coil and the end it still runs to and fro.
 
 So for this end: 25 cm back, a coil of 80 nH.
 
@@ -195,6 +195,8 @@ $z=0.5$ and $\Gamma=-1/3$: **a third of the way from the middle to "short"**. SW
 - Wikipedia, [Phillip Hagar Smith](https://en.wikipedia.org/wiki/Phillip_Hagar_Smith). Bell Telephone Laboratories.
 - Wikipedia, [Network analyzer](https://en.wikipedia.org/wiki/Network_analyzer_(electrical)). The instrument and its Smith chart display.
 - Wikipedia, [Electrical reactance](https://en.wikipedia.org/wiki/Electrical_reactance). The ohms of coils and capacitors.
+
+- MIT, [course 6.013, section 14.6](https://web.mit.edu/6.013_book/www/chapter14/14.6.html). Going from the load towards the source turns the dot clockwise.
 
 The aerial's numbers are worked out here by the thin-wire method of the lesson on radio aerials.
 

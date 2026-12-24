@@ -53,7 +53,7 @@ Slide the probe. Then change the end.
 
 A microwave oven is a metal box in which waves go to and fro. The waves it uses swing 2.45 thousand million times a second, and are 12.2 cm long, so hot places can lie about 6.1 cm apart. That is one reason ovens turn the plate or stir the waves.
 
-Radio engineers measured with a slotted line like the one above: from how deep the pattern is and where it lies, they worked out what was on the end.
+Radio engineers measured with a slotted line like the one above: from how deep the pattern is and where it lies, they worked out what was on the end, often on [one round map](../how-to-use-a-smith-chart/index.html).
 
 ## Any end
 

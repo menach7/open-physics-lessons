@@ -45,7 +45,7 @@ Give the piece a length, then change its impedance. At 100 MHz a wave in the cab
 
 **And all the others.** Part of the wave goes to and fro inside the piece and leaks out again and again. The second echo alone is a little weaker than the first. The later ones make up the difference, and then nothing comes back.
 
-Making the parts of a path fit like this, so that nothing turns back, is called *impedance matching*.
+Making the parts of a path fit like this, so that nothing turns back, is called *impedance matching*. One coil or capacitor can do it too, found on [a Smith chart](../how-to-use-a-smith-chart/index.html).
 
 **Any length?** A piece half a wave long puts the second echo a whole wave late, in step again. It then changes nothing.
 

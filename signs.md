@@ -24,3 +24,4 @@ Text for a table on the Words page: sign, how to say it, meaning, lesson folder.
 | χ | chi | How strongly a material answers a magnetic field. | pulled-in-or-pushed-out |
 | ε | epsilon | Often a small amount, such as a small angle or stretch. In cables and glass: how many times an insulator makes a capacitor larger. | a-one-way-street-for-light |
 | θ | theta | An angle. | a-filter-that-lets-more-through |
+| j | jay | What engineers write for i, the number that turns by a quarter: j × j is −1. | how-to-use-a-smith-chart |

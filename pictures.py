@@ -806,3 +806,8 @@ def t():      # a row of aerials and a slanted front
         s += dot(x, 120, 7, I) + stroke(f"M{x} 120V{112 - 14 * i}", C, 4)
     return s + stroke("M28 116L216 46", R, 5) + stroke("M28 80L216 10", R, 3)
 PICTURES["many-antennas-one-beam"] = t()
+def t():      # a circle, a level line and two smaller circles touching at the right edge
+    def o(x, r, c, w):
+        return stroke(f"M{x - r} 75a{r} {r} 0 1 0 {2 * r} 0a{r} {r} 0 1 0 {-2 * r} 0", c, w)
+    return o(120, 68, I, 5) + stroke("M52 75H188", I, 3) + o(144, 44, R, 4) + o(164, 24, C, 4) + dot(120, 75, 8, I)
+PICTURES["how-to-use-a-smith-chart"] = t()

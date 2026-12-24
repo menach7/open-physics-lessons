@@ -136,6 +136,7 @@
 - Momentum | you-cannot-pin-it-down | Mass times speed. For light it is Planck's constant divided by the wavelength.
 - Nanometre (nm) | why-a-small-box-has-steps | A millionth of a millimetre. An atom is a few tenths of that wide.
 - Natural broadening | why-a-line-is-never-sharp | The width of a line that comes from each atom shining only for a short time.
+- Network analyser | how-to-use-a-smith-chart | An instrument that sends a signal in, measures what comes back at each frequency, and can draw it on a Smith chart. | find: network analyser
 - Noble-gas shorthand | no-two-alike | A short list of an atom's electrons: the filled ones are named by the noble gas that has just those. | find: noble-gas shorthand
 - Node | the-shape-of-an-atom | A place where a standing wave is always zero.
 - Numerical aperture | shapes-that-travel | How steeply a fibre can take light in; a larger one holds light more tightly. | find: numerical aperture
@@ -173,6 +174,7 @@
 - Radiation pressure | holding-a-bead | The push of light on whatever it hits. | find: pushes
 - Radiation resistance | how-a-wire-sends-radio | The resistance that would use up as much power as the aerial sends out as waves. | find: radiation resistance
 - Rayleigh scattering | a-fibre-that-listens | Light thrown off in all directions, some of it back, by unevenness far smaller than its wavelength. | find: Rayleigh scattering
+- Reactance | how-to-use-a-smith-chart | The number of ohms of a coil or a capacitor at one frequency. It stores energy and gives it back. | find: reactance
 - Real image | how-a-lens-makes-a-picture | A picture that can be caught on a screen, because the light really meets there. | find: picture
 - Reduced mass | a-spring-that-never-rests | The single mass that stands in for two bodies moving against each other. | find: one mass
 - Refraction | why-glass-splits-colours | Light bends when it goes from one material into another.
@@ -189,6 +191,7 @@
 - Sinc | how-well-a-fibre-hears | The shape sin x divided by x: a high middle with small ripples beside it.
 - Single-mode fibre | shapes-that-travel | A fibre with a core so thin that only one pattern of light fits. | find: single-mode
 - Slotted line | waves-that-stand-on-a-line | A line with a slit along it, so that a probe can read the voltage at each place. | find: slotted line
+- Smith chart | how-to-use-a-smith-chart | A round map on which every possible end of a cable is one dot, and the middle means no echo. | find: Smith chart
 - Solar cell | a-current-from-light | A junction that turns light into electric power. | find: cell
 - Soliton | a-ruler-made-of-light | A pulse that keeps its shape as it travels, because two effects that would spread and squeeze it balance.
 - Spectrum | how-atoms-make-light | The light from something, sorted by colour.

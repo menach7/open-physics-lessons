@@ -1287,6 +1287,40 @@ say("E17: problem 1, degrees of delay", 180 * math.sin(math.radians(45)), 127, 0
 say("E17: problem 2, beam", math.degrees(0.886 * 2.5 / 50), 2.5, 0.02)
 say("E17: problem 2, aerials", (50 / 1.25) ** 2, 1600, 1e-9)
 
+import cmath
+# how-to-use-a-smith-chart: the chart, the two cures, the aerial and the problems
+_G = lambda Z: (Z - 50) / (Z + 50)
+_Zin = lambda Z, d: 50 * (1 + _G(Z) * cmath.exp(-2j * math.pi * d)) / (1 - _G(Z) * cmath.exp(-2j * math.pi * d))      # d metres from the end; once round each metre
+_end = complex(100, 50)
+say("E18: size of the echo", abs(_G(_end)), 0.447, 0.002)
+say("E18: its angle, degrees", math.degrees(cmath.phase(_G(_end))), 26.6, 0.002)
+say("E18: SWR", (1 + abs(_G(_end))) / (1 - abs(_G(_end))), 2.62, 0.002)
+say("E18: share back", abs(_G(_end)) ** 2, 0.2, 1e-6)
+say("E18: at 0.25 m, ohm", _Zin(_end, 0.25).real, 50, 1e-6)
+say("E18: at 0.25 m, the capacitor, ohm", -_Zin(_end, 0.25).imag, 50, 1e-6)
+say("E18: coil of 50 ohm at 100 MHz, nH", 50 / (2 * math.pi * 1e8) * 1e9, 80, 0.006)
+say("E18: at 0.90 m, ohm", _Zin(_end, 0.898).real, 50, 0.01)
+say("E18: at 0.90 m, the coil, ohm", _Zin(_end, 0.898).imag, 50, 0.01)
+say("E18: capacitor of 50 ohm, pF", 1 / (2 * math.pi * 1e8 * 50) * 1e12, 32, 0.006)
+say("E18: the slider's 0.90 m leaves nothing", float(abs(_G(_Zin(_end, 0.90) - 50j)) ** 2 < 0.005), 1, 1e-9)
+say("E18: loudest place, m", max(range(1000), key=lambda i: abs(1 + _G(_end) * cmath.exp(-2j * math.pi * i / 1000))) / 1000, 0.074, 0.02)
+say("E18: ohm there", _Zin(_end, 0.0738).real, 131, 0.005)
+say("E18: quietest place, m", min(range(1000), key=lambda i: abs(1 + _G(_end) * cmath.exp(-2j * math.pi * i / 1000))) / 1000, 0.574, 0.005)
+say("E18: ohm there, quiet", _Zin(_end, 0.5738).real, 19.1, 0.005)
+_ae = lambda f: complex(*_wire(1.44, f)[:2])
+_bk = lambda f: abs(_G(_ae(f))) ** 2
+say("E18: aerial at 100 MHz, ohm", _ae(100).real, 65, 0.005)
+say("E18: its reactance", _ae(100).imag, -2.9, 0.05)
+say("E18: share back at 100", _bk(100), 0.018, 0.03)
+say("E18: SWR at 100", (1 + _bk(100) ** 0.5) / (1 - _bk(100) ** 0.5), 1.31, 0.005)
+say("E18: the band under 11% starts, MHz", min(i / 10 for i in range(800, 1200) if _bk(i / 10) < 1 / 9), 97, 0.002)
+say("E18: and ends", max(i / 10 for i in range(800, 1200) if _bk(i / 10) < 1 / 9), 103.5, 0.002)
+say("E18: share back at 110", _bk(110), 0.43, 0.01)
+say("E18: below the best it is a capacitor", float(_ae(90).imag < 0 < _ae(110).imag), 1, 1e-9)
+say("E18: problem 1, echo", _G(25), -1 / 3, 1e-9)
+say("E18: problem 1, quarter wave back, ohm", _Zin(25, 0.5).real, 100, 1e-9)
+say("E18: problem 2, share before", abs(_G(complex(50, -50))) ** 2, 0.2, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

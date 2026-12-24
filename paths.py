@@ -112,6 +112,7 @@ PATHS = [
   ("how-many-bits-fit", 'Why a fibre cannot flash ever faster.'),
   ("a-fibre-that-feeds-the-light", 'How light crosses an ocean without being read.'),
   ("how-a-wire-sends-radio", 'Why an aerial has the length it has.'),
+  ("how-to-use-a-smith-chart", 'One round map that shows how to stop an echo.'),
   ("many-antennas-one-beam", 'How a panel aims without moving.'),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [

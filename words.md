@@ -131,6 +131,7 @@
 - Population inversion | light-that-copies-itself | More atoms high than low. A laser needs it.
 - Precession | why-a-spin-goes-round | The axis of a top, or of a spin in a field, swings round in a circle.
 - Probability | two-ways-at-once | The chance of something, from 0 (never) to 1 (always). | find: chance
+- Q-switching | one-giant-flash | Holding a laser shut while its atoms fill up, then opening it for one short, strong flash. | find: -
 - Quality factor (Q) | light-in-circles | How well something keeps ringing. High Q means small loss. | find: number usually quoted
 - Quantum | light-comes-in-lumps | A smallest amount that cannot be divided. From the Latin word for "how much". | find: lumps
 - Quantum bit (qubit) | the-quantum-bit | Anything with two states that can also be in a mix of both. Reading it gives one plain bit.
@@ -147,6 +148,7 @@
 - Semiconductor | why-metal-conducts | A crystal with a small gap. It conducts a little, and more when warm.
 - Shear | stretch-squeeze-and-slide | A slide of one layer past the next, which changes the angles of a square. | find: shear
 - Shear modulus | what-waves-in-sound | How hard a stuff resists a change of shape.
+- Shutter | one-giant-flash | Here: a switch between the mirrors that blocks or passes the light. | find: shutter
 - Solar cell | a-current-from-light | A junction that turns light into electric power. | find: cell
 - Soliton | a-ruler-made-of-light | A pulse that keeps its shape as it travels, because two effects that would spread and squeeze it balance.
 - Spectrum | how-atoms-make-light | The light from something, sorted by colour.
@@ -157,6 +159,7 @@
 - State | two-ways-at-once | All there is to know about a quantum system at one moment.
 - Stimulated Brillouin scattering | light-that-makes-its-own-sound | Strong light building the sound that sends it back, until most of it returns. | find: stimulated Brillouin scattering
 - Stimulated emission | light-that-copies-itself | Passing light makes an atom drop and give an exact copy of it.
+- Store | one-giant-flash | Here: the atoms that have been lifted and are waiting to give light. | find: store
 - Strain | stretch-squeeze-and-slide | How much longer a bit of a thing gets, as a share of its length. A squeeze counts below zero. | find: strain
 - Strain gauge | stretch-squeeze-and-slide | A thin zigzag of metal, glued to a thing, whose resistance grows when the thing stretches. | find: strain gauge
 - Stress | squeezed-plastic-shows-colours | The force with which the parts of a solid push or pull on each other, for each square metre. | find: stress

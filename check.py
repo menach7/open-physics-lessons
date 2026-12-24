@@ -786,6 +786,28 @@ say("fig2: widest tube that lasers at loss 0.5, mm", 2 / 0.5, 4, 1e-9)
 _f10 = (pathlib.Path(__file__).resolve().parent / "lessons/a-laser-in-a-tube-of-gas/figure.js").read_text(encoding="utf-8")
 say("figure: the check uses the figure's own rates", float(all(t in _f10 for t in ("I * x * (1 - x) / (1 - x + 0.03)", "0.05 * I * (1 - x)", "2 * I * (1 - x)", "0.1 * (up + direct + 0.3 * I * waiting)", "const gain = (w) => 2 / w"))), 1, 1e-9)
 
+# one-giant-flash: the two counts solved anew, and the closed forms
+def _flash(r):
+    n, q, h, top, t = float(r), 0.001, 0.005, 0.0, 0.0
+    while t < 200 and not (n < 1 and q < 0.02 * top):
+        n1, q1 = n - h / 2 * n * q, q + h / 2 * (n - 1) * q
+        n, q, t = n - h * n1 * q1, q + h * (n1 - 1) * q1, t + h; top = max(top, q)
+    used = 1 - n / r; peak = r - 1 - math.log(r)
+    return used, peak, r * used / peak, top
+for _r, _u, _l in ((2, 0.80, 5.2), (3, 0.94, 3.1), (5, 0.99, 2.1)):
+    say("share used at r = %d" % _r, _flash(_r)[0], _u, 0.01)
+    say("flash length at r = %d, stays" % _r, _flash(_r)[2], _l, 0.02)
+say("the solved peak matches r - 1 - ln r at r = 3", _flash(3)[3], 3 - 1 - math.log(3), 0.01)
+say("photon stay of the 30 cm laser, ns", 0.6 / (299792458 * math.log(2)) * 1e9, 2.9, 0.01)
+say("length at r = 3, ns", _flash(3)[2] * 2.9, 9, 0.02)
+say("0.10 J in 10 ns, MW", 0.10 / 10e-9 / 1e6, 10, 1e-9)
+say("10 MW in kettles of 2 kW", 10e6 / 2000, 5000, 1e-9)
+say("problem 1: average power, W", 10 * 0.10, 1.0, 1e-9)
+say("problem 2: share of a full store, percent", (1 - math.exp(-1)) * 100, 63, 0.01)
+say("first task reached: share used at r = 2.6 is 90 or more", float(_flash(2.6)[0] >= 0.9), 1, 1e-9)
+_f11 = (pathlib.Path(__file__).resolve().parent / "lessons/one-giant-flash/figure.js").read_text(encoding="utf-8")
+say("figure: the two counts as in the lesson", float("n1 = n - h / 2 * n * q, q1 = q + h / 2 * (n - 1) * q" in _f11), 1, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

@@ -684,3 +684,8 @@ def t():      # a glass tube between two mirrors, small helium and large neon at
     s += "".join(stroke(f"M{x} {y}h0.1", P, 15) for x, y in ((66, 62), (98, 92), (128, 60), (162, 90))) + "".join(stroke(f"M{x} {y}h0.1", R, 26) for x, y in ((80, 88), (146, 66)))
     return s
 PICTURES["a-laser-in-a-tube-of-gas"] = t()
+def t():      # a rod between mirrors, a raised shutter, one tall narrow pulse
+    s = stroke("M52 112H148", P, 20) + stroke("M36 90V134M186 90V134", I, 11) + stroke("M164 66V92", I, 11)
+    s += stroke(line([(x, 70 - 56 * math.exp(-((x - 88) / 9) ** 2)) for x in range(36, 190, 2)]), R, 5)
+    return s + stroke("M192 112H228", R, 9) + stroke("M36 70H190", I, 3, 0.35)
+PICTURES["one-giant-flash"] = t()

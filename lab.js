@@ -18,6 +18,7 @@
   function Lab_tone(d, j, a, b) { const [P, V, C] = [colours.paper, colours.violet, colours.cyan].map(rgb), u = Math.min(1, a), v = Math.min(1, b); for (let i = 0; i < 3; i++) d[j + i] = (P[i] * (1 - u) + V[i] * u) * (1 - v) + C[i] * v; d[j + 3] = 255; }
   const W = 900, FONT = '"Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif', MATH = '"STIX Two Text", "Latin Modern Roman", "Cambria Math", Cambria, Georgia, serif', labs = window.Labs = [];
   const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const ask = document.createElement("canvas").getContext("2d");      // only to measure words
   const STAGE = { paper: "#161a33", ink: "#f4f5ff", soft: "#bcc2de", line: "#3d4570", wash: "#242a4e", red: "#ff6177", cyan: "#39c5e3", violet: "#a093ff", gold: "#ffd166", green: "#5fd99a" };
   const PRINT = { paper: "#ffffff", ink: "#14162b", soft: "#565b73", line: "#d5d9e6", wash: "#f2f4fa", red: "#c4122f", cyan: "#007a9e", violet: "#4b3cc9", gold: "#8a6100", green: "#1d7a46" };
   const still = matchMedia("(prefers-reduced-motion: reduce)"), clamp = (v) => Math.max(0, Math.min(1, v)), flow = (p) => p * p * p * (p * (6 * p - 15) + 10), out = (p) => 1 - (1 - p) ** 3;
@@ -115,7 +116,8 @@
   }
 
   window.Lab = function (id, o) {
-    const host = document.getElementById(id), H = o.h || 500, s = {}, shown = [], top = el("div", { className: "row" }), low = el("div", { className: "row knobs" });
+    const host = document.getElementById(id), H = o.h || 500, s = {}, shown = [], top = el("div", { className: "row" }), low = el("div", { className: "panel" });      // choices above the figure; sliders and buttons below
+    const sliders = el("div", { className: "sliders" }), buttons = el("div", { className: "buttons" }), ranges = [], presses = [];
     const cv = el("canvas"), g = cv.getContext("2d"), lab = { id, s, o, draw, set }, view = el("div", { className: "view", tabIndex: 0 }, cv);
     const live = el("p", { className: "hide" }), tasks = (o.find || []).map(([text, test]) => ({ text, test, li: el("li", { textContent: text }) }));
     let timer = 0; live.setAttribute("role", "status"); cv.setAttribute("role", "img"); view.setAttribute("role", "group"); view.setAttribute("aria-label", "Figure: " + (o.label || "interactive picture")); cv.style.aspectRatio = `${W} / ${H}`;
@@ -128,18 +130,20 @@
         const group = el("div", { className: "row pick" }, ...(c.label ? [c.label] : [])), bs = c.options.map((name, i) => el("button", { type: "button", textContent: name, onclick: () => set(c.name, i) }));
         group.setAttribute("role", "group"); group.setAttribute("aria-label", c.label || "Show"); group.append(...bs); top.append(group);
         shown.push(() => { bs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === s[c.name]))); group.hidden = !!(c.when && !c.when(s)); });
-      } else if (c.press) low.append(el("button", { type: "button", textContent: c.label, onclick: () => { leave(0.6, flow); c.press(s); draw(); told(); } }));
+      } else if (c.press) presses.push(el("button", { type: "button", textContent: c.label, onclick: () => { leave(0.6, flow); c.press(s); draw(); told(); } }));
       else {
         const input = el("input", { type: "range", min: c.min, max: c.max, step: c.step || "any", value: c.value, oninput: () => set(c.name, +input.value, true) }), val = el("span", { className: "val" });
-        const wrap = el("label", {}, c.label + " ", input, val); low.append(wrap);
+        const wrap = el("label", {}, el("span", { textContent: c.label }), input, val); sliders.append(wrap); ranges.push([c, val]);
         shown.push(() => { input.value = s[c.name]; input.style.setProperty("--at", 100 * (s[c.name] - c.min) / (c.max - c.min) + "%"); const v = String(c.show ? c.show(s[c.name], s) : s[c.name]); if (val.textContent !== v) { val.textContent = v; input.setAttribute("aria-valuetext", v); } wrap.hidden = !!(c.when && !c.when(s)); });
       }
     }
     if (o.animate) {
       const b = el("button", { type: "button", onclick: () => { playing = !playing; draw(); } });
-      low.prepend(b); shown.push(() => { b.textContent = playing ? "Pause" : "Play"; });
+      buttons.append(b); shown.push(() => { b.textContent = playing ? "Pause" : "Play"; });
     }
-    if (o.init) low.append(el("button", { type: "button", textContent: "Start again", onclick: () => { t = 0; o.init(s); draw(); told(); } }));
+    if (o.init) buttons.append(el("button", { type: "button", textContent: "Start again", onclick: () => { t = 0; o.init(s); draw(); told(); } }));
+    buttons.append(...presses);      // Pause and Start again stay together at the left
+    if (sliders.children.length) low.append(sliders); if (buttons.children.length) low.append(buttons);
     if (top.children.length) host.append(top);
     host.append(view); if (low.children.length) host.append(low);
     if (tasks.length) host.append(el("p", { className: "tasks", textContent: "Try to:" }), el("ul", { className: "find" }, ...tasks.map((q) => q.li)));
@@ -149,6 +153,26 @@
       cv.addEventListener("pointermove", (e) => { if (!s.held) return; s.yaw -= e.movementX / 160; s.pitch = Math.max(-0.2, Math.min(1.4, s.pitch + e.movementY / 220)); draw(); });
       view.setAttribute("aria-label", view.getAttribute("aria-label") + ". Arrow keys turn it.");
       view.addEventListener("keydown", (e) => { const q = { ArrowLeft: [0.15, 0], ArrowRight: [-0.15, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[e.key]; if (!q) return; e.preventDefault(); s.yaw += q[0]; s.pitch = Math.max(-0.2, Math.min(1.4, s.pitch + q[1])); draw(); }); }
+    /* Room for the longest name and the longest value, so that sliders stand in line and none moves when a value changes. */
+    function size() {
+      if (!ranges.length) return;
+      ask.font = "16px " + getComputedStyle(document.body).fontFamily;
+      const wide = (q) => ask.measureText(q).width; let name = 0, value = 0;
+      for (const [c, val] of ranges) {
+        name = Math.max(name, wide(c.label));
+        for (let i = 0; i <= 40; i++) { let v = c.min + (c.max - c.min) * i / 40; if (c.step) v = c.min + Math.round((v - c.min) / c.step) * c.step; v = +v.toFixed(4); value = Math.max(value, wide(String(c.show ? c.show(v, s) : v))); }
+      }
+      sliders.style.setProperty("--name", Math.ceil(name) + 2 + "px"); sliders.style.setProperty("--val", Math.ceil(value) + 6 + "px");
+      sliders.style.setProperty("--col", Math.ceil(name + value) + 140 + "px");      // the narrowest column that leaves a slider worth having
+    }
+    /* On a computer the opening figure and all its controls fit on one screen: a short window gets the picture a little smaller. */
+    function fit() {
+      cv.style.maxWidth = ""; if (!host.closest(".open") || !matchMedia("(min-width: 901px)").matches) return;
+      const all = [...sliders.children], was = all.map((q) => q.hidden); all.forEach((q) => { q.hidden = false; });      // room for every slider, so that nothing moves later
+      const over = Math.ceil((low.children.length ? low : view).getBoundingClientRect().bottom + scrollY) - innerHeight;
+      all.forEach((q, i) => { q.hidden = was[i]; });
+      if (over > 0 && over < 0.2 * cv.clientHeight) cv.style.maxWidth = Math.floor(cv.clientWidth - over * W / H) + "px";
+    }
     const words = () => (o.label || "Interactive figure") + "." + (o.say ? " " + o.say(s) : "");
 
     /* Keep the present picture, so that the next one can grow out of it. */
@@ -162,7 +186,7 @@
     function draw() {
       view.tabIndex = o.turn || view.scrollWidth > view.clientWidth + 1 ? 0 : -1;    // a stop for the Tab key only when it can slide sideways
       const r = Math.min(3, (devicePixelRatio || 1)) * (cv.clientWidth || 700) / W, w = Math.round(W * r), h = Math.round(H * r), k = kit(H, (cv.clientWidth || 700) / W);
-      o.draw(k, s, t); shown.forEach((f) => f());
+      o.draw(k, s, t); shown.forEach((f) => f()); sliders.classList.toggle("one", [...sliders.children].filter((q) => !q.hidden).length === 1);      // one slider alone takes the width
       let list = k.list; if (from && p < 1) { if (alike(from, list)) list = blend(from, list, soft(p)); else if (pace < 0.5) { from = null; p = 1; } else if (!ghost) ghost = copy(cv); }
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); paint(g, list, seen, from ? soft(p) : 1);
@@ -180,9 +204,10 @@
     lab.run = (sec) => { for (let i = 0; i < sec * 30; i++) { t += 1 / 30; if (o.step) o.step(s, 1 / 30, t); } seen = 1; p = 1; from = ghost = null; draw(); };
     if (o.init) o.init(s);
     if (o.change) o.change(s, "");
+    size();
     for (let i = 0; i < (o.warm || 0) * 30; i++) { t += 1 / 30; if (o.step) o.step(s, 1 / 30, t); }
-    draw(); cv.setAttribute("aria-label", words()); labs.push(lab);
-    addEventListener("resize", draw);
+    draw(); fit(); draw(); cv.setAttribute("aria-label", words()); labs.push(lab);
+    addEventListener("resize", () => { fit(); draw(); });
     new IntersectionObserver(([e]) => { looked = e.isIntersecting; last = null; if (looked) draw(); }, { threshold: 0.15 }).observe(cv);
     lab.repaint = () => { from = ghost = null; p = 1; if (o.paint) o.paint(s); draw(); };
     lab.show = () => { seen = 1; draw(); };

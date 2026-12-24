@@ -45,11 +45,19 @@ math.long { display: block math; overflow-x: auto; overflow-y: hidden; }     /* 
 mi.violet { color: var(--violet); } mi.cyan { color: var(--cyan); } mi.red { color: var(--red); } mi.gold { color: var(--gold); }
 .card { border-left: 6px solid var(--red); padding: 6px 0 6px 22px; font-size: 23px; line-height: 1.45; max-width: 60ch; }
 .pick { margin: 0 18px 0 0; }
-.knobs { gap: 10px 22px; font-size: 16px; }
-.knobs label { display: inline-flex; align-items: center; gap: 8px; }
-.knobs label[hidden] { display: none; }
-.val { min-width: 5em; font-variant-numeric: tabular-nums; }
-input[type="range"] { -webkit-appearance: none; appearance: none; width: 170px; height: 28px; margin: 0; background: none; cursor: pointer; }
+/* The controls under a figure, in one panel joined to its lower edge: the sliders in two equal columns, with name, slider and value
+   in line, then one row of buttons. */
+.view:has(+ .panel) { border-radius: 10px 10px 0 0; }
+.panel { background: var(--wash); border: 1px solid var(--edge); border-top: 0; border-radius: 0 0 10px 10px; padding: 6px 18px 8px; margin: 0 0 12px; font-size: 16px; }
+.sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(min(var(--col, 250px), 100%), calc(50% - 15px)), 1fr)); gap: 2px 30px; }
+.sliders.one { max-width: 560px; }
+.open > .fig .view canvas { margin-inline: auto; }
+.panel label { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--val); align-items: center; gap: 0 10px; }
+.panel label[hidden] { display: none; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; }
+.buttons:first-child { margin-top: 2px; }
+.val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 28px; margin: 0; background: none; cursor: pointer; }
 input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--violet) var(--at, 0%), var(--soft) var(--at, 0%)); }
 input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--violet) var(--at, 0%), var(--soft) var(--at, 0%)); }
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: var(--violet); border: 3px solid var(--paper); box-shadow: 0 0 0 2px var(--violet); }
@@ -89,7 +97,8 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .welcome .sub { font-size: clamp(20px, 2vw, 28px); font-weight: 600; margin: -8px 0 14px; }
 .go { pointer-events: auto; display: inline-block; padding: 10px 20px; border-radius: 6px; background: #ffd166; color: #14162b; font-weight: 600; text-decoration: none; }
 .go:hover { background: #ffe09a; }
-.hero .knobs { position: absolute; right: 16px; top: 12px; margin: 0; }
+.hero .panel { position: absolute; right: 16px; top: 12px; margin: 0; padding: 0; background: none; border: 0; }
+.hero .view:has(+ .panel) { border-radius: 10px; }
 /* The home page: the list of paths stays in view at the left, the chosen path's panel is at the right. */
 .all { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 20px; align-items: start; }
 .cards { position: sticky; top: 8px; display: grid; gap: 6px; max-height: calc(100vh - 16px); overflow: auto; padding: 4px; }
@@ -162,10 +171,8 @@ footer p { max-width: none; }
 .open > * { grid-column: 2; }
 .open > .fig { grid-column: 1; grid-row: 1 / span 4; }
 .open > .fig .row:first-child { margin-top: 0; }
-/* Groups of buttons share the top line at one height. The spin figure's two groups get more room between them. */
+/* Groups of buttons share the top line at one height. */
 .open > .fig .row .pick { margin-block: 0; }
-[data-lesson="why-a-spin-goes-round"] #fig1 .row .pick { margin: 0; }
-[data-lesson="why-a-spin-goes-round"] #fig1 .row .pick + .pick { margin-left: 40px; }
 .open .lead { font-size: 21px; }
 .open h2 { font-size: 24px; margin: 14px 0 10px; }
 .open .goals { margin-top: 16px; align-self: start; }
@@ -177,12 +184,12 @@ footer p { max-width: none; }
   .cards a { flex-direction: column; justify-content: center; gap: 4px; padding: 10px 4px; text-align: center; } .cards i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .cards b { font-size: 16px; text-transform: capitalize; } .cards small { font-size: 13px; } }
 @media (max-width: 760px) { .menu { position: static; } .menu .paths { left: 4vw; right: 4vw; width: auto; top: auto; min-height: 0; max-height: none; } .paths summary { width: auto; } .paths details > div { position: static; columns: 1; padding: 4px 12px 10px 50px; } }
 /* A short window, as on a small laptop: less blank space above and inside the figure, so that it and its sliders fit on one screen. */
-@media (min-width: 901px) and (max-height: 800px) { body[data-lesson] .bar { padding-block: 5px; } .name { margin: 6px 0 2px; } .name h1 { font-size: 38px; } .open > .fig .view { padding-block: 4px; } .open > .fig .row { margin: 5px 0; } .open > .fig .row:first-child { margin-top: 0; } .open > .fig .knobs { row-gap: 2px; } }
+@media (min-width: 901px) and (max-height: 800px) { body[data-lesson] .bar { padding-block: 5px; } .name { margin: 6px 0 2px; } .name h1 { font-size: 38px; } .open > .fig .view { padding-block: 4px; } .open > .fig .row { margin: 5px 0; } .open > .fig .row:first-child { margin-top: 0; } .open > .fig .panel { padding: 3px 14px 5px; margin-bottom: 5px; } .open > .fig .sliders { row-gap: 0; } .open > .fig .panel input[type="range"] { height: 24px; } .open > .fig .buttons { margin-top: 2px; } .open > .fig .panel button { padding-block: 2px; } }
 @media (max-width: 900px) { .name .topic { order: 0; } }     /* on a phone: title, physics name, minutes */
 @media (max-width: 900px) { .two:has(> .fig), .open { grid-template-columns: minmax(0, 1fr); gap: 0; } .two:has(> .fig) { gap: 24px; } .open > *, .open > .fig { grid-column: 1; grid-row: auto; } .open > .fig { margin-bottom: 20px; } .open h2 { margin: 20px 0 10px; } .name h1 { font-size: 36px; } .two, .start, .open { grid-template-columns: minmax(0, 1fr); gap: 24px; } h1 { font-size: 38px; } }
-@media (max-width: 900px) { .hero { display: block; } .welcome { position: static; width: auto; margin: 0 0 20px; padding: 0; } .hero #hero .view { height: auto; display: block; } .hero .knobs { top: auto; bottom: 14px; right: auto; left: 14px; } }
+@media (max-width: 900px) { .hero { display: block; } .welcome { position: static; width: auto; margin: 0 0 20px; padding: 0; } .hero #hero .view { height: auto; display: block; } .hero .panel { top: auto; bottom: 14px; right: auto; left: 14px; } }
 @media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .path p { font-size: 15px; } .hero .view canvas { width: 230%; margin-left: -130%; } .hero .view::before { content: none; } body { font-size: 17px; } h2 { margin-top: 52px; } .bar button { margin-left: 0; }
   .view { overflow-x: auto; padding: 14px; } .view canvas { width: 640px; } .view::before { content: "Slide the picture sideways, or turn your phone."; position: sticky; left: 0; display: block; width: max-content; font-size: 14px; color: var(--soft); }
-  .knobs label { flex-wrap: wrap; width: 100%; } input[type="range"] { width: 100%; height: 36px; } .next { flex-direction: column; gap: 16px; } }
-@media print { .view { background: none; padding: 0; } .bar, .skip, .row, .next, .hero .view, .go, .search, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; }
+  .panel { padding-inline: 14px; } .sliders { grid-template-columns: minmax(0, 1fr); } .panel label { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name value" "slider slider"; } .panel label > span:first-child { grid-area: name; } .panel label .val { grid-area: value; } .panel label input { grid-area: slider; } input[type="range"] { height: 36px; } .next { flex-direction: column; gap: 16px; } }
+@media print { .view { background: none; padding: 0; } .bar, .skip, .row, .panel, .next, .hero .view, .go, .search, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; }
   .quiz summary { list-style: none; } }

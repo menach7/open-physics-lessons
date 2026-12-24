@@ -99,6 +99,7 @@ PATHS = [
   ("a-wave-on-a-wire", 'Close a switch, and the far end hears of it a little later.'),
   ("echoes-in-a-cable", 'Find a break under the street from the time of its echo.'),
   ("waves-that-stand-on-a-line", 'Places on a line where a meter reads nothing, and why they stay put.'),
+  ("getting-all-the-power-across", 'Two cables do not fit, and one more joint stops the echo.'),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),

@@ -720,3 +720,8 @@ def t():      # the swing along a line with its echo: lobes and still places
     for k in range(4): s += dot(20 + 60 * k, 75, 8, C)
     return s + stroke("M212 46V104", I, 8)
 PICTURES["waves-that-stand-on-a-line"] = t()
+def t():      # two joints, two echoes half a wave apart
+    s = stroke("M20 108H84", I, 6) + stroke("M84 108H148", C, 14) + stroke("M148 108H220", I, 22)
+    wave = lambda y, sign: line([(30 + i, y + sign * 18 * math.sin(2 * math.pi * i / 72)) for i in range(0, 145, 3)])
+    return s + stroke(wave(40, 1), R, 5) + stroke(wave(40, -1), P, 5)
+PICTURES["getting-all-the-power-across"] = t()

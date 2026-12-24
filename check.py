@@ -943,6 +943,27 @@ say("E3: oven hot places apart, cm", 2.998e8 / 2.45e9 / 2 * 100, 6.1, 0.01)
 _e3 = (pathlib.Path(__file__).parent / "lessons/waves-that-stand-on-a-line/figure.js").read_text(encoding="utf-8")
 say("E3: wave runs right, echo runs left", float("Math.cos(Math.PI * x - w)" in _e3 and "Math.cos(Math.PI * (2 * LEN - x) - w)" in _e3), 1)
 
+# getting-all-the-power-across: the share that comes back, the quarter-wave piece, the coating, the problems
+import cmath as _cm
+def _e4(Z, th):
+    r1, r2 = (Z - 50) / (Z + 50), (200 - Z) / (200 + Z); e = _cm.exp(-2j * th)
+    return abs((r1 + r2 * e) / (1 + r1 * r2 * e)) ** 2
+def _e4line(Z, th):      # the same from the line formula, to check the figure's sum of all echoes
+    zin = Z * (200 * _cm.cos(th) + 1j * Z * _cm.sin(th)) / (Z * _cm.cos(th) + 1j * 200 * _cm.sin(th))
+    return abs((zin - 50) / (zin + 50)) ** 2
+say("E4: all echoes and the line formula agree", float(max(abs(_e4(Z, th) - _e4line(Z, th)) for Z in (50, 75, 100, 200) for th in (0, 0.3, 1.2, 2.5)) < 1e-9), 1)
+say("E4: with no piece", _e4(100, 0), 0.36, 1e-9)
+say("E4: 100 ohms, a quarter wave, nothing back", float(_e4(100, math.pi / 2) < 1e-12), 1)
+say("E4: at 200 MHz", _e4(100, math.pi), 0.36, 1e-9)
+say("E4: at 300 MHz, nothing back", float(_e4(100, 3 * math.pi / 2) < 1e-12), 1)
+say("E4: lowest whole MHz with under 10 percent back", min(f for f in range(30, 201) if _e4(100, math.pi * f / 200) < 0.1), 71, 1e-9)
+say("E4: bare glass, one face", ((1.52 - 1) / 2.52) ** 2, 0.043, 0.02)
+say("E4: with magnesium fluoride", ((1.52 - 1.38 ** 2) / (1.52 + 1.38 ** 2)) ** 2, 0.013, 0.05)
+say("E4: ideal index on 1.52", math.sqrt(1.52), 1.23, 0.01)
+say("E4: problem 1, ohms", math.sqrt(50 * 112.5), 75, 1e-9)
+say("E4: problem 2, index", math.sqrt(1.70), 1.30, 0.005)
+say("E4: problem 2, thickness nm", 550 / (4 * math.sqrt(1.70)), 105, 0.01)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

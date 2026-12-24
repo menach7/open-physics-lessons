@@ -82,6 +82,7 @@
 - Hole | light-from-a-junction | An empty place in an almost full band. It moves like a positive charge.
 - Hysteresis | why-iron-remembers | The magnetism of iron depends on what happened to it before. | find: iron stays as it was
 - Identical particles | no-two-alike | Particles so alike that swapping them changes nothing you can measure.
+- Impedance matching | getting-all-the-power-across | Making two parts of a path fit, so that no power turns back where they join. | find: impedance matching
 - Index | three-speeds-in-one-crystal | How many times slower light is in a stuff than in empty space. | find: index
 - Index ellipsoid | three-speeds-in-one-crystal | An egg shape whose half widths are the indices of a crystal. | find: index ellipsoid
 - Induction | a-magnet-that-falls-slowly | A changing field drives a current.

@@ -68,9 +68,9 @@ mi.violet { color: var(--violet); } mi.cyan { color: var(--cyan); } mi.red { col
 .buttons:first-child { margin-top: 2px; }
 .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* A value that can be typed looks like plain text until it is pointed at or tabbed to. */
-.val input.num { font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 0 0 0 4px; box-sizing: border-box; min-width: 24px; height: 24px; line-height: 22px; margin: -2px 0 -2px -7px; text-align: right; }      /* it hangs into the gap, so the column is as wide as for plain text */      /* little room on the right: "90%" stays one thing */
+.val input.num { font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 0 0 0 4px; box-sizing: border-box; min-width: 24px; height: 24px; line-height: 22px; margin: -2px 0 -2px -5px; text-align: left; }      /* as wide as its number, hanging into the gap by its own frame: the numbers of a figure start at one left edge */
 .val input.num:hover { border-color: var(--soft); }
-.val input.num:focus { border-color: var(--violet); background: var(--paper); outline: 1px solid var(--violet); outline-offset: 0; }
+.val input.num:focus { margin-right: 0 !important; border-color: var(--violet); background: var(--paper); outline: 1px solid var(--violet); outline-offset: 0; }
 input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 28px; margin: 0; background: none; cursor: pointer; }
 input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--violet) var(--at, 0%), var(--soft) var(--at, 0%)); }
 input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--violet) var(--at, 0%), var(--soft) var(--at, 0%)); }
@@ -250,7 +250,7 @@ footer p { max-width: none; }
 @media (max-width: 900px) { .hero { display: block; } .welcome { position: static; width: auto; margin: 0 0 20px; padding: 0; } .hero #hero .view { height: auto; display: block; } .hero .panel { top: auto; bottom: 14px; right: auto; left: 14px; } }
 @media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .hero .view canvas { width: 230%; margin-left: -130%; } .hero .view::before { content: none; } h2 { margin-top: 52px; }
   .view { overflow-x: auto; padding: 14px; } .view canvas { width: 640px; } .view::before { content: "Slide the picture sideways, or turn your phone."; position: sticky; left: 0; display: block; width: max-content; font-size: 14px; color: var(--soft); }
-  .panel { padding-inline: 14px; } .sliders { grid-template-columns: minmax(0, 1fr); } .slider { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name value" "slider slider"; } .slider > label { grid-area: name; } .slider > .val { grid-area: value; } .slider > input { grid-area: slider; } input[type="range"] { height: 36px; } .next { flex-direction: column; gap: 16px; } }
+  .panel { padding-inline: 14px; } .sliders { grid-template-columns: minmax(0, 1fr); } .slider { grid-template-columns: minmax(0, 1fr) var(--val); grid-template-areas: "name value" "slider slider"; } .slider > label { grid-area: name; } .slider > .val { grid-area: value; } .slider > input { grid-area: slider; } input[type="range"] { height: 36px; } .next { flex-direction: column; gap: 16px; } }
 /* Fifteen paths on a screen 720 high: on a computer each path is one line, sign, name and number of lessons. */
 @media (min-width: 901px) { .all { grid-template-columns: 304px minmax(0, 1fr); } .cards { gap: 4px; grid-template-columns: minmax(0, 1fr); } .cards a { padding: 6px 12px; gap: 12px; border-radius: 10px; } .cards .sign { width: 26px; height: 26px; }
   .cards a > span { flex: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .cards b { font-size: 16px; white-space: nowrap; } .cards small { white-space: nowrap; } }

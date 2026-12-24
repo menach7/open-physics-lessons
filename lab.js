@@ -7,7 +7,8 @@
    Every figure is 900 units wide. s holds the control values.
    The stage follows the page: light on a light page, dark on a dark page, white on paper. So take colours from k (k.ink, k.soft,
    k.paper, k.violet, ...), never fixed ones. A thing made of copper, aluminium, steel, glass, plastic or water takes that
-   colour (k.copper) and its edge (k.copperEdge); a fixed colour is only for real light and for a stuff that has its own. For a picture painted pixel by pixel, Lab.tone(d, j, a, b) writes one pixel at d[j]:
+   colour (k.copper) and its edge (k.copperEdge); a fixed colour is only for real light and for a stuff that has its own. Strips of real colour are areas (k.area), not lines:
+   the kit gives a pale line a dark edge on a light page. For a picture painted pixel by pixel, Lab.tone(d, j, a, b) writes one pixel at d[j]:
    the stage colour tinted by a (violet) and b (cyan), each 0 to 1. A picture of real light on a screen in a dark room may stay
    dark, as a small window in the stage, never as the whole stage.
    paint(s): remakes pictures kept outside draw() (a canvas of the figure's own) when the colours change. It must not reset
@@ -174,7 +175,10 @@
         field.setAttribute("aria-labelledby", uid + "-name"); field.setAttribute("aria-describedby", uid + "-unit"); ranges.push([c, val, field]);
         let text = null, part = null, typing = false, fresh = false, timer = 0;
         const note = (words) => { clearTimeout(timer); if (words) { wrap.dataset.kept = words; timer = setTimeout(() => { delete wrap.dataset.kept; }, 4000); } else delete wrap.dataset.kept; };
-        const back = () => { typing = false; if (part) field.value = part.text; };
+        /* The field is as wide as the number in it, so that the unit follows and the numbers of a figure start at one left edge. Under
+           24 px it stays 24 px to point at, and the unit is drawn over its empty end. */
+        const room = (t, least = 0) => { const w = Math.max(least, Math.min(+field.dataset.most, Math.ceil(ask.measureText(t.replace(/\d/g, "0")).width) + 7)); field.style.width = w + "px"; field.style.marginRight = Math.min(0, w - 24) + "px"; };
+        const back = () => { typing = false; if (part) { field.value = part.text; room(part.text); } };
         /* Take what was typed: a comma is a point, the unit may be typed too, and the value keeps to the range and the steps. */
         const take = () => {
           if (!typing) return;
@@ -185,7 +189,7 @@
           if (+typed < lo.num - 1e-9 || +typed > hi.num + 1e-9) { kept = "Kept to " + lo.text + " to " + hi.text + hi.post + "."; note(kept); } else note();
           typing = false; set(c.name, snap(c, +typed / k), true); back();
         };
-        field.oninput = () => { typing = true; note(); };
+        field.oninput = () => { typing = true; note(); room(field.value, parseFloat(field.style.width)); };
         field.onblur = take;
         field.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); take(); field.select(); } else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); back(); field.select(); } };
         field.onpointerdown = () => { fresh = document.activeElement !== field; };      // the first click takes the whole number
@@ -196,7 +200,7 @@
           text = v; input.setAttribute("aria-valuetext", v); part = factor(c, s) ? read(v) : null;
           if (!part) { typing = false; val.textContent = v; return; }
           if (field.parentNode !== val) val.replaceChildren(pre, field, unit);
-          pre.textContent = part.pre; unit.textContent = part.post; field.inputMode = c.min < 0 ? "text" : "decimal"; if (!typing) field.value = part.text;
+          pre.textContent = part.pre; unit.textContent = part.post; field.inputMode = c.min < 0 ? "text" : "decimal"; if (!typing) back();
         });
       }
     }
@@ -226,7 +230,7 @@
         for (let i = 0; i <= 40; i++) { let v = c.min + (c.max - c.min) * i / 40; if (c.step) v = c.min + Math.round((v - c.min) / c.step) * c.step; v = +v.toFixed(4);
           const text = String(c.show ? c.show(v, s) : v), q = read(text); value = Math.max(value, wide(text));
           if (q) number = Math.max(number, wide(q.text.replace(/\d/g, "0"))); }      // digits of one width, as they are shown
-        field.style.width = Math.ceil(number) + 7 + "px";
+        field.dataset.most = Math.ceil(number) + 7;
       }
       sliders.style.setProperty("--name", Math.ceil(name) + 2 + "px"); sliders.style.setProperty("--val", Math.ceil(value) + 6 + "px");
       sliders.style.setProperty("--col", Math.ceil(name + value) + 140 + "px");      // the narrowest column that leaves a slider worth having

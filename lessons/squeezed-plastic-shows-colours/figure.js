@@ -28,7 +28,8 @@
     const N = 90;
     for (let i = 0; i < N; i++) {
       const y = 15 - 30 * (i + 0.5) / N, col = seen(s, late(STUFF[s.m].C, stress(s, y)));
-      k.line(Array.from({ length: 25 }, (_, j) => { const x = BX + BW * j / 24; return [x, BY - BH / 2 + BH * (i + 0.5) / N + sag(s, x)]; }), col, BH / N + 1.2);
+      const side = (d) => Array.from({ length: 20 }, (_, j) => { const x = BX + BW * j / 19; return [x, BY - BH / 2 + d + sag(s, x)]; });      // 40 points in all: more, and the kit shades an area
+      k.area([...side(BH * i / N), ...side(BH * (i + 1) / N + 0.8).reverse()], col, 1);
     }
     for (const d of [-BH / 2, BH / 2]) k.line(Array.from({ length: 25 }, (_, j) => { const x = BX + BW * j / 24; return [x, BY + d + sag(s, x)]; }), k.ink, 2);
     for (const x of [BX - 14, BX + BW]) { const y = BY + sag(s, x + 7); k.box(x, y - 62, 14, 124, k.ink, 0.85); if (s.M) { const dir = x < 200 ? -1 : 1; k.arrow(x + 7, y - 72, x + 7 + 12 * dir, y - 52, k.red, 3.5); } }

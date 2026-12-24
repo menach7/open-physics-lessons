@@ -13,6 +13,14 @@
     });
     bg.putImageData(img, 0, 0);
   }
+  /* A thin ring round the middle, across the axis: solid on the near side, dashed on the far side. */
+  function equator(k, cam, e) {
+    const all = Array.from({ length: 96 }, (_, i) => cam(0.93 * Math.cos(2 * Math.PI * i / 96), 0.93 * Math.sin(2 * Math.PI * i / 96), 0)), at = Math.max(0, all.findIndex((q, i) => q[2] >= 0 && all[(i + 95) % 96][2] < 0));
+    const ring = [...all.slice(at), ...all.slice(0, at)], back = ring.findIndex((q) => q[2] < 0), path = (p) => p.map(([u, v]) => [u * e, v * e]);
+    k.g.globalAlpha = 0.6; k.line(path(back < 0 ? [...ring, ring[0]] : ring.slice(0, back + 1)), k.soft, 1.5);
+    if (back >= 0) { k.g.globalAlpha = 0.45; k.line(path([...ring.slice(back), ring[0]]), k.soft, 1.5, [7, 9]); }
+    k.g.globalAlpha = 1;
+  }
   Lab("fig1", { h: 560, animate: true, turn: true, label: "A state of the hydrogen atom",
     say: (s) => "State n = " + s.n + ", l = " + s.l + ", m = " + s.m + ". It has " + many(s.n - s.l - 1, "empty shell") + " and " + many(s.l - s.m, "empty cone or plane", "empty cones or planes") + " across the axis. " + (s.m ? "The wave makes " + many(s.m, "full turn") + " round the axis." : "It is the same all the way round."),
     find: [["Find a state with two empty shells.", (s) => s.n - s.l - 1 === 2], ["Find the flattest ring with n = 4.", (s) => s.n === 4 && s.m === 3]],
@@ -31,7 +39,7 @@
     },
     draw(k, s, t) {
       if (s.wave) k.g.drawImage(buf, 0, 0, 560, 560);
-      else { const cam = k.camera(260, 260, 255, s.yaw, s.pitch); k.g.drawImage(sky(s.pts, cam, t), 0, 0, 560, 560); const e = 560 / 520, [a, b] = cam(0, 0, 0.93), [c, d] = cam(0, 0, -0.93); k.g.globalAlpha = 0.5; k.arrow(c * e, d * e, a * e, b * e, k.soft, 1.5); k.g.globalAlpha = 1; k.text("drag, or use the arrow keys", 8, 550, { c: k.soft, size: 17 }); }
+      else { const cam = k.camera(260, 260, 255, s.yaw, s.pitch); k.g.drawImage(sky(s.pts, cam, t), 0, 0, 560, 560); const e = 560 / 520, [a, b] = cam(0, 0, 0.93), [c, d] = cam(0, 0, -0.93); k.g.globalAlpha = 0.5; k.arrow(c * e, d * e, a * e, b * e, k.soft, 1.5); k.g.globalAlpha = 1; equator(k, cam, e); k.text("drag, or use the arrow keys", 8, 550, { c: k.soft, size: 17 }); }
       { // a size bar on the picture: the largest round length that stays short
         const ppn = (s.wave ? 280 : 274.6) / (s.half * 0.0529), len = [0.1, 0.2, 0.5, 1, 2].filter((v) => v * ppn <= 170).pop(), x1 = 546, x0 = x1 - len * ppn;
         k.line([[x0, 530], [x1, 530]], k.ink, 2.5); for (const x of [x0, x1]) k.line([[x, 522], [x, 538]], k.ink, 2.5); k.text(len + " nm", (x0 + x1) / 2, 514, { align: "center", size: 18 });

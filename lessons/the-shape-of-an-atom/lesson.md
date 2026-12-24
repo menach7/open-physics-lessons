@@ -20,7 +20,7 @@ Pictures of atoms show balls, dumb-bells and rings. These are not orbits or soli
 ::: fig
 <div id="fig1"></div>
 
-[*In 3D*: 16,000 places where the electron could be found, drawn at random from the calculated chances. The colour shows the wave there: violet where it is positive, blue where it is negative. The *slices* cut through the middle with the axis pointing up; faint parts are made stronger. The small circle looks down the axis.]{.soft}
+[*In 3D*: 16,000 places where the electron could be found, drawn at random from the calculated chances. The colour shows the wave there: violet where it is positive, blue where it is negative. Nearer places are drawn larger and stronger, and the ring is the equator, dashed on the far side. The *slices* cut through the middle with the axis pointing up; faint parts are made stronger. The small circle looks down the axis.]{.soft}
 :::
 
 ::: txt

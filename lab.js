@@ -314,15 +314,23 @@
     return Array.from({ length: count }, () => { const r = far(), c = tilt(), q = Math.sqrt(1 - c * c), f = Math.random() * 2 * Math.PI; return [r * q * Math.cos(f) / half, r * q * Math.sin(f) / half, r * c / half, f * m + (R(r) * A(c, q) > 0 ? 0 : Math.PI)]; });
   };
   atom.sky = (Z) => {
-    const c = Object.assign(document.createElement("canvas"), { width: Z, height: Z }), g = c.getContext("2d"), img = g.createImageData(Z, Z), d = img.data, lit = [new Float32Array(Z * Z), new Float32Array(Z * Z)];
-    return (pts, cam, t) => {
-      lit[0].fill(0); lit[1].fill(0);
+    const c = Object.assign(document.createElement("canvas"), { width: Z, height: Z }), g = c.getContext("2d"), img = g.createImageData(Z, Z), d = img.data, out = new Float32Array(3 * Z * Z), bins = Array.from({ length: 32 }, () => []);
+    return (pts, cam, t) => {      // one dot for each place, the far ones first; a near one is larger and stronger
+      const [P, V, C] = [colours.paper, colours.violet, colours.cyan].map(rgb);
+      for (let i = 0; i < out.length; i += 3) { out[i] = P[0]; out[i + 1] = P[1]; out[i + 2] = P[2]; }
+      for (const b of bins) b.length = 0;
       for (const [x, y, z, f] of pts) {
-        const [u, v, n] = cam(x, y, z), i = Math.round(u), j = Math.round(v); if (i < 2 || j < 2 || i > Z - 3 || j > Z - 3) continue;
-        const w = Math.cos(f - 1.2 * t), q = lit[+(w < 0)], b = (0.35 + 0.65 * Math.abs(w)) * (1 + 0.5 * n), o = j * Z + i;
-        q[o] += b; q[o + 1] += b * 0.5; q[o - 1] += b * 0.5; q[o + Z] += b * 0.5; q[o - Z] += b * 0.5; q[o + Z + 1] += b * 0.25; q[o - Z - 1] += b * 0.25; q[o + Z - 1] += b * 0.25; q[o - Z + 1] += b * 0.25;
+        const [u, v, n] = cam(x, y, z); if (u < 3 || v < 3 || u > Z - 4 || v > Z - 4) continue;
+        const near = clamp(0.5 + 0.8 * n); bins[Math.min(31, Math.floor(near * 32))].push(u, v, near, f);
       }
-      for (let i = 0, j = 0; i < Z * Z; i++, j += 4) { const a = 1 - Math.exp(-0.75 * lit[0][i]), b = 1 - Math.exp(-0.75 * lit[1][i]); tone(d, j, a, b); }
+      for (const b of bins) for (let k = 0; k < b.length; k += 4) {
+        const u = b[k], v = b[k + 1], near = b[k + 2], w = Math.cos(b[k + 3] - 1.2 * t), col = w < 0 ? C : V, r = 0.45 + 1.35 * near, a = (0.14 + 0.46 * near) * (0.35 + 0.65 * Math.abs(w));      // see-through enough for the shells inside to show
+        for (let y = Math.ceil(v - r - 0.5); y <= v + r + 0.5; y++) for (let x = Math.ceil(u - r - 0.5); x <= u + r + 0.5; x++) {
+          const cover = r + 0.5 - Math.sqrt((x - u) * (x - u) + (y - v) * (y - v)); if (cover <= 0) continue;
+          const m = a * Math.min(1, cover), o = 3 * (y * Z + x); out[o] += (col[0] - out[o]) * m; out[o + 1] += (col[1] - out[o + 1]) * m; out[o + 2] += (col[2] - out[o + 2]) * m;
+        }
+      }
+      for (let i = 0, j = 0; i < out.length; i += 3, j += 4) { d[j] = out[i]; d[j + 1] = out[i + 1]; d[j + 2] = out[i + 2]; d[j + 3] = 255; }
       g.putImageData(img, 0, 0); return c;
     };
   };

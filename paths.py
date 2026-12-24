@@ -91,6 +91,7 @@ PATHS = [
   ("a-laser-in-a-tube-of-gas", "Helium catches the energy and neon gives the light."),
   ("one-giant-flash", 'Shut the light in, let the atoms pile up, then let go.'),
   ("the-shortest-flash", 'Many colours with their crests together make one sharp flash.'),
+  ("a-laser-on-a-chip", 'A junction driven so hard that light grows between its cut ends.'),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),

@@ -833,6 +833,36 @@ say("a band of 120 nm gives at most 3 swings", float(0.441 / (_c * 120e-9 / _l *
 _f12 = (pathlib.Path(__file__).resolve().parent / "lessons/the-shortest-flash/figure.js").read_text(encoding="utf-8")
 say("figure: same band rule", float("0.441 * LAM * LAM / (C * nm * 1e-9) * 1e15" in _f12), 1, 1e-9)
 
+# a-laser-on-a-chip: faces, threshold, current, slope, and the filled-band model of fig2
+_R = (2.6 / 4.6) ** 2
+say("each cut face reflects, percent", _R * 100, 32, 0.01)
+_mir = math.log(1 / _R) / 0.030
+say("mirrors cost, per cm", _mir, 38, 0.01)
+say("needed gain, per cm", 10 + _mir, 48, 0.01)
+_n = 1.5e18 + (10 + _mir) / (0.28 * 2.5e-16)
+_J = 1.602e-19 * _n * 0.1e-4 / 2e-9
+say("threshold current density, kA/cm2", _J / 1e3, 1.76, 0.01)
+say("threshold current, mA", _J * (5e-4 * 0.030) * 1e3, 26.4, 0.01)
+say("slope, mW per mA", 0.92 * 1.425 * _mir / (10 + _mir), 1.04, 0.01)
+say("share leaving the ends", _mir / (10 + _mir), 38 / 48, 0.01)
+say("light at 60 mA, mW", 1.04 * (60 - 26.4), 35, 0.01)
+say("problem 1: gain for 0.60 mm, per cm", 10 + math.log(1 / 0.32) / 0.060, 29, 0.01)
+say("problem 2: light at 45 mA, mW", 1.04 * (45 - 26.4), 19, 0.02)
+say("gallium arsenide gap as wavelength, nm", 1239.84 / 1.424, 870, 0.002)
+def _fermi(x):
+    top = max(x, 0) + 30; d = top / 600
+    return sum(math.sqrt((i + 0.5) * d) / (1 + math.exp((i + 0.5) * d - x)) for i in range(600)) * d * 2 / math.sqrt(math.pi)
+def _level(r):
+    a, b = -12.0, 40.0
+    for _ in range(40):
+        m = (a + b) / 2
+        a, b = (m, b) if _fermi(m) < r else (a, m)
+    return (a + b) / 2
+_edge = lambda n: _level(n / 4.7e17) + _level(n / 9.0e18)
+say("fig2: clear at the band edge at 1.3e18, not yet at 1.2e18", float(_edge(1.2e18) < -0.15 and abs(_edge(1.3e18)) < 0.15), 1, 1e-9)
+_f13 = (pathlib.Path(__file__).resolve().parent / "lessons/a-laser-on-a-chip/figure.js").read_text(encoding="utf-8")
+say("figure: same threshold and slope", float("const ITH = 26.4, SLOPE = 1.04" in _f13), 1, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

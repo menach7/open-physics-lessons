@@ -693,3 +693,9 @@ def t():      # three waves with crests together above, one tall narrow peak bel
     s = "".join(stroke(line([(x, y - 11 * math.cos((x - 120) / f)) for x in range(16, 226, 3)]), c, 4) for y, f, c in ((20, 9.0, R), (46, 7.5, P), (72, 6.2, C)))
     return s + stroke(line([(x, 140 - 56 * math.exp(-((x - 120) / 9) ** 2) - 3 * abs(math.sin((x - 120) / 7))) for x in range(16, 226, 2)]), R, 5)
 PICTURES["the-shortest-flash"] = t()
+def t():      # two layers of a chip on its block, light running between the ends and out as a widening beam
+    s = stroke("M24 118H152", I, 22) + stroke("M36 66H140", P, 22) + stroke("M36 90H140", C, 22)
+    s += stroke("M36 46V108M140 46V108", I, 8)
+    s += stroke(line([(x, 78 + 9 * math.sin(x / 7)) for x in range(42, 136, 2)]), R, 5)
+    return s + stroke("M146 78L228 44M146 78L228 112M146 78H228", R, 5)
+PICTURES["a-laser-on-a-chip"] = t()

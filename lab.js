@@ -227,7 +227,8 @@
       const wide = (q) => ask.measureText(q).width; let name = 0, value = 0;
       for (const [c, , field] of ranges) {
         name = Math.max(name, wide(c.label)); let number = 0;
-        for (let i = 0; i <= 40; i++) { let v = c.min + (c.max - c.min) * i / 40; if (c.step) v = c.min + Math.round((v - c.min) / c.step) * c.step; v = +v.toFixed(4);
+        const at = Array.from({ length: 41 }, (_, i) => c.min + (c.max - c.min) * i / 40); if (c.step) at.push(c.min + c.step, c.max - c.step);      // where the 41 are all whole, these show the steps' decimals
+        for (let v of at) { if (c.step) v = c.min + Math.round((v - c.min) / c.step) * c.step; v = +v.toFixed(4);
           const text = String(c.show ? c.show(v, s) : v), q = read(text); value = Math.max(value, wide(text));
           if (q) number = Math.max(number, wide(q.text.replace(/\d/g, "0"))); }      // digits of one width, as they are shown
         field.dataset.most = Math.ceil(number) + 7;

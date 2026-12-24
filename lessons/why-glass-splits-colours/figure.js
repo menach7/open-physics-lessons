@@ -13,8 +13,8 @@
     controls: [{ name: "m", label: "Prism", options: M.map((q) => q[0]), value: 0 }, { name: "src", label: "Light", options: ["White", "Mercury lamp"], value: 0 }, { name: "i", label: "Angle coming in", min: 30, max: 85, step: 0.5, value: 50, show: (v) => v.toFixed(1) + "°" }],
     draw(k, s) {
       const n = M[s.m][1], T = [400, 40], H = 290, h = H / Math.tan(60 * D), i = s.i * D, P = [400 - h / 2, 40 + H / 2], g = k.g;
-      k.area([T, [400 - h, 330], [400 + h, 330]], k.cyan, 0.14); k.line([T, [400 - h, 330], [400 + h, 330], T], k.soft, 2);
-      const a = -30 * D + i; k.line([[P[0] - 420 * Math.cos(a), P[1] + 420 * Math.sin(a)], P], s.src ? k.soft : k.ink, 5);
+      Lab.parts.glass(k, [T, [400 + h, 330], [400 - h, 330]]);
+      const a = -30 * D + i; g.save(); g.beginPath(); g.rect(0, 0, 900, 385); g.clip(); k.line([[P[0] - 420 * Math.cos(a), P[1] + 420 * Math.sin(a)], P], s.src ? k.soft : k.ink, 5); g.restore();      // a steep ray must not run over the screen below
       const mid = through(i, n(550)), D0 = mid.i2 === null ? null : i + mid.i2 - 60 * D, mm = (d) => 1000 * Math.tan(d - D0); let lost = 0;
       g.save(); g.beginPath(); g.rect(0, 0, 900, 385); g.clip();
       if (D0 !== null) g.globalCompositeOperation = "lighter";
@@ -32,11 +32,11 @@
       g.restore();
       k.line([[770, 484], [860, 484]], k.ink, 2); k.text("20 mm", 815, 508, { align: "center", size: 17 }); k.text("on a screen 1 m away", 40, 500, { c: k.soft, size: 17 });
       const nd = n(587.6), least = 2 * Math.asin(nd / 2) / D - 60, yellow = through(i, nd);
-      k.text(yellow.i2 === null ? "Yellow light cannot get out of the second face" : "Yellow light is bent by " + (s.i + yellow.i2 / D - 60).toFixed(1) + "°. The least possible is " + least.toFixed(1) + "°.", 40, 545, { bold: true }); if (lost && D0 !== null) k.text("Some colours are trapped inside.", 860, 30, { align: "right", c: k.soft });
+      k.box(0, 518, 900, 42, k.wash); k.text(yellow.i2 === null ? "Yellow light cannot get out of the second face" : "Yellow light is bent by " + (s.i + yellow.i2 / D - 60).toFixed(1) + "°. The least possible is " + least.toFixed(1) + "°.", 40, 545, { bold: true }); if (lost && D0 !== null) k.text("Some colours are trapped inside.", 860, 30, { align: "right", c: k.soft });
     } });
 
   const S = 1.263, L0 = 100, idx = (l) => Math.sqrt(1 + S * l * l / (l * l - L0 * L0));
-  Lab("fig2", { h: 430, animate: true, label: "An electron on a spring and the index it gives",
+  Lab("fig2", { h: 460, animate: true, label: "An electron on a spring and the index it gives",
     say: (s) => "Light of " + s.l + " nanometres pushes the charge. The index is " + idx(s.l).toFixed(3) + ". It rises as the wavelength comes down towards the charge's own rhythm at 100 nanometres.",
     find: [["Push close enough to the charge's own rhythm to get an index above 2.", (s) => idx(s.l) > 2]],
    
@@ -47,6 +47,6 @@
       k.box(8, 130, 12, 140, k.soft); k.line([...pts, [x, y]], k.soft, 3); k.dot(x, y, 16, k.violet); k.text("electron", 200, 270, { align: "center" });
       if (Math.abs(c) > 0.12) k.arrow(200 - 45 * c, 90, 200 + 45 * c, 90, k.red, 5); k.text("push of the light", 200, 60, { align: "center" });
       const p = k.plot({ x: 450, y: 50, w: 420, h: 290, xr: [125, 700], yr: [1.4, 2.3], xl: "wavelength (nm)", yl: "index", xt: [200, 400, 700], yt: [1.4, 1.6, 1.8, 2, 2.2] });
-      for (let l = 400; l < 700; l += 5) k.box(p.X(l), 336, p.X(l + 5) - p.X(l) + 0.5, 8, colour(l)); p.curve(idx); k.dot(p.X(s.l), p.Y(idx(s.l)), 8, k.violet); k.text("n = " + idx(s.l).toFixed(3), 640, 110, { math: true, size: 27 });
+      for (let l = 400; l < 700; l += 5) k.box(p.X(l), 336, p.X(l + 5) - p.X(l) + 0.5, 8, colour(l)); p.curve(idx); k.dot(p.X(s.l), p.Y(idx(s.l)), 8, k.violet); k.box(0, 412, 900, 48, k.wash); k.text("index of the glass: " + idx(s.l).toFixed(3), 24, 443, { bold: true });
     } });
 })();

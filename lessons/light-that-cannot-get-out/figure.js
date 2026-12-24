@@ -24,14 +24,14 @@
       k.box(0, 468, 900, 50, k.wash); k.text("turned back: " + (100 * (1 - T)).toFixed(1) + "%", 24, 500); k.text((s.two ? "gets across: " : "gets out: ") + (100 * T).toFixed(1) + "%", 330, 500); k.text(past ? "past the limit of 41.8°" : "limit: 41.8°", 640, 500, { c: k.soft });
     } });
 
-  Lab("fig2", { h: 400, label: "Light crossing a gap between two pieces of glass",
+  Lab("fig2", { h: 444, label: "Light crossing a gap between two pieces of glass",
     say: (s) => "At " + s.a + " degrees with a gap of " + s.d + " nanometres, " + +(100 * gap(s.a * D, s.d / 633)).toPrecision(2) + " percent gets across.",
     find: [["Find a gap that lets 10% across.", (s) => Math.abs(gap(s.a * D, s.d / 633) - 0.1) < 0.015]],
    
     controls: [{ name: "a", label: "Slant", min: 42, max: 80, step: 1, value: 45, show: (v) => v + "°" }, { name: "d", label: "Gap", min: 0, max: 1200, step: 10, value: 300, show: (v) => v + " nm" }],
     draw(k, s) {
       const p = k.plot({ x: 60, y: 50, w: 800, h: 270, xr: [0, 1200], yr: [0, 1.02], xl: "gap (nm), red light of 633 nm", yl: "share that gets across", xt: [0, 300, 600, 900, 1200], yt: [0, 0.5, 1] }), f = (d) => gap(s.a * D, d / 633);
-      p.curve(f, k.violet, 3, [], 500); const c = 100 * f(s.d); k.dot(p.X(s.d), p.Y(f(s.d)), 8, k.violet); k.text((c >= 99.5 ? "100" : c < 0.01 ? "less than 0.01" : String(+c.toPrecision(2))) + "% gets across", 860, 90, { align: "right", bold: true, size: 24 });
-      k.text("reach of the fading light: " + (633 / (2 * Math.PI * Math.sqrt((n * Math.sin(s.a * D)) ** 2 - 1))).toFixed(0) + " nm", 860, 124, { align: "right" });
+      p.curve(f, k.violet, 3, [], 500); const c = 100 * f(s.d); k.dot(p.X(s.d), p.Y(f(s.d)), 8, k.violet); k.box(0, 396, 900, 48, k.wash); k.text((c >= 99.5 ? "100" : c < 0.01 ? "less than 0.01" : String(+c.toPrecision(2))) + "% gets across", 24, 427, { bold: true });
+      k.text("reach of the fading light: " + (633 / (2 * Math.PI * Math.sqrt((n * Math.sin(s.a * D)) ** 2 - 1))).toFixed(0) + " nm", 450, 427);
     } });
 })();

@@ -14,7 +14,7 @@
   const LO = -4, HI = 12;
   const start = (s) => { s.x = s.way ? HI : LO; s.y = roots(s.x, s.p)[0]; s.tr[s.way] = [[s.x, s.y]]; s.jump[s.way] = null; };
 
-  Lab("fig1", { h: 500, animate: true, label: "Light held in the ring while the laser's colour is swept",
+  Lab("fig1", { h: 500, foot: true, animate: true, label: "Light held in the ring while the laser's colour is swept",
     say: (s) => "Power " + s.p.toFixed(1) + ". Sweeping towards " + (s.way ? "shorter" : "longer") + " waves." + [0, 1].map((w) => (s.jump[w] === null ? "" : " Going to " + (w ? "shorter" : "longer") + " waves, it jumped at " + s.jump[w].toFixed(1) + ".")).join(""),
     find: [["Make a line that leans but does not jump.", (s) => s.p >= 1 && s.p < 1.54 && s.tr.some((t) => t.length > 1 && Math.abs(t[t.length - 1][0] - t[0][0]) > 15.9)], ["Get two jumps at two different places.", (s) => s.jump[0] !== null && s.jump[1] !== null && Math.abs(s.jump[0] - s.jump[1]) > 0.3]],
     controls: [{ name: "way", options: ["Sweep to longer waves", "Sweep to shorter waves"], value: 0 },
@@ -33,7 +33,7 @@
     },
     draw(k, s, t) {
       Lab.parts.ringSetup(k, { x: 185, y: 228, R: 88, x0: 12, x1: 358, held: s.y, left: 1 - s.y, warm: Math.min(1, s.p * s.y / 5), wt: 4 * t });
-      k.text("the ring's own line has moved", 185, 440, { align: "center", size: 19 }); k.text((s.p * s.y).toFixed(1) + " half-widths", 185, 466, { align: "center", bold: true });
+      k.foot("the ring's own line has moved" + " " + (s.p * s.y).toFixed(1) + " half-widths");
       Lab.parts.frame(k, [91, 134, 279, 322], [392, 8], [392, 300]);
       k.line([[392, 8], [894, 8], [894, 492], [392, 492], [392, 8]], k.soft, 1.5);
       const a = k.plot({ x: 440, y: 112, w: 430, h: 292, xr: [LO, HI], yr: [0, 1.06], xl: "laser colour (half-widths from the cold line) →", xt: [-4, 0, 4, 8, 12], yt: [0, 0.5, 1] });
@@ -68,7 +68,7 @@
     const c = crossings(s.x), near = Math.min(0.3, ...c.filter((v) => Math.abs(v - s.from) > 1e-3).map((v) => 0.45 * Math.abs(v - s.from)));
     s.u = s.from + way * near; s.moving = true; s.end = ""; s.loose = !holds(s.x, s.from);      // did it start where it cannot hold?
   };
-  Lab("fig2", { h: 440, animate: true, label: "Heat coming in and heat going out",
+  Lab("fig2", { h: 440, foot: true, animate: true, label: "Heat coming in and heat going out",
     say: (s) => { const c = crossings(s.x); return (c.length === 3 ? "Three crossings. The lowest and the highest hold, the middle one does not." : "One crossing. It holds.") + (s.end ? " " + s.end : ""); },
     find: [["Nudge the ring from the crossing that does not hold, and watch it run away.", (s) => s.loose && s.end === "It ran away to another crossing."], ["Nudge the ring and watch it come back.", (s) => s.end === "It came back."]],
     controls: [{ name: "x", label: "Laser colour", min: -1, max: 6, step: 0.05, value: 3.2, show: (v) => v.toFixed(2).replace("-", "−") + " half-widths" },
@@ -94,6 +94,6 @@
       k.text("heat in (from the light)", 70, 34, { c: k.violet, bold: true });
       k.text("heat out", 340, 34, { c: k.gold, bold: true });
       k.text("● holds    ○ does not", 870, 34, { align: "right" });
-      k.text(s.moving ? (rate > 0 ? "more in than out: warming" : "more out than in: cooling") : s.end || (c.length === 3 ? "three crossings" : "one crossing"), 870, 62, { align: "right", c: k.soft, size: 18 });
+      k.foot(s.moving ? (rate > 0 ? "more in than out: warming" : "more out than in: cooling") : s.end || (c.length === 3 ? "three crossings" : "one crossing"));
     } });
 })();

@@ -9,7 +9,7 @@
   const HE = "rgb(230, 160, 20)", NE = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)";
   const share = (s) => +s.x / 100;
 
-  Lab("fig1", { h: 610, animate: true, warm: 2, label: "A helium-neon laser tube with its mirrors and power supply; atoms and electrons inside; and the energy steps of helium and neon with the atoms on them",
+  Lab("fig1", { h: 610, foot: true, animate: true, warm: 2, label: "A helium-neon laser tube with its mirrors and power supply; atoms and electrons inside; and the energy steps of helium and neon with the atoms on them",
     say: (s) => { const r = rates(share(s), +s.I, +s.w); return s.x + " percent helium, " + s.I + " milliamps: " + r.nUp + " neon atoms on the upper step and " + r.nLow + " on the lower."; },
     find: [["Get more neon atoms on the upper step than on the lower one.", (s) => { const r = rates(share(s), +s.I, +s.w); return r.nUp > r.nLow; }],
       ["With no helium at all, push the current to 19 mA or more. Which step still holds more?", (s) => +s.x === 0 && +s.I >= 19]],
@@ -51,12 +51,12 @@
       k.arrow(690, W8 + 2, 830, W8 + 2, k.soft, 2); k.text("to the wall", 700, W8 - 8, { size: 16, c: k.soft });
       const pile = (n, y, c) => { for (let i = 0; i < Math.min(60, n); i++) k.dot(476 + 8.6 * (i % 20), y + 11 + 10 * Math.floor(i / 20), 4, c); };
       pile(r.nUp, UP, NE); pile(r.nLow, LO, NE); pile(Math.min(40, Math.round(2 * r.waiting)), W8, k.soft);
-      k.text(r.nUp + " up, " + r.nLow + " down: " + (more ? "light grows" : "light is swallowed"), 450, 592, { align: "center", bold: true, size: 20 });
+      k.foot(r.nUp + " up, " + r.nLow + " down: " + (more ? "light grows" : "light is swallowed"));
     } });
 
   /* ---- fig2: a sketch of gain against the width of the tube ---- */
   const gain = (w) => 2 / w;                                  // in units of the gain of a tube 2 mm wide
-  Lab("fig2", { h: 400, label: "A sketch of the gain of the gas against the width of the tube, with the loss of the mirrors as a line",
+  Lab("fig2", { h: 372, foot: true, label: "A sketch of the gain of the gas against the width of the tube, with the loss of the mirrors as a line",
     say: (s) => "A tube " + (+s.w).toFixed(1) + " millimetres wide: it " + (gain(+s.w) >= +s.loss ? "lasers." : "does not laser."),
     find: [["Find the widest tube that still lasers with these mirrors.", (s) => +s.loss === 0.5 && +s.w >= 3.8 && gain(+s.w) >= +s.loss],
       ["Choose better mirrors, so that a tube 6 mm wide or more lasers.", (s) => +s.w >= 6 && gain(+s.w) >= +s.loss]],
@@ -68,6 +68,6 @@
       g.curve(gain, RED, 3.5, null, 300);
       k.line([[g.X(1), g.Y(+s.loss)], [g.X(10), g.Y(+s.loss)]], k.ink, 2, [7, 5]); k.text("mirror loss", g.X(10) - 18, g.Y(+s.loss) - 9, { align: "right", size: 16 });
       k.dot(g.X(w), g.Y(gain(w)), 8, on ? RED : k.soft);
-      k.text(on ? "gain above loss: it lasers" : "gain below loss: dark", 450, 386, { align: "center", bold: true, size: 22 });
+      k.foot(on ? "gain above loss: it lasers" : "gain below loss: dark");
     } });
 })();

@@ -56,7 +56,7 @@
 
   /* ---- fig2: angle against field, and what leaks back (TGG) ---- */
   const ang = (s) => turn(0, +s.B, +s.L);
-  Lab("fig2", { h: 420, label: "The turn against the field, and the share of light passing forward and leaking back",
+  Lab("fig2", { h: 420, foot: true, label: "The turn against the field, and the share of light passing forward and leaking back",
     say: (s) => "Field " + (+s.B).toFixed(3) + " tesla, length " + s.L + " millimetres: turn " + ang(s).toFixed(1) + " degrees, leak back " + (100 * cos2(45 + ang(s))).toFixed(2) + " percent.",
     find: [["Let less than 0.1% of the light leak back.", (s) => cos2(45 + ang(s)) < 0.001],
       ["Do the same with a crystal 40 mm long.", (s) => +s.L === 40 && cos2(45 + ang(s)) < 0.001]],
@@ -70,7 +70,7 @@
       b.curve((B) => cos2(turn(0, B, +s.L) - 45), k.red, 3, null, 300); b.curve((B) => cos2(turn(0, B, +s.L) + 45), k.cyan, 3, null, 300);
       k.line([[b.X(+s.B), b.Y(0)], [b.X(+s.B), b.Y(1)]], k.ink, 1.5);
       k.text("red: going", 70, 368, { size: 18, c: k.red }); k.text("blue: leaking back", 70, 394, { size: 18, c: k.cyan });
-      k.text("turn " + ang(s).toFixed(1) + "°", 500, 368, { bold: true, size: 22 });
-      k.text("leak back " + (100 * cos2(45 + ang(s))).toFixed(cos2(45 + ang(s)) < 0.01 ? 2 : 0) + "%", 500, 398, { bold: true, size: 22 });
+      k.foot("turn " + ang(s).toFixed(1) + "°", "leak back " + (100 * cos2(45 + ang(s))).toFixed(cos2(45 + ang(s)) < 0.01 ? 2 : 0) + "%");
+
     } });
 })();

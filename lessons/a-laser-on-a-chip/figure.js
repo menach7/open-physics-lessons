@@ -9,7 +9,7 @@
   const chips = [{ name: "gallium arsenide", nm: 870, beam: RED, other: "arsenic", c: CYAN, a: 0.692, step: 0.326, bond: 0.245, shift: [0, 1, 2], kind: "layers repeat every third" },
     { name: "gallium nitride", nm: 405, beam: VIO, other: "nitrogen", c: RED, a: 0.552, step: 0.259, bond: 0.196, shift: [0, 1], kind: "layers repeat every second" }];
 
-  Lab("fig1", { h: 660, animate: true, warm: 1.5, label: "A laser chip on a metal block; its junction seen from the side, with its atoms; the light given out against the current; and its colours",
+  Lab("fig1", { h: 638, foot: true, animate: true, warm: 1.5, label: "A laser chip on a metal block; its junction seen from the side, with its atoms; the light given out against the current; and its colours",
     say: (s) => chips[+s.m].name + ", " + s.I + " milliamps: " + power(+s.I).toFixed(1) + " milliwatts, " + (+s.I > ITH ? "a beam of one narrow colour." : "a weak glow of many colours."),
     find: [["Find the current where the laser starts.", (s) => +s.I >= 26 && +s.I <= 28], ["Get 30 mW of light or more.", (s) => power(+s.I) >= 30]],
     controls: [{ name: "I", label: "Current", min: 0, max: 60, step: 1, value: 10, show: (v) => v + " mA" }, { name: "m", label: "Crystal", options: ["Gallium arsenide", "Gallium nitride"], value: 0 }],
@@ -54,7 +54,7 @@
       const wide = c.nm === 870 ? 40 : 20;
       const h = k.plot({ x: 530, y: 376, w: 330, h: 200, xr: [c.nm - wide, c.nm + wide], yr: [0, 1.1], xt: [c.nm - wide, c.nm, c.nm + wide], yt: [0, 1], xl: "wavelength (nm)", yl: "strength (each at its own scale)" });
       k.line(Array.from({ length: 331 }, (_, i) => { const nm = c.nm - wide + 2 * wide * i / 330, w = on ? wide * 0.02 : wide * 0.45; return [h.X(nm), h.Y(I === 0 ? 0 : Math.exp(-(((nm - c.nm) / w) ** 2)))]; }), c.beam, 3);
-      k.text(power(I).toFixed(1) + " mW: " + (I === 0 ? "dark" : on ? "a beam of one narrow colour" : "a weak glow, every way, many colours"), 450, 650, { align: "center", bold: true, size: 20 });
+      k.foot(power(I).toFixed(1) + " mW: " + (I === 0 ? "dark" : on ? "a beam of one narrow colour" : "a weak glow, every way, many colours"));
     } });
 
   /* ---- fig2: what the chip does to each colour, for so many electrons ---- */
@@ -68,7 +68,7 @@
     const at = (E) => { const d = E - EG; if (d <= 0) return 0; const fc = 1 / (1 + Math.exp(d * MR / 0.063 / KT - ec)), fv = 1 / (1 + Math.exp(d * MR / 0.51 / KT - ev)); return Math.sqrt(d) * (fc + fv - 1); };
     return (cache[key] = { at, edge: ec + ev });
   };
-  Lab("fig2", { h: 400, label: "What gallium arsenide does to light of each photon energy, for a chosen number of electrons in each cubic centimetre",
+  Lab("fig2", { h: 372, foot: true, label: "What gallium arsenide does to light of each photon energy, for a chosen number of electrons in each cubic centimetre",
     say: (s) => { const g = gain(+s.n); return (+s.n).toFixed(1) + " times ten to the eighteenth electrons in each cubic centimetre: " + (g.edge > 0.15 ? "light just above the gap grows." : g.edge < -0.15 ? "every colour above the gap is swallowed." : "light just above the gap is neither swallowed nor grown."); },
     find: [["Find the number of electrons where light just above the gap is neither swallowed nor grown.", (s) => Math.abs(+s.n - 1.3) < 0.05]],
     controls: [{ name: "n", label: "Electrons in each cm³", min: 0.5, max: 4, step: 0.1, value: 0.5, show: (v) => (+v).toFixed(1) + " × 10¹⁸" }],
@@ -77,6 +77,6 @@
       k.line([[p.X(1.38), p.Y(0)], [p.X(1.6), p.Y(0)]], k.ink, 1.5, [6, 5]); k.line([[p.X(EG), p.Y(-0.45)], [p.X(EG), p.Y(0.25)]], k.soft, 1.5, [3, 4]);
       k.text("the gap, 1.42 eV", p.X(EG) + 8, p.Y(0.22), { c: k.soft, size: 16 });
       k.line(Array.from({ length: 441 }, (_, i) => { const E = 1.38 + 0.22 * i / 440; return [p.X(E), p.Y(Math.max(-0.45, Math.min(0.25, g.at(E))))]; }), RED, 3.5);
-      k.text(g.edge > 0.15 ? "light just above the gap grows" : g.edge < -0.15 ? "every colour above the gap is swallowed" : "at the gap: neither swallowed nor grown", 450, 386, { align: "center", bold: true, size: 20 });
+      k.foot(g.edge > 0.15 ? "light just above the gap grows" : g.edge < -0.15 ? "every colour above the gap is swallowed" : "at the gap: neither swallowed nor grown");
     } });
 })();

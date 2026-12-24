@@ -14,7 +14,7 @@
   const W1 = widthAt(1e8);
   const widths = (r) => (more(r) > 0.1 ? W1.toFixed(1) + " and " + (W1 + more(r)).toFixed(1) : "about " + W1.toFixed(1));   // the dip that stays, then the one that moves
 
-  Lab("fig1", { h: 500, animate: true, label: "A laser, a fibre, a ring with one speck on its rim and a detector; the ring enlarged, and the light left in the fibre",
+  Lab("fig1", { h: 500, foot: true, animate: true, label: "A laser, a fibre, a ring with one speck on its rim and a detector; the ring enlarged, and the light left in the fibre",
     say: (s) => (s.wave ? "The wave with a node at the speck." : "The wave with its crest at the speck.") + (s.r ? " The speck has a radius of " + s.r + " nanometres. The two dips are " + mhz(split(s.r)) + " apart and " : " There is no speck: one dip, ") + widths(s.r) + " megahertz wide.",
     find: [["Make the two dips just separate.", (s) => s.r >= 43 && s.r <= 57]],
     controls: [{ name: "wave", options: ["Crest at the speck", "Node at the speck"], value: 0 },
@@ -39,15 +39,15 @@
       const p = k.plot({ x: 470, y: 112, w: 400, h: 270, xr: [-60, 10], yr: [0, 1.04], xl: "colour (MHz from the ring's own)", yl: "left in the fibre", xt: [-60, -40, -20, 0], yt: [0, 0.5, 1] });
       p.curve((x) => left(x, W1, s.r), k.gold, 3, [], 1400);
       k.arrow(p.X(mine), 394 - 4, p.X(mine), 366, k.gold, 3);
-      k.text(s.r ? "dips " + mhz(split(s.r)) + " apart" : "no speck: one dip", 470, 34, { bold: true });
-      k.text((s.r && more(s.r) <= 0.1 ? "each " : "") + widths(s.r) + " MHz wide", 470, 62, { c: k.soft, size: 18 });
+      k.foot(s.r ? "dips " + mhz(split(s.r)) + " apart" : "no speck: one dip", (s.r && more(s.r) <= 0.1 ? "each " : "") + widths(s.r) + " MHz wide");
+
       k.text("← lower frequency", 470, 450, { c: k.soft, size: 18 });
     } });
 
   const q = (s) => { const r = 10 ** s.lr, Q = 10 ** s.lq; return { r, Q, S: split(r), w: widthAt(Q) }; };
   const sup = (e) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[e];
   const big = (Q) => { const e = Math.floor(Math.log10(Q) + 1e-9); return (Q / 10 ** e).toFixed(1) + " × 10" + sup(e); };
-  Lab("fig2", { h: 440, label: "The splitting and the width of the line, side by side",
+  Lab("fig2", { h: 440, foot: true, label: "The splitting and the width of the line, side by side",
     say: (s) => { const v = q(s); return "A speck of radius " + v.r.toFixed(0) + " nanometres, Q " + big(v.Q) + ". The splitting is " + mhz(v.S) + " and the line width " + mhz(v.w) + (v.S > v.w ? ": you can see it." : ": hidden inside the line."); },
     find: [["See a 25 nm speck split the line.", (s) => { const v = q(s); return v.r >= 24 && v.r <= 25.5 && v.S > v.w; }],
       ["At Q = 10⁸, see a speck that Q = 10⁷ would hide.", (s) => { const v = q(s); return Math.abs(s.lq - 8) < 0.015 && v.S > v.w && v.S < widthAt(1e7); }]],
@@ -59,7 +59,7 @@
       for (let i = Math.ceil(lo / step); i * step <= hi; i++) ticks.push(Math.round(i * step * 10) / 10);
       const p = k.plot({ x: 60, y: 90, w: 500, h: 290, xr: [lo, hi], yr: [0, 1.04], xl: "colour (MHz from the ring's own)", yl: "left in the fibre", xt: ticks, yt: [0, 0.5, 1] });
       p.curve((x) => left(x, v.w, v.r), k.gold, 3, [], 1400);
-      k.text(v.S > v.w ? "split: you can see it" : "hidden inside the line", 60, 36, { bold: true, size: 28 });
+      k.foot(v.S > v.w ? "split: you can see it" : "hidden inside the line");
       /* two bars, on a scale that goes up by tens */
       const base = 380, top = 100, Y = (m) => base - (Math.log10(Math.max(0.01, Math.min(100, m))) + 2) / 4 * (base - top);
       for (const m of [0.01, 0.1, 1, 10, 100]) { k.line([[660, Y(m)], [870, Y(m)]], k.line_, 1); k.text(String(m), 650, Y(m) + 6, { align: "right", c: k.soft, size: 18 }); }

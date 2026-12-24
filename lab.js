@@ -44,6 +44,17 @@
     k.ring = (x, y, r, c = k.ink, w = 2, dash = []) => { list.push({ t: "ring", p: [[x, y], [r, 0]], c, w, dash, a: ga }); };
     k.arrow = (x0, y0, x1, y1, c = k.ink, w = 3) => { list.push({ t: "arrow", p: [[x0, y0], [x1, y1]], c, w, a: ga }); };
     k.text = (s, x, y, { c = k.ink, size = 20, align = "left", bold = false, math = false } = {}) => { list.push({ t: "text", s: String(s).replace(/(^|[^\d\w])-(?=\d)/g, "$1−"), p: [[x, y]], w: Math.max(size, Math.min(size * 1.25, 14.5 / px)), c, align, font: `${math ? "italic " : bold ? "600 " : ""}`, face: math ? MATH : FONT, a: 1 }); };
+    /* The result bar under the picture (foot: true makes room for it): the first entry bold, three at most. An entry is words, or
+       [words, colour]. The entries shrink together if they would touch. */
+    k.foot = (...entries) => {
+      k.box(0, H, W, 48, k.wash); const from = list.length, y = H + 31;
+      entries.filter(Boolean).forEach((e, i) => { const [s, c = k.ink] = [].concat(e); k.text(s, 24, y, { c, bold: !i }); });
+      const own = list.slice(from), wide = own.map((q) => { ask.font = q.font + q.w + "px " + q.face; return ask.measureText(q.s).width; });
+      const f = Math.min(1, (W - 48 - 28 * (own.length - 1)) / wide.reduce((a, b) => a + b, 0)), n = own.length;
+      own.forEach((q, i) => { q.w *= f; wide[i] *= f; });
+      if (n > 1) { own[n - 1].p = [[W - 24, y]]; own[n - 1].align = "right"; }
+      if (n > 2) { own[1].p = [[(24 + wide[0] + W - 24 - wide[2]) / 2, y]]; own[1].align = "center"; }
+    };
     /* Axes in the box x, y, w, h (y is the top). Returns the two maps and a curve drawer. */
     k.plot = ({ x, y, w, h, xr, yr, xl = "", yl = "", xt = [], yt = [] }) => {
       const X = (v) => x + (v - xr[0]) / (xr[1] - xr[0]) * w, Y = (v) => y + h - (v - yr[0]) / (yr[1] - yr[0]) * h;
@@ -116,11 +127,11 @@
   }
 
   window.Lab = function (id, o) {
-    const host = document.getElementById(id), H = o.h || 500, s = {}, shown = [], top = el("div", { className: "row" }), low = el("div", { className: "panel" });      // choices above the figure; sliders and buttons below
+    const host = document.getElementById(id), H = o.h || 500, tall = H + (o.foot ? 48 : 0), s = {}, shown = [], top = el("div", { className: "row" }), low = el("div", { className: "panel" });      // choices above the figure; sliders and buttons below
     const sliders = el("div", { className: "sliders" }), buttons = el("div", { className: "buttons" }), ranges = [], presses = [];
     const cv = el("canvas"), g = cv.getContext("2d"), lab = { id, s, o, draw, set }, view = el("div", { className: "view", tabIndex: 0 }, cv);
     const live = el("p", { className: "hide" }), tasks = (o.find || []).map(([text, test]) => ({ text, test, li: el("li", { textContent: text }) }));
-    let timer = 0; live.setAttribute("role", "status"); cv.setAttribute("role", "img"); view.setAttribute("role", "group"); view.setAttribute("aria-label", "Figure: " + (o.label || "interactive picture")); cv.style.aspectRatio = `${W} / ${H}`;
+    let timer = 0; live.setAttribute("role", "status"); cv.setAttribute("role", "img"); view.setAttribute("role", "group"); view.setAttribute("aria-label", "Figure: " + (o.label || "interactive picture")); cv.style.aspectRatio = `${W} / ${tall}`;
     let t = 0, last = null, playing = !!o.animate && !still.matches, waiting = false;
     let now = null, from = null, ghost = null, p = 1, pace = 1, soft = out, seen = still.matches ? 1 : 0, looked = false;      // now: the list on screen; p: how far from the old picture to the new; seen: how much has been drawn in
 
@@ -171,7 +182,7 @@
       const all = [...sliders.children], was = all.map((q) => q.hidden); all.forEach((q) => { q.hidden = false; });      // room for every slider, so that nothing moves later
       const over = Math.ceil((low.children.length ? low : view).getBoundingClientRect().bottom + scrollY) - innerHeight;
       all.forEach((q, i) => { q.hidden = was[i]; });
-      if (over > 0 && over < 0.2 * cv.clientHeight) cv.style.maxWidth = Math.floor(cv.clientWidth - over * W / H) + "px";
+      if (over > 0 && over < 0.2 * cv.clientHeight) cv.style.maxWidth = Math.floor(cv.clientWidth - over * W / tall) + "px";
     }
     const words = () => (o.label || "Interactive figure") + "." + (o.say ? " " + o.say(s) : "");
 
@@ -185,11 +196,11 @@
     }
     function draw() {
       view.tabIndex = o.turn || view.scrollWidth > view.clientWidth + 1 ? 0 : -1;    // a stop for the Tab key only when it can slide sideways
-      const r = Math.min(3, (devicePixelRatio || 1)) * (cv.clientWidth || 700) / W, w = Math.round(W * r), h = Math.round(H * r), k = kit(H, (cv.clientWidth || 700) / W);
+      const r = Math.min(3, (devicePixelRatio || 1)) * (cv.clientWidth || 700) / W, w = Math.round(W * r), h = Math.round(tall * r), k = kit(H, (cv.clientWidth || 700) / W);
       o.draw(k, s, t); shown.forEach((f) => f()); sliders.classList.toggle("one", [...sliders.children].filter((q) => !q.hidden).length === 1);      // one slider alone takes the width
       let list = k.list; if (from && p < 1) { if (alike(from, list)) list = blend(from, list, soft(p)); else if (pace < 0.5) { from = null; p = 1; } else if (!ghost) ghost = copy(cv); }
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); paint(g, list, seen, from ? soft(p) : 1);
+      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, tall); paint(g, list, seen, from ? soft(p) : 1);
       if (ghost && p < 1) { const u = soft(p); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = u; g.globalCompositeOperation = "destination-in"; g.fillStyle = "#000"; g.fillRect(0, 0, w, h); g.globalCompositeOperation = "lighter"; g.globalAlpha = 1 - u; g.drawImage(ghost, 0, 0, w, h); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; }
       now = list; wake();
     }

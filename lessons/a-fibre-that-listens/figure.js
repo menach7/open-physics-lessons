@@ -15,7 +15,7 @@
     { name: "digging machine", speed: () => 0, shake: (u) => { const q = u % 1.2; return q < 0.1 ? 0 : Math.exp(-(q - 0.1) / 0.16) * Math.sin(2 * Math.PI * 6 * (q - 0.1)); } }];
   const film = (t) => Math.min(60, t % 66);                      // one minute, in real seconds, then a rest
 
-  Lab("fig1", { h: 520, animate: true, warm: 40, label: "A fibre in a trench: flashes go along it, echoes come back, and a record of one minute shows where the ground shook",
+  Lab("fig1", { h: 520, foot: true, animate: true, warm: 40, label: "A fibre in a trench: flashes go along it, echoes come back, and a record of one minute shows where the ground shook",
     say: (s) => "A " + SRC[s.src].name + " " + s.x + " metres along the fibre. Its echo comes back " + echo(s.x).toFixed(1) + " microseconds after the flash.",
     find: [["Put the source where its echo takes 6.0 µs.", (s) => Math.abs(echo(s.x) - 6) <= 0.15], ["Make the walker cover 100 m in the minute.", (s) => s.src === 0 && s.v * 60 >= 100 - 1e-9]],
     controls: [{ name: "src", label: "Source", options: ["Walker", "Train", "Digging machine"], value: 0 },
@@ -79,13 +79,13 @@
       /* ---- the reading ---- */
       k.text("The record, below left: one minute.", 480, 340, { size: 19 });
       k.text("Each mark is an echo that changed.", 480, 368, { size: 19 });
-      k.text("echo from " + s.x + " m: back after " + echo(s.x).toFixed(2) + " µs", 480, 420, { size: 21, bold: true });
-      k.text("flash and echo shown far slower than real", 480, 452, { c: k.soft, size: 16 });
+      k.foot("echo from " + s.x + " m: back after " + echo(s.x).toFixed(2) + " µs", ["flash and echo shown far slower than real", k.soft]);
+
     } });
 
   /* ---- fig2: two spots 10 m apart ---- */
   const light = (d) => (1 + Math.cos(RAD * d)) / 2;
-  Lab("fig2", { h: 440, label: "Two spots in the fibre ten metres apart: stretching the glass between them turns the far echo's wave and changes the light on the detector",
+  Lab("fig2", { h: 418, foot: true, label: "Two spots in the fibre ten metres apart: stretching the glass between them turns the far echo's wave and changes the light on the detector",
     say: (s) => "A stretch of " + s.d + " nanometres turns the far echo by " + (RAD * s.d / (2 * Math.PI)).toFixed(2) + " of a turn. The detector gets " + Math.round(100 * light(s.d)) + " percent of its most.",
     find: [["Turn the arrow exactly once.", (s) => Math.abs(s.d - 677) <= 4], ["With a stretch over 500 nm, match the light of 100 nm.", (s) => s.d > 500 && Math.abs(Math.cos(RAD * s.d) - Math.cos(RAD * 100)) < 0.04]],
     controls: [{ name: "d", label: "Stretch between the spots", min: 0, max: 1000, step: 1, value: 100, show: (v) => v + " nm" }],
@@ -107,12 +107,12 @@
       const n = Math.max(2, Math.round(ph * 16));
       if (s.d > 0) k.line(Array.from({ length: n + 1 }, (_, i) => { const q = ph * i / n, r = 34 + q * 3; return [cx + r * Math.cos(q), cy - r * Math.sin(q)]; }), k.red, 2.5);
       k.text("near echo", cx + R + 10, cy + 22, { size: 17 });
-      k.text("far echo: turned " + (ph / (2 * Math.PI)).toFixed(2) + " of a turn", cx, 420, { align: "center", bold: true, size: 20 });
+      k.foot("far echo: turned " + (ph / (2 * Math.PI)).toFixed(2) + " of a turn", ["many stretches give the same light", k.soft]);
       /* the light on the detector */
       const p = k.plot({ x: 520, y: 80, w: 340, h: 250, xr: [0, 1000], yr: [0, 1.08], xt: [0, 500, 1000], yt: [0, 1], xl: "stretch (nm)", yl: "light on the detector" });
       p.curve(light, k.cyan, 3.5);
       k.line([[p.X(0), p.Y(light(s.d))], [p.X(1000), p.Y(light(s.d))]], k.soft, 1, [5, 5]);
       k.dot(p.X(s.d), p.Y(light(s.d)), 8, k.red);
-      k.text("many stretches give the same light", 690, 420, { align: "center", c: k.soft, size: 17 });
+
     } });
 })();

@@ -5,7 +5,7 @@
   const toRGB = (X, Y, Z) => [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.204 * Y + 1.057 * Z], sum = (f) => eye.reduce((q, [l, x, y, z]) => { const r = f(l); return [q[0] + r * x, q[1] + r * y, q[2] + r * z]; }, [0, 0, 0]), white = sum(() => 1);
   function look(f, gain) { const s = sum(f).map((v, i) => v / white[i] * [0.9505, 1, 1.089][i] * gain); return "rgb(" + toRGB(...s).map((v) => { v = Math.min(1, Math.max(0, v)); return Math.round(255 * (v < 0.0031 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)); }).join(",") + ")"; }
   const R = (d, a) => { const c = 1.33 * Math.cos(Math.asin(Math.sin(a * Math.PI / 180) / 1.33)); return (l) => Math.sin(2 * Math.PI * c * d / l) ** 2; }, strips = {};
-  Lab("fig1", { h: 540, label: "A soap film on a wire loop, a lamp and an eye; the film enlarged, and the two waves it sends back",
+  Lab("fig1", { h: 540, foot: true, label: "A soap film on a wire loop, a lamp and an eye; the film enlarged, and the two waves it sends back",
     say: (s) => { const f = R(s.d, s.a), list = [["violet", 420], ["blue", 465], ["green", 530], ["yellow", 580], ["red", 650]].filter(([, l]) => f(l) > 0.7).map((q) => q[0]); return "Film " + s.d + " nanometres thick" + (s.a ? ", seen at " + s.a + " degrees" : "") + ". " + (s.d < 30 ? "It reflects almost nothing and looks black." : list.length ? "It reflects " + list.join(", ").replace(/, ([^,]*)$/, " and $1") + " strongly." : "No colour is reflected at full strength."); },
     find: [["Make the film look black.", (s) => s.d <= 20], ["Find the thinnest film that is best for green light (530 nm).", (s) => !s.a && s.d >= 95 && s.d <= 105]],
     controls: [{ name: "d", label: "Thickness", min: 0, max: 1200, step: 5, value: 340, show: (v) => v + " nm" }, { name: "a", label: "Seen at an angle of", min: 0, max: 75, step: 5, value: 0, show: (v) => v + "°" }],
@@ -37,7 +37,7 @@
       name("solid: from the front", cx, cy + 86, { size: 17 }); name("dashed: from the back", cx, cy + 106, { size: 17 });
       /* the two green waves, as they come back */
       const c = 1.33 * Math.cos(Math.asin(Math.sin(s.a * Math.PI / 180) / 1.33)), ph = 4 * Math.PI * c * s.d / 530, W = (q, y, dash) => k.line(Array.from({ length: 301 }, (_, i) => [280 + i * 1.95, y - 24 * Math.sin(i * 0.12 + q)]), GREEN, 3, dash);
-      k.text("green light (530 nm)", 40, 392, { bold: true }); k.text("from the front, flipped", 40, 430, { size: 18 }); W(Math.PI, 424); k.text("from the back, late", 40, 486, { size: 18 }); W(-ph, 480, [8, 5]); const q = f(530); k.text(q > 0.85 ? "The two waves add up" : q < 0.15 ? "The two waves cancel" : "Partly in step", 280, 532, { bold: true });
+      k.text("green light (530 nm)", 40, 392, { bold: true }); k.text("from the front, flipped", 40, 430, { size: 18 }); W(Math.PI, 424); k.text("from the back, late", 40, 486, { size: 18 }); W(-ph, 480, [8, 5]); const q = f(530); k.foot(q > 0.85 ? "The two waves add up" : q < 0.15 ? "The two waves cancel" : "Partly in step");
     } });
 
   Lab("fig2", { h: 340, label: "How strongly a soap film reflects each colour",

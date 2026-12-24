@@ -6,7 +6,7 @@
   const jit = (m) => 1e12 * Math.sqrt(hb / (2 * m[1] * u * 2 * Math.PI * 2.997925e10 * m[2]));      // the tremble on the lowest step, pm
 
   const smear = Object.assign(document.createElement("canvas"), { width: 221, height: 1 });
-  Lab("fig1", { h: 520, label: "Hydrogen chloride, two atoms on a spring, and its steps",
+  Lab("fig1", { h: 500, foot: true, label: "Hydrogen chloride, two atoms on a spring, and its steps",
     say: (s) => "Step " + s.n + ", energy " + (s.n + 0.5) + " times the size of a step. The chance has " + (s.n + 1) + (s.n ? " humps." : " hump, highest in the middle.") + " The particle is beyond the ends of an ordinary swing " + (100 * beyond(s.n)).toFixed(0) + " percent of the time. In hydrogen chloride the hydrogen then trembles by " + (jit(M[1]) * Math.sqrt(2 * s.n + 1)).toFixed(1) + " picometres.",
     find: [["Find the step with exactly four places where it is never found.", (s) => s.n === 4], ["Bring the time spent beyond the ends below 6%.", (s) => beyond(s.n) < 0.06]],
     controls: [{ name: "n", label: "Step", min: 0, max: 14, step: 1, value: 0 }],
@@ -27,7 +27,7 @@
       for (const [d, c] of [[-1, k.red], [0, k.violet], [1, k.red]]) { const q = pts.filter((_, i) => (d ? d * xs[i] > e : Math.abs(xs[i]) <= e + 0.02)); if (q.length > 1) k.area([[q[0][0], b], ...q, [q[q.length - 1][0], b]], c, d ? 0.7 : 0.35); }
       k.line(pts, k.violet, 3); k.line([[X(-6.4), b], [X(6.4), b]], k.soft, 1.5);
       const cl = xs.filter((x) => Math.abs(x) < e - 0.005).map((x) => [X(x), b - h / (Math.PI * Math.sqrt(e * e - x * x))]); k.g.save(); k.g.beginPath(); k.g.rect(0, b - 118, 900, 120); k.g.clip(); k.line(cl, k.soft, 2, [7, 6]); k.g.restore();
-      k.text("beyond the ends of a ball's swing: " + (100 * beyond(s.n)).toFixed(0) + "% of the time (red)", 450, 508, { align: "center", bold: true });
+      k.foot("beyond the ends of a ball's swing: " + (100 * beyond(s.n)).toFixed(0) + "% of the time (red)");
     } });
 
   const eV = (m) => m[2] * 1.239842e-4, up = (s) => Math.exp(-eV(M[s.m]) / (8.61733e-5 * s.T));

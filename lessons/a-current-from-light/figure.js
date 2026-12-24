@@ -129,11 +129,11 @@
     k.text("photon " + (1239.84 / s.l).toFixed(2) + " eV, gap " + GAP + " eV", mid, DT + 26, { c: k.soft, align: "center", size: 18 });
     k.text("holes collect", DX + 14, DB - 6, { c: k.soft, size: 18 }); k.text("electrons collect", DX + DW - 14, DB - 6, { c: k.soft, align: "right", size: 18 }); k.text("slope", X(360), DB - 6, { c: k.soft, align: "center", size: 18 });
     if (s.l > EDGE) { k.text("too little energy: the light passes through", mid, 504, { bold: true, align: "center" }); return; }
-    k.text("half of this light is taken in within " + deep(half(s.l)), mid, 504, { bold: true, align: "center" });
-    k.text("this " + THICK / 1000 + " mm cell takes in " + percent(share(s.l)) + " of it", mid, 530, { c: k.soft, align: "center", size: 18 });
+    k.foot("half of this light is taken in within " + deep(half(s.l)), "this " + THICK / 1000 + " mm cell takes in " + percent(share(s.l)) + " of it");
+
   }
 
-  Lab("fig1", { h: 540, animate: true, warm: 4, label: "A silicon solar cell with its wire open or joined, and the energy inside it",
+  Lab("fig1", { h: 540, foot: true, animate: true, warm: 4, label: "A silicon solar cell with its wire open or joined, and the energy inside it",
     say: (s) => "Light of " + s.l + " nanometres, wire " + (s.wire ? "joined" : "open") + ". " + (s.l > EDGE ? "Each photon has less energy than the gap and passes straight through. " : "Half of it is taken in within " + deep(half(s.l)).replace("µm", "micrometres").replace("mm", "millimetres") + " of the front, and the cell takes in " + percent(share(s.l)) + " of it. Photons lift electrons and leave holes. The slope sorts them. ") + "The voltage is " + s.V.toFixed(2) + " volts" + (!s.wire && back(s.V) > 0.05 ? ", with electrons running back over the slope," : "") + " and the current in the wire " + milli(s) + " milliamperes.",
     find: [["Find light that passes straight through.", (s) => s.l > EDGE], ["Let the voltage climb to its full value.", (s) => !s.wire && s.V > 0.62]],
     controls: [{ name: "l", label: "Colour of the light", min: 400, max: 1300, step: 10, value: 600, show: (v) => v + " nm" }, { name: "wire", label: "Wire", options: ["Open", "Joined"], value: 0 }],

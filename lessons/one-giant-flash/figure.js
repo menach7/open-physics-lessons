@@ -31,7 +31,7 @@
     find: [["Fill the store, open the shutter, and use at least 90% of it.", (s) => +s.sh === 1 && flash(+s.r).used >= 0.9],
       ["Fill to 30 or more with the shutter always open. How many stay lifted?", (s) => +s.sh === 2 && +s.r >= 3]],
     controls: [{ name: "m", label: "Rod", options: rods.map((x) => x.name), value: 0 },
-      { name: "r", label: "Lamp fills the store to", min: 1.2, max: 5, step: 0.1, value: 2, show: (v) => Math.round(10 * v) + " atoms" },
+      { name: "r", label: "Store filled to", min: 1.2, max: 5, step: 0.1, value: 2, show: (v) => Math.round(10 * v) + " atoms" },
       { name: "sh", label: "Shutter", options: ["Closed: filling", "Opens", "Always open"], value: 1 }],
     draw(k, s, t) {
       const rod = rods[+s.m], sh = +s.sh, u = Math.min(1, (t % 6) / 4.5), now = at(s, u), Y = 130;
@@ -42,10 +42,10 @@
       if (sh === 0) k.box(286, Y - 28, 9, 56, k.ink); else { k.box(286, Y - 78, 9, 56, k.ink); }
       const out = sh === 1 ? now.q / now.f.top : 0;
       if (sh === 1 && out > 0.03) { k.line([[50, Y], [350, Y]], rod.beam, 2 + 8 * out); k.line([[360, Y], [420, Y]], rod.beam, 2 + 8 * out); k.dot(420, Y, 4 + 16 * out, rod.beam); }
-      if (sh === 2) { k.line([[50, Y], [350, Y]], rod.beam, 1.5); k.line([[360, Y], [420, Y]], rod.beam, 1.5); }
+      if (sh === 2 && now.n > 0.999) { k.line([[50, Y], [350, Y]], rod.beam, 1.5); k.line([[360, Y], [420, Y]], rod.beam, 1.5); }
       k.text("lamp", 160, 72, { align: "center", c: k.soft, size: 16 }); k.text("crystal rod", 160, 200, { align: "center", c: k.soft, size: 16 });
-      k.text("mirror", 45, 200, { align: "center", c: k.soft, size: 16 }); k.text("mirror", 355, 200, { align: "center", c: k.soft, size: 16 });
-      k.text("shutter", 278, 200, { align: "center", c: k.soft, size: 16 }); k.text("target", 432, 200, { align: "center", c: k.soft, size: 16 });
+      k.text("mirror", 45, 228, { align: "center", c: k.soft, size: 16 }); k.text("mirror", 355, 228, { align: "center", c: k.soft, size: 16 });
+      k.text("shutter", 278, 200, { align: "center", c: k.soft, size: 16 }); k.text("target", 432, Y - 40, { align: "center", c: k.soft, size: 16 });
       Lab.parts.frame(k, [222, Y - 9, 240, Y + 9], [470, 40], [470, 250]);
       /* ---- atoms in the rod ---- */
       k.box(470, 40, 410, 210, k.paper); k.line([[470, 40], [880, 40], [880, 250], [470, 250], [470, 40]], k.ink, 2);

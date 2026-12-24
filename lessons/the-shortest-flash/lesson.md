@@ -19,7 +19,7 @@ Clocks that tick at slightly different rates all strike together only now and th
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the laser, not to scale. Top right: some of its colours at one place, at the moment their crests can meet. Below: all of them added, over one trip of the light there and back.]{.soft}
+[Top left: the laser, not to scale. Top right: some of its colours at one place, at the moment their crests can meet. Below: all of them added, as the light reaches the right mirror, over one trip there and back. The tints only tell the waves apart.]{.soft}
 :::
 
 ::: txt
@@ -45,7 +45,7 @@ Add colours, and switch between random and in step.
 
 **Keeping them in step** is called *mode locking*. One way is a part inside the laser that lets strong light through more easily than weak, so the laser does best by gathering its light into one flash.
 
-### Cutting in the eye without heat
+### Cutting in the eye with very little heat
 
 In one kind of operation to mend sight, a thin flap is cut in the front of the eye. A laser with flashes of this kind can make the cut. Each flash, focused into the eye, leaves a tiny bubble, and a row of bubbles parts the flap. The flash is over so fast that the tissue around takes very little heat.
 
@@ -85,8 +85,8 @@ The peak is $N^2$ and the average $N$: the peak is $N$ times the average. It rep
 ::: txt
 ### 2. Band and length
 
-For a bell-shaped flash of length $\Delta t$ made of a band $\Delta f$ wide,
-$$\Delta t\ge\frac{0.441}{\Delta f}.$$
+For a bell-shaped flash of length $\Delta t$ made of a band $W$ wide,
+$$\Delta t\ge\frac{0.441}{W}.$$
 Helium-neon, 1.5 GHz wide: about 300 ps at best. Titanium-sapphire, 128 THz wide: about 3.4 fs.
 
 ### 3. Numbers for one laser
@@ -147,7 +147,7 @@ The same colours with random starting moments give
 
 <details><summary>Worked answer</summary>
 
-$L=c\,T/2=3\times10^8\times12.5\times10^{-9}/2=1.87$ m.
+$L=c\,T/2=3\times10^8\times12.5\times10^{-9}/2=1.9$ m.
 
 </details>
 :::
@@ -157,7 +157,7 @@ $L=c\,T/2=3\times10^8\times12.5\times10^{-9}/2=1.87$ m.
 
 <details><summary>Worked answer</summary>
 
-$\Delta f=0.441/1.0\text{ ps}=0.44$ THz. $\Delta\lambda=\lambda^2\Delta f/c=0.94$ nm.
+$W=0.441/1.0\text{ ps}=0.44$ THz. $\Delta\lambda=\lambda^2W/c=0.94$ nm.
 
 </details>
 :::
@@ -168,6 +168,7 @@ $\Delta f=0.441/1.0\text{ ps}=0.44$ THz. $\Delta\lambda=\lambda^2\Delta f/c=0.94
 - Wikipedia, [Mode locking](https://en.wikipedia.org/wiki/Mode_locking). Crests in step, the round trip, band and length, how lasers are locked, and the numbers for two lasers.
 - Wikipedia, [Ti-sapphire laser](https://en.wikipedia.org/wiki/Ti-sapphire_laser). Flashes of a few femtoseconds.
 - Wikipedia, [LASIK](https://en.wikipedia.org/wiki/LASIK). The flap cut with a femtosecond laser.
+- EyeWiki, [Femtosecond lasers and LASIK](https://eyewiki.aao.org/Femtosecond_Lasers_and_Laser_Assisted_in_Situ_Keratomileusis_(LASIK)). The bubbles that part the flap.
 - Wikipedia, [Laser ablation](https://en.wikipedia.org/wiki/Laser_ablation). Very short flashes and little heat.
 
 ## Go further

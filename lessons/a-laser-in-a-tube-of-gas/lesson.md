@@ -43,7 +43,7 @@ Now add helium. Change the current and the width of the tube.
 
 **Helium catches and holds.** An electron easily lifts a helium atom to a step from which it cannot simply drop by giving off light. So it waits.
 
-**A knock passes it on.** Neon has a step at almost the same height, the upper one. When a waiting helium atom bumps into a neon atom, the energy jumps across. The lower step is not at that height, so it gets nothing this way. That is why there is five to ten times more helium than neon.
+**A knock passes it on.** Neon has a step at almost the same height, the upper one. When a waiting helium atom bumps into a neon atom, the energy jumps across. The lower step is not at that height, so it gets nothing this way; it is filled when electrons hit neon directly. So there is five to ten times more helium than neon: then most electrons hit helium, and few hit neon.
 
 **Neon gives red light** as it drops from the upper step to the lower one. It then falls further, to a waiting step. To start again, it must hit the wall of the tube.
 
@@ -63,11 +63,11 @@ Red helium-neon lasers were once widely used to read barcodes at supermarket che
 ::: txt
 Neon atoms that have given their light pile up on the waiting step. Electrons can kick them back to the lower step, which spoils the laser. In a thin tube they reach the wall sooner.
 
-**Guess first.** A tube twice as wide holds four times more gas. Is it a stronger laser?
+**Guess first.** A tube twice as wide holds four times more gas. Does it make passing light grow faster?
 
 <details><summary>Check your guess</summary>
 
-No. Its gain is about half: each neon atom takes longer to reach the wall.
+No, more slowly: about half as fast. Each neon atom takes longer to reach the wall.
 
 </details>
 
@@ -81,9 +81,9 @@ The gain is small even so. The mirrors must send back nearly all the light, abou
 ::: txt
 ### 1. The hand-over
 
-Energies of single atoms are counted in *electronvolts*, eV. Helium's waiting step is 20.62 eV above rest, neon's upper step 20.66 eV. The gap is 0.05 eV.
+Energies of single atoms are counted in *electronvolts*, eV. Helium's waiting step is 20.616 eV above rest, neon's upper step 20.663 eV. The gap is 0.047 eV.
 
-In a warm tube, about 400 K, a knock carries roughly $kT=0.034$ eV. So knocks can pay the difference.
+In a warm tube, about 400 K, two atoms meet with about $\frac32kT=0.05$ eV on average. So very many knocks can pay the difference.
 :::
 
 ::: txt
@@ -91,8 +91,8 @@ In a warm tube, about 400 K, a knock carries roughly $kT=0.034$ eV. So knocks ca
 
 The drop is $20.66-18.70=1.96$ eV, which is light of 633 nm.
 
-Each red photon cost at least the 20.66 eV first given to helium. So at best
-$$\frac{1.96}{20.66}=9.5\%$$
+Each red photon cost at least the 20.62 eV first given to helium. So at best
+$$\frac{1.96}{20.62}=9.5\%$$
 of that energy comes out. A real tube turns about a ten-thousandth of its power into light.
 :::
 :::::
@@ -170,7 +170,7 @@ It takes $1500\times0.005=7.5$ W. The share is $0.001/7.5=0.013\%$.
 - Wikipedia, [Helium–neon laser](https://en.wikipedia.org/wiki/Helium%E2%80%93neon_laser). The mix, the hand-over, the mirrors, barcode readers, iodine and the metre.
 - R. A. Mollo for NASA, [Rectangular-bore, high-gain laser plasma tube](https://ntrs.nasa.gov/citations/19690000193) (1969). Gain and the width of the tube.
 - M. Breinig, [Laser systems](https://labs.phys.utk.edu/mbreinig/phys421/modules/m7/Lasers%20systems.html), University of Tennessee. Neon emptied at the wall.
-- NIST, tables of energy steps for [helium](https://physics.nist.gov/PhysRefData/Handbook/Tables/heliumtable5.htm) and [neon](https://physics.nist.gov/PhysRefData/Handbook/Tables/neontable5.htm).
+- NIST, tables of energy steps for [helium](https://physics.nist.gov/PhysRefData/Handbook/Tables/heliumtable5.htm) and [neon](https://physics.nist.gov/PhysRefData/ASD/levels_form.html) (type Ne I).
 
 ## Go further
 

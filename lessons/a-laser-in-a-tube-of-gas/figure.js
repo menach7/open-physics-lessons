@@ -19,14 +19,14 @@
     draw(k, s, t) {
       const x = share(s), r = rates(x, +s.I, +s.w), more = r.nUp > r.nLow, Y = 108, half = 9 + 2.2 * +s.w;
       /* ---- the set-up ---- */
-      k.box(52, Y - half, 316, 2 * half, "rgba(240, 90, 60, " + (0.12 + +s.I / 60) + ")"); k.line([[52, Y - half], [368, Y - half], [368, Y + half], [52, Y + half], [52, Y - half]], k.ink, 1.5);
-      k.box(30, Y - 34, 10, 68, k.ink); k.box(380, Y - 34, 10, 68, k.ink);
-      k.text("mirror", 35, Y + 54, { align: "center", c: k.soft, size: 16 }); k.text("mirror", 385, Y + 54, { align: "center", c: k.soft, size: 16 });
-      k.text("glass tube: helium and neon", 210, Y - 44, { align: "center", c: k.soft, size: 16 });
-      k.line([[90, Y + half], [90, 186], [144, 186]], k.ink, 2); k.line([[330, Y + half], [330, 186], [276, 186]], k.ink, 2);
+      k.box(52, Y - half, 280, 2 * half, "rgba(240, 90, 60, " + (0.12 + +s.I / 60) + ")"); k.line([[52, Y - half], [332, Y - half], [332, Y + half], [52, Y + half], [52, Y - half]], k.ink, 1.5);
+      k.box(30, Y - 34, 10, 68, k.ink); k.box(342, Y - 34, 10, 68, k.ink);
+      k.text("mirror", 35, Y + 54, { align: "center", c: k.soft, size: 16 }); k.text("mirror", 347, Y + 54, { align: "center", c: k.soft, size: 16 });
+      k.text("glass tube: helium and neon", 192, Y - 44, { align: "center", c: k.soft, size: 16 });
+      k.line([[90, Y + half], [90, 186], [144, 186]], k.ink, 2); k.line([[300, Y + half], [300, 186], [276, 186]], k.ink, 2);
       k.line([[144, 168], [276, 168], [276, 204], [144, 204], [144, 168]], k.ink, 2); k.text("power supply", 210, 192, { align: "center", size: 16 });
-      if (more) { k.line([[40, Y], [380, Y]], RED, 3); k.line([[390, Y], [428, Y]], RED, 4); }
-      k.text(more ? "beam out" : "no beam", 430, Y + 26, { align: "center", bold: true, size: 16 });
+      if (more) { k.line([[40, Y], [342, Y]], RED, 3); k.line([[352, Y], [440, Y]], RED, 4); }
+      k.text(more ? "beam out" : "no beam", 408, Y + 26, { align: "center", bold: true, size: 16 });
       Lab.parts.frame(k, [222, Y - 9, 240, Y + 9], [470, 40], [470, 250]);
       /* ---- inside the tube ---- */
       k.box(470, 40, 410, 210, k.paper); k.line([[470, 40], [880, 40], [880, 250], [470, 250], [470, 40]], k.ink, 2);

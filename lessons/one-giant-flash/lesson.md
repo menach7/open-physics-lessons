@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Fill a bucket slowly, then tip it all at once. A small laser does the same with energy, and gives for a few billionths of a second more power than five thousand kettles draw.
+Fill a bucket slowly, then tip it all at once. A small laser does the same with energy, and gives for a few billionths of a second as much power as five thousand kettles draw.
 :::
 
 ## See it
@@ -19,11 +19,11 @@ Fill a bucket slowly, then tip it all at once. A small laser does the same with 
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the set-up, not to scale. Top right: the atoms in the rod, a few dots standing for very many. Below: how many are lifted, and how much light runs between the mirrors, as time goes on.]{.soft}
+[Top left: the set-up, not to scale. Top right: the atoms in the rod, a few dots standing for very many. Below: how many are lifted, and how much light runs between the mirrors, as time goes on. The first moments, while the light grows from a spark too faint to draw, are left out. With the shutter always open the light is steady, but far too weak to show on this graph.]{.soft}
 :::
 
 ::: txt
-A lamp lifts atoms in a crystal rod to a higher energy step, the *store*. In an open laser the light starts as soon as there is a little more gain than loss, and then empties new atoms as fast as they come. So the store never gets past that limit.
+A lamp lifts atoms in a crystal rod to a higher energy step, the *store*. In an open laser the light starts as soon as there is a little more gain than loss, and then empties new atoms as fast as they come. So the store cannot get far past that limit.
 
 A *shutter* between the mirrors blocks the light. Now nothing empties the store.
 
@@ -175,4 +175,4 @@ $1-e^{-1}=63\%$. Much longer pumping adds little.
 ## Go further
 
 - **Do:** fill a cup under a dripping tap, then pour it out at once. Time both. The same water, very different rates.
-- **Read:** [Getting light into a ring](../getting-light-into-a-ring/index.html), for how long light stays between mirrors.
+- **Read:** [Light between two mirrors](../light-between-two-mirrors/index.html), for how long light stays between them.

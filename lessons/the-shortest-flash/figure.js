@@ -30,8 +30,8 @@
         const gone = (x) => Y - 7 - 6 * (locked ? 0 : Math.sin(x * 0.11 - 7 * t) * Math.sin(x * 0.037 - 4 * t));      // outside, it can only move away
         k.line(Array.from({ length: 31 }, (_, i) => [360 + 3 * i, gone(360 + 3 * i)]), RED, 2);
       }
-      k.text("mirror", 41, 194, { align: "center", c: k.soft, size: 16 }); k.text("mirror", 355, 194, { align: "center", c: k.soft, size: 16 });
-      k.text("crystal", 127, 174, { align: "center", c: k.soft, size: 16 }); k.text("light out", 418, 174, { align: "center", c: k.soft, size: 16 });
+      k.text("mirror", 41, 196, { align: "center", c: k.soft, size: 16 }); k.text("mirror", 348, Y - 58, { align: "center", c: k.soft, size: 16 });
+      k.text("crystal", 127, 174, { align: "center", c: k.soft, size: 16 }); k.text("light out", 418, 196, { align: "center", c: k.soft, size: 16 });
       k.line([[36, 214], [360, 214]], k.soft, 1.5); k.line([[36, 208], [36, 220]], k.soft, 1.5); k.line([[360, 208], [360, 220]], k.soft, 1.5);
       k.text("1.5 m", 198, 236, { align: "center", c: k.soft, size: 16 });
       Lab.parts.frame(k, [222, Y - 9, 240, Y + 9], [486, 40], [486, 290]);

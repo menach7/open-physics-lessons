@@ -751,3 +751,10 @@ def t():      # a short wave runs through a pipe, a long one dies at its mouth
     s += stroke(line([(18 + i, 58 - 16 * math.sin(2 * math.pi * i / 48)) for i in range(0, 205, 3)]), R, 4)
     return s + stroke(line([(18 + i, 92 - 22 * math.exp(-i / 34) * math.cos(2 * math.pi * i / 150)) for i in range(0, 205, 4)]), C, 5)
 PICTURES["waves-in-a-metal-pipe"] = t()
+def t():      # three fibre ends: one round spot, two lobes, four lobes
+    s = ""
+    for x in (50, 120, 190):
+        s += stroke(f"M{x-30} 75a30 30 0 1 0 60 0a30 30 0 1 0 -60 0", I, 5)
+    s += dot(50, 75, 14, R) + dot(108, 75, 9, C) + dot(132, 75, 9, C)
+    return s + dot(178, 63, 7, P) + dot(202, 63, 7, P) + dot(178, 87, 7, P) + dot(202, 87, 7, P)
+PICTURES["shapes-that-travel"] = t()

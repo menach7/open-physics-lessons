@@ -126,6 +126,7 @@
 - Nanometre (nm) | why-a-small-box-has-steps | A millionth of a millimetre. An atom is a few tenths of that wide.
 - Noble-gas shorthand | no-two-alike | A short list of an atom's electrons: the filled ones are named by the noble gas that has just those. | find: noble-gas shorthand
 - Node | the-shape-of-an-atom | A place where a standing wave is always zero.
+- Numerical aperture | shapes-that-travel | How steeply a fibre can take light in; a larger one holds light more tightly. | find: numerical aperture
 - Open-circuit voltage | a-current-from-light | The voltage of a cell with nothing connected, when no current leaves it.
 - Optic axis | three-speeds-in-one-crystal | A direction in a crystal in which light has one speed, however it swings. | find: optic axis, optic axes
 - Optical isolator | a-one-way-street-for-light | A device that lets light pass one way only. | find: optical isolator
@@ -170,6 +171,7 @@
 - Shear | stretch-squeeze-and-slide | A slide of one layer past the next, which changes the angles of a square. | find: shear
 - Shear modulus | what-waves-in-sound | How hard a stuff resists a change of shape.
 - Shutter | one-giant-flash | Here: a switch between the mirrors that blocks or passes the light. | find: shutter
+- Single-mode fibre | shapes-that-travel | A fibre with a core so thin that only one pattern of light fits. | find: single-mode
 - Slotted line | waves-that-stand-on-a-line | A line with a slit along it, so that a probe can read the voltage at each place. | find: slotted line
 - Solar cell | a-current-from-light | A junction that turns light into electric power. | find: cell
 - Soliton | a-ruler-made-of-light | A pulse that keeps its shape as it travels, because two effects that would spread and squeeze it balance.

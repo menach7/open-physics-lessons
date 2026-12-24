@@ -1050,6 +1050,57 @@ say("E9: problem 1, GHz", _fc(0.04) / 1e9, 3.75, 0.002)
 say("E9: problem 2, root", math.sqrt(1 - (3.75 / 5) ** 2), 0.66, 0.005)
 say("E9: problem 2, cm", 6.0 / math.sqrt(1 - (3.75 / 5) ** 2), 9.1, 0.005)
 
+# shapes-that-travel: V, the cutoff, the counts, the share in the core, the problems and the beat of two patterns
+def _j(n, x):
+    t = (x / 2) ** n / math.factorial(n); s = t
+    for k in range(1, 45):
+        t *= -x * x / 4 / (k * (k + n)); s += t
+    return s
+def _k(n, x):
+    T = math.acosh(1 + 45 / x); N = 100; a = b = 0
+    for i in range(N + 1):
+        c = math.cosh(i * T / N); e = math.exp(-x * c) * (0.5 if i in (0, N) else 1); a += e; b += e * c
+    a *= T / N; b *= T / N
+    if n == 0:
+        return a
+    for m in range(1, n):
+        a, b = b, a + 2 * m / x * b
+    return b
+def _join(l, u, V):
+    w = math.sqrt(V * V - u * u); return u * _j(l + 1, u) * _k(l, w) - w * _k(l + 1, w) * _j(l, u)
+def _lp(V):      # every pattern as (l, u)
+    out = []
+    for l in range(16):
+        lo = 0.3; prev = _join(l, lo, V); n = 0
+        for i in range(1, 241):
+            u = 0.3 + (math.sqrt(V * V - 1e-6) - 0.3) * i / 240; v = _join(l, u, V)
+            if prev * v < 0:
+                a, b = lo, u
+                for _ in range(30):
+                    c = (a + b) / 2
+                    if _join(l, a, V) * _join(l, c, V) <= 0: b = c
+                    else: a = c
+                out.append((l, (a + b) / 2)); n += 1
+            lo, prev = u, v
+        if not n and l > 0:
+            break
+    return sorted(out, key=lambda q: q[1])
+_V = lambda a, lam, na=0.12: 2 * math.pi * a * na / lam
+say("E10: V at 1550 nm", _V(4.1, 1.55), 1.99, 0.005)
+say("E10: one pattern down to, nm", 2 * math.pi * 4.1 * 0.12 / 2.405 * 1000, 1285, 0.001)
+say("E10: patterns at 1310, 850 and 633 nm", len(_lp(_V(4.1, 1.31))) * 100 + len(_lp(_V(4.1, 0.85))) * 10 + len(_lp(_V(4.1, 0.633))), 124, 1e-9)
+say("E10: a core of 4.2 um at 1310 nm has two", len(_lp(_V(4.2, 1.31))), 2, 1e-9)
+def _share(V):
+    l, u = _lp(V)[0]; w = math.sqrt(V * V - u * u); R = 1 + 30 / max(w, 0.05)
+    inner = sum((_j(l, u * r) / _j(l, u)) ** 2 * r / 100 for r in ((i + 0.5) / 100 for i in range(100)))
+    outer = sum((_k(l, w * (1 + (R - 1) * v * v)) / _k(l, w)) ** 2 * (1 + (R - 1) * v * v) * 2 * v * (R - 1) / 200 for v in ((i + 0.5) / 200 for i in range(200)))
+    return inner / (inner + outer)
+say("E10: share of the first pattern in the core", _share(_V(4.1, 1.55)), 0.74, 0.005)
+say("E10: two patterns repeat every, mm", (lambda V, q: 0.633e-3 / (((q[1][1] / V) ** 2 - (q[0][1] / V) ** 2) * 0.12 ** 2 / (2 * 1.46)))(_V(4.1, 0.633), _lp(_V(4.1, 0.633))), 0.52, 0.01)
+say("E10: problem 1, um", 2.405 * 0.633 / (2 * math.pi * 0.12), 2.0, 0.011)
+say("E10: problem 2, V", _V(25, 1.31, 0.20), 24, 0.002)
+say("E10: problem 2, patterns", _V(25, 1.31, 0.20) ** 2 / 2, 290, 0.01)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

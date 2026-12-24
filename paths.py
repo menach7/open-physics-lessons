@@ -105,6 +105,7 @@ PATHS = [
   ("waves-in-every-direction", "Why a satellite's waves arrive flat."),
   ("how-much-comes-back", 'Why a window is a mirror at night.'),
   ("waves-in-a-metal-pipe", 'Why a tunnel refuses long waves.'),
+  ("shapes-that-travel", 'Why a thin fibre gives one clean spot.'),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),

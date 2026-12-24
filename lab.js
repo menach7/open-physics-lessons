@@ -18,7 +18,8 @@
    figure can draw itself in when it first appears, and can flow from the old picture to the new one when a control changes. */
 (function () {
   "use strict";
-  function Lab_tone(d, j, a, b) { const [P, V, C] = [colours.paper, colours.violet, colours.cyan].map(rgb), u = Math.min(1, a), v = Math.min(1, b); for (let i = 0; i < 3; i++) d[j + i] = (P[i] * (1 - u) + V[i] * u) * (1 - v) + C[i] * v; d[j + 3] = 255; }
+  let tones = null, toned = null;      // the page's three colours as numbers, read once: this runs for every pixel of a painted picture
+  function Lab_tone(d, j, a, b) { if (toned !== colours) { toned = colours; tones = [colours.paper, colours.violet, colours.cyan].map(rgb); } const [P, V, C] = tones, u = Math.min(1, a), v = Math.min(1, b); for (let i = 0; i < 3; i++) d[j + i] = (P[i] * (1 - u) + V[i] * u) * (1 - v) + C[i] * v; d[j + 3] = 255; }
   const W = 900, FONT = '"Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif', MATH = '"STIX Two Text", "Latin Modern Roman", "Cambria Math", Cambria, Georgia, serif', labs = window.Labs = [];
   const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const ask = document.createElement("canvas").getContext("2d");      // only to measure words

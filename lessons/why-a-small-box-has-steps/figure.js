@@ -2,7 +2,7 @@
   "use strict";
   const E1 = 0.37603, top = 12, level = (n, L) => E1 * n * n / (L * L);         // eV, with L in nm
   const waves = (s) => Math.sqrt(s.E / E1) * s.L;                               // how many half waves fit in the box
-  Lab("fig1", { h: 470, label: "A wave in a box as long as a chain molecule, and the ladder of energies that fit",
+  Lab("fig1", { h: 481, label: "A wave in a box as long as a chain molecule, and the ladder of energies that fit",
     say: (s) => { const n = waves(s), near = Math.round(n), fits = near > 0 && Math.abs(n - near) < 0.02; return "Box " + s.L.toFixed(2) + " nanometres wide, energy " + s.E.toFixed(2) + " electronvolts. " + n.toFixed(2) + " half waves fit. " + (fits ? "This is step " + near + ": the wave is zero at both walls." : "The wave does not end at zero at the right wall, so this energy is not allowed."); },
     find: [["Reach step 4.", (s) => Math.abs(waves(s) - 4) < 0.02], ["Make a box with only two steps below 12 eV.", (s) => level(2, s.L) <= top && level(3, s.L) > top]],
    
@@ -21,7 +21,7 @@
       const c = fits ? k.violet : k.red;
       k.line(Array.from({ length: 401 }, (_, i) => [x0 + w * i / 400, y - 110 * Math.sin(n * Math.PI * i / 400)]), c, 4);
       const end = Math.sin(n * Math.PI); if (!fits) { k.line([[x0 + w, y], [x0 + w, y - 110 * end]], k.red, 6); k.dot(x0 + w, y - 110 * end, 7); }
-      k.box(0, 422, 900, 48, k.wash); k.text(fits ? "It fits: " + near + (near === 1 ? " half wave" : " half waves") : "It does not fit", 24, 453, { bold: true });
+      k.box(0, 433, 900, 48, k.wash); k.text(fits ? "It fits: " + near + (near === 1 ? " half wave" : " half waves") : "It does not fit", 24, 464, { bold: true });
       const p = k.plot({ x: 690, y: 50, w: 180, h: 360, xr: [0, 1], yr: [0, top], yl: "energy (eV)", yt: [0, 3, 6, 9, 12] });
       const at = []; for (let i = 1; level(i, s.L) <= top; i++) { at[i] = p.Y(level(i, s.L)); k.line([[700, at[i]], [835, at[i]]], k.violet, 4); }
       for (let i = Math.min(5, at.length - 1), over = -1e9; i > 0; i--) if (at[i] - over >= 18 && p.Y(0) - at[i] >= 9) { k.text(String(i), 845, at[i] + 6, { size: 17 }); over = at[i]; }

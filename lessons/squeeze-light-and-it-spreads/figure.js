@@ -40,7 +40,7 @@
     name("screen", end - 4, CY + HALF + 56, { c: k.ink, align: "center" });
   }
 
-  Lab("fig1", { h: 540, foot: true, label: "Light on a screen behind a gap: the set-up seen from above, and the screen seen from the front",
+  Lab("fig1", { h: 547, foot: true, label: "Light on a screen behind a gap: the set-up seen from above, and the screen seen from the front",
     say: (s) => "Gap " + s.w + " micrometres, light of " + s.l + " nanometres. The bright middle is " + band(s).toFixed(0) + " millimetres wide on the screen. Straight lines would give " + (s.w / 1000).toFixed(2) + " millimetres.",
     find: [["Make the bright middle 5 cm wide.", (s) => Math.abs(band(s) - 50) < 1.5], ["With a 40 µm gap, find the colour that spreads least.", (s) => s.w === 40 && s.l <= 405]],
     controls: [{ name: "w", label: "Gap", min: 10, max: 300, step: 2, value: 200, show: (v) => v + " µm" }, { name: "l", label: "Wavelength", min: 400, max: 700, step: 5, value: 630, show: (v) => v + " nm" }],

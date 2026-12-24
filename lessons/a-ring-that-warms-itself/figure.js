@@ -14,7 +14,7 @@
   const LO = -4, HI = 12;
   const start = (s) => { s.x = s.way ? HI : LO; s.y = roots(s.x, s.p)[0]; s.tr[s.way] = [[s.x, s.y]]; s.jump[s.way] = null; };
 
-  Lab("fig1", { h: 500, foot: true, animate: true, label: "Light held in the ring while the laser's colour is swept",
+  Lab("fig1", { h: 504, foot: true, animate: true, label: "Light held in the ring while the laser's colour is swept",
     say: (s) => "Power " + s.p.toFixed(1) + ". Sweeping towards " + (s.way ? "shorter" : "longer") + " waves." + [0, 1].map((w) => (s.jump[w] === null ? "" : " Going to " + (w ? "shorter" : "longer") + " waves, it jumped at " + s.jump[w].toFixed(1) + ".")).join(""),
     find: [["Make a line that leans but does not jump.", (s) => s.p >= 1 && s.p < 1.54 && s.tr.some((t) => t.length > 1 && Math.abs(t[t.length - 1][0] - t[0][0]) > 15.9)], ["Get two jumps at two different places.", (s) => s.jump[0] !== null && s.jump[1] !== null && Math.abs(s.jump[0] - s.jump[1]) > 0.3]],
     controls: [{ name: "way", options: ["Sweep to longer waves", "Sweep to shorter waves"], value: 0 },

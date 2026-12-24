@@ -5,7 +5,7 @@
   const speed = (m) => C / Math.sqrt(insulation[m].e);                             // metres each second
   const arrive = (m) => LEN / speed(m) * 1e9;                                      // nanoseconds
 
-  Lab("fig1", { h: 580, foot: true, label: "A battery, a switch, twenty metres of cable and a resistor; the cable cut open where the front is; and the front's place along the cable",
+  Lab("fig1", { h: 589, foot: true, label: "A battery, a switch, twenty metres of cable and a resistor; the cable cut open where the front is; and the front's place along the cable",
     say: (s) => { const x = speed(+s.m) * s.t * 1e-9; return insulation[+s.m].name + " insulation, " + s.t + " nanoseconds after closing the switch: " + (s.t >= Math.round(arrive(+s.m)) ? "the front has reached the far end." : "the front is " + x.toFixed(1) + " metres along."); },
     find: [["With solid plastic, find the moment the far end first knows.", (s) => +s.m === 2 && +s.t >= 100 && +s.t <= 101], ["Choose the fastest insulation, and find when its front arrives.", (s) => +s.m === 0 && +s.t >= 67 && +s.t <= 69]],
     controls: [{ name: "m", label: "Insulation", options: insulation.map((x) => x.name), value: 2 },

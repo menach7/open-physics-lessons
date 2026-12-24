@@ -67,7 +67,7 @@
     } });
 
   const g = (x) => (x < 1e-6 ? 1 : x / Math.expm1(x));
-  Lab("fig2", { h: 424, foot: true, label: "The energy steps of one swing of light and how often each is found",
+  Lab("fig2", { h: 429, foot: true, label: "The energy steps of one swing of light and how often each is found",
     say: (s) => { const hf = HC / (1000 * 10 ** s.l), x = hf / (kB * s.T); return "Wavelength " + (10 ** s.l).toPrecision(2) + " micrometres, " + s.T + " kelvin. One step is " + x.toPrecision(2) + " times k T. The mean energy is " + (g(x) < 0.001 ? "less than 0.1" : (100 * g(x)).toFixed(g(x) < 0.1 ? 1 : 0)) + " percent of what the old theory says."; },
     find: [["Put a swing to sleep: less than 1% of the old value.", (s) => g(HC / (1000 * 10 ** s.l) / (kB * s.T)) < 0.01], ["Make the old theory right to within a tenth.", (s) => g(HC / (1000 * 10 ** s.l) / (kB * s.T)) > 0.9]],
     controls: [{ name: "l", label: "Wavelength", min: -0.5, max: 1.5, step: 0.01, value: 0.3, show: (v) => (10 ** v).toPrecision(2) + " µm" }, { name: "T", label: "Temperature", min: 1000, max: 12000, step: 50, value: 5750, show: (v) => v + " K" }],

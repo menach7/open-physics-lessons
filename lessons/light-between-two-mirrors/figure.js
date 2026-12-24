@@ -44,7 +44,7 @@
   /* fig2: two mirrors 5 mm apart, light near 633 nm. Wavelengths in picometres measured from 633 nm. */
   const LAM = 633000, GAP = 5e9, SPAN = 60;                                          // picometres
   const finesse = (r) => Math.PI * Math.sqrt(r) / (1 - r);
-  Lab("fig2", { h: 500, label: "Light sent through, against colour",
+  Lab("fig2", { h: 502, label: "Light sent through, against colour",
     say: (s) => { const L = GAP + 1000 * s.d, f = finesse(s.r / 100); return "Each mirror reflects " + s.r.toFixed(1) + " percent and one mirror is moved " + s.d + " nanometres. The lines are " + (LAM * LAM / (2 * L)).toFixed(0) + " picometres apart, and " + f.toFixed(0) + " times narrower than that."; },
     find: [["Make the lines at least 300 times narrower than their spacing.", (s) => finesse(s.r / 100) >= 300], ["Move the mirror until the comb looks the same again.", (s) => Math.abs(s.d - 316.5) <= 2.6]],
     controls: [{ name: "r", label: "Each mirror reflects", min: 50, max: 99.9, step: 0.1, value: 90, show: (v) => v.toFixed(1) + "%" },
@@ -63,7 +63,7 @@
       k.text("share sent through", 80, 28, { c: k.soft, size: 18 });
       k.text("marks: the lines before the move", 80, 54, { c: k.soft, size: 18 });
       const w = LAM * LAM / (2 * L) / f;
-      k.box(0, 452, 900, 48, k.wash); k.text("spacing / width = " + f.toFixed(0), 30, 483, { bold: true });
+      k.box(0, 454, 900, 48, k.wash); k.text("spacing / width = " + f.toFixed(0), 30, 485, { bold: true });
       k.text("each line " + w.toFixed(w < 0.1 ? 3 : w < 1 ? 2 : 1) + " pm wide", 470, 483);
     } });
 })();

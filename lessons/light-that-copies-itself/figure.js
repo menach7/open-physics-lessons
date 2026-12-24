@@ -38,7 +38,7 @@
     } });
 
   const G = 3, grow = (f, z) => Math.exp(G * (2 * f - 1) * z);
-  Lab("fig2", { h: 366, foot: true, label: "Light passing through a row of atoms",
+  Lab("fig2", { h: 381, foot: true, label: "Light passing through a row of atoms",
     say: (s) => s.f + " percent of the atoms are high. " + (s.f === 50 ? "The light comes out as strong as it went in." : "The light comes out " + grow(s.f / 100, 1).toFixed(2) + " times as strong as it went in."),
     find: [["Let the light through unchanged.", (s) => s.f === 50], ["Make it ten times stronger.", (s) => Math.abs(grow(s.f / 100, 1) - 10) < 0.8]],
     controls: [{ name: "f", label: "Atoms that are high", min: 0, max: 100, step: 1, value: 10, show: (v) => v + "%" }],

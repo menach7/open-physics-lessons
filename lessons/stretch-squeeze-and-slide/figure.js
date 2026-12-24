@@ -61,7 +61,7 @@
 
   }
 
-  Lab("fig1", { h: 450, foot: true, label: "A loaded bar with a strain gauge under it, and the gauge's spot drawn large",
+  Lab("fig1", { h: 454, foot: true, label: "A loaded bar with a strain gauge under it, and the gauge's spot drawn large",
     say: (s) => "A " + BAR[s.m].name + " bar carries " + s.P + " newtons. The gauge is " + s.x + " centimetres from the left wall. " + (Math.abs(strain(s)) < 1e-12 ? "The spot keeps its shape." : "Along the bar the spot is " + (strain(s) > 0 ? "stretched" : "squeezed") + " by " + millionths(Math.abs(strain(s))).slice(1) + " millionths, so the circle is an oval."),
     find: [["Find a spot where the loaded bar leaves the circle a circle.", (s) => s.P > 0 && Math.abs(strain(s)) < 1e-12], ["Find a spot where the underside is squeezed along the bar.", (s) => strain(s) < -1e-12]],
     controls: [{ name: "m", label: "Bar", options: ["Steel", "Aluminium", "Rubber"], value: 0 },

@@ -94,7 +94,7 @@
     k.ring(X - 82, 432, 10, k.soft, 2); k.dot(X - 82, 432, 3.5, k.soft); k.text("field, towards you", X - 62, 438, { c: k.soft, size: 18 });
   }
 
-  Lab("fig1", { h: 540, animate: true, turn: true, label: "An electron in an even magnetic field: a glass bulb with a gun between two coils, and the electron enlarged",
+  Lab("fig1", { h: 544, animate: true, turn: true, label: "An electron in an even magnetic field: a glass bulb with a gun between two coils, and the electron enlarged",
     say: (s) => (s.pos ? "Positron" : "Electron") + " after " + s.V + " volts, field " + s.B.toFixed(1) + " millitesla, path at " + s.a + " degrees to the field. " + (s.a === 0 ? "It flies straight along the field and feels no force." : "Circles " + (2 * r0(s) * Math.sin(s.a * D)).toFixed(1) + " centimetres wide, one turn in " + (35.72 / s.B).toFixed(0) + " nanoseconds" + (s.a < 90 ? ", while it also moves on along the field." : ".") + " Seen from above it goes " + (s.pos ? "clockwise." : "counter-clockwise.")),
     find: [["Make a circle 10 cm wide.", (s) => s.a === 90 && Math.abs(2 * r0(s) - 10) < 0.25], ["Find a path that feels no force.", (s) => s.a === 0], ["Make one turn take 18 ns.", (s) => s.a > 0 && Math.abs(35.72 / s.B - 18) < 0.8]],
     controls: [{ name: "pos", options: ["Electron (−)", "Positron (+)"], value: 0 }, { name: "V", label: "Sped up by", min: 20, max: 300, step: 5, value: 100, show: (v) => v + " V" }, { name: "B", label: "Field", min: 0.5, max: 3, step: 0.1, value: 1, show: (v) => v.toFixed(1) + " mT" }, { name: "a", label: "Angle to the field", min: 0, max: 90, step: 5, value: 90, show: (v) => v + "°" }],
@@ -102,7 +102,7 @@
     draw(k, s) {
       const R = r0(s) * Math.sin(s.a * D);
       zoom(k, s, tube(k, s));
-      k.box(0, 492, 900, 48, k.wash); k.text(s.a === 0 ? "no force, no turn" : "circle: " + (2 * R).toFixed(1) + " cm wide", 24, 523, { bold: true }); k.text(s.a === 0 ? "" : "one turn: " + (35.72 / s.B).toFixed(0) + " ns", 330, 523); k.text("speed: " + (0.593 * Math.sqrt(s.V / 100)).toFixed(2) + " × 10⁷ m/s, constant", 876, 523, { align: "right" });
+      k.box(0, 496, 900, 48, k.wash); k.text(s.a === 0 ? "no force, no turn" : "circle: " + (2 * R).toFixed(1) + " cm wide", 24, 527, { bold: true }); k.text(s.a === 0 ? "" : "one turn: " + (35.72 / s.B).toFixed(0) + " ns", 330, 527); k.text("speed: " + (0.593 * Math.sqrt(s.V / 100)).toFixed(2) + " × 10⁷ m/s, constant", 876, 527, { align: "right" });
     } });
 
   Lab("fig2", { h: 430, animate: true, label: "A charge in a magnetic bottle",

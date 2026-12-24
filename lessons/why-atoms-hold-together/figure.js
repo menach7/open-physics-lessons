@@ -13,7 +13,7 @@
     g.putImageData(img, 0, 0); return N;
   }
   const slope = (s) => (E(s.R + 0.02, s.k ? -1 : 1, 1) - E(s.R - 0.02, s.k ? -1 : 1, 1)) / 0.04, verdict = (s) => (!s.k && Math.abs(s.R - 2.49) < 0.06 ? "balance" : Math.abs(slope(s)) < 0.1 ? "hardly any force" : slope(s) > 0 ? "pulled together" : "pushed apart");
-  Lab("fig1", { h: 660, label: "A hydrogen lamp, and one of its molecules that lost an electron, enlarged: one electron shared by two nuclei",
+  Lab("fig1", { h: 664, label: "A hydrogen lamp, and one of its molecules that lost an electron, enlarged: one electron shared by two nuclei",
     say: (s) => { const sg = s.k ? -1 : 1, e = E(s.R, sg, 1); return (s.k ? "Out of step" : "In step") + ", nuclei " + (s.R * A0).toFixed(3) + " nanometres apart. The energy is " + Math.abs(e).toFixed(2) + " electronvolts " + (e < 0 ? "below" : "above") + " that of separate atoms. " + { balance: "The pushes and pulls balance.", "hardly any force": "There is hardly any force.", "pulled together": "The nuclei are pulled together.", "pushed apart": "The nuclei are pushed apart." }[verdict(s)]; },
     find: [["Bring the nuclei closer until the arrows vanish.", (s) => !s.k && Math.abs(s.R - 2.5) < 0.06], ["Make the electron vanish from the middle.", (s) => s.k === 1]],
     controls: [{ name: "k", options: ["In step", "Out of step"], value: 0 }, { name: "R", label: "Distance", min: 1, max: 9, step: 0.05, value: 6, show: (v) => (v * A0).toFixed(3) + " nm" }],
@@ -30,7 +30,7 @@
       const xs = Array.from({ length: 361 }, (_, i) => -9.9 + i * 0.055), rho = (x) => (N * (Math.exp(-Math.abs(x + s.R / 2)) + sg * Math.exp(-Math.abs(x - s.R / 2)))) ** 2, apart = (x) => (Math.exp(-2 * Math.abs(x + s.R / 2)) + Math.exp(-2 * Math.abs(x - s.R / 2))) / 2;
       k.area([[X(-9.9), 500], ...xs.map((x) => [X(x), 500 - 95 * rho(x)]), [X(9.9), 500]], k.violet, 0.45); k.line(xs.map((x) => [X(x), 500 - 95 * rho(x)]), k.violet, 3); k.line(xs.map((x) => [X(x), 500 - 95 * apart(x)]), k.soft, 2, [7, 6]); k.line([[0, 500], [900, 500]], k.line_, 1.5);
       k.text("chance along the line", 24, 404, { size: 18 }); k.text("dashed: at one or the other", 24, 428, { size: 18, c: k.soft });
-      const e = E(s.R, sg, 1); k.box(0, 512, 900, 48, k.wash); k.text("energy: " + Math.abs(e).toFixed(2) + " eV " + (e < 0 ? "below" : "above") + " separate atoms", 24, 543, { bold: true }); k.text(verdict(s), 876, 543, { align: "right", c: k.gold });
+      const e = E(s.R, sg, 1); k.box(0, 516, 900, 48, k.wash); k.text("energy: " + Math.abs(e).toFixed(2) + " eV " + (e < 0 ? "below" : "above") + " separate atoms", 24, 547, { bold: true }); k.text(verdict(s), 876, 547, { align: "right", c: k.gold });
       const bar = 0.1 / A0 * 45, bx = 876 - bar;      // 0.1 nm on the scale of the picture: 45 units to a Bohr radius
       k.line([[bx, 388], [876, 388]], k.ink, 3); for (const x of [bx, 876]) k.line([[x, 381], [x, 395]], k.ink, 2); k.text("0.1 nm", bx + bar / 2, 418, { align: "center" });
       k.g.restore(); k.g.restore();

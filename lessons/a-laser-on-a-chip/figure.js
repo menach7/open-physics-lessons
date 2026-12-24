@@ -10,7 +10,7 @@
   const chips = [{ name: "gallium arsenide", nm: 870, beam: RED, other: "arsenic", c: CYAN, a: 0.692, step: 0.326, bond: 0.245, shift: [0, 1, 2], kind: "layers repeat every third" },
     { name: "gallium nitride", nm: 405, beam: VIO, other: "nitrogen", c: RED, a: 0.552, step: 0.259, bond: 0.196, shift: [0, 1], kind: "layers repeat every second" }];
 
-  Lab("fig1", { h: 638, foot: true, animate: true, warm: 1.5, label: "A laser chip on a metal block; its junction seen from the side, with its atoms; the light given out against the current; and its colours",
+  Lab("fig1", { h: 642, foot: true, animate: true, warm: 1.5, label: "A laser chip on a metal block; its junction seen from the side, with its atoms; the light given out against the current; and its colours",
     say: (s) => chips[+s.m].name + ", " + s.I + " milliamps: " + mw(+s.I) + " milliwatts, " + (+s.I === 0 ? "dark." : +s.I > ITH ? "a beam of one narrow colour." : "a weak glow of many colours."),
     find: [["Find the current where the laser starts.", (s) => +s.I >= 27 && +s.I <= 28], ["Get 30 mW of light or more.", (s) => power(+s.I) >= 30]],
     controls: [{ name: "I", label: "Current", min: 0, max: 60, step: 1, value: 10, show: (v) => v + " mA" }, { name: "m", label: "Crystal", options: ["Gallium arsenide", "Gallium nitride"], value: 0 }],

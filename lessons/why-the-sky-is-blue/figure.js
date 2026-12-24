@@ -13,7 +13,7 @@
   const hue = (f) => { const q = add(f).map((v, c) => v / white[c]), top = Math.max(...q); return `rgb(${q.map((v) => toScreen(v / top))})`; };
   const look = (h) => (h > 25 ? "nearly white" : h > 10 ? "yellowish white" : h > 3 ? "yellow to orange" : "orange to red");
 
-  Lab("fig1", { h: 592, foot: true, label: "Sunlight crossing the air",
+  Lab("fig1", { h: 596, foot: true, label: "Sunlight crossing the air",
     say: (s) => "The Sun is " + s.h + " degrees above the horizon. Its light crosses " + air(s.h).toFixed(1) + " times as much air as from straight overhead. Still in the straight beam: " + pct(left(450, s.h)) + " of the blue at 450 nanometres and " + pct(left(650, s.h)) + " of the red at 650. The Sun looks " + look(s.h) + ". Light scattered to the side by one molecule looks pale blue.",
     find: [["Let only half of the blue at 450 nm come straight to you.", (s) => Math.abs(left(450, s.h) - 0.5) < 0.02], ["Leave less than 1% of that blue in the straight beam.", (s) => left(450, s.h) < 0.01]],
     controls: [{ name: "h", label: "Height of the Sun", min: 0, max: 90, step: 0.5, value: 60, show: (v) => v + "°" }],

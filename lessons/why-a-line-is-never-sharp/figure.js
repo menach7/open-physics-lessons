@@ -20,7 +20,7 @@
     else { for (let i = 0; i <= 240; i++) { const f = (i / 120 - 1) * span, v = line(s, f); top = Math.max(top, v); pts.push([f, v]); } for (const p of pts) p[1] /= top; }
     return pts; };
 
-  Lab("fig1", { h: 560, foot: true, animate: true, label: "A gas lamp, a slit, a grating and a screen with one bright line; atoms flying and knocking in the lamp; the line of the whole gas",
+  Lab("fig1", { h: 573, foot: true, animate: true, label: "A gas lamp, a slit, a grating and a screen with one bright line; atoms flying and knocking in the lamp; the line of the whole gas",
     say: (s) => "A " + GAS[s.m].name + " lamp at " + s.T + " kelvin. The line is " + size(total(s)) + " wide.",
     find: [["Which gas gives the narrowest line? Choose it, at 300 K, with few atoms in it: a thin gas.", (s) => s.m === 3 && Math.abs(s.T - 300) <= 20 && +s.d < 0.15],
       ["A thin gas of sodium at 800 K gives a line about 2.2 GHz wide. Cool it until the line is half as wide.", (s) => s.m === 2 && +s.d < 0.15 && Math.abs(s.T - 200) <= 10]],

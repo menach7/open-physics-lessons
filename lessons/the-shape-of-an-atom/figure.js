@@ -47,7 +47,7 @@
       k.text("the wave, seen from above", 720, 530, { align: "center", c: k.soft, size: 18 });
     } });
 
-  Lab("fig2", { h: 460, foot: true, label: "The valley an electron lives in, and its cloud",
+  Lab("fig2", { h: 464, foot: true, label: "The valley an electron lives in, and its cloud",
     say: (s) => "n = " + s.n + ", l = " + s.l + ". Energy " + (-13.6057 / s.n ** 2).toFixed(2) + " electronvolts. " + (s.l ? "The valley has a wall near the nucleus that keeps the electron away from it." : "The valley has no wall near the nucleus, so the electron can be found right at it."),
     find: [["Raise a wall that keeps the electron away from the nucleus.", (s) => s.l > 0]],
    

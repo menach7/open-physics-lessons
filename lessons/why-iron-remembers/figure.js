@@ -9,7 +9,7 @@
     }
   }
   const field = (s) => (s.how ? 1.2 * Math.sin(s.ph) : s.h);
-  Lab("fig1", { h: 420, foot: true, animate: true, warm: 0.6, label: "An iron bar in a coil over a flame, and a model of the patches inside it",
+  Lab("fig1", { h: 424, foot: true, animate: true, warm: 0.6, label: "An iron bar in a coil over a flame, and a model of the patches inside it",
     say: (s) => (s.how ? "The field is being swept back and forth." : "The field is " + s.h.toFixed(2) + ".") + " The temperature is " + s.T + " percent of the Curie temperature. On average the sheet is " + Math.round(100 * Math.abs(s.m)) + " percent " + (s.m >= 0 ? "up" : "down") + ". " + (s.T < 100 ? "Patches hold together." : s.T > 100 ? "There is no lasting order." : ""),
     find: [["Line up more than 90% and then keep it with the field at zero.", (s) => !s.how && Math.abs(s.h) < 0.01 && Math.abs(s.m) > 0.9], ["Sweep the field and draw an open loop.", (s) => s.how && s.T <= 85 && s.path.length > 600]],
    

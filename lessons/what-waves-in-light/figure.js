@@ -2,7 +2,7 @@
   "use strict";
   const T = 2 * Math.PI, bands = [[1e-11, "gamma rays"], [1e-8, "X-rays"], [4e-7, "ultraviolet"], [7e-7, "visible light"], [1e-3, "infrared"], [0.3, "microwaves"], [1e9, "radio"]], name = (l) => bands.find((b) => l < b[0])[1];
   const unit = (v, u) => { const p = [["E", 1e18], ["P", 1e15], ["T", 1e12], ["G", 1e9], ["M", 1e6], ["k", 1e3], ["", 1], ["m", 1e-3], ["µ", 1e-6], ["n", 1e-9], ["p", 1e-12]].find((q) => v >= q[1] * 0.9995) || ["p", 1e-12], x = v / p[1]; return (x >= 1000 ? Math.round(x).toLocaleString("en") : Number(x.toPrecision(2))) + " " + p[0] + u; }, E0 = (I) => Math.sqrt(2 * I / 2.654419e-3);
-  Lab("fig1", { h: 540, animate: true, turn: true, label: "The electric and magnetic field of a light wave",
+  Lab("fig1", { h: 546, animate: true, turn: true, label: "The electric and magnetic field of a light wave",
     say: (s) => { const l = 10 ** s.l, I = 10 ** s.I; return (s.all ? "Fields shown on whole sheets: they are the same everywhere on a sheet." : "Fields shown at points on one line.") + " Wavelength " + unit(l, "m") + ", " + name(l) + ", frequency " + unit(2.997925e8 / l, "Hz") + ". Power " + unit(I, "W") + " per square metre, electric field up to " + unit(E0(I), "V") + " per metre."; },
     find: [["Look at the fields beside the line.", (s) => s.all === 1], ["Make visible light as strong as sunlight (1000 W/m²).", (s) => name(10 ** s.l) === "visible light" && Math.abs(s.I - 3) < 0.06], ["Find the wavelength of a radio station at 100 MHz.", (s) => Math.abs(s.l - Math.log10(2.998)) < 0.06]],
     controls: [{ name: "all", options: ["Along one line", "Everywhere"], value: 0 }, { name: "l", label: "Wavelength", min: -12, max: 3, step: 0.05, value: -6.25, show: (v) => unit(10 ** v, "m") }, { name: "I", label: "Power per m²", min: -3, max: 6, step: 0.1, value: 1, show: (v) => unit(10 ** v, "W") }],
@@ -13,7 +13,7 @@
       if (s.all) for (let i = 0; i < 6; i++) { const x = -2.6 + i * 0.95, v = f(x); k.line([P(x, -1, -1), P(x, 1, -1), P(x, 1, 1), P(x, -1, 1), P(x, -1, -1)], k.line_, 2); for (const y of [-0.66, 0, 0.66]) for (const z of [-0.66, 0, 0.66]) { go(x, y, z, 0, 0.42 * v, k.violet, 3); go(x, y, z, -0.42 * v, 0, k.cyan, 3); } }
       else { const xs = Array.from({ length: 121 }, (_, i) => -3 + i * 0.05); k.line(xs.map((x) => P(x, 0, 1.1 * f(x))), k.violet, 2); k.line(xs.map((x) => P(x, -1.1 * f(x), 0)), k.cyan, 2); for (let x = -3; x < 3.01; x += 0.2) { go(x, 0, 0, 0, 1.1 * f(x), k.violet, 3); go(x, 0, 0, -1.1 * f(x), 0, k.cyan, 3); } }
       const l = 10 ** s.l, I = 10 ** s.I; k.dot(30, 32, 7, k.violet); k.text("electric field, up to " + unit(E0(I), "V/m"), 48, 38, { size: 18 }); k.dot(30, 60, 7, k.cyan); k.text("magnetic field, up to " + unit(E0(I) / 2.997925e8, "T"), 48, 66, { size: 18 });
-      const vis = name(l) === "visible light"; k.box(0, 492, 900, 48, k.wash); if (vis) k.dot(36, 516, 12, Lab.colour(l * 1e9)); k.text(name(l), vis ? 60 : 24, 523, { bold: true }); k.text("frequency " + unit(2.997925e8 / l, "Hz"), 330, 523); k.text("speed: always c", 876, 523, { align: "right" });
+      const vis = name(l) === "visible light"; k.box(0, 498, 900, 48, k.wash); if (vis) k.dot(36, 522, 12, Lab.colour(l * 1e9)); k.text(name(l), vis ? 60 : 24, 529, { bold: true }); k.text("frequency " + unit(2.997925e8 / l, "Hz"), 330, 529); k.text("speed: always c", 876, 529, { align: "right" });
     } });
 
   const C = 210, A = 13, ease = (p) => { p = Math.max(0, Math.min(1, p)); return p * p * p * (p * (6 * p - 15) + 10); }, PUSH = 0.34, STEP = 34;

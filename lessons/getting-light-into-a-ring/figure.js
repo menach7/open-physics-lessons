@@ -43,7 +43,7 @@
       k.box(30, 472, 840, 22, k.violet); k.box(30, 472, 840 * Math.max(0, Math.min(1, q.T)), 22, k.gold);
     } });
 
-  Lab("fig2", { h: 480, label: "The dip in the light left in the fibre",
+  Lab("fig2", { h: 482, label: "The dip in the light left in the fibre",
     say: (s) => { const q = state(s.g, 0); return "Gap " + s.g + " nanometres. On the ring's own colour " + pct(q.T) + " of the light is left in the fibre. The dip is " + (q.k / MHZ).toFixed(1) + " megahertz wide, and the ring holds " + (100 * q.held / MOST).toFixed(0) + " percent of the most it can."; },
     find: [["Find a dip that touches zero.", (s) => state(s.g, 0).T < 0.001], ["Make a dip at least 5 times wider than the ring's own line.", (s) => state(s.g, 0).k / KI >= 5]],
     controls: [{ name: "g", label: "Gap", min: 0, max: 1200, step: 1, value: 800, show: (v) => v + " nm" }],
@@ -54,7 +54,7 @@
       const b = k.plot({ x: 640, y: 60, w: 230, h: 310, xr: [0, 1200], yr: [0, 1.04], xl: "gap (nm)", yl: "held in the ring", xt: [0, 541, 1200], yt: [0, 0.5, 1] });
       b.curve((g) => state(g, 0).held / MOST, k.violet);
       k.dot(b.X(s.g), b.Y(q.held / MOST), 9, k.violet);
-      k.box(0, 432, 900, 48, k.wash); k.text("dip " + (q.k / MHZ).toFixed(1) + " MHz wide", 30, 463, { bold: true });
+      k.box(0, 434, 900, 48, k.wash); k.text("dip " + (q.k / MHZ).toFixed(1) + " MHz wide", 30, 465, { bold: true });
       k.text("the ring's own line: 1.9 MHz", 330, 463); k.text(word(q.ke), 870, 463, { align: "right" });
     } });
 })();

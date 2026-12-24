@@ -18,7 +18,7 @@
   const RED = (a) => "rgba(230, 40, 60, " + a.toFixed(3) + ")";
   const mw = (v) => (v >= 0.1 ? v.toFixed(1) : v >= 0.005 ? v.toFixed(2) : "0.00") + " mW";
 
-  Lab("fig1", { h: 520, foot: true, animate: true, warm: 1, label: "A laser sends light into a long fibre on a drum, two meters read what comes out and what comes back, and the first metres enlarged show the sound",
+  Lab("fig1", { h: 528, foot: true, animate: true, warm: 1, label: "A laser sends light into a long fibre on a drum, two meters read what comes out and what comes back, and the first metres enlarged show the sound",
     say: (s) => { const R = back(gain(s.P, s.L)); return (+s.P).toFixed(1) + " milliwatts into " + s.L + " kilometres. " + Math.round(100 * R) + " percent comes back."; },
     find: [["Start the loop: get more than a tenth of the light back.", (s) => back(gain(s.P, s.L)) > 0.1]],
     controls: [{ name: "P", label: "Light sent in", min: 0, max: 15, step: 0.1, value: 2, show: (v) => (+v).toFixed(1) + " mW" },

@@ -3,7 +3,7 @@
   const nw = 1.33, kinds = [["Plastic bead", 1.59], ["Glass bead", 1.45], ["Air bubble", 1]], beam = (x) => Math.exp(-2 * (x / 1.5) ** 2);       // lengths in bead radii
   function bend(b, nb) { const m = b * nw / nb, A = Math.asin(b); return Math.abs(m) >= 1 ? -Math.sign(b) * (Math.PI - 2 * Math.abs(A)) : 2 * (A - Math.asin(m)); }
   function push(X, nb) { let f = 0, all = 0; for (let i = 0; i < 400; i++) { const b = (i + 0.5) / 200 - 1, w = beam(X + b); f += w * Math.sin(bend(b, nb)); all += w; } return f / 400 * 2; }
-  Lab("fig1", { h: 522, foot: true, label: "A laser, a lens and a bead in water between two glasses, and the rays through the bead enlarged",
+  Lab("fig1", { h: 528, foot: true, label: "A laser, a lens and a bead in water between two glasses, and the rays through the bead enlarged",
     say: (s) => { const f = push(s.x, kinds[s.n][1]); return kinds[s.n][0] + ", " + (Math.abs(s.x) < 0.05 ? "in the middle of the beam. There is no sideways push." : Math.abs(s.x).toFixed(1) + " radii to the " + (s.x > 0 ? "right" : "left") + " of the middle. The light pushes it " + (f * s.x < 0 ? "back towards the brightest place." : "out of the beam.")); },
     find: [["Find the place where the sideways push is zero.", (s) => Math.abs(s.x) < 0.05], ["Push something out of the beam.", (s) => push(s.x, kinds[s.n][1]) * s.x > 0.01]],
    

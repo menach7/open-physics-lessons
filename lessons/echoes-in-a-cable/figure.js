@@ -6,7 +6,7 @@
   const hidden = (s) => s.secret > 0;
   const fault = (s) => hidden(s) ? { d: s.secret, g: s.kind } : { d: s.d, g: ends[+s.e].g };
 
-  Lab("fig1", { h: 580, foot: true, label: "A test box sends a pulse down a buried cable; the end of the cable enlarged; and the box's screen",
+  Lab("fig1", { h: 593, foot: true, label: "A test box sends a pulse down a buried cable; the end of the cable enlarged; and the box's screen",
     say: (s) => { const { d, g } = fault(s), back = 2 * d / V; return s.t < back ? "The pulse left " + s.t.toFixed(2) + " microseconds ago. No echo yet." : g === 0 ? "No echo comes back." : "An echo " + (g > 0 ? "the same way up" : "upside down") + " after " + back.toFixed(2) + " microseconds."; },
     find: [["Find an end that sends nothing back, and wait long enough to be sure.", (s) => !hidden(s) && +s.e === 2 && s.t >= 2 * s.d / V + 0.1],
       ["Hide a fault, read its echo, set the distance and check.", (s) => hidden(s) && s.checked && Math.abs(s.d - s.secret) <= 1.5]],
@@ -65,7 +65,7 @@
   /* ---- fig2: switching on ---- */
   const steps = (s) => { const Z = 50, a = Z / (s.Rs + Z), gl = (s.R - Z) / (s.R + Z), gs = (s.Rs - Z) / (s.Rs + Z), out = []; let v = 0, add = a * (1 + gl);
     for (let n = 0; n < 7; n++) { v += add; out.push(v); add *= gl * gs; } return { out, gl, gs, last: s.R / (s.R + s.Rs) }; };
-  Lab("fig2", { h: 420, foot: true, label: "A source, a 50 ohm cable and a resistor at the far end; the voltage at the far end climbs in steps",
+  Lab("fig2", { h: 427, foot: true, label: "A source, a 50 ohm cable and a resistor at the far end; the voltage at the far end climbs in steps",
     say: (s) => { const q = steps(s); return "Far end: first " + q.out[0].toFixed(2) + " volts, then " + q.out[1].toFixed(2) + ", settling at " + q.last.toFixed(2) + " volts."; },
     find: [["Make the far end reach its last value in one step.", (s) => s.R === 50 || s.Rs === 50], ["Make it climb to its last value in several steps, never going past.", (s) => { const q = steps(s); return q.gl * q.gs > 0.05; }]],
     controls: [{ name: "Rs", label: "Source", min: 5, max: 200, step: 5, value: 10, show: (v) => v + " Ω" }, { name: "R", label: "Far end", min: 10, max: 400, step: 10, value: 200, show: (v) => v + " Ω" }],

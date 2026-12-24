@@ -7,7 +7,7 @@
   const out = (x, w) => Math.cos(Math.PI * x - w), echo = (g, x, w) => g * Math.cos(Math.PI * (2 * LEN - x) - w);
   const swing = (g, x) => Math.sqrt(Math.max(0, 1 + g * g + 2 * g * Math.cos(2 * Math.PI * (LEN - x))));      // how far the sum swings at x
 
-  Lab("fig1", { h: 480, foot: true, animate: true, label: "A source, a line with a slot and a probe on a slide, and an end piece; the running wave, its echo and their sum at the probe; and the voltage all along the line",
+  Lab("fig1", { h: 482, foot: true, animate: true, label: "A source, a line with a slot and a probe on a slide, and an end piece; the running wave, its echo and their sum at the probe; and the voltage all along the line",
     say: (s) => "The end is " + ends[+s.e].name + ". The probe, " + (+s.x).toFixed(2) + " metres along, reads " + swing(ends[+s.e].g, +s.x).toFixed(2) + " times the wave going out.",
     find: [["Find two quiet places next to each other: put the probe on one, then on the other.", (s) => (s.found || []).some((a) => s.found.some((b) => Math.abs(Math.abs(a - b) - 1) < 0.06))],
       ["Make the meter read the same everywhere, and move the probe to see.", (s) => +s.e === 2 && Math.abs(s.x - s.from) >= 0.5]],
@@ -52,7 +52,7 @@
   /* ---- fig2: any end: a resistance in series with a coil or a capacitor ---- */
   const bounce = (s) => { const R = +s.R, X = +s.X, a = R - 50, c = R + 50, d = c * c + X * X, re = (a * c + X * X) / d, im = 100 * X / d; return { m: Math.hypot(re, im), th: Math.atan2(im, re) }; };
   const quiet = (q) => (((q.th + Math.PI) / (2 * Math.PI)) % 1 + 1) % 1;      // metres from the end to the first quiet place
-  Lab("fig2", { h: 400, foot: true, label: "A line ending in a resistance and a coil or capacitor, and how far the voltage and the current swing at each place",
+  Lab("fig2", { h: 405, foot: true, label: "A line ending in a resistance and a coil or capacitor, and how far the voltage and the current swing at each place",
     say: (s) => { const q = bounce(s); return q.m < 0.02 ? "The voltage swings the same everywhere." : "The echo is " + Math.round(100 * q.m) + " percent as high; the first quiet place is " + quiet(q).toFixed(2) + " metres from the end."; },
     find: [["Move the pattern sideways without making it deeper or shallower.", (s) => { const q = bounce(s); return Math.abs(q.m - 0.5) < 0.025 && Math.abs(quiet(q) - 0.5) > 0.08; }],
       ["With no resistance, use a coil or a capacitor to make zeros where a short would not.", (s) => +s.R === 0 && Math.abs(+s.X) >= 25]],

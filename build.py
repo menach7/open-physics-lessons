@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
 from paths import MARKS, PATHS
 from pictures import PICTURES
+from units import glue
 
 ROOT = pathlib.Path(__file__).resolve().parent
 REPO = "https://github.com/menach7/waving-at-photons"  # adds "Report a mistake" to every page
@@ -174,9 +175,9 @@ def lesson(slug):
     at = body.index('<h2 id="see-it">'); end = body.index("<h2", at + 5); see = body[at:end].strip(); wrap = '<h2 id="see-it">See it</h2>\n<div class="two">'
     assert see.startswith(wrap) and see.endswith("</div>"), slug
     parts = f'<script src="{root}parts.js"></script>\n' if "Lab.parts" in read(folder / "figure.js") else ""      # shared drawing parts, only where used
-    (folder / "index.html").write_text(head(root, f"{f['title']}: {f['topic']}", f"{topic(slug)}: {LINE[slug]} A free lesson with pictures you can move.", f"lessons/{slug}/index.html", f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
+    (folder / "index.html").write_text(glue(head(root, f"{f['title']}: {f['topic']}", f"{topic(slug)}: {LINE[slug]} A free lesson with pictures you can move.", f"lessons/{slug}/index.html", f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
         + f'<body data-lesson="{slug}">\n{top(root, slug)}\n<main id="main">\n<div class="name"><h1>{f["title"]}</h1><p class="topic" {colours(PATH[slug])}>{sign(PATH[slug])}{topic(slug)}</p>{when}</div>\n<div class="open">{body[:cut]}\n<h2 id="see-it">See it</h2>\n{see[len(wrap):-6]}\n{box}</div>\n{body[end:]}\n{leads}'
-        + f'<nav class="next" aria-label="Before and next">{link(i - 1, "Before: ")}{link(i + 1, "Next: ")}</nav>\n{boxes}</main>\n{foot(root)}\n<script src="{root}lab.js"></script>\n{parts}<script src="figure.js"></script>\n</body>\n</html>\n', encoding="utf-8")
+        + f'<nav class="next" aria-label="Before and next">{link(i - 1, "Before: ")}{link(i + 1, "Next: ")}</nav>\n{boxes}</main>\n{foot(root)}\n<script src="{root}lab.js"></script>\n{parts}<script src="figure.js"></script>\n</body>\n</html>\n'), encoding="utf-8")
     return "".join(re.findall(r'<div class="quiz".*?</details></div>', body, re.S))
 
 # What the other pages are called in a browser tab and in search results
@@ -184,8 +185,8 @@ SEARCH = {"words": "Physics words in plain language", "practice": "Physics quiz 
           "projects": "Physics experiments to do at home", "teach": "Physics lessons for teachers"}
 
 def page(name, about, body, here, kind="", script=""):
-    (ROOT / f"{here}.html" if here != "home" else ROOT / "index.html").write_text(
-        head("", SEARCH.get(here, name), about, "" if here == "home" else f"{here}.html") + f'<body>\n{top("", here).replace("Skip to the lesson", "Skip to the page")}\n<main id="main"{kind}>\n{body}\n</main>\n{foot("")}\n{script}</body>\n</html>\n', encoding="utf-8")
+    (ROOT / f"{here}.html" if here != "home" else ROOT / "index.html").write_text(glue(
+        head("", SEARCH.get(here, name), about, "" if here == "home" else f"{here}.html") + f'<body>\n{top("", here).replace("Skip to the lesson", "Skip to the page")}\n<main id="main"{kind}>\n{body}\n</main>\n{foot("")}\n{script}</body>\n</html>\n'), encoding="utf-8")
 
 def words():
     """words.md: one line for each word, "- word | lesson folder | meaning". The word's first use in that lesson becomes a button
@@ -256,7 +257,7 @@ def others(rows, quiz):
 def missing():
     """404.html, which GitHub shows for an address with no page. It can appear at any depth, so its links are full ones."""
     text = head(URL, "Page not found", "This page does not exist.", "404.html") + f'<body>\n{top(URL, "")}\n<main id="main">\n<h1>Page not found</h1>\n<p><a href="{URL}">Go to the home page</a> and pick a lesson.</p>\n</main>\n{foot(URL)}\n</body>\n</html>\n'
-    (ROOT / "404.html").write_text(text.replace("Skip to the lesson", "Skip to the page"), encoding="utf-8")
+    (ROOT / "404.html").write_text(glue(text.replace("Skip to the lesson", "Skip to the page")), encoding="utf-8")
 
 def site_pages():
     """Every built page. The google*.html file only proves to Google who owns the site."""

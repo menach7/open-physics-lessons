@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   const D = Math.PI / 180, same = (s, th) => (s.k ? th / 180 : Math.sin(th * D / 2) ** 2);
-  Lab("fig1", { h: 590, animate: true, warm: 5, label: "Pairs of particles measured by two magnets",
+  Lab("fig1", { h: 603, animate: true, warm: 5, label: "Pairs of particles measured by two magnets",
     say: (s) => (s.k ? "Planned pairs" : "Quantum pairs") + ", magnets " + s.th + " degrees apart. " + (s.n ? "Of " + s.n + " pairs, " + Math.round(100 * s.eq / s.n) + " percent gave the same answer." : "No pairs yet.") + " Expected: " + (100 * same(s, s.th)).toFixed(0) + " percent. On each side alone, about half say up.",
     find: [["Find the angle where both sides always say the same.", (s) => s.th === 180], ["Measure 300 quantum pairs at 45°, where a plan fails.", (s) => !s.k && s.th === 45 && s.n >= 300]],
     controls: [{ name: "k", options: ["Quantum pairs", "Planned pairs"], value: 0 }, { name: "th", label: "Right magnet turned by", min: 0, max: 180, step: 5, value: 0, show: (v) => v + "°" }],
@@ -17,7 +17,7 @@
       const pc = (u) => (s.n ? Math.round(100 * u / s.n) : 0) + "% up"; k.text(pc(s.u1), 130, 210, { align: "center" }); k.text(pc(s.u2), 780, 210, { align: "center" }); k.text("up", 24, y - 76, { c: k.red, size: 18, bold: true }); k.text("down", 4, y + 96, { c: k.cyan, size: 18, bold: true });
       const p = k.plot({ x: 60, y: 290, w: 520, h: 200, xr: [0, 180], yr: [0, 1], xl: "angle between the magnets (degrees)", yl: "share of pairs with the same answer", xt: [0, 45, 90, 135, 180], yt: [0, 0.5, 1] });
       p.curve((a) => a / 180, k.soft, 2, [8, 6]); p.curve((a) => Math.sin(a * D / 2) ** 2, k.violet); if (s.n) k.dot(p.X(s.th), p.Y(s.eq / s.n), 9, k.red);
-      k.box(0, 542, 900, 48, k.wash); k.text("same answer: " + (s.n ? (100 * s.eq / s.n).toFixed(0) + "%" : "–"), 24, 573, { bold: true }); k.text("of " + s.n + " pairs", 330, 573); k.line([[640, 440], [680, 440]], k.violet, 3); k.text("quantum theory", 692, 446, { size: 18 }); k.line([[640, 470], [680, 470]], k.soft, 2, [8, 6]); k.text("simple plan", 692, 476, { size: 18 });
+      k.box(0, 555, 900, 48, k.wash); k.text("same answer: " + (s.n ? (100 * s.eq / s.n).toFixed(0) + "%" : "–"), 24, 586, { bold: true }); k.text("of " + s.n + " pairs", 330, 586); k.line([[640, 440], [680, 440]], k.violet, 3); k.text("quantum theory", 692, 446, { size: 18 }); k.line([[640, 470], [680, 470]], k.soft, 2, [8, 6]); k.text("simple plan", 692, 476, { size: 18 });
     } });
 
   const S = (f) => Math.abs(-3 * Math.cos(f * D) + Math.cos(3 * f * D));

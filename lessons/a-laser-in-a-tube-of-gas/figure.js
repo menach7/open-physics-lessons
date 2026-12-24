@@ -9,7 +9,7 @@
   const HE = "rgb(230, 160, 20)", NE = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)";
   const share = (s) => +s.x / 100;
 
-  Lab("fig1", { h: 610, foot: true, animate: true, warm: 2, label: "A helium-neon laser tube with its mirrors and power supply; atoms and electrons inside; and the energy steps of helium and neon with the atoms on them",
+  Lab("fig1", { h: 613, foot: true, animate: true, warm: 2, label: "A helium-neon laser tube with its mirrors and power supply; atoms and electrons inside; and the energy steps of helium and neon with the atoms on them",
     say: (s) => { const r = rates(share(s), +s.I, +s.w); return s.x + " percent helium, " + s.I + " milliamps: " + r.nUp + " neon atoms on the upper step and " + r.nLow + " on the lower."; },
     find: [["Get more neon atoms on the upper step than on the lower one.", (s) => { const r = rates(share(s), +s.I, +s.w); return r.nUp > r.nLow; }],
       ["With no helium at all, push the current to 19 mA or more. Which step still holds more?", (s) => +s.x === 0 && +s.I >= 19]],

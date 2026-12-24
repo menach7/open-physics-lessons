@@ -116,7 +116,7 @@
     word(s.m === 1 ? "gap 9 eV" : "gap 1.1 eV", top - gap / 2 + 6, { bold: true });
   }
 
-  Lab("fig1", { h: 514, foot: true, animate: true, label: "A rod of copper, glass or silicon in a lamp's circuit, and the atoms inside it",
+  Lab("fig1", { h: 520, foot: true, animate: true, label: "A rod of copper, glass or silicon in a lamp's circuit, and the atoms inside it",
     say: (s) => [
       "Copper rod. The lamp is bright: " + reads(s) + ". In the copper each atom has given one electron to the whole rod, and they drift towards the battery's plus end. Its ladder: one band, half full.",
       "Glass rod. The lamp stays dark: less than a millionth of a millionth of an ampere. Silicon and oxygen atoms in an irregular net. Every electron is held in a bond. Its ladder: a full band, a gap of about 9 electronvolts, an empty band.",

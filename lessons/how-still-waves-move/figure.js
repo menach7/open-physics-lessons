@@ -4,18 +4,18 @@
   const share = (s) => (s.a === s.b ? 0 : s.p / 100), step = (s) => [s.a + 1, s.b + 1], lean = (s) => { const [a, b] = step(s); return a !== b && (a + b) % 2 ? -8 * a * b / (Math.PI * (a * a - b * b)) ** 2 : 0; };
   const period = (s) => { const [a, b] = step(s); return 4.135668 / (E1 * Math.abs(a * a - b * b)); };            // of the pattern, in fs
   const swing = (s) => 2 * Math.sqrt(share(s) * (1 - share(s))) * lean(s);
-  Lab("fig1", { h: 540, animate: true, warm: 0.3, turn: true, label: "An electron in a box with one or two energies",
+  Lab("fig1", { h: 550, animate: true, warm: 0.3, turn: true, label: "An electron in a box with one or two energies",
     say: (s) => { const same = s.a === s.b || !share(s) || share(s) === 1; return same ? "One energy only. The chance stands still." : "Step " + step(s).join(" mixed with step ") + ". The pattern repeats every " + period(s).toFixed(2) + " femtoseconds. The average place " + (lean(s) ? "swings by " + Math.abs(swing(s)).toFixed(2) + " nanometres to each side." : "stays in the middle."); },
     find: [["Find two different steps that move without swinging.", (s) => (s.a - s.b) % 2 === 0 && s.a !== s.b && s.p > 0 && s.p < 100], ["Make the pattern repeat in less than a femtosecond.", (s) => s.p > 0 && s.p < 100 && s.a !== s.b && period(s) < 1]],
     controls: [{ name: "v", options: ["The chance", "The wave itself"], value: 0 }, { name: "a", label: "First step", options: ["1", "2", "3", "4"], value: 0 }, { name: "b", label: "Second step", options: ["1", "2", "3", "4"], value: 1 }, { name: "p", label: "Share of the second", min: 0, max: 100, step: 1, value: 50, show: (v) => v + "%" }],
     draw(k, s, t) {
       const A = Math.sqrt(1 - share(s)), B = Math.sqrt(share(s)), [a, b] = step(s), w = W * (b * b - a * a), C = Math.cos(w * t), X = (x) => 150 + 600 * x, y = 270;
       if (s.v) {                                                     // height: real part, sideways: imaginary part
-        const cam = k.camera(455, 250, 232, 0.42 + 0.35 * (s.yaw - 0.6), 0.1 + 0.8 * s.pitch, 12), P = Array.from({ length: 161 }, (_, i) => { const x = i / 160, u = 0.42 * A * psi(a, x), v = 0.42 * B * psi(b, x), p = W * a * a * t, q = W * b * b * t; return [2 * x - 1, -(u * Math.sin(p) + v * Math.sin(q)), u * Math.cos(p) + v * Math.cos(q)]; });
+        const cam = k.camera(455, 244, 205, 0.42 + 0.35 * (s.yaw - 0.6), 0.1 + 0.8 * s.pitch, 12), P = Array.from({ length: 161 }, (_, i) => { const x = i / 160, u = 0.42 * A * psi(a, x), v = 0.42 * B * psi(b, x), p = W * a * a * t, q = W * b * b * t; return [2 * x - 1, -(u * Math.sin(p) + v * Math.sin(q)), u * Math.cos(p) + v * Math.cos(q)]; });
         for (const e of [-1, 1]) { const r = [[-0.75, -0.75], [0.75, -0.75], [0.75, 0.75], [-0.75, 0.75]].map(([y, z]) => cam(e, y, z)); k.area(r, k.ink, 0.07); k.line([...r, r[0]], k.soft, 1.5); }
         k.line([cam(-1, 0, 0), cam(1, 0, 0)], k.soft, 2); P.forEach((p, i) => { if (i % 4 === 0) { k.g.globalAlpha = 0.45; k.line([cam(p[0], 0, 0), cam(...p)], k.cyan, 1.5); k.g.globalAlpha = 1; } }); k.line(P.map((p) => cam(...p)), k.violet, 4.5);
-        k.arrow(...cam(-1, 0, 0).slice(0, 2), ...cam(-1, 0, 0.75).slice(0, 2), k.ink, 2); k.arrow(...cam(-1, 0, 0).slice(0, 2), ...cam(-1, -0.75, 0).slice(0, 2), k.ink, 2); const r = cam(-1, 0, 0.88), q = cam(-1, -0.98, 0); k.text("real part", r[0], r[1] - 6, { align: "center", size: 18 }); k.text("imaginary part", q[0] + 30, q[1] + 26, { align: "center", size: 18 });
-        k.box(0, 492, 900, 48, k.wash); k.text(s.a === s.b || !share(s) || share(s) === 1 ? "One energy: the whole shape turns, and keeps its size" : "Two energies: the parts turn at different rates, so the size changes", 24, 523, { bold: true }); return;
+        k.arrow(...cam(-1, 0, 0).slice(0, 2), ...cam(-1, 0, 0.75).slice(0, 2), k.ink, 2); k.arrow(...cam(-1, 0, 0).slice(0, 2), ...cam(-1, -0.75, 0).slice(0, 2), k.ink, 2); const r = cam(-1, 0, 0.88), q = cam(-1, -0.98, 0); k.text("real part", r[0], r[1] - 6, { align: "center", size: 18 }); k.text("imaginary part", q[0] + 30, Math.min(q[1] + 26, 484), { align: "center", size: 18 });
+        k.box(0, 502, 900, 48, k.wash); k.text(s.a === s.b || !share(s) || share(s) === 1 ? "One energy: the whole shape turns, and keeps its size" : "Two energies: the parts turn at different rates, so the size changes", 24, 533, { bold: true }); return;
       }
       const pts = Array.from({ length: 401 }, (_, i) => { const x = i / 400, u = A * psi(a, x), v = B * psi(b, x); return [X(x), y - 52 * (u * u + v * v + 2 * u * v * C)]; });
       k.area([[X(0), y], ...pts, [X(1), y]], k.violet, 0.35); k.line(pts, k.violet, 3); k.line([[X(0), 48], [X(0), y], [X(1), y], [X(1), 48]], k.ink, 5);
@@ -25,7 +25,7 @@
       k.line(Array.from({ length: 200 }, (_, i) => [at(t - i / 200 * 8), y + 14 + i]), k.red, 2.5); k.text("now", 100, y + 22, { c: k.soft, size: 18, align: "right" }); k.text("earlier", 100, y + 212, { c: k.soft, size: 18, align: "right" }); k.arrow(82, y + 185, 82, y + 40, k.line_, 3);
       for (const [n, p, x] of [[a, 1 - share(s), 800], [b, share(s), 850]]) { if (!p && s.a === s.b) continue; const u = W * n * n * t; k.ring(x, 60 + (x - 800) * 1.4, 26, k.soft, 2); k.arrow(x, 60 + (x - 800) * 1.4, x + 24 * Math.sin(u), 60 + (x - 800) * 1.4 - 24 * Math.cos(u), k.cyan, 4); }
       k.text("the two", 846, 190, { c: k.soft, size: 17, align: "center" }); k.text("clocks", 846, 212, { c: k.soft, size: 17, align: "center" });
-      const still = s.a === s.b || !share(s) || share(s) === 1; k.box(0, 492, 900, 48, k.wash); k.text(still ? "One energy: it stands still" : "Repeats every " + period(s).toFixed(2) + " fs", 24, 523, { bold: true });
+      const still = s.a === s.b || !share(s) || share(s) === 1; k.box(0, 502, 900, 48, k.wash); k.text(still ? "One energy: it stands still" : "Repeats every " + period(s).toFixed(2) + " fs", 24, 533, { bold: true });
     } });
 
   /* ammonia: one energy, and the nitrogen is on both sides of the hydrogens at once, still; both, and it swings, 24 billion times a second */

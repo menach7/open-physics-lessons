@@ -15,7 +15,7 @@
     { name: "digging machine", speed: () => 0, shake: (u) => { const q = u % 1.2; return q < 0.1 ? 0 : Math.exp(-(q - 0.1) / 0.16) * Math.sin(2 * Math.PI * 6 * (q - 0.1)); } }];
   const film = (t) => Math.min(60, t % 66);                      // one minute, in real seconds, then a rest
 
-  Lab("fig1", { h: 520, foot: true, animate: true, warm: 40, label: "A fibre in a trench: flashes go along it, echoes come back, and a record of one minute shows where the ground shook",
+  Lab("fig1", { h: 530, foot: true, animate: true, warm: 40, label: "A fibre in a trench: flashes go along it, echoes come back, and a record of one minute shows where the ground shook",
     say: (s) => "A " + SRC[s.src].name + " " + s.x + " metres along the fibre. Its echo comes back " + echo(s.x).toFixed(1) + " microseconds after the flash.",
     find: [["Put the source where its echo takes 6.0 µs.", (s) => Math.abs(echo(s.x) - 6) <= 0.15], ["Make the walker cover 100 m in the minute.", (s) => s.src === 0 && s.v * 60 >= 100 - 1e-9]],
     controls: [{ name: "src", label: "Source", options: ["Walker", "Train", "Digging machine"], value: 0 },

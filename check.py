@@ -974,6 +974,14 @@ for page in [*root.glob("*.html"), *root.glob("lessons/*/index.html")]:
     for link in re.findall(r'(?:href|src)="([^"#:]+)"', text):
         if not (page.parent / link).exists(): wrong(page.relative_to(root), "dead link " + link)
 
+# A number and its unit stay on one line (units.py puts a no-break space between them in every built page).
+from units import glue
+want = "<p>10\u00a0Ω, 3\u00a0m/s, 2\u00a0A, 200\u00a0000, 7 million. 1. A speck</p><h3>2. A wave</h3><code>10 m</code>"
+if glue(want.replace("\u00a0", " ")) != want: wrong("units.py", "does not keep numbers and units together as it should: " + repr(glue(want.replace("\u00a0", " "))))
+for page in [*root.glob("*.html"), *root.glob("lessons/*/index.html")]:
+    text = page.read_text(encoding="utf-8")
+    if page.name != "preview.html" and glue(text) != text: wrong(page.relative_to(root), "a number and its unit can break over two lines: build it again")
+
 if shutil.which("node"):
     for f in [*root.glob("*.js"), *root.glob("lessons/*/figure.js")]:
         if subprocess.run(["node", "--check", str(f)], capture_output=True).returncode: wrong(f.relative_to(root), "does not run")

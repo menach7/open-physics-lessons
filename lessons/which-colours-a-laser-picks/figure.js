@@ -10,7 +10,7 @@
   const colour = (f) => (f > 0.02 ? "rgb(110, 90, 230)" : f < -0.02 ? "rgb(225, 60, 80)" : "rgb(140, 140, 170)");
   const words = (n) => (n === 0 ? "no colour: the laser is dark" : n === 1 ? "1 colour" : n + " colours");
 
-  Lab("fig1", { h: 546, foot: true, animate: true, label: "A gas tube between two mirrors and a colour meter; the waves that fit between the mirrors; and the gain, the loss and the colours that fit",
+  Lab("fig1", { h: 555, foot: true, animate: true, label: "A gas tube between two mirrors and a colour meter; the waves that fit between the mirrors; and the gain, the loss and the colours that fit",
     say: (s) => "Mirrors " + s.L + " centimetres apart, gain " + (+s.r).toFixed(2) + " times the loss: " + words(lasing(s, +s.L).length) + ".",
     find: [["Make the laser shine in exactly one colour.", (s) => lasing(s, +s.L).length === 1],
       ["Make it shine in exactly four colours.", (s) => lasing(s, +s.L).length === 4]],

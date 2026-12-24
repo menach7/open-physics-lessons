@@ -8,7 +8,7 @@
   const RED = (a) => "rgba(230, 40, 60, " + a.toFixed(3) + ")", BLUE = (a) => "rgba(40, 110, 220, " + a.toFixed(3) + ")";
   const num = (x) => x < 10 ? x.toFixed(1) : x.toFixed(0);
 
-  Lab("fig1", { h: 520, foot: true, animate: true, label: "A wave in the ground runs along a fibre: between two marks it stretches some parts and squeezes others, and only the sum is heard",
+  Lab("fig1", { h: 527, foot: true, animate: true, label: "A wave in the ground runs along a fibre: between two marks it stretches some parts and squeezes others, and only the sum is heard",
     say: (s) => "In " + GROUND[s.g].name + " a sound of " + s.f + " hertz is " + num(wl(s)) + " metres long. With marks " + (+s.G).toFixed(1) + " metres apart the signal is worth " + felt(s.G, wl(s)).toFixed(1) + " metres of even stretch.",
     find: [["Make a loud sound that the fibre does not hear.", (s) => Math.round(s.G / wl(s)) >= 1 && Math.abs(s.G / wl(s) - Math.round(s.G / wl(s))) < 0.02],
       ["At 20 Hz in soil, make the signal as large as it can be.", (s) => s.g === 0 && s.f === 20 && Math.abs(Math.sin(Math.PI * s.G / wl(s))) > 0.995]],

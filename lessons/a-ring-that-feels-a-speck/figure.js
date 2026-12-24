@@ -47,7 +47,7 @@
   const q = (s) => { const r = 10 ** s.lr, Q = 10 ** s.lq; return { r, Q, S: split(r), w: widthAt(Q) }; };
   const sup = (e) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[e];
   const big = (Q) => { const e = Math.floor(Math.log10(Q) + 1e-9); return (Q / 10 ** e).toFixed(1) + " × 10" + sup(e); };
-  Lab("fig2", { h: 440, foot: true, label: "The splitting and the width of the line, side by side",
+  Lab("fig2", { h: 444, foot: true, label: "The splitting and the width of the line, side by side",
     say: (s) => { const v = q(s); return "A speck of radius " + v.r.toFixed(0) + " nanometres, Q " + big(v.Q) + ". The splitting is " + mhz(v.S) + " and the line width " + mhz(v.w) + (v.S > v.w ? ": you can see it." : ": hidden inside the line."); },
     find: [["See a 25 nm speck split the line.", (s) => { const v = q(s); return v.r >= 24 && v.r <= 25.5 && v.S > v.w; }],
       ["At Q = 10⁸, see a speck that Q = 10⁷ would hide.", (s) => { const v = q(s); return Math.abs(s.lq - 8) < 0.015 && v.S > v.w && v.S < widthAt(1e7); }]],

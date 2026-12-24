@@ -19,11 +19,13 @@ Warm a plate in a microwave oven that does not turn, and some bites come out hot
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the set-up, not to scale. A line with a narrow slot lets a probe read the voltage between core and shield at any place. Top right: at that place, the wave going out, its echo, and the two added. Below: the voltage all along the line.]{.soft}
+[Top left: the set-up, not to scale. A line with a narrow slot lets a probe read the voltage between core and shield at any place. Top right: at that place, the wave going out, its echo, and the two added. Below: the voltage all along the line. Slowed down about 260 million times.]{.soft}
 :::
 
 ::: txt
 A source swings the voltage at one end of the line 100 million times a second. A wave runs out. At the far end, part or all of it turns back, as in [Echoes in a cable](../echoes-in-a-cable/index.html).
+
+The end can be a *short*, where core and shield are joined, or *open*, where nothing is joined, like the crushed and the cut cable there.
 
 **Guess first.** The same wave passes every place on the line. With a short at the end, does a meter read the same everywhere?
 
@@ -63,13 +65,13 @@ Radio engineers measured with a slotted line like the one above: from how deep t
 :::
 
 ::: txt
-A coil or a capacitor has its own number of ohms at this frequency. It takes in nothing for good: it gives the energy back a little late or early.
+A coil or a capacitor has its own number of ohms at this frequency. It takes in nothing for good: it stores energy for part of each swing, then gives it back.
 
 **Guess first.** You add a coil to the resistor. What happens to the pattern?
 
 <details><summary>Check your guess</summary>
 
-It slides along the line, and usually changes depth too. The echo now comes back shifted in time.
+It slides along the line and gets deeper. The echo is larger now, and comes back shifted in time.
 
 </details>
 
@@ -96,13 +98,13 @@ The pattern repeats every half wavelength, because moving $d$ by $\lambda/2$ add
 
 ### 3. The current
 
-The echo runs the other way, so its current counts with a minus: $I=(V_+-V_-)/Z$. Where the two voltages add, the two currents take away.
+The echo runs the other way, so its current counts with a minus: $I=(V_+-V_-)/Z$. Where the two voltages add, the two currents cancel, in part or in full.
 :::
 :::::
 
 ### What this picture leaves out
 
-A real line loses a little on the way, so far from the end the echo is weaker and the pattern shallower. The probe takes a tiny part of the signal, and the slot is kept narrow so as not to spoil the line. A coil or capacitor has other ohms at another frequency. An oven is a box, not a line, so its pattern has three directions.
+The source here takes in the echo, so nothing turns back a second time. With a short on the far end, the source itself sits at a quiet place. A real line loses a little on the way, so far from the end the echo is weaker and the pattern shallower. The probe takes a tiny part of the signal, and the slot is kept narrow so as not to spoil the line. A coil or capacitor has other ohms at another frequency. An oven is a box, not a line, so its pattern has three directions.
 
 ## Say it back
 
@@ -173,10 +175,10 @@ $(1+\Gamma)/(1-\Gamma)=2$ gives $\Gamma=1/3$. The share of power is $\Gamma^2=11
 - Wikipedia, [Standing wave ratio](https://en.wikipedia.org/wiki/Standing_wave_ratio). The pattern, its spacing and the ratio.
 - Wikipedia, [Slotted line](https://en.wikipedia.org/wiki/Slotted_line). The line with a probe, and what it measures.
 - Wikipedia, [Microwave oven](https://en.wikipedia.org/wiki/Microwave_oven). The frequency, and hot and cold places.
-- Science in School, [Microwaves](https://www.scienceinschool.org/article/2009/microwaves/). Standing waves in an oven.
+- Science in School, [Microwaves](https://www.scienceinschool.org/article/2009/microwaves/). Standing waves in an oven, and the upside-down bowl.
 - The Open University, [measure the speed of light in your microwave](https://www.open.edu/openlearn/science-maths-technology/science/physics-and-astronomy/physics/measure-the-speed-light-your-microwave). The chocolate experiment.
 
 ## Go further
 
-- **Do:** with an adult, warm chocolate in a microwave oven. Stop the plate from turning, take the foil off a flat bar, and warm it on a dish for a few seconds, until a few spots melt. It gets very hot, so do not burn it or your fingers. Measure from one spot to the next. Twice that, times the frequency on the oven's label, is close to the speed of light. The oven is a box, so the pattern is less neat than on a line and the answer is only rough.
+- **Do:** with an adult, warm chocolate in a microwave oven. Take the turning plate out, put a microwave-safe bowl upside down over the pillar in the middle, and balance a plate on top, so that the food does not turn. Take the foil off a flat bar, and warm it on that plate, looking every 5 seconds, until a few spots melt. It gets very hot, so do not burn it or your fingers. Measure from one spot to the next. Twice that, times the frequency on the oven's label, is close to the speed of light. The oven is a box, so the pattern is less neat than on a line and the answer is only rough.
 - **Read:** [Light between two mirrors](../light-between-two-mirrors/index.html), where the same still places appear with light.

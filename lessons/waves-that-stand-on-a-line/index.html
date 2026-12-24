@@ -31,10 +31,11 @@
 <div id="fig1">
 
 </div>
-<p><span class="soft">Top left: the set-up, not to scale. A line with a narrow slot lets a probe read the voltage between core and shield at any place. Top right: at that place, the wave going out, its echo, and the two added. Below: the voltage all along the line.</span></p>
+<p><span class="soft">Top left: the set-up, not to scale. A line with a narrow slot lets a probe read the voltage between core and shield at any place. Top right: at that place, the wave going out, its echo, and the two added. Below: the voltage all along the line. Slowed down about 260 million times.</span></p>
 </div>
 <div class="txt">
 <p>A source swings the voltage at one end of the line 100 million times a second. A wave runs out. At the far end, part or all of it turns back, as in <a href="../echoes-in-a-cable/index.html">Echoes in a cable</a>.</p>
+<p>The end can be a <em>short</em>, where core and shield are joined, or <em>open</em>, where nothing is joined, like the crushed and the cut cable there.</p>
 <p><strong>Guess first.</strong> The same wave passes every place on the line. With a short at the end, does a meter read the same everywhere?</p>
 <details>
 <summary>
@@ -63,13 +64,13 @@ Check your guess
 <p><span class="soft">The far end is now a resistance in series with a coil or a capacitor. Red: how far the voltage swings at each place. Dashed: the current, times 50 Ω.</span></p>
 </div>
 <div class="txt">
-<p>A coil or a capacitor has its own number of ohms at this frequency. It takes in nothing for good: it gives the energy back a little late or early.</p>
+<p>A coil or a capacitor has its own number of ohms at this frequency. It takes in nothing for good: it stores energy for part of each swing, then gives it back.</p>
 <p><strong>Guess first.</strong> You add a coil to the resistor. What happens to the pattern?</p>
 <details>
 <summary>
 Check your guess
 </summary>
-<p>It slides along the line, and usually changes depth too. The echo now comes back shifted in time.</p>
+<p>It slides along the line and gets deeper. The echo is larger now, and comes back shifted in time.</p>
 </details>
 <p>Change both, and watch where the quiet places go.</p>
 </div>
@@ -87,11 +88,11 @@ The largest is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"
 <h3 id="the-spacing">2. The spacing</h3>
 <p>The pattern repeats every half wavelength, because moving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda/2</annotation></semantics></math> adds one whole wave to the journey there and back. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>v</mi><mi>/</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\lambda=v/f</annotation></semantics></math>: at 100 MHz and <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">2.0\times10^8</annotation></semantics></math> m/s,</span> <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>2.0</mn></mrow><annotation encoding="application/x-tex">\lambda=2.0</annotation></semantics></math> m,</span> so quiet places are 1.0 m apart. A 150 Ω end gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">\Gamma=0.50</annotation></semantics></math> and a ratio of 3.</p>
 <h3 id="the-current">3. The current</h3>
-<p>The echo runs the other way, so its current counts with a minus: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>V</mi><mo>+</mo></msub><mo>−</mo><msub><mi>V</mi><mo>−</mo></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">I=(V_+-V_-)/Z</annotation></semantics></math>. Where the two voltages add, the two currents take away.</p>
+<p>The echo runs the other way, so its current counts with a minus: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>V</mi><mo>+</mo></msub><mo>−</mo><msub><mi>V</mi><mo>−</mo></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">I=(V_+-V_-)/Z</annotation></semantics></math>. Where the two voltages add, the two currents cancel, in part or in full.</p>
 </div>
 </div>
 <h3 id="what-this-picture-leaves-out">What this picture leaves out</h3>
-<p>A real line loses a little on the way, so far from the end the echo is weaker and the pattern shallower. The probe takes a tiny part of the signal, and the slot is kept narrow so as not to spoil the line. A coil or capacitor has other ohms at another frequency. An oven is a box, not a line, so its pattern has three directions.</p>
+<p>The source here takes in the echo, so nothing turns back a second time. With a short on the far end, the source itself sits at a quiet place. A real line loses a little on the way, so far from the end the echo is weaker and the pattern shallower. The probe takes a tiny part of the signal, and the slot is kept narrow so as not to spoil the line. A coil or capacitor has other ohms at another frequency. An oven is a box, not a line, so its pattern has three directions.</p>
 <h2 id="say-it-back">Say it back</h2>
 <p>Two waves pass a quiet place all the time. Why does the meter there read nothing?</p>
 <details>
@@ -133,12 +134,12 @@ Worked answer
 <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Standing_wave_ratio">Standing wave ratio</a>. The pattern, its spacing and the ratio.</li>
 <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Slotted_line">Slotted line</a>. The line with a probe, and what it measures.</li>
 <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Microwave_oven">Microwave oven</a>. The frequency, and hot and cold places.</li>
-<li>Science in School, <a href="https://www.scienceinschool.org/article/2009/microwaves/">Microwaves</a>. Standing waves in an oven.</li>
+<li>Science in School, <a href="https://www.scienceinschool.org/article/2009/microwaves/">Microwaves</a>. Standing waves in an oven, and the upside-down bowl.</li>
 <li>The Open University, <a href="https://www.open.edu/openlearn/science-maths-technology/science/physics-and-astronomy/physics/measure-the-speed-light-your-microwave">measure the speed of light in your microwave</a>. The chocolate experiment.</li>
 </ul>
 <h2 id="go-further">Go further</h2>
 <ul>
-<li><strong>Do:</strong> with an adult, warm chocolate in a microwave oven. Stop the plate from turning, take the foil off a flat bar, and warm it on a dish for a few seconds, until a few spots melt. It gets very hot, so do not burn it or your fingers. Measure from one spot to the next. Twice that, times the frequency on the oven’s label, is close to the speed of light. The oven is a box, so the pattern is less neat than on a line and the answer is only rough.</li>
+<li><strong>Do:</strong> with an adult, warm chocolate in a microwave oven. Take the turning plate out, put a microwave-safe bowl upside down over the pillar in the middle, and balance a plate on top, so that the food does not turn. Take the foil off a flat bar, and warm it on that plate, looking every 5 seconds, until a few spots melt. It gets very hot, so do not burn it or your fingers. Measure from one spot to the next. Twice that, times the frequency on the oven’s label, is close to the speed of light. The oven is a box, so the pattern is less neat than on a line and the answer is only rough.</li>
 <li><strong>Read:</strong> <a href="../light-between-two-mirrors/index.html">Light between two mirrors</a>, where the same still places appear with light.</li>
 </ul>
 

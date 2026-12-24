@@ -9,7 +9,7 @@
 
   Lab("fig1", { h: 482, foot: true, animate: true, label: "A source, a line with a slot and a probe on a slide, and an end piece; the running wave, its echo and their sum at the probe; and the voltage all along the line",
     say: (s) => "The end is " + ends[+s.e].name + ". The probe, " + (+s.x).toFixed(2) + " metres along, reads " + swing(ends[+s.e].g, +s.x).toFixed(2) + " times the wave going out.",
-    find: [["Find two quiet places next to each other: put the probe on one, then on the other.", (s) => (s.found || []).some((a) => s.found.some((b) => Math.abs(Math.abs(a - b) - 1) < 0.06))],
+    find: [["With a short or an open end, find two quiet places next to each other: put the probe on one, then on the other.", (s) => (s.found || []).some((a) => s.found.some((b) => Math.abs(Math.abs(a - b) - 1) < 0.06))],
       ["Make the meter read the same everywhere, and move the probe to see.", (s) => +s.e === 2 && Math.abs(s.x - s.from) >= 0.5]],
     controls: [{ name: "e", label: "The end", options: ends.map((x) => x.name), value: 0 },
       { name: "x", label: "Probe at", min: 0, max: LEN, step: 0.05, value: 2.3, show: (v) => (+v).toFixed(2) + " m" }],
@@ -54,7 +54,7 @@
   const quiet = (q) => (((q.th + Math.PI) / (2 * Math.PI)) % 1 + 1) % 1;      // metres from the end to the first quiet place
   Lab("fig2", { h: 405, foot: true, label: "A line ending in a resistance and a coil or capacitor, and how far the voltage and the current swing at each place",
     say: (s) => { const q = bounce(s); return q.m < 0.02 ? "The voltage swings the same everywhere." : "The echo is " + Math.round(100 * q.m) + " percent as high; the first quiet place is " + quiet(q).toFixed(2) + " metres from the end."; },
-    find: [["Move the pattern sideways without making it deeper or shallower.", (s) => { const q = bounce(s); return Math.abs(q.m - 0.5) < 0.025 && Math.abs(quiet(q) - 0.5) > 0.08; }],
+    find: [["Start from 150 Ω and no coil. Move the pattern sideways, but keep the echo at about 50%.", (s) => { const q = bounce(s); return Math.abs(q.m - 0.5) < 0.025 && Math.abs(quiet(q) - 0.5) > 0.08; }],
       ["With no resistance, use a coil or a capacitor to make zeros where a short would not.", (s) => +s.R === 0 && Math.abs(+s.X) >= 25]],
     controls: [{ name: "R", label: "Resistance", min: 0, max: 500, step: 5, value: 150, show: (v) => v + " Ω" },
       { name: "X", label: "Coil or capacitor", min: -100, max: 100, step: 5, value: 0, show: (v) => (+v === 0 ? "none" : +v > 0 ? "coil, " + v + " Ω" : "capacitor, " + -v + " Ω") }],

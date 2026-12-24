@@ -21,7 +21,7 @@
       /* ---- the set-up ---- */
       k.box(52, Y - half, 280, 2 * half, "rgba(240, 90, 60, " + (0.12 + +s.I / 60) + ")"); k.line([[52, Y - half], [332, Y - half], [332, Y + half], [52, Y + half], [52, Y - half]], k.ink, 1.5);
       k.box(30, Y - 34, 10, 68, k.ink); k.box(342, Y - 34, 10, 68, k.ink);
-      k.text("mirror", 35, Y + 54, { align: "center", c: k.soft, size: 16 }); k.text("mirror", 347, Y + 54, { align: "center", c: k.soft, size: 16 });
+      k.text("mirror", 35, Y + 54, { align: "center", c: k.soft, size: 16 }); k.text("mirror", 368, Y + 54, { align: "center", c: k.soft, size: 16 });
       k.text("glass tube: helium and neon", 192, Y - 44, { align: "center", c: k.soft, size: 16 });
       k.line([[90, Y + half], [90, 186], [144, 186]], k.ink, 2); k.line([[300, Y + half], [300, 186], [276, 186]], k.ink, 2);
       k.line([[144, 168], [276, 168], [276, 204], [144, 204], [144, 168]], k.ink, 2); k.text("power supply", 210, 192, { align: "center", size: 16 });

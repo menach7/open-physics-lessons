@@ -661,3 +661,9 @@ def t():      # two slow waves in, one fast wave out
     s = stroke(w(16, 48, 2, 16), R, 7) + stroke(w(16, 102, 2, 16), R, 7)
     return s + stroke("M106 34h28v82h-28Z", I, 7) + stroke(w(144, 75, 4, 22), C, 7)
 PICTURES["two-reds-make-a-green"] = t()
+def t():      # arrows that curl round, and arrows that line up
+    pts, x, y = [(46, 120)], 46, 120
+    for i in range(9):
+        a = i * 0.7; x += 20 * math.cos(a); y -= 20 * math.sin(a); pts.append((x, y))
+    return stroke(line(pts), R, 8) + stroke("M108 122L208 30M184 32h24v24", P, 9)
+PICTURES["keeping-in-step"] = t()

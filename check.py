@@ -672,6 +672,23 @@ _x = [0.4 * math.cos(2 * math.pi * i / 64) for i in range(64)]
 _y = [v + 0.25 * v * v for v in _x]
 say("part at twice the rhythm, c A^2 / 2", 2 * abs(sum(y * complex(math.cos(4 * math.pi * i / 64), -math.sin(4 * math.pi * i / 64)) for i, y in enumerate(_y))) / 64, 0.25 * 0.4 ** 2 / 2, 1e-6)
 
+# keeping-in-step: indices from Eimerl (barium borate) and Zelmon (lithium niobate)
+_o = lambda l: math.sqrt(2.7405 + 0.0184 / (l * l - 0.0179) - 0.0155 * l * l)
+_e = lambda l: math.sqrt(2.3730 + 0.0128 / (l * l - 0.0156) - 0.0044 * l * l)
+_ln = lambda l: math.sqrt(1 + 2.9804 * l * l / (l * l - 0.02047) + 0.5981 * l * l / (l * l - 0.0666) + 8.9543 * l * l / (l * l - 416.08))
+_n1, _no, _ne = _o(1.064), _o(0.532), _e(0.532)
+_nth = lambda a: 1 / math.sqrt((math.cos(a) / _no) ** 2 + (math.sin(a) / _ne) ** 2)
+_pk = math.asin(math.sqrt((_n1 ** -2 - _no ** -2) / (_ne ** -2 - _no ** -2)))
+say("barium borate, no tilt: index difference", _no - _n1, 0.020, 0.02)
+say("green largest at, um", 1.064 / (4 * (_no - _n1)), 13.4, 0.005)
+say("match at, degrees", math.degrees(_pk), 22.9, 0.003)
+say("5 mm: first zero off the peak, degrees", math.degrees(1.064 / (2 * 5000) / abs((_nth(_pk + 1e-5) - _nth(_pk - 1e-5)) / 2e-5)), 0.066, 0.02)
+say("lithium niobate index, 1064", _ln(1.064), 2.156, 0.001)
+say("lithium niobate index, 532", _ln(0.532), 2.234, 0.001)
+say("poling period, um", 1.064 / (2 * (_ln(0.532) - _ln(1.064))), 6.8, 0.01)
+say("poled against perfect", (2 / math.pi) ** 2, 0.41, 0.02)
+say("problem 1: difference 0.012", 1.064 / (4 * 0.012), 22, 0.01)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

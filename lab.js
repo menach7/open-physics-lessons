@@ -2,6 +2,7 @@
    Lab(id, { h, controls, animate, init(s), step(s, dt), change(s, name), paint(s), draw(k, s, t) })
    say(s): one or two sentences that describe the picture as it is now, read out by screen readers after each change.
    find: [[task, (s) => reached]]: small tasks under the figure that tick themselves off.
+   init(s): gives the figure a button that starts it from the beginning, "Start again" unless again: "..." names it.
    warm: seconds to run before the first picture. turn: true lets the reader turn a 3D picture by dragging or with the arrow keys (s.yaw, s.pitch).
    Every figure is 900 units wide. s holds the control values.
    The stage follows the page: light on a light page, dark on a dark page, white on paper. So take colours from k (k.ink, k.soft,
@@ -203,7 +204,7 @@
       const b = el("button", { type: "button", onclick: () => { playing = !playing; draw(); } });
       buttons.append(b); shown.push(() => { b.textContent = playing ? "Pause" : "Play"; });
     }
-    if (o.init) buttons.append(el("button", { type: "button", textContent: "Start again", onclick: () => { t = 0; o.init(s); draw(); told(); } }));
+    if (o.init) buttons.append(el("button", { type: "button", textContent: o.again || "Start again", onclick: () => { t = 0; o.init(s); draw(); told(); } }));
     buttons.append(...presses);      // Pause and Start again stay together at the left
     if (sliders.children.length) low.append(sliders); if (buttons.children.length) low.append(buttons);
     if (top.children.length) host.append(top);

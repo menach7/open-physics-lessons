@@ -5,7 +5,8 @@
   Lab("fig1", { h: 610, animate: true, label: "Two magnets falling through two pipes",
     say: (s) => kinds[s.m][0].replace(/^(\w+)/, "$1 pipe") + " with a wall of " + s.w.toFixed(1) + " millimetres. The magnet falls at " + (100 * speed(s)).toFixed(1) + " centimetres per second and needs " + (1 / speed(s)).toFixed(0) + " seconds for one metre. In plastic it needs less than half a second.",
     find: [["Make the fall take 40 seconds or more.", (s) => 1 / speed(s) >= 40], ["Slow it to half of its speed in 1 mm copper, without cooling.", (s) => s.m < 2 && speed(s) <= 0.0256]],
-    controls: [{ name: "m", label: "Right pipe", options: kinds.map((q) => q[0]), value: 0 }, { name: "w", label: "Wall", min: 0.5, max: 3, step: 0.1, value: 1, show: (v) => v.toFixed(1) + " mm" }, { label: "Drop again", press(s) { s.z = 0; s.T = 0; } }],
+    controls: [{ name: "m", label: "Right pipe", options: kinds.map((q) => q[0]), value: 0 }, { name: "w", label: "Wall", min: 0.5, max: 3, step: 0.1, value: 1, show: (v) => v.toFixed(1) + " mm" }],
+    again: "Drop again",
     init(s) { s.z = 0; s.T = 0; s.ph = 0; }, change(s) { s.z = 0; s.T = 0; },
     step(s, dt) { s.T += dt; s.ph += dt; s.z = Math.min(1.08, s.z + speed(s) * dt); },
     draw(k, s) {

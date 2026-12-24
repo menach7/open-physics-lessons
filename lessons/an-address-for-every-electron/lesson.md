@@ -43,7 +43,7 @@ Move the slider, and step through the parts with the two buttons.
 
 **Number, letter, count.** The number is the shell. The letter is the shape of the cloud, met in [The shape of an atom](../the-shape-of-an-atom/index.html). Each shape has a fixed number of clouds, s one, p three, d five, f seven, and [each cloud holds two](../no-two-alike/index.html).
 
-**The bracket saves writing.** The *noble gases*, helium, neon, argon, krypton, end a row of the table with every part full. Their symbol in brackets stands for all their electrons.
+**The bracket saves writing.** The *noble gases*, helium, neon, argon, krypton, end a row of the table: every part they have begun is full. Their symbol in brackets stands for all their electrons.
 
 **Why letters?** Long ago, people sorted the lines in the light of atoms into families and named them *sharp*, *principal*, *diffuse* and *fundamental*. The names are no longer used, but the first letters stayed. After f the alphabet goes on: g, h.
 
@@ -57,7 +57,7 @@ In a sodium street lamp a 3s electron is lifted to 3p. When it falls back it giv
 ::: fig
 <div id="fig2"></div>
 
-[The table of elements, with the rows that start at 57 and 89 moved below. Light one block at a time. Symbols are written up to element 54, numbers beyond.]{.soft}
+[The table of elements, with the rows that start at 57 and 89 moved below. Light one block at a time. Symbols are written up to element 54, numbers beyond. Helium stands with the noble gases, but its two electrons are 1s, so it lights up with s.]{.soft}
 :::
 
 ::: txt
@@ -149,7 +149,7 @@ How many electrons fit in a p part?
 ::: quiz
 Which comes first in the order of filling?
 
-- 4s, then 3d. => The sum of number and letter count is smaller for 4s.
+- 4s, then 3d. => $n+\ell$ is 4 for 4s and 5 for 3d, and the smaller one fills first.
 - 3d, then 4s. -> Many books write it so, but 4s fills first.
 - Both at once. -> They are close, yet the rule puts them in order.
 :::

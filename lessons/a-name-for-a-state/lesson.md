@@ -92,7 +92,7 @@ Build your sentences with the buttons.
 Every state of one spin is so much of "up" and so much of "down":
 $$|\psi\rangle=a\,|\mathrm{up}\rangle+b\,|\mathrm{down}\rangle,\qquad|a|^2+|b|^2=1.$$
 The numbers $a$ and $b$ may be complex: each has a size and a phase, like a clock hand with a length and a direction.
-Its bra is
+The bra of $|\psi\rangle$ is
 $$\langle\psi|=a^*\langle\mathrm{up}|+b^*\langle\mathrm{down}|.$$
 The star turns the hand the other way round. A number without a phase, like 0.6 or −1, stays as it is.
 

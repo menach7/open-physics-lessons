@@ -47,11 +47,11 @@ Then choose how many lumps of light the belt has, going inward and going up and 
 
 **Why the place matters.** A little of the light reaches just outside the glass. A thin fibre beside the belt can [pass light in](../getting-light-into-a-ring/index.html).
 
-### A trap for specks
+### A sensor for specks
 
-Water with tiny specks flows past the bead. A speck is noticed only if it sticks on the belt; near a pole there is hardly any light for it to touch. The smaller the belt, the larger the share of its light one speck meets. So small beads with thin belts notice smaller specks.
+Such beads are used as sensors for tiny specks in water. The water flows past the bead. A speck is noticed only if it comes within reach of the belt, a few hundred nanometres; near a pole there is hardly any light for it to meet. The smaller the belt, the larger the share of its light one speck meets. So a smaller bead notices smaller specks, as long as it keeps its light as long. Too small, and the light leaks out round the bend, the sooner in water.
 
-A speck on the belt [gives itself away](../a-ring-that-feels-a-speck/index.html): one colour splits into two, because a standing wave with a crest on the speck is slowed and one with a gap there is not. The distance between the two colours tells the speck's size.
+A speck on the belt [gives itself away](../a-ring-that-feels-a-speck/index.html). It sends a little light back round the other way, and the two ways together make waves that stand still. One with a crest on the speck is slowed, one with a gap there is not. So one colour splits into two. If the speck sits in the middle of the belt, the distance between the two colours tells its size.
 
 ### Many belts, many combs
 
@@ -189,6 +189,7 @@ $e\,f/l=0.005\times193\ \text{THz}/283=3.4$ GHz.
 - M. Cai, O. Painter and K. J. Vahala, "Observation of critical coupling in a fiber taper to a silica-microsphere whispering-gallery mode system", *Physical Review Letters* 85, 74 (2000), [abstract](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.85.74). A thin fibre beside the ball passes light in.
 - J. Zhu and others, [On-chip single nanoparticle detection and sizing by mode splitting](https://arxiv.org/abs/0912.0078) (2009). A speck is felt according to how much of the light reaches it.
 - X. Jiang and others, [Whispering gallery microsensors: a review](https://arxiv.org/abs/1805.00062) (2018). Specks in water, and why one counts for more when the light fills less room.
+- W. Kim and others, [Mode splitting in microsphere resonators in water](https://arxiv.org/abs/1103.2398) (2011). In water small beads lose their light much faster than large ones; a bead 90 µm across still found a speck that one of 200 µm missed.
 
 ## Go further
 

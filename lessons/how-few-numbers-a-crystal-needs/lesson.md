@@ -77,7 +77,7 @@ Now find the material that needs three, and the one that needs two.
 
 Back to the bridge. The fibre on it carries fine marks that send back one colour of light. Stretch the fibre, and the marks move apart, so the colour changes. Fibres like this are fixed to bridges and pipes to measure how much they stretch.
 
-The stretch also lowers the index of the glass. So light sees only 0.78 of the fibre's stretch, and every such sensor needs that factor.
+The stretch also lowers the index of the glass, by an amount that follows from the two numbers. That takes back part of the change, so the colour moves as if the fibre had stretched only 0.78 as much. Every such sensor needs that factor.
 
 ## The maths
 

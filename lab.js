@@ -100,7 +100,8 @@
     const stage = light(colours.paper), faint = (c) => { const v = quiet.has(c) ? null : light(c); return v !== null && (Math.max(v, stage) + 0.05) / (Math.min(v, stage) + 0.05) < 1.8; };
     const halo = (q, go) => { if (!glow || q.w < 2.5 || quiet.has(q.c) || (q.dash && q.dash.length)) return; g.globalAlpha = q.a * near * 0.13; ink(q, q.w + 11); go(); ink(q, q.w + 5); go(); };
     list.forEach((q, i) => {
-      if (shown < 1) near = flow(clamp((shown - 0.55 * i / N) / 0.45)); if (near <= 0 && q.p) return; const p = q.p; if (q.a !== undefined) g.globalAlpha = q.a * near;
+      if (shown < 1) near = q.t === "text" ? 1 : flow(clamp((shown - 0.55 * i / N) / 0.45));      /* words are there at once; only the drawing draws itself in */
+      if (near <= 0 && q.p) return; const p = q.p; if (q.a !== undefined) g.globalAlpha = q.a * near;
       if (q.t === "line") { if (p.length < 2) return; trace(p, near); halo(q, () => g.stroke()); if (faint(q.c)) { g.globalAlpha = q.a * 0.45; ink(q, q.w + 2.5); g.strokeStyle = colours.ink; g.stroke(); } g.globalAlpha = q.a; ink(q); g.stroke(); }
       else if (q.t === "area") { if (!p.length) return; g.beginPath(); for (const [x, y] of p) g.lineTo(x, y);
         if (p.length > 40) { let lo = 1e9, hi = -1e9; for (const [, y] of p) { lo = Math.min(lo, y); hi = Math.max(hi, y); } const c = rgb(q.c); if (c && hi - lo > 4) { const f = g.createLinearGradient(0, lo, 0, hi); f.addColorStop(0, `rgba(${c},1)`); f.addColorStop(1, `rgba(${c},.45)`); g.fillStyle = f; } else g.fillStyle = q.c; } else g.fillStyle = q.c;
@@ -113,7 +114,7 @@
         halo(q, go); g.globalAlpha = q.a * near; ink(q); go(); g.fillStyle = q.c; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - u * h - v * h * 0.45, y1 - v * h + u * h * 0.45); g.lineTo(x1 - u * h * 0.78, y1 - v * h * 0.78); g.lineTo(x1 - u * h + v * h * 0.45, y1 - v * h - u * h * 0.45); g.fill(); }
       else if (q.t === "text") { g.fillStyle = q.c; g.font = q.font + q.w.toFixed(1) + "px " + q.face; g.textAlign = q.align; let x = p[0][0]; const t = g.getTransform(); if (!t.b && !t.e) { const wide = g.measureText(q.s).width, left = x - wide * ({ right: 1, center: 0.5 }[q.align] || 0); x += Math.max(2, Math.min(left, W - 2 - wide)) - left; } g.fillText(q.s, x, p[0][1]); g.textAlign = "left"; }
       else if (q.t === "set") { g[q.n] = q.n === "globalAlpha" ? q.v * near : q.v; return; }
-      else { if (shown < 1 && !/save|restore|clip|Path|rect$/.test(q.t)) g.globalAlpha = near; g[q.t](...q.v); if (q.t === "drawImage" && q.was && old < 1) { g.globalAlpha = 1 - old; g.drawImage(q.was, ...q.v.slice(1)); } if (/^(drawImage|fill|stroke)/.test(q.t)) g.globalAlpha = 1; return; }
+      else { if (shown < 1 && !/save|restore|clip|Path|rect$/.test(q.t)) g.globalAlpha = /Text$/.test(q.t) ? 1 : near; g[q.t](...q.v); if (q.t === "drawImage" && q.was && old < 1) { g.globalAlpha = 1 - old; g.drawImage(q.was, ...q.v.slice(1)); } if (/^(drawImage|fill|stroke)/.test(q.t)) g.globalAlpha = 1; return; }
       g.globalAlpha = 1; g.setLineDash([]);
     });
   }
@@ -208,7 +209,7 @@
     function wake() { if (!waiting && busy()) { waiting = true; requestAnimationFrame(frame); } }
     function frame(time) {
       waiting = false; const real = last === null ? 0 : Math.min(0.4, (time - last) / 1000), dt = Math.min(0.05, real); last = time;
-      if (seen < 1) seen = clamp(seen + real / 1.5); if (p < 1) { p = clamp(p + real / pace); if (p >= 1) from = ghost = null; }
+      if (seen < 1) seen = clamp(seen + real / 0.9); if (p < 1) { p = clamp(p + real / pace); if (p >= 1) from = ghost = null; }
       if (playing) { t += dt; if (o.step) o.step(s, dt, t); if (lab.used && tasks.some((q) => !q.done && q.test(s))) told(); }
       draw(); if (!busy()) last = null;
     }

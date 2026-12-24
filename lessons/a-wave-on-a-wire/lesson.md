@@ -19,11 +19,11 @@ At a green light the cars start one after another, so the last one waits, though
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the set-up, not to scale. Top right: the cable cut along its length at the *front*, the edge of the voltage as it moves on. The little sticks are molecules of the plastic, with plus at the red end and minus at the blue. Below: the voltage along the cable.]{.soft}
+[Top left: the set-up, not to scale. Top right: the cable cut along its length at the *front*, the edge of the voltage as it moves on. The little sticks show the charges in the plastic pulled apart by the field, plus at the red end and minus at the blue. Below: the voltage along the cable.]{.soft}
 :::
 
 ::: txt
-A *coaxial* cable is a wire, the *core*, inside a metal tube, the *shield*, with an *insulation* between. Time here is counted in *ns*, thousand millionths of a second.
+A *coaxial* cable is a wire, the *core*, inside a metal tube, the *shield*, with an *insulation* between. The current goes out in the core and comes back in the shield. Time here is counted in *ns*, thousand millionths of a second.
 
 **Guess first.** You close the switch on a cable 20 m long. Does the lamp at the far end light at the very same moment?
 
@@ -41,13 +41,13 @@ Move the time, and change the insulation.
 
 **Piece by piece.** Each short length of cable must be charged, and its current must start, before the next length can begin. So a *front* runs along the cable, fast but not at once.
 
-**The insulation slows it.** In plastic, the charges inside each molecule shift a little and turn. More charge must be moved to reach the same voltage, so the front needs longer.
+**The insulation slows it.** In plastic, the field pulls the charges inside each molecule a little apart. More charge must be moved to reach the same voltage, so the front needs longer.
 
-**The energy goes between the metals**, in the electric and magnetic fields. The electrons themselves hardly move along: here about 17 µm each second.
+**The energy goes between the metals**, in the electric and magnetic fields. The electrons themselves hardly move along: here, with 0.18 A in a copper core 1 mm thick, about 17 µm each second.
 
 ### Snakes on a memory board
 
-A computer's memory is read over many copper tracks side by side. Their signals must arrive together. A signal at two thirds of the speed of light goes only 6.7 cm in one tick of a 3 GHz clock, so even a short extra length matters. The shorter tracks are drawn as little snakes to make them as long as the others. You can see them on a board.
+A computer's memory is read over many copper tracks side by side. Their signals must arrive together. On a circuit board a signal goes at about half the speed of light, only about 5 cm in one tick of a 3 GHz clock, so even a short extra length matters. The shorter tracks are drawn as little snakes to make them as long as the others. You can see them on a board.
 
 ## Coils and capacitors
 
@@ -90,7 +90,7 @@ $$\frac{\partial^2V}{\partial t^2}=\frac{1}{LC}\frac{\partial^2V}{\partial x^2}.
 
 Any shape $f(x-vt)$ solves it, running unchanged, with
 $$v=\frac{1}{\sqrt{LC}},\qquad Z=\sqrt{\frac LC}.$$
-For 250 nH and 100 pF in each metre: $2.0\times10^8$ m/s and 50 Ω. Also $v=c/\sqrt{\varepsilon}$, where $\varepsilon$ says how much the insulation adds: 1 for air, about 1.5 for foam, 2.25 for solid plastic.
+For 250 nH and 100 pF in each metre (nanohenry, the unit for the coil, and picofarad, for the capacitor): $2.0\times10^8$ m/s and 50 Ω. Also $v=c/\sqrt{\varepsilon}$, with $c$ the speed of light and $\varepsilon$ the number of times the insulation makes the capacitor larger: 1 for air, about 1.5 for foam, 2.25 for solid plastic.
 :::
 :::::
 
@@ -146,7 +146,7 @@ The electrons in the core
 
 <details><summary>Worked answer</summary>
 
-$v=3.0\times10^8/\sqrt{1.5}=2.45\times10^8$ m/s. So $3.0/v=12.3$ ns.
+$v=3.0\times10^8/\sqrt{1.5}=2.45\times10^8$ m/s. So $3.0/v=12.2$ ns.
 
 </details>
 :::
@@ -168,6 +168,8 @@ $1/\sqrt{LC}=2.51\times10^8$ m/s. $\sqrt{L/C}=75$ Ω.
 - Wikipedia, [Transmission line](https://en.wikipedia.org/wiki/Transmission_line). The cable as a chain, and 50 and 75 Ω.
 - Wikipedia, [Velocity factor](https://en.wikipedia.org/wiki/Velocity_factor). How the insulation sets the speed.
 - Wikipedia, [Relative permittivity](https://en.wikipedia.org/wiki/Relative_permittivity). Air and solid plastic.
+- Wikipedia, [Dielectric](https://en.wikipedia.org/wiki/Dielectric). Charges in an insulator shift a little in a field.
+- Wikipedia, [FR-4](https://en.wikipedia.org/wiki/FR-4). The usual board material, with $\varepsilon$ about 4, so about half the speed of light.
 - Wikipedia, [Drift velocity](https://en.wikipedia.org/wiki/Drift_velocity). How slowly the electrons move.
 - Altium, [length matching for fast signals](https://resources.altium.com/p/length-matching-for-high-speed-signals-trombone-accordion-and-sawtooth-tuning). The snakes on memory boards.
 

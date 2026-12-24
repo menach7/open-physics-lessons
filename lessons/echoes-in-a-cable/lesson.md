@@ -31,7 +31,7 @@ Yes. A copy of the pulse returns, the same way up.
 
 </details>
 
-Choose the end and move the time. Then hide a break and find it.
+Choose the end and move the time. Then hide a fault and find it.
 :::
 :::::
 
@@ -81,7 +81,7 @@ A wave going out and one coming back:
 $$V=V_++V_-,\qquad I=\frac{V_+-V_-}{Z}.$$
 The end, a resistor $R$, demands $V=RI$. So
 $$\Gamma=\frac{V_-}{V_+}=\frac{R-Z}{R+Z}.$$
-A cut: $+1$. Crushed: $-1$. 75 Ω on 50 Ω: $+0.2$, which is $\Gamma^2=4\%$ of the power.
+A cut lets nothing through, so $R$ is endless: $+1$. Crushed, $R=0$: $-1$. With 75 Ω on a 50 Ω cable: $+0.2$, which is $\Gamma^2=4\%$ of the power.
 :::
 
 ::: txt
@@ -91,7 +91,7 @@ The pulse goes there and back, so
 $$d=\frac{vt}{2}.$$
 At $2.0\times10^8$ m/s, 1 µs means 100 m.
 
-Switching on, each round trip multiplies the change by $\Gamma\,\Gamma_s$, with $\Gamma_s$ for the source. Adding them all up gives
+Switching on, the cable first takes the share $Z/(R_s+Z)$ of the 1 V, and the far end shows $1+\Gamma$ times that: 1.33 V for 200 Ω and 10 Ω. Each round trip then multiplies the change by $\Gamma\,\Gamma_s$, with $\Gamma_s=(R_s-Z)/(R_s+Z)$ for the source. Adding them all up gives
 $$V=\frac{R}{R+R_s}\times1\text{ V},$$
 the plain circuit rule: 0.95 V for 200 Ω and 10 Ω.
 :::
@@ -173,5 +173,5 @@ $\Gamma=(150-50)/(150+50)=0.50$. The share of power is $\Gamma^2=25\%$.
 
 ## Go further
 
-- **Do:** stand some way from a large bare wall and clap once. Then clap in a steady beat so each clap falls on the last echo. The time between claps, times 340 m/s, is twice your distance.
+- **Do:** stand about 60 m from a large bare wall, away from traffic, and clap once. Then clap in a steady beat, nearly three a second, so each clap falls on the last echo. The time between claps, times 340 m/s, is twice your distance.
 - **Read:** [A wave on a wire](../a-wave-on-a-wire/index.html), for where the 50 Ω comes from.

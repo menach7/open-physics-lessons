@@ -31,10 +31,10 @@
 <div id="fig1">
 
 </div>
-<p><span class="soft">Top left: the set-up, not to scale. Top right: the cable cut along its length at the <em>front</em>, the edge of the voltage as it moves on. The little sticks are molecules of the plastic, with plus at the red end and minus at the blue. Below: the voltage along the cable.</span></p>
+<p><span class="soft">Top left: the set-up, not to scale. Top right: the cable cut along its length at the <em>front</em>, the edge of the voltage as it moves on. The little sticks show the charges in the plastic pulled apart by the field, plus at the red end and minus at the blue. Below: the voltage along the cable.</span></p>
 </div>
 <div class="txt">
-<p>A <em><button type="button" class="word" popovertarget="word-1">coaxial</button></em> cable is a wire, the <em>core</em>, inside a metal tube, the <em>shield</em>, with an <em><button type="button" class="word" popovertarget="word-2">insulation</button></em> between. Time here is counted in <em>ns</em>, thousand millionths of a second.</p>
+<p>A <em><button type="button" class="word" popovertarget="word-1">coaxial</button></em> cable is a wire, the <em>core</em>, inside a metal tube, the <em>shield</em>, with an <em><button type="button" class="word" popovertarget="word-2">insulation</button></em> between. The current goes out in the core and comes back in the shield. Time here is counted in <em>ns</em>, thousand millionths of a second.</p>
 <p><strong>Guess first.</strong> You close the switch on a cable 20 m long. Does the lamp at the far end light at the very same moment?</p>
 <details>
 <summary>
@@ -48,10 +48,10 @@ Check your guess
 <aside class="goals" aria-label="About this lesson"><p>Afterwards you can:</p><ul><li>Say why the far end of a cable learns of a switch only after a while.</li><li>Say what sets how fast the news travels.</li><li>Say what the 50 ohms of a cable mean.</li></ul></aside></div>
 <h2 id="the-physics">The physics</h2>
 <p><strong>Piece by piece.</strong> Each short length of cable must be charged, and its current must start, before the next length can begin. So a <em>front</em> runs along the cable, fast but not at once.</p>
-<p><strong>The insulation slows it.</strong> In plastic, the charges inside each molecule shift a little and turn. More charge must be moved to reach the same voltage, so the front needs longer.</p>
-<p><strong>The energy goes between the metals</strong>, in the electric and magnetic fields. The electrons themselves hardly move along: here about 17 µm each second.</p>
+<p><strong>The insulation slows it.</strong> In plastic, the field pulls the charges inside each molecule a little apart. More charge must be moved to reach the same voltage, so the front needs longer.</p>
+<p><strong>The energy goes between the metals</strong>, in the electric and magnetic fields. The electrons themselves hardly move along: here, with 0.18 A in a copper core 1 mm thick, about 17 µm each second.</p>
 <h3 id="snakes-on-a-memory-board">Snakes on a memory board</h3>
-<p>A computer’s memory is read over many copper tracks side by side. Their signals must arrive together. A signal at two thirds of the speed of light goes only 6.7 cm in one tick of a 3 GHz clock, so even a short extra length matters. The shorter tracks are drawn as little snakes to make them as long as the others. You can see them on a board.</p>
+<p>A computer’s memory is read over many copper tracks side by side. Their signals must arrive together. On a circuit board a signal goes at about half the speed of light, only about 5 cm in one tick of a 3 GHz clock, so even a short extra length matters. The shorter tracks are drawn as little snakes to make them as long as the others. You can see them on a board.</p>
 <h2 id="coils-and-capacitors">Coils and capacitors</h2>
 <div class="two">
 <div class="fig">
@@ -85,7 +85,7 @@ Put one into the other:
 <h3>2. Speed and ohms</h3>
 <p>Any shape <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>v</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x-vt)</annotation></semantics></math> solves it, running unchanged, with
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>Z</mi><mo>=</mo><msqrt><mfrac><mi>L</mi><mi>C</mi></mfrac></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">v=\frac{1}{\sqrt{LC}},\qquad Z=\sqrt{\frac LC}.</annotation></semantics></math>
-For 250 nH and 100 pF in each metre: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">2.0\times10^8</annotation></semantics></math> m/s and 50 Ω. Also <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>c</mi><mi>/</mi><msqrt><mi>ε</mi></msqrt></mrow><annotation encoding="application/x-tex">v=c/\sqrt{\varepsilon}</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> says how much the insulation adds: 1 for air, about 1.5 for foam, 2.25 for solid plastic.</p>
+For 250 nH and 100 pF in each metre (nanohenry, the unit for the coil, and picofarad, for the capacitor): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">2.0\times10^8</annotation></semantics></math> m/s and 50 Ω. Also <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>c</mi><mi>/</mi><msqrt><mi>ε</mi></msqrt></mrow><annotation encoding="application/x-tex">v=c/\sqrt{\varepsilon}</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> the speed of light and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> the number of times the insulation makes the capacitor larger: 1 for air, about 1.5 for foam, 2.25 for solid plastic.</p>
 </section>
 </div>
 <h3 id="what-this-picture-leaves-out">What this picture leaves out</h3>
@@ -113,7 +113,7 @@ One possible answer
 <summary>
 Worked answer
 </summary>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup><mi>/</mi><msqrt><mn>1.5</mn></msqrt><mo>=</mo><mn>2.45</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">v=3.0\times10^8/\sqrt{1.5}=2.45\times10^8</annotation></semantics></math> m/s. So <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.0</mn><mi>/</mi><mi>v</mi><mo>=</mo><mn>12.3</mn></mrow><annotation encoding="application/x-tex">3.0/v=12.3</annotation></semantics></math> ns.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup><mi>/</mi><msqrt><mn>1.5</mn></msqrt><mo>=</mo><mn>2.45</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">v=3.0\times10^8/\sqrt{1.5}=2.45\times10^8</annotation></semantics></math> m/s. So <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.0</mn><mi>/</mi><mi>v</mi><mo>=</mo><mn>12.2</mn></mrow><annotation encoding="application/x-tex">3.0/v=12.2</annotation></semantics></math> ns.</p>
 </details>
 </div>
 <div class="txt">
@@ -132,6 +132,8 @@ Worked answer
 <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Transmission_line">Transmission line</a>. The cable as a chain, and 50 and 75 Ω.</li>
 <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Velocity_factor">Velocity factor</a>. How the insulation sets the speed.</li>
 <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Relative_permittivity">Relative permittivity</a>. Air and solid plastic.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Dielectric">Dielectric</a>. Charges in an insulator shift a little in a field.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/FR-4">FR-4</a>. The usual board material, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> about 4, so about half the speed of light.</li>
 <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Drift_velocity">Drift velocity</a>. How slowly the electrons move.</li>
 <li>Altium, <a href="https://resources.altium.com/p/length-matching-for-high-speed-signals-trombone-accordion-and-sawtooth-tuning">length matching for fast signals</a>. The snakes on memory boards.</li>
 </ul>

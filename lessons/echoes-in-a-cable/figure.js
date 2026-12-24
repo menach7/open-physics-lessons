@@ -9,11 +9,12 @@
   Lab("fig1", { h: 580, foot: true, label: "A test box sends a pulse down a buried cable; the end of the cable enlarged; and the box's screen",
     say: (s) => { const { d, g } = fault(s), back = 2 * d / V; return s.t < back ? "The pulse left " + s.t.toFixed(2) + " microseconds ago. No echo yet." : g === 0 ? "No echo comes back." : "An echo " + (g > 0 ? "the same way up" : "upside down") + " after " + back.toFixed(2) + " microseconds."; },
     find: [["Find an end that sends nothing back, and wait long enough to be sure.", (s) => !hidden(s) && +s.e === 2 && s.t >= 2 * s.d / V + 0.1],
-      ["Hide a break, read the echo from the screen, set the distance to it, and check.", (s) => hidden(s) && s.checked && Math.abs(s.d - s.secret) <= 1.5]],
+      ["Hide a fault, read its echo, set the distance and check.", (s) => hidden(s) && s.checked && Math.abs(s.d - s.secret) <= 1.5]],
     controls: [{ name: "e", label: "The end", options: ends.map((x) => x.name), value: 0 },
-      { name: "d", label: "Distance: of the end, or your answer", min: 10, max: 120, step: 1, value: 60, show: (v) => v + " m" },
-      { name: "t", label: "Time since the pulse left", min: 0, max: 1.5, step: 0.01, value: 0.25, show: (v) => v.toFixed(2) + " µs" },
-      { label: "Hide a break", press: (s) => { let x = s.d; while (Math.abs(x - s.d) < 10) x = 15 + Math.floor(Math.random() * 101); s.secret = x; s.kind = Math.random() < 0.5 ? 1 : -1; s.checked = false; s.t = 1.5; } },
+      { name: "d", label: "Distance", min: 10, max: 120, step: 1, value: 60, show: (v) => v + " m" },
+      { name: "t", label: "Time", min: 0, max: 1.5, step: 0.01, value: 0.25, show: (v) => v.toFixed(2) + " µs" },
+      { label: "Hide a fault", press: (s) => { s.e = -1;                                       // no end stays chosen: the fault is unknown
+        let x = s.d; while (Math.abs(x - s.d) < 10) x = 15 + Math.floor(Math.random() * 101); s.secret = x; s.kind = Math.random() < 0.5 ? 1 : -1; s.checked = false; s.t = 1.5; } },
       { label: "Check my distance", press: (s) => { s.checked = hidden(s); } }],
     change: (s, name) => { if (name === "e" || name === "") s.secret = 0; if (name === "d") s.checked = false; },
     draw(k, s) {
@@ -46,7 +47,7 @@
         if (+s.e >= 2) { for (const up of [-1, 1]) { k.line([[end, mid + up * 11], [end, mid + up * 24]], k.ink, 2); k.box(end - 8, mid + up * 46 - 22, 16, 44, k.paper); k.line([[end - 8, mid + up * 24], [end + 8, mid + up * 24], [end + 8, mid + up * 68], [end - 8, mid + up * 68], [end - 8, mid + up * 24]], k.ink, 2); }
           k.text(ends[+s.e].name, 846, mid + 5, { align: "center", bold: true, size: 17 }); }
         if (+s.e === 0) k.text("cut", 842, mid + 5, { align: "center", bold: true, size: 17 });
-        k.text("blue arrows: electric field", 446, 62, { size: 15 }); k.text("red arrows: current", 446, 290, { size: 15 });
+        k.text("blue arrows: electric field", 446, 62, { size: 15 }); k.text("red arrows: current in the core", 446, 290, { size: 15 });
       } else { k.text("A fault somewhere between 0 and 120 m.", 650, 165, { align: "center", size: 18 }); k.text("Only the echo can tell where.", 650, 195, { align: "center", size: 18 }); }
       /* ---- the screen ---- */
       const q = k.plot({ x: 80, y: 362, w: 780, h: 166, xr: [-0.1, 1.5], yr: [-1.2, 1.4], xt: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5], yt: [-1, 0, 1], xl: "time since the pulse left (µs)", yl: "what the box's screen shows" });
@@ -67,13 +68,13 @@
   Lab("fig2", { h: 420, foot: true, label: "A source, a 50 ohm cable and a resistor at the far end; the voltage at the far end climbs in steps",
     say: (s) => { const q = steps(s); return "Far end: first " + q.out[0].toFixed(2) + " volts, then " + q.out[1].toFixed(2) + ", settling at " + q.last.toFixed(2) + " volts."; },
     find: [["Make the far end reach its last value in one step.", (s) => s.R === 50 || s.Rs === 50], ["Make it climb to its last value in several steps, never going past.", (s) => { const q = steps(s); return q.gl * q.gs > 0.05; }]],
-    controls: [{ name: "Rs", label: "Resistance in the source", min: 5, max: 200, step: 5, value: 10, show: (v) => v + " Ω" }, { name: "R", label: "Resistance at the far end", min: 10, max: 400, step: 10, value: 200, show: (v) => v + " Ω" }],
+    controls: [{ name: "Rs", label: "Source", min: 5, max: 200, step: 5, value: 10, show: (v) => v + " Ω" }, { name: "R", label: "Far end", min: 10, max: 400, step: 10, value: 200, show: (v) => v + " Ω" }],
     draw(k, s) {
       const q = steps(s), Y = 54;
       k.line([[90, Y], [180, Y]], k.ink, 2.5); k.box(120, Y - 10, 44, 20, k.paper); k.line([[120, Y - 10], [164, Y - 10], [164, Y + 10], [120, Y + 10], [120, Y - 10]], k.ink, 2);
       Lab.parts.coax(k, 180, 700, Y, 9);
       k.line([[700, Y], [760, Y], [760, Y + 8]], k.ink, 2.5); k.line([[752, Y + 8], [768, Y + 8], [768, Y + 46], [752, Y + 46], [752, Y + 8]], k.ink, 2);
-      k.line([[760, Y + 46], [760, Y + 72], [90, Y + 72], [90, Y + 56]], k.ink, 2.5); Lab.parts.battery(k, 90, Y + 34, "1 V"); k.line([[90, Y + 12], [90, Y]], k.ink, 2.5);
+      k.line([[760, Y + 46], [760, Y + 60], [694, Y + 60], [694, Y + 9]], k.ink, 2.5); k.line([[90, Y + 56], [90, Y + 66], [186, Y + 66], [186, Y + 9]], k.ink, 2.5);      /* both ends return through the shield */ Lab.parts.battery(k, 90, Y + 34, "1 V"); k.line([[90, Y + 12], [90, Y]], k.ink, 2.5);
       k.text("source: " + s.Rs + " Ω", 142, 28, { align: "center", size: 16 }); k.text("50 Ω cable", 440, 28, { align: "center", size: 16 }); k.text("far end: " + s.R + " Ω", 760, 28, { align: "center", size: 16 });
       const top = [0.1, 0.25, 0.5, 1, 1.5, 2].find((x) => x >= Math.max(...q.out) * 1.08) || 2.5;
       const g = k.plot({ x: 80, y: 182, w: 780, h: 180, xr: [0, 13], yr: [0, top], xt: [1, 3, 5, 7, 9, 11, 13], yt: [0, top / 2, top], xl: "time, in crossings of the cable", yl: "voltage at the far end (V)" });

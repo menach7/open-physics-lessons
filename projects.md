@@ -4,6 +4,8 @@
 Six projects that measure something real with things from home or a school shelf. After them comes a list of all the small experiments in the lessons.
 :::
 
+**Safety first.** You do these at your own risk. Children need an adult with them. Read the **Take care** note before you start, and if you are not sure that something is safe, do not do it.
+
 ## How to work together
 
 Three people are a good group. One **measures**. One **writes** everything down, also what went wrong. One **doubts**: asks after each reading "how do we know?" Change places after each round.
@@ -68,7 +70,7 @@ Before you start, everyone writes down a guess for the result. At the end, give 
 
 **How sure?** Is it −4 near by as well? Where does it change, and why?
 
-**Take care.** Strong magnets pinch and splinter. Keep them away from heart devices, cards and phones, and use a scale that you may lose.
+**Take care.** Strong magnets pinch and splinter. Keep them away from heart devices, cards and phones, and use a scale that you may lose. Keep them away from small children: swallowed magnets can injure badly.
 
 ## 5. The rule of two filters
 

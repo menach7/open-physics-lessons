@@ -33,9 +33,25 @@ Made by Menachem Guttmann, a Ph.D. student in electrical engineering, for anyone
 
 If something is wrong or unclear, please say so.
 
+## Please note
+
+**For learning only.** These lessons are free study material, not professional, engineering, medical or safety advice. Do not rely on them to design, build or decide anything where a mistake could cause harm or loss.
+
+**There may be mistakes.** The pictures are simplified, and no outside physicist has reviewed them. Check anything important against the sources listed in each lesson.
+
+**No warranty.** The site is offered as it is, with no promise that it is correct, complete or always available. As far as the law allows, the author is not liable for any loss, damage or injury that comes from using it.
+
+**Experiments are at your own risk.** Read the safety notes first. Children need an adult with them. Follow the instructions that come with your laser, magnets, batteries and appliances, and the rules where you live.
+
+**A personal project.** This is not an official course of any university or employer. Naming a course, book, company or product does not mean that they approve of this site.
+
+**Other people's sites.** Links lead to pages that others run and can change. We are not responsible for what is on them.
+
+**Your work.** If you think something here uses your work without proper credit, [open an issue](https://github.com/menach7/waving-at-photons/issues) and it will be fixed or removed.
+
 ## Your data
 
-There are no accounts, no cookies, no counters and no adverts. Your ticks for finished lessons and your choice of light or dark stay in your own browser.
+There are no accounts, no cookies, no counters and no adverts. Your ticks for finished lessons and your choice of light or dark stay in your own browser. The site is hosted on GitHub Pages, and [GitHub records visitors' IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) for security.
 
 ## Use it yourself
 

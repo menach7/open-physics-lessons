@@ -65,7 +65,8 @@ def top(root, here=""):
 
 def foot(root):
     report = f' <a href="{REPO}/issues">Report a mistake</a>' if REPO else ""
-    return (f'<footer><p>Free to use, share and change with credit: text and figures <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. '
+    return (f'<footer><p>For learning only; it may contain mistakes. <a href="{root}about.html#please-note">Please note</a></p>'
+            f'<p>Free to use, share and change with credit: text and figures <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. '
             f'{AUTHOR}. <a href="{root}about.html">How this was made</a>{report}</p></footer>')
 
 def head(root, name, about, path, more=""):

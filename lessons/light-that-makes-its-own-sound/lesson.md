@@ -7,7 +7,6 @@ goals:
 - Say how light and sound can feed each other in a fibre.
 - Say why a long fibre carries only a few thousandths of a watt of one pure colour.
 - Say what changes that limit.
-colour: P=red
 ---
 
 ::: lead

@@ -106,10 +106,10 @@ The matching surface current is $K=1.3/\mu_0\approx10^6$ A per metre: over 5000 
 An electron at speed $v$ on a circle of radius $r$ passes $v/2\pi r$ times each second, so $I=ev/2\pi r$ and
 $$m=I\pi r^2=\frac{evr}2=\frac e{2m_e}\,L,\qquad L=m_evr .$$
 The radius has dropped out. The moment is proportional to the angular momentum, and points the other way because the electron is negative. With $L=\hbar$,
-$$\mu_B=\frac{e\hbar}{2m_e}=9.27\times10^{-24}\ \text{A m}^2,$$
+$$\mu_\text{B}=\frac{e\hbar}{2m_e}=9.27\times10^{-24}\ \text{A m}^2,$$
 the Bohr magneton, the natural unit for the magnetism of atoms.
 
-Spin does not follow this rule: an electron's spin has only $\hbar/2$ along any axis, and yet gives about one whole $\mu_B$, twice what the rule says.
+Spin does not follow this rule: an electron's spin has only $\hbar/2$ along any axis, and yet gives about one whole $\mu_\text{B}$, twice what the rule says.
 :::
 :::::
 

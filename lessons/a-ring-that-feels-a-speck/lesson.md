@@ -7,7 +7,7 @@ goals:
 - Say why one speck turns one colour into two.
 - Say why only one of the two moves.
 - Work out the size of a speck from the distance between two dips.
-colour: a=gold b=gold r=red
+colour: r=red
 ---
 
 ::: lead

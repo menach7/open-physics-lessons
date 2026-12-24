@@ -1018,6 +1018,24 @@ say("E7: problem 2, MHz", 2.998e8 / (2 * math.pi / 5) / 1e6, 239, 0.005)
 say("E7: problem 2, degrees", math.degrees(math.atan2(4, 3)), 53, 0.01)
 say("E7: at 30 degrees the spacing doubles", 1 / math.sin(math.radians(30)), 2, 1e-9)
 
+# how-much-comes-back: Fresnel numbers, the special angles, the pane and the problems
+def _e8(n, deg):
+    a = math.radians(deg); ci = math.cos(a); ct = math.sqrt(1 - (math.sin(a) / n) ** 2)
+    return ((ci - n * ct) / (ci + n * ct)) ** 2, ((n * ci - ct) / (n * ci + ct)) ** 2
+_av = lambda n, d: sum(_e8(n, d)) / 2
+say("E8: glass straight on", _av(1.5, 0), 0.04, 1e-9)
+for _d, _v in ((60, 0.089), (80, 0.39), (89, 0.90)): say("E8: glass average at %d degrees" % _d, _av(1.5, _d), _v, 0.01)
+say("E8: water straight on", _av(1.333, 0), 0.020, 0.03)
+say("E8: diamond straight on", _av(2.42, 0), 0.17, 0.02)
+say("E8: special angle, glass", math.degrees(math.atan(1.5)), 56.3, 0.002)
+say("E8: special angle, water", math.degrees(math.atan(1.333)), 53.1, 0.002)
+say("E8: the other swing there", _e8(1.5, math.degrees(math.atan(1.5)))[0], 0.15, 0.02)
+say("E8: a pane, both faces", 2 * 0.04 / 1.04, 0.077, 0.005)
+say("E8: problem 1", _e8(1.5, 80)[0], 0.54, 0.005)
+say("E8: problem 2", 0.96 ** 10, 0.66, 0.01)
+say("E8: ten times straight on is at 80.5 degrees", float(_av(1.5, 79.9) < 0.40 < _av(1.5, 81.1)), 1)
+say("E8: the fields along the surface join for both swings", float(all(abs(1 + (math.cos(math.radians(d)) - 1.5 * math.sqrt(1 - (math.sin(math.radians(d)) / 1.5) ** 2)) / (math.cos(math.radians(d)) + 1.5 * math.sqrt(1 - (math.sin(math.radians(d)) / 1.5) ** 2)) - 2 * math.cos(math.radians(d)) / (math.cos(math.radians(d)) + 1.5 * math.sqrt(1 - (math.sin(math.radians(d)) / 1.5) ** 2))) < 1e-12 for d in (0, 30, 60, 85))), 1)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

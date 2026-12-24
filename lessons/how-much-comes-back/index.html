@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much comes back: Fresnel equations | Waving at Photons</title>
+<meta name="description" content="Fresnel equations: Why a window is a mirror at night. A free lesson with pictures you can move.">
+<meta property="og:title" content="How much comes back: Fresnel equations">
+<meta property="og:description" content="Fresnel equations: Why a window is a mirror at night. A free lesson with pictures you can move.">
+<link rel="canonical" href="https://menach7.github.io/waving-at-photons/lessons/how-much-comes-back/index.html">
+<meta property="og:url" content="https://menach7.github.io/waving-at-photons/lessons/how-much-comes-back/index.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://menach7.github.io/waving-at-photons/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230c0f1f%22/%3E%3Cpath%20d%3D%22M3%2016q3.25-13%206.5%200t6.5%200%206.5%200%206.5%200%22%20fill%3D%22none%22%20stroke%3D%22%23a093ff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223.5%22%20fill%3D%22%23ffd166%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "How much comes back", "description": "Why a window is a mirror at night.", "keywords": "Fresnel equations", "inLanguage": "en", "isAccessibleForFree": true, "timeRequired": "PT30M", "license": "https://creativecommons.org/licenses/by/4.0/", "educationalLevel": "Upper secondary to undergraduate", "teaches": ["Say why a surface between two clear things sends some light back.", "Say how the share depends on the angle and the direction of the swing.", "Explain why one swing sends nothing back at one angle."], "author": {"@type": "Person", "name": "Menachem Guttmann"}}</script>
+</head>
+<body data-lesson="how-much-comes-back">
+<a class="skip" href="#main">Skip to the lesson</a>
+<nav class="bar" aria-label="Site"><a href="../../index.html">Home</a><details class="menu"><summary>All lessons</summary><div class="paths" style="--rows:7"><details name="menu-path" data-path="electron" style="--p-light:#4b3cc9;--p-dark:#a093ff;--panel-light:#efedfb;--panel-dark:#1d1a48"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 17q3-13 6 0t6 0"/><circle cx="23.5" cy="16" r="6" fill="currentColor" stroke="none"/></svg>Follow the electron</summary><div><a href="../../lessons/light-comes-in-lumps/index.html">Light comes in lumps</a><a href="../../lessons/two-ways-at-once/index.html">Two ways at once</a><a href="../../lessons/one-photon-two-roads/index.html">One photon, two roads</a><a href="../../lessons/you-cannot-pin-it-down/index.html">You cannot pin it down</a><a href="../../lessons/why-a-small-box-has-steps/index.html">Why a small box has steps</a><a href="../../lessons/how-still-waves-move/index.html">How still waves move</a><a href="../../lessons/a-spring-that-never-rests/index.html">A spring that never rests</a><a href="../../lessons/through-the-wall/index.html">Through the wall</a></div></details><details name="menu-path" data-path="atom" style="--p-light:#00756a;--p-dark:#35c9b4;--panel-light:#e4f3f1;--panel-dark:#0b3034"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="14" ry="5.6" transform="rotate(35 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.6" transform="rotate(-35 16 16)"/><circle cx="16" cy="16" r="3.2" fill="currentColor" stroke="none"/></svg>Follow the atom</summary><div><a href="../../lessons/the-shape-of-an-atom/index.html">The shape of an atom</a><a href="../../lessons/how-atoms-make-light/index.html">How an atom makes light</a><a href="../../lessons/which-jumps-shine/index.html">Which jumps shine</a><a href="../../lessons/no-two-alike/index.html">No two alike</a><a href="../../lessons/why-atoms-hold-together/index.html">Why atoms hold together</a><a href="../../lessons/why-metal-conducts/index.html">Why metal conducts and glass does not</a><a href="../../lessons/light-from-a-junction/index.html">Light from a junction</a><a href="../../lessons/a-current-from-light/index.html">A current from light</a><a href="../../lessons/why-hot-things-glow/index.html">Why hot things glow</a><a href="../../lessons/light-that-copies-itself/index.html">Light that copies itself</a></div></details><details name="menu-path" data-path="spin" style="--p-light:#ad1f78;--p-dark:#f583c4;--panel-light:#f9e9f3;--panel-dark:#3a1538"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V4M9.5 10.5 16 3.5l6.5 7"/><path d="M12.5 16.6C7 17.2 3 18.8 3 20.8c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5c0-2-4-3.6-9.5-4.2"/></svg>Follow the spin</summary><div><a href="../../lessons/a-current-is-a-magnet/index.html">A current is a magnet</a><a href="../../lessons/turned-or-pulled/index.html">Turned or pulled</a><a href="../../lessons/spin-has-two-answers/index.html">Spin has only two answers</a><a href="../../lessons/why-a-spin-goes-round/index.html">Why a spin goes round</a><a href="../../lessons/turn-it-twice/index.html">Turn it twice</a><a href="../../lessons/two-spins-one-answer/index.html">Two spins, one answer</a><a href="../../lessons/the-quantum-bit/index.html">The quantum bit</a></div></details><details name="menu-path" data-path="magnet" style="--p-light:#b23a0e;--p-dark:#ff9166;--panel-light:#fcebe4;--panel-dark:#431b1c"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 20v-5.5a8 8 0 0 1 16 0V20" stroke-width="6.5" stroke-linecap="butt"/><path d="M8 23v5.5M24 23v5.5" stroke-width="6.5" stroke-linecap="butt"/></svg>Follow the magnet</summary><div><a href="../../lessons/a-magnet-that-falls-slowly/index.html">A magnet that falls slowly</a><a href="../../lessons/a-force-that-only-turns/index.html">A force that only turns</a><a href="../../lessons/one-machine-two-jobs/index.html">One machine, two jobs</a><a href="../../lessons/pulled-in-or-pushed-out/index.html">Pulled in or pushed out</a><a href="../../lessons/metal-without-resistance/index.html">Metal without resistance</a><a href="../../lessons/why-iron-remembers/index.html">Why iron remembers</a><a href="../../lessons/flip-the-spins/index.html">Flip the spins and the iron turns</a></div></details><details name="menu-path" data-path="light" style="--p-light:#7d5a00;--p-dark:#ffd166;--panel-light:#faf1d8;--panel-dark:#352a0c"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 28 26H4Z"/><path d="M1 19.5 10 15.5M22 15.5l9 2M22.5 17l8 5.5"/></svg>Follow the light</summary><div><a href="../../lessons/what-waves-in-light/index.html">What waves in light?</a><a href="../../lessons/why-glass-splits-colours/index.html">Why glass splits colours</a><a href="../../lessons/why-the-sky-is-blue/index.html">Why the sky is blue</a><a href="../../lessons/light-that-cannot-get-out/index.html">Light that cannot get out</a><a href="../../lessons/how-a-lens-makes-a-picture/index.html">How a lens makes a picture</a><a href="../../lessons/squeeze-light-and-it-spreads/index.html">Squeeze light and it spreads</a><a href="../../lessons/colours-of-a-soap-film/index.html">Colours of a soap film</a><a href="../../lessons/a-filter-that-lets-more-through/index.html">A filter that lets more through</a><a href="../../lessons/one-crystal-two-speeds/index.html">One crystal, two speeds</a><a href="../../lessons/holding-a-bead/index.html">Holding a bead with light</a></div></details><details name="menu-path" data-path="ring" style="--p-light:#0063ad;--p-dark:#66b8ff;--panel-light:#e4f0fa;--panel-dark:#0c2a4d"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13.5" r="10"/><path d="M2 28h28"/><circle cx="23.5" cy="7" r="4" fill="currentColor" stroke="none"/></svg>Follow the ring</summary><div><a href="../../lessons/light-between-two-mirrors/index.html">Light between two mirrors</a><a href="../../lessons/light-in-circles/index.html">Light in circles</a><a href="../../lessons/getting-light-into-a-ring/index.html">Getting light into a ring</a><a href="../../lessons/the-belt-of-light/index.html">The belt of light</a><a href="../../lessons/a-ring-that-feels-a-speck/index.html">A ring that feels a speck</a><a href="../../lessons/a-ring-that-warms-itself/index.html">A ring that warms itself</a><a href="../../lessons/a-ruler-made-of-light/index.html">A ruler made of light</a></div></details><details name="menu-path" data-path="laser" style="--p-light:#2a7519;--p-dark:#8bdc6c;--panel-light:#e8f4e3;--panel-dark:#14320f"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 16H31" stroke-width="4"/><path d="M10 3v5M10 24v5M1 16h2.5M3.6 9.6l3 3M3.6 22.4l3-3M16.4 9.6l-3 3M16.4 22.4l-3-3"/><circle cx="10" cy="16" r="3.6" fill="currentColor" stroke="none"/></svg>Follow the laser</summary><div><a href="../../lessons/how-a-material-swallows-light/index.html">How a material swallows light</a><a href="../../lessons/how-long-light-remembers/index.html">How long light remembers</a><a href="../../lessons/crystals-that-turn-light/index.html">Crystals that turn light</a><a href="../../lessons/a-voltage-that-switches-light/index.html">A voltage that switches light</a><a href="../../lessons/a-one-way-street-for-light/index.html">A one-way street for light</a><a href="../../lessons/two-reds-make-a-green/index.html">Two reds make a green</a><a href="../../lessons/keeping-in-step/index.html">Keeping in step</a><a href="../../lessons/why-a-line-is-never-sharp/index.html">Why a line is never sharp</a><a href="../../lessons/which-colours-a-laser-picks/index.html">Which colours a laser picks</a><a href="../../lessons/a-laser-in-a-tube-of-gas/index.html">A laser in a tube of gas</a><a href="../../lessons/one-giant-flash/index.html">One giant flash</a><a href="../../lessons/the-shortest-flash/index.html">The shortest flash</a><a href="../../lessons/a-laser-on-a-chip/index.html">A laser on a chip</a><a href="../../lessons/light-held-in-a-sandwich/index.html">Light held in a sandwich</a></div></details><details name="menu-path" data-path="signal" style="--p-light:#46536e;--p-dark:#b4c3e2;--panel-light:#eaeef6;--panel-dark:#262f45" open><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 24h6V8h8v16h7V8h9"/></svg>Follow the signal</summary><div><a href="../../lessons/a-wave-on-a-wire/index.html">A wave on a wire</a><a href="../../lessons/echoes-in-a-cable/index.html">Echoes in a cable</a><a href="../../lessons/waves-that-stand-on-a-line/index.html">Waves that stand on a line</a><a href="../../lessons/getting-all-the-power-across/index.html">Getting all the power across</a><a href="../../lessons/settle-spread-or-travel/index.html">Settle, spread or travel</a><a href="../../lessons/any-shape-from-simple-shapes/index.html">Any shape from simple shapes</a><a href="../../lessons/waves-in-every-direction/index.html">Waves in every direction</a><a href="../../lessons/how-much-comes-back/index.html" aria-current="page">How much comes back</a></div></details><details name="menu-path" data-path="sound" style="--p-light:#8a2bb0;--p-dark:#d79bff;--panel-light:#f5e9fb;--panel-dark:#321245"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="16" r="4" fill="currentColor" stroke="none"/><path d="M13 9.5a9 9 0 0 1 0 13M18.5 5.5a15 15 0 0 1 0 21M24 1.5a21 21 0 0 1 0 29"/></svg>Follow the sound</summary><div><a href="../../lessons/what-waves-in-sound/index.html">What waves in sound?</a><a href="../../lessons/stretch-squeeze-and-slide/index.html">Stretch, squeeze and slide</a><a href="../../lessons/three-speeds-in-one-crystal/index.html">Three speeds in one crystal</a><a href="../../lessons/squeezed-plastic-shows-colours/index.html">Squeezed plastic shows colours</a><a href="../../lessons/how-few-numbers-a-crystal-needs/index.html">How few numbers a crystal needs</a><a href="../../lessons/sound-that-bends-light/index.html">Sound that bends light</a><a href="../../lessons/light-switched-by-sound/index.html">Light switched by sound</a><a href="../../lessons/a-fibre-that-listens/index.html">A fibre that listens</a><a href="../../lessons/how-well-a-fibre-hears/index.html">How well a fibre hears</a><a href="../../lessons/light-you-can-hear/index.html">Light you can hear</a><a href="../../lessons/seeing-blood-with-sound/index.html">Seeing blood with sound</a><a href="../../lessons/light-that-bounces-off-sound/index.html">Light that bounces off sound</a><a href="../../lessons/light-that-makes-its-own-sound/index.html">Light that makes its own sound</a></div></details></div></details><a href="../../words.html">Words</a><a href="../../practice.html">Practice</a><a href="../../problems.html">Problems</a><a href="../../projects.html">Do it yourself</a><a href="../../teach.html">For teachers</a><a href="../../about.html">About</a><button id="theme" type="button">Light or dark</button></nav>
+<main id="main">
+<div class="name"><h1>How much comes back</h1><p class="topic" data-path="signal" style="--p-light:#46536e;--p-dark:#b4c3e2;--panel-light:#eaeef6;--panel-dark:#262f45"><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 24h6V8h8v16h7V8h9"/></svg>Fresnel equations</p><p class="soft">About 30 minutes. Best after <a href="../waves-in-every-direction/index.html">Waves in every direction</a> and <a href="../echoes-in-a-cable/index.html">Echoes in a cable</a>.</p></div>
+<div class="open"><div class="lead">
+<p>At night your window is a mirror. By day it is not. Did the glass change?</p>
+</div>
+<h2 id="see-it">See it</h2>
+
+<div class="fig">
+<div id="fig1">
+
+</div>
+<p><span class="soft">Left: a lamp, a surface and an eye, from the side. Right: the surface, much enlarged, with the electric field of the three waves. Angles are measured from the straight-on line, the dashed one.</span></p>
+</div>
+<div class="txt">
+<p>No, the glass did not change. It always sends back about 8%, some at each face. By day the light from outside drowns that. At night it is dark outside, and your bright room is what you see.</p>
+<p><strong>Guess first.</strong> You look at the glass more and more flatly. Does it send back more or less?</p>
+<details>
+<summary>
+Check your guess
+</summary>
+<p>More. Seen almost along its surface, even a clear pane is nearly a perfect mirror.</p>
+</details>
+<p>Change the angle. Then turn the swing of the field.</p>
+</div>
+
+<aside class="goals" aria-label="About this lesson"><p>Afterwards you can:</p><ul><li>Say why a surface between two clear things sends some light back.</li><li>Say how the share depends on the angle and the direction of the swing.</li><li>Explain why one swing sends nothing back at one angle.</li></ul></aside></div>
+<h2 id="the-physics">The physics</h2>
+<p><strong>The fields must join.</strong> Along the surface, the electric field just above must equal the field just below. A wave going in and a wave going through cannot do that by themselves. A third wave, coming back, makes up the difference.</p>
+<p><strong>Who sends it back.</strong> The passing wave shakes the electrons in the glass. Each shaking electron sends out waves. Together, the ones near the surface make the returning wave.</p>
+<p><strong>The special angle.</strong> An electron sends nothing along the line it swings on. When the field swings in the page, there is one angle at which that line points exactly the way the returning light would have to go. Then nothing comes back. <a href="../a-filter-that-lets-more-through/index.html">A filter that lets more through</a> uses this angle.</p>
+<h3 id="glare">Glare</h3>
+<p>Light bounced off water or a wet road swings mostly level. Polarising sunglasses block a level swing, so most of that glare does not reach your eyes.</p>
+<h2 id="the-whole-curve">The whole curve</h2>
+<div class="two">
+<div class="fig">
+<div id="fig2">
+
+</div>
+<p><span class="soft">The share of light that comes back from one face, against the angle. One curve for each way of swinging, and their average, which is what ordinary light does.</span></p>
+</div>
+<div class="txt">
+<p><strong>Guess first.</strong> At the special angle for glass, one swing gives nothing back. Does the other also give little?</p>
+<details>
+<summary>
+Check your guess
+</summary>
+<p>No, about 15%. Only one of the two vanishes there.</p>
+</details>
+<p>Compare water, glass and diamond.</p>
+</div>
+</div>
+<h2 id="the-maths">The maths</h2>
+<div class="two">
+<section id="straight-on" class="txt">
+<h3>1. Straight on</h3>
+<p>Join the electric and the magnetic field along the surface. Going straight from index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math> into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>2</mn></msub><annotation encoding="application/x-tex">n_2</annotation></semantics></math>, the returning field is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> times the incoming one and the share of power is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><msub><mi>n</mi><mn>2</mn></msub></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">R=r^2=\left(\frac{n_1-n_2}{n_1+n_2}\right)^2.</annotation></semantics></math>
+This is the rule of <a href="../echoes-in-a-cable/index.html">echoes in a cable</a>, with an impedance that goes as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math>. For glass of 1.5 it gives 4.0%, for water 2.0%, for diamond 17%.</p>
+</section>
+<section id="at-a-slant" class="txt">
+<h3>2. At a slant</h3>
+<p>With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><mi>θ</mi><mo>=</mo><mi>n</mi><mrow><mspace width="0.17em"/><mi mathvariant="normal">sin</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><msub><mi>θ</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\sin\theta=n\sin\theta_t</annotation></semantics></math>, for light in air,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><mi>θ</mi><mo>−</mo><mi>n</mi><mrow><mspace width="0.17em"/><mi mathvariant="normal">cos</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><msub><mi>θ</mi><mi>t</mi></msub></mrow><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><mi>θ</mi><mo>+</mo><mi>n</mi><mrow><mspace width="0.17em"/><mi mathvariant="normal">cos</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><msub><mi>θ</mi><mi>t</mi></msub></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>r</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mrow><mspace width="0.17em"/><mi mathvariant="normal">cos</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><mi>θ</mi><mo>−</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><msub><mi>θ</mi><mi>t</mi></msub></mrow><mrow><mi>n</mi><mrow><mspace width="0.17em"/><mi mathvariant="normal">cos</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><mi>θ</mi><mo>+</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><msub><mi>θ</mi><mi>t</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">r_s=\frac{\cos\theta-n\cos\theta_t}{\cos\theta+n\cos\theta_t},\qquad r_p=\frac{n\cos\theta-\cos\theta_t}{n\cos\theta+\cos\theta_t}.</annotation></semantics></math>
+Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> swings level with the surface and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> in the page. These are the <em><button type="button" class="word" popovertarget="word-0">Fresnel equations</button></em>. The top of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>p</mi></msub><annotation encoding="application/x-tex">r_p</annotation></semantics></math> is zero when
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tan</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><mi>θ</mi><mo>=</mo><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\tan\theta=n,</annotation></semantics></math>
+at 56.3° for glass and 53.1° for water. For glass the average is 8.9% at 60°, 39% at 80° and 90% at 89°.</p>
+</section>
+</div>
+<h3 id="what-this-picture-leaves-out">What this picture leaves out</h3>
+<p>Metals take up light and follow other numbers. A pane has two faces, and light bounces between them: straight on, 7.7% comes back. The index changes a little with colour. A rough surface sends the light back in many directions.</p>
+<h2 id="say-it-back">Say it back</h2>
+<p>Why does any light come back from clear glass?</p>
+<details>
+<summary>
+One possible answer
+</summary>
+<p>The field along the surface must be the same on both sides. The wave going in and the wave going on cannot both do that unless a third wave goes back.</p>
+</details>
+<div class="card">
+<p>A surface sends some light back so that the fields can join. The flatter you look, the more comes back, and at one angle one swing gives none.</p>
+</div>
+<h2 id="check-yourself">Check yourself</h2>
+<div class="quiz" role="group" aria-labelledby="ask1"><p id="ask1">1. Window glass at night, compared with by day, sends back</p><details name="q1" data-ok><summary>the same share.</summary><p><strong>Yes.</strong> Only what else you can see has changed.</p></details><details name="q1"><summary>much more.</summary><p><strong>Not quite.</strong> The glass does not know the time.</p></details><details name="q1"><summary>nothing.</summary><p><strong>Not quite.</strong> It is the mirror you see at night.</p></details></div>
+<div class="quiz" role="group" aria-labelledby="ask2"><p id="ask2">2. Looking straight down into water, about how much light comes back?</p><details name="q2" data-ok><summary>2%.</summary><p><strong>Yes.</strong> Water is a weak mirror straight on.</p></details><details name="q2"><summary>20%.</summary><p><strong>Not quite.</strong> That is far more than water gives.</p></details><details name="q2"><summary>none.</summary><p><strong>Not quite.</strong> Some always returns, straight on.</p></details></div>
+<div class="quiz" role="group" aria-labelledby="ask3"><p id="ask3">3. At the special angle, what comes back from glass?</p><details name="q3" data-ok><summary>only light that swings level with the surface.</summary><p><strong>Yes.</strong> The other swing has vanished.</p></details><details name="q3"><summary>nothing at all.</summary><p><strong>Not quite.</strong> Only one of the two swings vanishes.</p></details><details name="q3"><summary>all of it.</summary><p><strong>Not quite.</strong> That happens only along the surface.</p></details></div>
+<h2 id="try-it-on-paper">Try it on paper</h2>
+<div class="two">
+<div class="txt">
+<p><strong>1.</strong> Light swinging level with the glass meets a window at 80° from straight on. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">n=1.5</annotation></semantics></math>. How much comes back from one face?</p>
+<details>
+<summary>
+Worked answer
+</summary>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><msub><mi>θ</mi><mi>t</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><msup><mn>80</mn><mo>∘</mo></msup><mi>/</mi><mn>1.5</mn><mo>=</mo><mn>0.657</mn></mrow><annotation encoding="application/x-tex">\sin\theta_t=\sin80^\circ/1.5=0.657</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><msub><mi>θ</mi><mi>t</mi></msub><mo>=</mo><mn>0.754</mn></mrow><annotation encoding="application/x-tex">\cos\theta_t=0.754</annotation></semantics></math>. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>s</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.174</mn><mo>−</mo><mn>1.131</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>0.174</mn><mo>+</mo><mn>1.131</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>0.73</mn></mrow><annotation encoding="application/x-tex">r_s=(0.174-1.131)/(0.174+1.131)=-0.73</annotation></semantics></math>. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>0.54</mn></mrow><annotation encoding="application/x-tex">R=0.54</annotation></semantics></math>, so 54%.</p>
+</details>
+</div>
+<div class="txt">
+<p><strong>2.</strong> Light goes straight through five panes of index 1.5. Ignoring light that bounces more than once, how much gets through?</p>
+<details>
+<summary>
+Worked answer
+</summary>
+<p>Ten faces, each letting 96% through: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.96</mn><mn>10</mn></msup><mo>=</mo><mn>0.66</mn></mrow><annotation encoding="application/x-tex">0.96^{10}=0.66</annotation></semantics></math>, about two thirds.</p>
+</details>
+</div>
+</div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Fresnel_equations">Fresnel equations</a>. The formulas, 4% and 8% for glass.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Brewster%27s_angle">Brewster’s angle</a>. The special angle, the electrons, and polarising sunglasses.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/One-way_mirror">One-way mirror</a>. Why the bright side sees itself.</li>
+</ul>
+<h2 id="go-further">Go further</h2>
+<ul>
+<li><strong>Do:</strong> look at a shiny floor or a pond through polarising sunglasses, and tilt your head from side to side. When is the glare least?</li>
+<li><strong>Read:</strong> <a href="../a-filter-that-lets-more-through/index.html">A filter that lets more through</a>, where the special angle turns ordinary light into one swing.</li>
+</ul>
+
+<nav class="next" aria-label="Before and next"><a href="../waves-in-every-direction/index.html">Before: Waves in every direction</a><a href="../what-waves-in-sound/index.html">Next: What waves in sound?</a></nav>
+<div popover class="meaning" id="word-0"><b>Fresnel equations</b> <span>The rules for how much light a surface sends back and lets through.</span> <a href="../../words.html">All words</a></div>
+</main>
+<footer><p>For learning only; it may contain mistakes. <a href="../../about.html#please-note">Please note</a></p><p>Free to use, share and change with credit: text and figures <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. Menachem Guttmann. <a href="../../about.html">How this was made</a> <a href="https://github.com/menach7/waving-at-photons/issues">Report a mistake</a></p></footer>
+<script src="../../lab.js"></script>
+<script src="../../parts.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

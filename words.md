@@ -77,6 +77,7 @@
 - Fourier transform | how-long-light-remembers | A sum that says which steady waves a signal is made of. | find: Fourier transform
 - Frequency | light-comes-in-lumps | How many times something repeats in one second. Measured in hertz (Hz).
 - Frequency comb | a-ruler-made-of-light | Light made of many colours at exactly even steps in frequency, like the marks on a ruler. | find: comb
+- Fresnel equations | how-much-comes-back | The rules for how much light a surface sends back and lets through. | find: Fresnel equations
 - Gain | which-colours-a-laser-picks | How strongly a material makes passing light stronger. | find: Gain
 - Gate | the-quantum-bit | One step that turns a quantum bit in a fixed way.
 - Gauge length | how-well-a-fibre-hears | The length of fibre between the two marks whose echoes are compared. | find: gauge length

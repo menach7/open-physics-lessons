@@ -103,6 +103,7 @@ PATHS = [
   ("settle-spread-or-travel", 'Why the first cable under the ocean was so slow.'),
   ("any-shape-from-simple-shapes", 'Why a string sounds bright near its end and mellow in the middle.'),
   ("waves-in-every-direction", "Why a satellite's waves arrive flat."),
+  ("how-much-comes-back", 'Why a window is a mirror at night.'),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),

@@ -741,3 +741,8 @@ def t():      # round waves leave a source and arrive nearly straight
         s += stroke(line([(26 + r * math.cos(a / 20), 75 + r * math.sin(a / 20)) for a in range(-14, 15)]), R, 4)
     return s + stroke("M178 20Q186 75 178 130", R, 4) + stroke("M208 20V130", R, 5) + stroke("M224 20V130", C, 3, .6)
 PICTURES["waves-in-every-direction"] = t()
+def t():      # light meets a surface: most goes through, some comes back
+    s = f'<rect y="86" width="240" height="64" fill="{C}" opacity=".18"/>' + stroke("M0 86H240", I, 4)
+    s += stroke("M38 16L118 86", P, 8) + stroke("M118 86L198 16", R, 3) + stroke("M118 86L160 150", P, 7)
+    return s + stroke("M118 20V140", I, 2, .5, ' stroke-dasharray="4 7"')
+PICTURES["how-much-comes-back"] = t()

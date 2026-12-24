@@ -19,7 +19,12 @@ a { color: var(--violet); text-underline-offset: 3px; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 14px 4vw; border-bottom: 1px solid var(--line); }
 .bar a { color: var(--ink); text-decoration: none; }
 .bar a:hover { text-decoration: underline; }
-.bar button { margin-left: auto; }
+.bar .links { display: contents; }
+.bar .burger { display: none; }
+.bar #theme { margin-left: auto; }
+/* One row from 860 px up: the gaps and the letters give way first. */
+@media (min-width: 860px) { .bar { flex-wrap: nowrap; white-space: nowrap; } }
+@media (min-width: 860px) and (max-width: 1100px) { .bar { gap: 10px clamp(9px, 1.5vw, 20px); padding-inline: 2vw; font-size: 16px; } .bar #theme { font-size: 15px; padding-inline: 10px; } }
 button { font: inherit; font-size: 16px; color: var(--ink); background: var(--wash); border: 1px solid var(--line);
   border-radius: 6px; padding: 6px 14px; cursor: pointer; }
 button:hover { border-color: var(--ink); }
@@ -71,7 +76,10 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 table { border-collapse: collapse; margin: 0 0 16px; }
 th, td { text-align: left; padding: 6px 22px 6px 0; border-bottom: 1px solid var(--line); }
 .menu { position: relative; background: none; padding: 0; margin: 0; }
-.menu summary { font-weight: 400; }
+.menu summary { font-weight: 400; list-style: none; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu > summary::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); }      /* the arrow is drawn */
+.menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
 /* The menu: the paths at the left, the lessons of the open one beside them. */
 .menu .paths { position: absolute; z-index: 3; top: 36px; left: 0; width: min(88vw, 860px); min-height: calc(var(--rows) * 32px + 40px); max-height: calc(100vh - 90px); overflow: auto; padding: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 40px rgb(0 0 0 / .18); }
 .paths details { background: none; border-radius: 0; padding: 0; margin: 0; max-width: none; }
@@ -192,13 +200,25 @@ footer p { max-width: none; }
 @media (max-width: 1100px) { .path { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .all { display: block; } .cards { position: static; max-height: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
   .cards a { flex-direction: column; justify-content: center; gap: 4px; padding: 10px 4px; text-align: center; } .cards i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .cards b { font-size: 16px; text-transform: capitalize; } .cards small { font-size: 13px; } }
-@media (max-width: 760px) { .menu { position: static; } .menu .paths { left: 4vw; right: 4vw; width: auto; top: auto; min-height: 0; max-height: none; } .paths summary { width: auto; } .paths details > div { position: static; columns: 1; padding: 4px 12px 10px 50px; } }
+/* Narrower than one row: "Menu" and the light or dark button share a line, and the entries open below them, one under the other.
+   Not a row that slides sideways: that hides entries. */
+@media (max-width: 859px) {
+  .js .bar .burger { display: inline-block; }
+  .js .bar .links { display: none; }
+  .js .bar.unfolded .links { display: flex; flex-direction: column; order: 1; flex-basis: 100%; }
+  .js .bar.unfolded .links > a { padding: 9px 0; }
+  .js .bar.unfolded .menu > summary { padding: 9px 0; }
+  .menu { position: static; }
+  .menu .paths { position: static; width: auto; min-height: 0; max-height: none; margin-bottom: 8px; box-shadow: none; }
+  .paths summary { width: auto; }
+  .paths details > div { position: static; columns: 1; padding: 4px 12px 10px 50px; }
+}
 /* A short window, as on a small laptop: less blank space above and inside the figure, so that it and its sliders fit on one screen. */
 @media (min-width: 901px) and (max-height: 800px) { body[data-lesson] .bar { padding-block: 5px; } .name { margin: 6px 0 2px; } .name h1 { font-size: 38px; } .open > .fig .view { padding-block: 4px; } .open > .fig .row { margin: 5px 0; } .open > .fig .row:first-child { margin-top: 0; } .open > .fig .panel { padding: 3px 14px 5px; margin-bottom: 5px; } .open > .fig .sliders { row-gap: 0; } .open > .fig .panel input[type="range"] { height: 24px; } .open > .fig .buttons { margin-top: 2px; } .open > .fig .panel button { padding-block: 2px; } }
 @media (max-width: 900px) { .name .soft { margin-left: 0; flex-basis: 100%; } }     /* on a phone: title, physics name, minutes */
 @media (max-width: 900px) { .two:has(> .fig), .open { grid-template-columns: minmax(0, 1fr); gap: 0; } .two:has(> .fig) { gap: 24px; } .open > *, .open > .fig { grid-column: 1; grid-row: auto; } .open > .fig { margin-bottom: 20px; } .open h2 { margin: 20px 0 10px; } .name h1 { font-size: 36px; } .two, .start, .open { grid-template-columns: minmax(0, 1fr); gap: 24px; } h1 { font-size: 38px; } }
 @media (max-width: 900px) { .hero { display: block; } .welcome { position: static; width: auto; margin: 0 0 20px; padding: 0; } .hero #hero .view { height: auto; display: block; } .hero .panel { top: auto; bottom: 14px; right: auto; left: 14px; } }
-@media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .path p { font-size: 15px; } .hero .view canvas { width: 230%; margin-left: -130%; } .hero .view::before { content: none; } body { font-size: 17px; } h2 { margin-top: 52px; } .bar button { margin-left: 0; }
+@media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .path p { font-size: 15px; } .hero .view canvas { width: 230%; margin-left: -130%; } .hero .view::before { content: none; } body { font-size: 17px; } h2 { margin-top: 52px; }
   .view { overflow-x: auto; padding: 14px; } .view canvas { width: 640px; } .view::before { content: "Slide the picture sideways, or turn your phone."; position: sticky; left: 0; display: block; width: max-content; font-size: 14px; color: var(--soft); }
   .panel { padding-inline: 14px; } .sliders { grid-template-columns: minmax(0, 1fr); } .slider { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name value" "slider slider"; } .slider > label { grid-area: name; } .slider > .val { grid-area: value; } .slider > input { grid-area: slider; } input[type="range"] { height: 36px; } .next { flex-direction: column; gap: 16px; } }
 @media print { .view { background: none; padding: 0; } .bar, .skip, .row, .panel, .next, .hero .view, .go, .search, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; }

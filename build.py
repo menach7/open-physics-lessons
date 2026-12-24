@@ -60,9 +60,9 @@ def top(root, here=""):
     groups = "".join(f'<details name="menu-path" {colours(p)}{" open" if p == shown else ""}><summary>{sign(p)}{p}</summary><div>'
                      + "".join(f'<a href="{root}lessons/{s}/index.html"{now(s)}>{title(s)}</a>' for s, _ in L) + "</div></details>" for p, _, L in PATHS if L)
     rows = (max(len(L) for _, _, L in PATHS) + 1) // 2
-    return (f'<a class="skip" href="#main">Skip to the lesson</a>\n<nav class="bar" aria-label="Site"><a href="{root}index.html"{now("home")}>Home</a>'
+    return (f'<a class="skip" href="#main">Skip to the lesson</a>\n<nav class="bar" aria-label="Site"><button class="burger" type="button" aria-expanded="false" aria-controls="entries">Menu</button><div class="links" id="entries"><a href="{root}index.html"{now("home")}>Home</a>'
             f'<details class="menu"><summary>All lessons</summary><div class="paths" style="--rows:{rows}">{groups}</div></details>'
-            + "".join(f'<a href="{root}{f}.html"{now(f)}>{n}</a>' for f, n in PAGES) + '<button id="theme" type="button">Light or dark</button></nav>')
+            + "".join(f'<a href="{root}{f}.html"{now(f)}>{n}</a>' for f, n in PAGES) + '</div><button id="theme" type="button">Light or dark</button></nav>')
 
 def foot(root):
     report = f' <a href="{REPO}/issues">Report a mistake</a>' if REPO else ""

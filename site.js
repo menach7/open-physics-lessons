@@ -4,6 +4,7 @@
   let saved = null;
   try { saved = localStorage.getItem("theme"); } catch (e) { /* storage may be blocked */ }
   root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  root.classList.add("js");      // with scripts, a narrow screen folds the bar's entries behind a Menu button; without, they all show
   addEventListener("DOMContentLoaded", () => {
     const b = document.getElementById("theme");
     const label = () => { b.textContent = root.dataset.theme === "dark" ? "Light page" : "Dark page"; };
@@ -118,9 +119,14 @@
     });
     wide(); addEventListener("resize", wide); document.addEventListener("toggle", wide, true);     // formulas in a folded answer have no width until it opens
 
-    // The menu closes with Escape or a click elsewhere.
-    const menu = one(".menu");
-    addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
+    // The menu closes with Escape or a click elsewhere. On a narrow screen Escape closes the list of entries behind "Menu" too.
+    const menu = one(".menu"), burger = one(".burger"), bar = one(".bar");
+    const unfold = (open) => { bar.classList.toggle("unfolded", open); burger.setAttribute("aria-expanded", open); if (!open) menu.open = false; };
+    burger.addEventListener("click", () => unfold(!bar.classList.contains("unfolded")));
+    addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (menu.open) { menu.open = false; menu.firstElementChild.focus(); } else if (bar.classList.contains("unfolded")) { unfold(false); burger.focus(); }
+    });
     addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   });
 })();

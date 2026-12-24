@@ -1393,6 +1393,26 @@ say("N1: a patch at 30 against 150 degrees", (math.sin(math.radians(75)) / math.
 say("N1: gold nucleus radius (fm)", 1.2 * 197 ** (1 / 3), 7, 0.01)
 say("N1: gold atom over nucleus", 144e3 / 7, 20000, 0.05)
 
+# the-glue-in-the-middle: the drop formula with Rohlf's numbers, measured binding from NIST masses, and the push of two protons
+def _gB(Z, N):
+    A = Z + N
+    p = 11.18 / A ** .5 if (Z % 2 == 0 and N % 2 == 0) else (-11.18 / A ** .5 if (Z % 2 and N % 2) else 0)
+    return 15.75 * A - 17.8 * A ** (2 / 3) - 0.711 * Z * (Z - 1) / A ** (1 / 3) - 23.7 * (A - 2 * Z) ** 2 / A + p
+_gM = lambda Z, A, M: (Z * 1.00782503223 + (A - Z) * 1.00866491606 - M) * 931.49410372 / A      # measured, from atomic masses
+for _n, _z, _a, _m, _fig in (("helium-4", 2, 4, 4.00260325413, 7.07), ("carbon-12", 6, 12, 12.0, 7.68), ("oxygen-16", 8, 16, 15.99491461957, 7.98),
+        ("iron-56", 26, 56, 55.93493633, 8.79), ("tin-120", 50, 120, 119.90220163, 8.50), ("lead-208", 82, 208, 207.9766525, 7.87), ("uranium-238", 92, 238, 238.0507884, 7.57)):
+    say("N2: measured, " + _n, _gM(_z, _a, _m), _fig, 1e-3)
+say("N2: uranium-235 measured", _gM(92, 235, 235.0439301), 7.59, 1e-3)
+say("N2: formula, iron-56", _gB(26, 30) / 56, 8.85, 1e-3)
+say("N2: formula, uranium-235", _gB(92, 143) / 235, 7.64, 1e-3)
+say("N2: formula, lead-208", _gB(82, 126) / 208, 7.86, 1e-3)
+say("N2: formula, helium-4", _gB(2, 2) / 4, 5.7, 3e-3)
+_gbest = max((_gB(z, n) / (z + n), z + n) for z in range(1, 101) for n in range(0, 151) if z + n >= 4)
+say("N2: the most the figure can reach", _gbest[0], 8.86, 1e-3)
+say("N2: two protons 2 fm apart (N)", 1.43996 * 1.602176634e-13 / 4 / 1e-15, 58, 6e-3)
+say("N2: problem 1, 4 fm (N)", 1.43996 * 1.602176634e-13 / 16 / 1e-15, 14, 0.04)
+say("N2: problem 2, lead-208 in all (MeV)", _gB(82, 126), 1630, 3e-3)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

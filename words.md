@@ -17,6 +17,7 @@
 - Beer-Lambert law | how-a-material-swallows-light | Each equal slice of a material takes the same share of the light that reaches it. | find: Beer-Lambert law
 - Bell's limit | two-spins-one-answer | The best match that any plan made in advance could give. Entangled pairs go past it. | find: certain limits
 - Biaxial | three-speeds-in-one-crystal | Having two directions in which light is not split into two speeds. | find: biaxial
+- Binding energy | the-glue-in-the-middle | The energy you would have to pay to take a thing apart into its parts. | find: binding energy
 - Birefringence | one-crystal-two-speeds | A crystal in which light has two speeds, depending on the direction in which it vibrates.
 - Bistable | a-ring-that-warms-itself | Able to rest in either of two states for the same input. Which one depends on how it got there.
 - Bit rate | how-many-bits-fit | How many bits are sent each second. | find: bit rate
@@ -133,6 +134,7 @@
 - Magnetic resonance | why-a-spin-goes-round | Turning spins over with a weak field that repeats at just the right rate. Hospitals use it to see inside the body. | find: MRI
 - Malus's rule | a-filter-that-lets-more-through | The light behind a polarising filter goes as the square of the cosine of the angle. | find: goes as the square
 - Meissner effect | metal-without-resistance | A superconductor pushes out the magnetic field that was in it when it was warm.
+- MeV | the-glue-in-the-middle | A million electron volts, the usual unit of energy for one nucleus. | find: MeV
 - Mode | light-in-circles | One pattern of a wave that fits its place and keeps its shape. | find: -
 - Mode locking | the-shortest-flash | Keeping the crests of a laser's colours in step, so that they give short flashes. | find: mode locking
 - Mode splitting | a-ring-that-feels-a-speck | One colour that fits turning into two close ones, when something joins two waves that had the same colour. | find: split
@@ -213,6 +215,7 @@
 - Strain | stretch-squeeze-and-slide | How much longer a bit of a thing gets, as a share of its length. A squeeze counts below zero. | find: strain
 - Strain gauge | stretch-squeeze-and-slide | A thin zigzag of metal, glued to a thing, whose resistance grows when the thing stretches. | find: strain gauge
 - Stress | squeezed-plastic-shows-colours | The force with which the parts of a solid push or pull on each other, for each square metre. | find: stress
+- Strong force | the-glue-in-the-middle | The pull that holds protons and neutrons together. It reaches only about the width of a proton. | find: strong force
 - Superconductor | metal-without-resistance | A material that, when cold enough, carries current without any loss and throws out magnetic field.
 - Superposition | how-still-waves-move | A sum of two or more states. It is a state too.
 - Susceptibility | pulled-in-or-pushed-out | How strongly a material answers a magnetic field. Negative means it is pushed out.

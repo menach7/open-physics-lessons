@@ -827,3 +827,8 @@ def t():      # a particle turned back by a nucleus, and one that only bends
     return (stroke("M12 66H104Q132 66 126 60Q116 50 12 34", C, 4) + stroke("M12 120C110 120 150 112 228 70", C, 4) +
             dot(162, 62, 17, P) + dot(12, 66, 6, C))
 PICTURES["something-hard-in-the-middle"] = t()
+def t():      # a tight heap of parts
+    r, red = 17, P
+    return "".join(dot(x, y, r, red) for x, y in ((104, 52), (136, 60), (120, 104), (90, 84))) + "".join(
+        stroke(f"M{x-r} {y}a{r} {r} 0 1 0 {2*r} 0a{r} {r} 0 1 0 {-2*r} 0Z", I, 4) for x, y in ((120, 78), (150, 90), (108, 26), (144, 30)))
+PICTURES["the-glue-in-the-middle"] = t()

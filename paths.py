@@ -44,6 +44,7 @@ PATHS = [
  ]),
  ("Follow the nucleus", "From a hard speck in the atom to the fire of the Sun.", [
   ("something-hard-in-the-middle", 'Why does one particle in thousands come straight back from a gold leaf?'),
+  ("the-glue-in-the-middle", 'Protons push each other away. So why does a nucleus not burst?'),
  ]),
  ("Follow the spin", "From a loop of wire to the quantum bit.", [
   ("a-current-is-a-magnet", "Bend a current into a loop and it has a north and a south."),

@@ -714,3 +714,9 @@ def t():      # a pulse going right to a cut end, and its echo on the way back
     s += stroke("M30 112C52 112 52 44 70 44S88 112 110 112", R, 6) + stroke("M118 112C136 112 136 70 150 70S164 112 182 112", P, 5)
     return s + stroke("M46 26H94M80 16L96 26L80 36", R, 5) + stroke("M178 48H130M144 38L128 48L144 58", P, 5)
 PICTURES["echoes-in-a-cable"] = t()
+def t():      # the swing along a line with its echo: lobes and still places
+    lobe = lambda sign: line([(20 + 2 * i, 75 + sign * 46 * abs(math.sin(math.pi * i / 30))) for i in range(91)])
+    s = stroke("M20 75H200", I, 4) + stroke(lobe(-1), R, 6) + stroke(lobe(1), P, 4, .55)
+    for k in range(4): s += dot(20 + 60 * k, 75, 8, C)
+    return s + stroke("M212 46V104", I, 8)
+PICTURES["waves-that-stand-on-a-line"] = t()

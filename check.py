@@ -931,6 +931,18 @@ say("problem 1: break, m", 2.45e8 * 0.84e-6 / 2, 103, 0.01)
 say("problem 2: gamma", _g(150), 0.5, 1e-9)
 say("problem 2: power share", _g(150) ** 2, 0.25, 1e-9)
 
+# waves-that-stand-on-a-line: wavelength, echo sizes, problems, the oven, and which way the two waves run
+say("E3: wavelength at 100 MHz in the line, m", 2.0e8 / 100e6, 2.0, 1e-9)
+say("E3: 150 ohm echo", (150 - 50) / (150 + 50), 0.5, 1e-9)
+say("E3: largest over smallest at 150 ohms", 1.5 / 0.5, 3, 1e-9)
+say("E3: problem 1, speed m/s", 333e6 * 0.60, 2.0e8, 0.002)
+say("E3: problem 2, echo", (2 - 1) / (2 + 1), 0.333, 0.01)
+say("E3: problem 2, share of power", ((2 - 1) / (2 + 1)) ** 2, 0.11, 0.02)
+say("E3: oven wavelength, cm", 2.998e8 / 2.45e9 * 100, 12.2, 0.01)
+say("E3: oven hot places apart, cm", 2.998e8 / 2.45e9 / 2 * 100, 6.1, 0.01)
+_e3 = (pathlib.Path(__file__).parent / "lessons/waves-that-stand-on-a-line/figure.js").read_text(encoding="utf-8")
+say("E3: wave runs right, echo runs left", float("Math.cos(Math.PI * x - w)" in _e3 and "Math.cos(Math.PI * (2 * LEN - x) - w)" in _e3), 1)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

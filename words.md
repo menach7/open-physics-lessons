@@ -157,6 +157,7 @@
 - Shear | stretch-squeeze-and-slide | A slide of one layer past the next, which changes the angles of a square. | find: shear
 - Shear modulus | what-waves-in-sound | How hard a stuff resists a change of shape.
 - Shutter | one-giant-flash | Here: a switch between the mirrors that blocks or passes the light. | find: shutter
+- Slotted line | waves-that-stand-on-a-line | A line with a slit along it, so that a probe can read the voltage at each place. | find: slotted line
 - Solar cell | a-current-from-light | A junction that turns light into electric power. | find: cell
 - Soliton | a-ruler-made-of-light | A pulse that keeps its shape as it travels, because two effects that would spread and squeeze it balance.
 - Spectrum | how-atoms-make-light | The light from something, sorted by colour.
@@ -164,6 +165,7 @@
 - Split ring | one-machine-two-jobs | A ring in two halves that reverses the current in a motor's coil twice a turn. Also called a commutator.
 - Spontaneous emission | light-that-copies-itself | An atom drops and gives light by itself, at a random moment.
 - Standing wave | why-a-small-box-has-steps | A wave that stays in place and only grows and shrinks there.
+- Standing wave ratio | waves-that-stand-on-a-line | On a line, the largest swing divided by the smallest. | find: standing wave ratio
 - State | two-ways-at-once | All there is to know about a quantum system at one moment.
 - Stimulated Brillouin scattering | light-that-makes-its-own-sound | Strong light building the sound that sends it back, until most of it returns. | find: stimulated Brillouin scattering
 - Stimulated emission | light-that-copies-itself | Passing light makes an atom drop and give an exact copy of it.

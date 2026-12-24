@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-So far a wave had a cable or a string to follow. In open space it can go every way. A satellite sends its signal out in every direction. Yet your phone meets flat waves that all come from one side. How?
+On a cable or a string a wave has one way to go. In open space it can go every way. A satellite sends its signal out in every direction. Yet your phone meets flat waves that all come from one side. How?
 :::
 
 ## See it

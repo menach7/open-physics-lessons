@@ -23,7 +23,7 @@ Books on quantum physics are full of signs like ⟨φ|ψ⟩. Is this hard mathem
 :::
 
 ::: txt
-A label on a box is not what is in the box. With labels, though, you can give an order: take this one, turn it, is it now that one? The signs of quantum physics are labels of this kind, and programs for quantum computers are written with them.
+A label on a box is not what is in the box. With labels, though, you can give an order: take this one, turn it, is it now that one? The signs of quantum physics are labels of this kind, and what a quantum computer does is written down with them.
 
 A *state* is all there is to know about a thing at one moment. $|\psi\rangle$ says "the state is this". Here ψ (say *psi*) is only the label of the spin's state, and φ (say *phi*) the label of the state the magnet asks about.
 
@@ -116,7 +116,7 @@ Read it so: ask "up" and ask "down", and the two chances add to 1.
 
 ### 5. Any label will do
 
-Inside the bracket you may write what you like: $|0\rangle$, $|1\rangle$, $|n{=}2\rangle$, $|{\uparrow}\rangle$. And $\langle x|\psi\rangle$ asks "is it at the place $x$?": it is the wave $\psi(x)$ of [Two ways at once](../two-ways-at-once/index.html).
+Inside the bracket you may write what you like: $|0\rangle$, $|1\rangle$, $|n{=}2\rangle$, $|{\uparrow}\rangle$. And $\langle x|\psi\rangle$ asks "is it at the place $x$?": it is the wave $\psi(x)$ of [Two ways at once](../two-ways-at-once/index.html). Its square is then the chance for each metre, since a place is not one of two answers.
 :::
 :::::
 

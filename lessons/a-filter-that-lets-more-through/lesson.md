@@ -107,7 +107,7 @@ $$\left(\cos\frac{\pi}{2N}\right)^{2N}\approx1-\frac{\pi^2}{4N}\longrightarrow1 
 ::: txt
 ### 4. One photon
 
-A photon has two basic states, $|H\rangle$ and $|V\rangle$, lying and upright. ($|H\rangle$, read *ket H*, is only a name for a state.) Any other is a mix:
+A photon has two basic states, $|H\rangle$ and $|V\rangle$, lying and upright. ($|H\rangle$, read *ket H*, is only a name for a state: see [how to read such signs](../a-name-for-a-state/index.html).) Any other is a mix:
 $$|\theta\rangle=\cos\theta\,|V\rangle+\sin\theta\,|H\rangle .$$
 Two are enough, even though a filter can be turned to any angle: every slant is a mix of these two. A filter at angle $\alpha$ passes it with the chance
 $$|\langle\alpha|\theta\rangle|^2=\cos^2(\alpha-\theta) .$$

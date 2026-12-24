@@ -13,10 +13,10 @@
   const num = (n) => (Math.abs(n) < 1e-9 ? 0 : n).toFixed(2).replace("-", "−");
   const chance = (n) => { const p = 100 * n * n; return (p > 99.5 && p < 99.99999 ? "over 99" : p < 0.5 && p > 1e-9 ? "under 1" : Math.round(p)) + "%"; };
 
-  /* ---- fig1: the room and the flat picture ---- */
+  /* ---- fig1: the room and the diagram ---- */
   const lean = (s) => Math.cos((+s.a - +s.b) * RAD / 2);
   Lab("fig1", { h: 430, foot: true, label: "On the left an electron with its spin arrow and a magnet turned to ask about one direction. On the right the same two states as arrows of length one, at half the angle",
-    say: (s) => "The spin leans " + s.a + " degrees and the magnet " + s.b + " degrees. In the flat picture the two arrows are " + Math.abs(s.a - s.b) / 2 + " degrees apart, the number is " + num(lean(s)) + " and the chance of yes is " + chance(lean(s)) + ".",
+    say: (s) => "The spin leans " + s.a + " degrees and the magnet " + s.b + " degrees. In the diagram the two arrows are " + Math.abs(s.a - s.b) / 2 + " degrees apart, the number is " + num(lean(s)) + " and the chance of yes is " + chance(lean(s)) + ".",
     find: [["Find a chance of exactly one in four.", (s) => Math.abs(s.a - s.b) === 120],
       ["Find two states that never answer “yes” to each other.", (s) => Math.abs(s.a - s.b) === 180]],
     controls: [{ name: "a", label: "The spin leans", min: 0, max: 180, step: 5, value: 60, show: (v) => v + "°" },
@@ -35,9 +35,9 @@
       beside(k, "spin", at(O, a, 100), a, side, 16, { c: k.cyan, bold: true, size: 17 });
       Lab.parts.electron(k, O[0], O[1]);
       if (d >= 30) { arc(k, O, 44, Math.min(a, b), Math.max(a, b), k.soft, 1.5); const t = at(O, (a + b) / 2, 68); k.text(d + "°", t[0], t[1] + 5, { align: "center", size: 16 }); }
-      /* the flat picture: up along the upright axis, down along the level one */
+      /* the diagram: up along the upright axis, down along the level one */
       const Q = [520, 340], U = 236, A = a / 2, B = b / 2;
-      k.text("the flat picture: a diagram", 882, 26, { align: "right", bold: true });
+      k.text("the diagram", 882, 26, { align: "right", bold: true });
       k.line([Q, at(Q, 0, U + 26)], k.ink, 1.5); k.line([Q, at(Q, 90, U + 26)], k.ink, 1.5);
       k.text("|up⟩", Q[0], Q[1] - U - 34, { align: "center", bold: true });
       k.text("|down⟩", Q[0] + U + 34, Q[1] + 6, { bold: true });
@@ -51,7 +51,7 @@
       beside(k, "|ψ⟩", tip, A, side, 16, { c: k.cyan, bold: true, size: 22 });
       beside(k, "|φ⟩", at(Q, B, U), B, -side, 16, { c: k.violet, bold: true, size: 22 });
       if (d >= 30) { arc(k, Q, 66, Math.min(A, B), Math.max(A, B), k.soft, 1.5); const t = at(Q, (A + B) / 2, 92); k.text(d / 2 + "°", t[0], t[1] + 5, { align: "center", size: 16 }); }
-      k.foot("chance of yes: " + chance(n), "⟨φ|ψ⟩ = " + num(n), d + "° in the room, " + d / 2 + "° flat");
+      k.foot("chance of yes: " + chance(n), "⟨φ|ψ⟩ = " + num(n), d + "° in the room, " + d / 2 + "° in the diagram");
     } });
 
   /* ---- fig2: a sentence in three parts ---- */
@@ -63,7 +63,7 @@
   };
   const written = (s) => "⟨" + NAMES[s.ask] + "|" + (TURNS[s.turn] ? "R(" + TURNS[s.turn] + "°)|" : "") + NAMES[s.start] + "⟩";
   const bearing = ([u, d]) => Math.atan2(d, u) / RAD;
-  Lab("fig2", { h: 370, foot: true, label: "A sentence in quantum signs built from a start, a turn and a question, with each part said in words under it, and the same three states in the flat picture",
+  Lab("fig2", { h: 370, foot: true, label: "A sentence in quantum signs built from a start, a turn and a question, with each part said in words under it, and the same three states in the diagram",
     say: (s) => { const q = sentence(s); return "Start with " + NAMES[s.start] + ", " + (q.turn ? "turn it by " + q.turn + " degrees" : "do nothing") + ", is it now " + NAMES[s.ask] + "? The number is " + num(q.n) + " and the chance of yes is " + chance(q.n) + "."; },
     find: [["Build a sentence with a turn whose answer is surely “yes”.", (s) => s.turn > 0 && Math.abs(Math.abs(sentence(s).n) - 1) < 1e-9],
       ["Build a sentence with a turn whose answer is never “yes”.", (s) => s.turn > 0 && Math.abs(sentence(s).n) < 1e-9]],
@@ -82,9 +82,9 @@
       k.text("Start with “" + NAMES[s.start] + "”.", x[2], 188, { align: "center", c: k.cyan, bold: true, size: 17 });
       k.arrow(540, 240, 30, 240, k.ink, 3);
       k.text("read from right to left", 285, 272, { align: "center", bold: true });
-      /* the flat picture, all the way round */
+      /* the diagram, all the way round */
       const C = [748, 184], R = 96;
-      k.text("the flat picture", C[0], 26, { align: "center", bold: true });
+      k.text("the diagram", C[0], 26, { align: "center", bold: true });
       k.ring(C[0], C[1], R, k.line_, 1.5);
       k.line([[C[0] - R, C[1]], [C[0] + R, C[1]]], k.line_, 1.5); k.line([[C[0], C[1] - R], [C[0], C[1] + R]], k.line_, 1.5);
       k.text("up", C[0], C[1] - R - 12, { align: "center", size: 16 }); k.text("−up", C[0], C[1] + R + 22, { align: "center", c: k.soft, size: 16 });

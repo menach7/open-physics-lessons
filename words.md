@@ -116,6 +116,7 @@
 - Planck's constant | light-comes-in-lumps | The number that joins frequency and energy, $h=6.63\times10^{-34}$ joule seconds. $\hbar$ is $h/2\pi$.
 - Planck's curve | why-hot-things-glow | How the light of a hot dark thing is shared out among the colours. | find: curve
 - Polarisation | a-filter-that-lets-more-through | The direction in which light vibrates. | find: polarisation, polarised, polarising
+- Polarising beam splitter | crystals-that-turn-light | A cube that lets one direction of swing of light through and sends the crosswise one sideways. | find: polarising beam splitter
 - Population inversion | light-that-copies-itself | More atoms high than low. A laser needs it.
 - Precession | why-a-spin-goes-round | The axis of a top, or of a spin in a field, swings round in a circle.
 - Probability | two-ways-at-once | The chance of something, from 0 (never) to 1 (always). | find: chance

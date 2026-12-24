@@ -630,6 +630,18 @@ say("lamp 1 mm at 1 m: slits, mm", 550e-9 * 1 / 1e-3 * 1e3, 0.55)
 say("problem 1: 10 nm at 850, um", 850 ** 2 / 10 / 1000, 72, 0.01)
 say("problem 2: sun 0.53 degrees, um", 550e-9 / math.radians(0.53) * 1e6, 59, 0.01)
 
+# crystals-that-turn-light: quarter wave d = lam / 4 dn; round trip to the detector sin^2 2a sin^2 delta
+say("quartz quarter-wave sheet, um", 0.633 / (4 * 0.009), 17.6, 0.005)
+say("calcite quarter-wave sheet under 1 um", 0.633 / (4 * 0.172), 0.92, 0.01)
+say("packing tape quarter wave, um", 0.633 / (4 * 0.012), 13, 0.02)
+def _det(a, w):                                   # Jones: there and back through the sheet, the crosswise part
+    a = math.radians(a); d = 4 * math.pi * w
+    return abs(math.cos(a) * math.sin(a) * (1 - complex(math.cos(d), math.sin(d)))) ** 2
+say("quarter wave at 45: all to the detector", _det(45, 0.25), 1, 1e-9)
+say("half wave at 45: none", _det(45, 0.5) + 1, 1, 1e-9)
+say("Jones against the formula, 30 degrees, 0.1 wave", _det(30, 0.1), math.sin(math.radians(60)) ** 2 * math.sin(2 * math.pi * 0.1) ** 2, 1e-9)
+say("problem 1: half wave at 15, through the old filter", math.cos(math.radians(30)) ** 2, 0.75, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

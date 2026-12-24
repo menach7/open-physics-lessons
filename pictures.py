@@ -643,3 +643,8 @@ def t():      # a steady wave and one whose beat wanders
     b = [(x, 108 + 24 * math.sin(x / 11 + (0 if x < 80 else 2.2 if x < 150 else -1.4))) for x in range(20, 222, 3)]
     return stroke(line(a), P, 7) + stroke(line(b), R, 7)
 PICTURES["how-long-light-remembers"] = t()
+def t():      # a straight swing in, a crystal sheet, a circle out
+    s = stroke("M46 40V110M34 52l12-14 12 14M34 98l12 14 12-14", R, 7)
+    s += stroke("M104 22h32v106h-32Z", C, 8) + stroke("M192 39a36 36 0 1 0 .1 0z", P, 8)
+    return s + stroke("M64 75H96M144 75H148", I, 6)
+PICTURES["crystals-that-turn-light"] = t()

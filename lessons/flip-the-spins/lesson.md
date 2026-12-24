@@ -20,7 +20,7 @@ Hang an iron rod on a thread and reverse its magnetism. Nothing touches it, yet 
 ::: fig
 <div id="fig1"></div>
 
-[An iron rod hangs inside a coil. The current in the coil decides which way the rod is magnetised. The rod's turning is shown 60 times faster than it is.]{.soft}
+[An iron rod hangs inside a coil. The current in the coil decides which way the rod is magnetised. Beside it, a small piece of the rod is enlarged: each small arrow is the angular momentum of one electron's spin. It points against the magnetism, because the electron is negative. The rod's turning is shown 60 times faster than it is.]{.soft}
 :::
 
 ::: txt

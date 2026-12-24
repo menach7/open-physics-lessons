@@ -14,13 +14,23 @@
       if (s.how === 2 && f0 * s.f < 0) s.to = s.w > 0 ? 1 : -1;
     },
     draw(k, s) {
-      const x = 260, top = 110, bot = 440, r = 18 + 30 * s.R, g = k.g, el = (y, from, to, c, w) => { g.beginPath(); g.ellipse(x, y, r, r * 0.3, 0, from, to); g.strokeStyle = c; g.lineWidth = w; g.stroke(); };
+      const x = 150, top = 110, bot = 440, r = 18 + 30 * s.R, g = k.g, el = (y, from, to, c, w) => { g.beginPath(); g.ellipse(x, y, r, r * 0.3, 0, from, to); g.strokeStyle = c; g.lineWidth = w; g.stroke(); };
       k.line([[x, 0], [x, top]], k.soft, 2);
       for (let i = 0; i < 8; i++) Lab.parts.turn(k, x, 135 + 40 * i, 120, 26, false, 7);
       k.box(x - r, top, 2 * r, bot - top, k.wash); g.fillStyle = k.wash; g.beginPath(); g.ellipse(x, bot, r, r * 0.3, 0, 0, Math.PI); g.fill(); g.beginPath(); g.ellipse(x, top, r, r * 0.3, 0, 0, 2 * Math.PI); g.fill();
       k.line([[x - r, top], [x - r, bot]], k.soft, 2); k.line([[x + r, top], [x + r, bot]], k.soft, 2); el(top, 0, 2 * Math.PI, k.soft, 2); el(bot, 0, Math.PI, k.soft, 2);
       for (let j = 0; j < 6; j++) { const a = (s.f + 60 * j) * Math.PI / 180 - Math.PI / 2, X = x + r * Math.cos(a), dy = -r * 0.3 * Math.sin(a); if (Math.sin(a) < 0) k.line([[X, top + dy], [X, bot + dy]], j ? k.line_ : k.red, j ? 2 : 6); k.line([[x, top], [X, top + dy]], j ? k.line_ : k.red, j ? 1.5 : 5); }
       for (let i = 0; i < 8; i++) Lab.parts.turn(k, x, 135 + 40 * i, 120, 26, true, 7);
+      /* A small piece of the rod, enlarged: each electron's spin, up or down. As the current turns round they turn over one after
+         another, so that at every moment their sum is the electrons' arrow beside them. */
+      const cx = 398, cy = 258, R = 84;
+      k.ring(x, cy, 12, k.ink, 2); k.line([[x, cy - 12], [cx - 8, cy - R]], k.soft, 1.5); k.line([[x, cy + 12], [cx - 8, cy + R]], k.soft, 1.5);
+      k.dot(cx, cy, R, k.wash); k.ring(cx, cy, R, k.soft, 2);
+      [5, 11, 2, 8, 0, 6, 9, 3, 10, 4, 1, 7].forEach((turnAt, i) => {
+        const col = [1, 2, 0, 1, 2, 3, 0, 1, 2, 3, 1, 2][i], row = [0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3][i], X = cx - 54 + 36 * col, Y = cy - 54 + 36 * row, up = s.M < -1 + (turnAt + 0.5) / 6 ? 1 : -1;
+        k.arrow(X, Y + 14 * up, X, Y - 14 * up, k.cyan, 4);
+      });
+      k.text("a small piece, enlarged:", cx, 374, { align: "center", c: k.soft, size: 18 }); k.text("its electrons' spins", cx, 398, { align: "center", c: k.soft, size: 18 });
       const one = 60 * kick(s.R, 1.92), S = -s.M, J = 70;
       k.text("angular momentum, up or down", 520, 70, { c: k.soft });
       [["electrons", S * J, k.cyan], ["rod and thread", (s.M + 1) * J, k.red]].forEach(([n, v, c], i) => { const X = 580 + 170 * i; k.text(n, X, 400, { align: "center" }); if (Math.abs(v) > 6) k.arrow(X, 230, X, 230 - v, c, 8); else k.dot(X, 230, 5, c); });

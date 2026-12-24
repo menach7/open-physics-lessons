@@ -20,7 +20,7 @@ The nitrogen atom in an ammonia molecule can swing from one side to the other an
 ::: fig
 <div id="fig1"></div>
 
-[An electron in a box one nanometre wide, slowed down about a million billion times. Shaded: the chance of finding it. The red dot is the average place, and the curve below shows where it has been. *The wave itself* has two parts at every place, a real and an imaginary one, so it is drawn as an arrow round the line of the box. Its length squared is the chance.]{.soft}
+[An electron in a box one nanometre wide, slowed down about a million billion times. Shaded: the chance of finding it. The red dot is the average place, and the curve below shows where it has been. Above the box, a chain molecule about as long, drawn: it is only roughly such a box. *The wave itself* has two parts at every place, a real and an imaginary one, so it is drawn as an arrow round the line of the box. Its length squared is the chance.]{.soft}
 :::
 
 ::: txt
@@ -52,7 +52,17 @@ It moves, but it does not swing. The chance flows from the middle to both sides 
 
 **Nothing is lost.** The swing does not die down. Left alone, it goes on for ever. The chance of finding each of the two energies stays the same all the time.
 
+::::: two
+::: fig
+<div id="fig3"></div>
+
+[Ammonia, drawn, not to scale: three hydrogen atoms and one nitrogen. The violet balls show the chance of finding the nitrogen on each side. Slowed down about 50 billion times.]{.soft}
+:::
+
+::: txt
 **Ammonia does it.** Its nitrogen atom can sit on either side of three hydrogen atoms. The molecule has two energies very close together. Start with the nitrogen on one side, which is a mix of the two, and it swings across and back at their difference. The first atomic clock, shown in 1949, was steered by this rhythm.
+:::
+:::::
 
 ### How a ball comes out of it
 

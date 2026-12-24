@@ -15,15 +15,31 @@
         for (const e of [-1, 1]) { const r = [[-0.75, -0.75], [0.75, -0.75], [0.75, 0.75], [-0.75, 0.75]].map(([y, z]) => cam(e, y, z)); k.area(r, k.ink, 0.07); k.line([...r, r[0]], k.soft, 1.5); }
         k.line([cam(-1, 0, 0), cam(1, 0, 0)], k.soft, 2); P.forEach((p, i) => { if (i % 4 === 0) { k.g.globalAlpha = 0.45; k.line([cam(p[0], 0, 0), cam(...p)], k.cyan, 1.5); k.g.globalAlpha = 1; } }); k.line(P.map((p) => cam(...p)), k.violet, 4.5);
         k.arrow(...cam(-1, 0, 0).slice(0, 2), ...cam(-1, 0, 0.75).slice(0, 2), k.ink, 2); k.arrow(...cam(-1, 0, 0).slice(0, 2), ...cam(-1, -0.75, 0).slice(0, 2), k.ink, 2); const r = cam(-1, 0, 0.88), q = cam(-1, -0.98, 0); k.text("real part", r[0], r[1] - 6, { align: "center", size: 18 }); k.text("imaginary part", q[0] + 30, q[1] + 26, { align: "center", size: 18 });
-        k.text(s.a === s.b || !share(s) || share(s) === 1 ? "One energy: the whole shape turns, and keeps its size" : "Two energies: the parts turn at different rates, so the size changes", 450, 520, { bold: true, align: "center" }); return;
+        k.box(0, 492, 900, 48, k.wash); k.text(s.a === s.b || !share(s) || share(s) === 1 ? "One energy: the whole shape turns, and keeps its size" : "Two energies: the parts turn at different rates, so the size changes", 24, 523, { bold: true }); return;
       }
       const pts = Array.from({ length: 401 }, (_, i) => { const x = i / 400, u = A * psi(a, x), v = B * psi(b, x); return [X(x), y - 52 * (u * u + v * v + 2 * u * v * C)]; });
-      k.area([[X(0), y], ...pts, [X(1), y]], k.violet, 0.35); k.line(pts, k.violet, 3); k.line([[X(0), 40], [X(0), y], [X(1), y], [X(1), 40]], k.ink, 5);
+      k.area([[X(0), y], ...pts, [X(1), y]], k.violet, 0.35); k.line(pts, k.violet, 3); k.line([[X(0), 48], [X(0), y], [X(1), y], [X(1), 48]], k.ink, 5);
+      // a molecule about as long as this box: 1 nm, 7 bonds of about 0.14 nm
+      k.text("chain molecule", 134, 28, { align: "right", size: 18, c: k.soft }); Lab.parts.chain(k, X(0), X(1), 22, 7);
       const at = (time) => X(0.5 + swing(s) * Math.cos(w * time)); k.dot(at(t), y, 10, k.red);
       k.line(Array.from({ length: 200 }, (_, i) => [at(t - i / 200 * 8), y + 14 + i]), k.red, 2.5); k.text("now", 100, y + 22, { c: k.soft, size: 18, align: "right" }); k.text("earlier", 100, y + 212, { c: k.soft, size: 18, align: "right" }); k.arrow(82, y + 185, 82, y + 40, k.line_, 3);
       for (const [n, p, x] of [[a, 1 - share(s), 800], [b, share(s), 850]]) { if (!p && s.a === s.b) continue; const u = W * n * n * t; k.ring(x, 60 + (x - 800) * 1.4, 26, k.soft, 2); k.arrow(x, 60 + (x - 800) * 1.4, x + 24 * Math.sin(u), 60 + (x - 800) * 1.4 - 24 * Math.cos(u), k.cyan, 4); }
       k.text("the two clocks", 890, 190, { c: k.soft, size: 17, align: "right" });
-      const still = s.a === s.b || !share(s) || share(s) === 1; k.text(still ? "One energy: it stands still" : "Repeats every " + period(s).toFixed(2) + " fs", 450, 528, { bold: true, size: 22, align: "center" });
+      const still = s.a === s.b || !share(s) || share(s) === 1; k.box(0, 492, 900, 48, k.wash); k.text(still ? "One energy: it stands still" : "Repeats every " + period(s).toFixed(2) + " fs", 24, 523, { bold: true });
+    } });
+
+  /* ammonia: one energy, and the nitrogen is on both sides of the hydrogens at once, still; both, and it swings, 24 billion times a second */
+  Lab("fig3", { h: 372, animate: true, label: "An ammonia molecule: three hydrogen atoms, and the nitrogen above or below them",
+    say: (s) => (s.e ? "Both energies: the chance of finding the nitrogen swings from one side to the other and back." : "One energy: the nitrogen is on both sides at once, half and half, and nothing changes."),
+    controls: [{ name: "e", options: ["One energy", "Both energies"], value: 1 }],
+    draw(k, s, t) {
+      const p = s.e ? (1 + Math.cos(Math.PI * t)) / 2 : 0.5, H = [[302, 146], [598, 146], [450, 200]], N = [[450, 56, p], [450, 268, 1 - p]];
+      k.line([H[0], H[1], H[2], H[0]], k.line_, 2, [6, 6]);
+      for (const [x, y, q] of N) { k.g.globalAlpha = 0.12 + 0.88 * q; for (const h of H) k.line([[x, y], h], k.soft, 3); k.g.globalAlpha = 1; }
+      for (const [x, y] of H) { k.dot(x, y, 21, k.soft); k.text("H", x, y + 7, { align: "center", bold: true, size: 20, c: k.paper }); }
+      for (const [x, y, q] of N) { k.dot(x, y, 34, k.paper); k.dot(x, y, 34, k.violet, 0.1 + 0.9 * q); if (q > 0.3) k.text("N", x, y + 8, { align: "center", bold: true, size: 22, c: k.paper }); }
+      k.text("above: " + Math.round(100 * p) + "%", 660, 62, { size: 20 }); k.text("below: " + (100 - Math.round(100 * p)) + "%", 660, 274, { size: 20 });
+      k.box(0, 324, 900, 48, k.wash); k.text(s.e ? "Both energies: it swings" : "One energy: both sides at once, and still", 24, 355, { bold: true, size: 20 });
     } });
 
   const n0 = 15, w1 = 2 * Math.PI / 4 / (2 * n0), M = 300;

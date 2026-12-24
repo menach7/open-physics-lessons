@@ -23,7 +23,8 @@
       const end = Math.sin(n * Math.PI); if (!fits) { k.line([[x0 + w, y], [x0 + w, y - 110 * end]], k.red, 6); k.dot(x0 + w, y - 110 * end, 7); }
       k.box(0, 422, 900, 48, k.wash); k.text(fits ? "It fits: " + near + (near === 1 ? " half wave" : " half waves") : "It does not fit", 24, 453, { bold: true });
       const p = k.plot({ x: 690, y: 50, w: 180, h: 360, xr: [0, 1], yr: [0, top], yl: "energy (eV)", yt: [0, 3, 6, 9, 12] });
-      let low = 1e9; for (let i = 1; level(i, s.L) <= top; i++) { k.line([[700, p.Y(level(i, s.L))], [835, p.Y(level(i, s.L))]], k.violet, 4); const y = p.Y(level(i, s.L)) + 6; if (i < 6 && low - y > 15) { k.text(String(i), 845, y, { size: 17 }); low = y; } }
+      const at = []; for (let i = 1; level(i, s.L) <= top; i++) { at[i] = p.Y(level(i, s.L)); k.line([[700, at[i]], [835, at[i]]], k.violet, 4); }
+      for (let i = Math.min(5, at.length - 1), over = -1e9; i > 0; i--) if (at[i] - over >= 18 && p.Y(0) - at[i] >= 9) { k.text(String(i), 845, at[i] + 6, { size: 17 }); over = at[i]; }
       k.line([[690, p.Y(s.E)], [838, p.Y(s.E)]], c, 2, [6, 5]); k.dot(690, p.Y(s.E), 7, c);
     } });
 

@@ -22,7 +22,7 @@
       k.dot(CX, 62, 34, k.green); k.text("Cl", CX, 69, { align: "center", bold: true, size: 20, c: k.paper }); k.text("H", HX + 16, 108, { bold: true, size: 20 });
       for (const [p, q] of [[CX, 396], [504, HX]]) k.line([[p, 100], [q, 100]], k.soft, 1.5); for (const x of [CX, HX]) k.line([[x, 94], [x, 106]], k.soft, 1.5);
       k.text(m[3] + " pm", 450, 106, { align: "center", size: 18, c: k.soft }); k.text("tremble ±" + (jit(m) * Math.sqrt(2 * s.n + 1)).toFixed(1) + " pm", HX, 30, { align: "center", size: 18 });
-      k.text("energy", 12, 136, { c: k.soft, size: 18 }); k.text("step " + s.n, Math.min(X(e) + 12, 810), Y(s.n + 0.5) + (X(e) + 12 > 810 ? -8 : 11), { bold: true });
+      k.text("energy", 12, 196, { c: k.soft, size: 18 }); k.text("step " + s.n, Math.min(X(e) + 12, 810), Y(s.n + 0.5) + (X(e) + 12 > 810 ? -8 : 11), { bold: true });
       const b = 470, h = 200, pts = xs.map((x) => [X(x), b - Math.min(118, h * psi(s.n, x) ** 2)]);
       for (const [d, c] of [[-1, k.red], [0, k.violet], [1, k.red]]) { const q = pts.filter((_, i) => (d ? d * xs[i] > e : Math.abs(xs[i]) <= e + 0.02)); if (q.length > 1) k.area([[q[0][0], b], ...q, [q[q.length - 1][0], b]], c, d ? 0.7 : 0.35); }
       k.line(pts, k.violet, 3); k.line([[X(-6.4), b], [X(6.4), b]], k.soft, 1.5);

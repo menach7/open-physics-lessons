@@ -20,7 +20,7 @@
       const pts = Array.from({ length: 401 }, (_, i) => { const x = i / 400, u = A * psi(a, x), v = B * psi(b, x); return [X(x), y - 52 * (u * u + v * v + 2 * u * v * C)]; });
       k.area([[X(0), y], ...pts, [X(1), y]], k.violet, 0.35); k.line(pts, k.violet, 3); k.line([[X(0), 48], [X(0), y], [X(1), y], [X(1), 48]], k.ink, 5);
       // a molecule about as long as this box: 1 nm, 7 bonds of about 0.14 nm
-      k.text("chain molecule", 134, 28, { align: "right", size: 18, c: k.soft }); Lab.parts.chain(k, X(0), X(1), 22, 7);
+      k.text("chain", 118, 18, { align: "right", size: 18, c: k.soft }); k.text("molecule", 118, 40, { align: "right", size: 18, c: k.soft }); Lab.parts.chain(k, X(0), X(1), 22, 7);
       const at = (time) => X(0.5 + swing(s) * Math.cos(w * time)); k.dot(at(t), y, 10, k.red);
       k.line(Array.from({ length: 200 }, (_, i) => [at(t - i / 200 * 8), y + 14 + i]), k.red, 2.5); k.text("now", 100, y + 22, { c: k.soft, size: 18, align: "right" }); k.text("earlier", 100, y + 212, { c: k.soft, size: 18, align: "right" }); k.arrow(82, y + 185, 82, y + 40, k.line_, 3);
       for (const [n, p, x] of [[a, 1 - share(s), 800], [b, share(s), 850]]) { if (!p && s.a === s.b) continue; const u = W * n * n * t; k.ring(x, 60 + (x - 800) * 1.4, 26, k.soft, 2); k.arrow(x, 60 + (x - 800) * 1.4, x + 24 * Math.sin(u), 60 + (x - 800) * 1.4 - 24 * Math.cos(u), k.cyan, 4); }

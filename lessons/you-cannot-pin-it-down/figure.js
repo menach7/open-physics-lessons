@@ -16,7 +16,7 @@
       k.line(xs.map((x) => [X(x), y - 100 * q.f(x) / top]), k.violet, 2.5);
       k.line([[X(-1.6), y], [X(1.6), y]], k.soft, 1.5); for (const v of [-1, 0, 1]) { k.line([[X(v), 254], [X(v), 262]], k.soft, 1.5); k.text(String(v), X(v), 282, { c: k.soft, size: 17, align: "center" }); } k.line([[X(-1.6), 254], [X(1.6), 254]], k.soft, 1.5);
       // a hydrogen atom to the same scale: its cloud fades as exp(-2r / a0), with a0 = 0.0529 nm, 270 units to the nanometre
-      const ax = X(0.5), ay = 316; for (let r = 30; r > 0; r -= 2) k.dot(ax, ay, r, k.violet, 0.02 + 0.2 * (Math.exp(-r / 7.15) - Math.exp(-(r + 2) / 7.15)) * 2); k.dot(ax, ay, 2.5, k.red);
+      const ax = X(-1.3), ay = 206; for (let r = 30; r > 0; r -= 2) k.dot(ax, ay, r, k.violet, 0.02 + 0.2 * (Math.exp(-r / 7.15) - Math.exp(-(r + 2) / 7.15)) * 2); k.dot(ax, ay, 2.5, k.red);
       k.text("a hydrogen atom, same scale", ax + 40, ay + 6, { c: k.soft, size: 18 });
       k.text("place (nm)", X(1.6), 282, { c: k.soft, size: 18, align: "right" }); k.text("uncertain by " + q.dx.toFixed(2) + " nm", 18, 34, { bold: true });
       const V = (v) => 450 + v * 432 / 3, vs = Array.from({ length: 601 }, (_, i) => -3 + i / 100), b = 470;
@@ -24,7 +24,7 @@
       for (const v of [-2, 0, 2]) { k.line([[V(v), b], [V(v), b + 7]], k.soft, 1.5); k.text(String(v), V(v), b + 26, { c: k.soft, size: 17, align: "center" }); }
       // the electron of that atom: its speed, root mean square, is c / 137 = 2190 km/s
       const vh = V(2.19); k.line([[vh, 412], [vh, b]], k.red, 2, [5, 5]); k.text("hydrogen's electron:", vh, 380, { align: "center", size: 18 }); k.text("about 2200 km/s", vh, 403, { align: "center", size: 18 });
-      k.text("speed (1000 km/s)", 882, b - 118, { c: k.soft, size: 18, align: "right" }); k.text("uncertain by " + (1000 * HM * q.dk).toFixed(0) + " km/s", 18, 350, { bold: true });
+      k.text("speed (1000 km/s)", 882, b + 50, { c: k.soft, size: 18, align: "right" }); k.text("uncertain by " + (1000 * HM * q.dk).toFixed(0) + " km/s", 18, 350, { bold: true });
       k.text("product: " + (2 * q.dx * q.dk).toFixed(2) + " × the smallest possible", 450, 545, { bold: true, size: 22, align: "center" });
     } });
 

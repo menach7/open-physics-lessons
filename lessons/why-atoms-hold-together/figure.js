@@ -13,12 +13,13 @@
     g.putImageData(img, 0, 0); return N;
   }
   const slope = (s) => (E(s.R + 0.02, s.k ? -1 : 1, 1) - E(s.R - 0.02, s.k ? -1 : 1, 1)) / 0.04, verdict = (s) => (!s.k && Math.abs(s.R - 2.49) < 0.06 ? "balance" : Math.abs(slope(s)) < 0.1 ? "hardly any force" : slope(s) > 0 ? "pulled together" : "pushed apart");
-  Lab("fig1", { h: 646, label: "A hydrogen lamp, and one of its molecules that lost an electron, enlarged: one electron shared by two nuclei",
+  Lab("fig1", { h: 660, label: "A hydrogen lamp, and one of its molecules that lost an electron, enlarged: one electron shared by two nuclei",
     say: (s) => { const sg = s.k ? -1 : 1, e = E(s.R, sg, 1); return (s.k ? "Out of step" : "In step") + ", nuclei " + (s.R * A0).toFixed(3) + " nanometres apart. The energy is " + Math.abs(e).toFixed(2) + " electronvolts " + (e < 0 ? "below" : "above") + " that of separate atoms. " + { balance: "The pushes and pulls balance.", "hardly any force": "There is hardly any force.", "pulled together": "The nuclei are pulled together.", "pushed apart": "The nuclei are pushed apart." }[verdict(s)]; },
     find: [["Bring the nuclei closer until the arrows vanish.", (s) => !s.k && Math.abs(s.R - 2.5) < 0.06], ["Make the electron vanish from the middle.", (s) => s.k === 1]],
     controls: [{ name: "k", options: ["In step", "Out of step"], value: 0 }, { name: "R", label: "Distance", min: 1, max: 9, step: 0.05, value: 6, show: (v) => (v * A0).toFixed(3) + " nm" }],
     draw(k, s) {
       const sg = s.k ? -1 : 1, N = cloud(s.R, sg), X = (x) => 450 + 45 * x, y = 186;
+      k.g.save(); k.g.translate(0, 14);
       /* on top: the lamp. In its spark some H2 molecules lose one electron; what is left is the thing below, H2+ */
       Lab.parts.hydrogenLamp(k, 30, 22, 190, { h: 34, drop: 44 }); Lab.parts.frame(k, [112, 10, 136, 34], [268, 10], [268, 62]);
       k.text("a hydrogen lamp. In its spark, some molecules", 282, 30, { size: 18 }); k.text("lose one electron. One of them, enlarged:", 282, 58, { size: 18 });
@@ -32,7 +33,7 @@
       const e = E(s.R, sg, 1); k.box(0, 512, 900, 48, k.wash); k.text("energy: " + Math.abs(e).toFixed(2) + " eV " + (e < 0 ? "below" : "above") + " separate atoms", 24, 543); k.text(verdict(s), 876, 543, { align: "right", c: k.gold, bold: true });
       const bar = 0.1 / A0 * 45, bx = 876 - bar;      // 0.1 nm on the scale of the picture: 45 units to a Bohr radius
       k.line([[bx, 388], [876, 388]], k.ink, 3); for (const x of [bx, 876]) k.line([[x, 381], [x, 395]], k.ink, 2); k.text("0.1 nm", bx + bar / 2, 418, { align: "center" });
-      k.g.restore();
+      k.g.restore(); k.g.restore();
     } });
 
   const deepest = (z) => { let b = [1e9, 0]; for (let R = 0.8; R < 6; R += 0.01) { const e = E(R, 1, z); if (e < b[0]) b = [e, R]; } return b; };

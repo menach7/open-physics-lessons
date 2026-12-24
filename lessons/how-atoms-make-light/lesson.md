@@ -20,7 +20,7 @@ A neon sign glows orange-red, some street lamps yellow: each kind of atom has it
 ::: fig
 <div id="fig1"></div>
 
-[A slice through the atom, 14 Bohr radii wide. Stronger colour means the electron is more likely to be there (the strength of the colour is the square root of the probability, so faint parts show). The red dot is the centre of the cloud. The curve is its height. The *1s + 2p* swing really takes 0.41 femtoseconds; here it takes 4 seconds. Left: a hydrogen lamp, drawn, not to scale. Its pink glow comes from other jumps than this one. The ultraviolet of *1s + 2p* is stopped by glass and air, so the detector sits behind a window of magnesium fluoride with no air in between. A real atom left in *2p* does not stay: it soon slides into such a mix by itself, and shines.]{.soft}
+[A slice through the atom, 14 Bohr radii wide. Stronger colour means the electron is more likely to be there (the strength of the colour is the square root of the probability, so faint parts show). The red dot is the centre of the cloud. The curve is its height. The *1s + 2p* swing really takes 0.41 femtoseconds; here it takes 4 seconds. Left: a hydrogen lamp, drawn, not to scale. Its pink glow comes from other jumps than this one. Glass and air stop its ultraviolet, hence the special window and the empty tube. A real atom left in *2p* does not stay: it soon slides into such a mix by itself, and shines.]{.soft}
 :::
 
 ::: txt

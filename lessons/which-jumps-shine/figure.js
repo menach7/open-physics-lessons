@@ -34,16 +34,32 @@
 
   /* the polar light with its height. Green at about 100 to 150 km, red from 150 km up (atoptics.co.uk, "Glowing gases: aurorae");
      lower down an excited oxygen atom is hit before it can shine (collisional quenching, Wikipedia "Aurora") */
+  let curtain = null;
+  /* The curtain: green below, turning into red over some 20 km around 150 km, fading out at the top and at both ends, with soft
+     folds. height(y) is the height in km of a row of the picture. */
+  function polar(w, h, height) {
+    const pic = Object.assign(document.createElement("canvas"), { width: w, height: h }), g = pic.getContext("2d"), img = g.createImageData(w, h), d = img.data;
+    const rgb = (nm) => Lab.colour(nm).match(/\d+/g).map(Number), green = rgb(557.7), red = rgb(630);
+    const step = (a, b, v) => { const u = Math.max(0, Math.min(1, (v - a) / (b - a))); return u * u * (3 - 2 * u); };
+    for (let x = 0; x < w; x++) {
+      const ends = step(6, 90, x) * step(6, 90, w - x), foot = 103 + 6 * Math.sin(x / 41 + 1.2 * Math.sin(x / 77)), top = 232 + 14 * Math.sin(x / 33 + 2);
+      for (let y = 0; y < h; y++) {
+        const km = height(y), u = step(136, 166, km), low = step(foot - 5, foot + 7, km), sway = x + 16 * Math.sin(km / 34 + x / 90);      // the folds lean and bend as they rise
+        const fold = 0.8 + 0.15 * Math.sin(sway / 21 + 2 * Math.sin(sway / 67)) + 0.05 * Math.sin(sway / 8 + Math.sin(sway / 31));
+        const bright = (1 - u) * (1 - 0.22 * step(110, 160, km)) + u * (0.9 - 0.3 * step(170, 220, km));
+        const i = 4 * (y * w + x); for (let c = 0; c < 3; c++) d[i + c] = green[c] * (1 - u) + red[c] * u;
+        d[i + 3] = 255 * bright * low * (1 - step(175, top, km)) * fold * ends;
+      }
+    }
+    g.putImageData(img, 0, 0); return pic;
+  }
+
   Lab("fig3", { h: 500, label: "The polar light seen from the side: green at about 100 to 150 kilometres up, red above, nothing lower down",
     say: () => "Red light from above about 150 kilometres, green from about 100 to 150 kilometres. Lower down the air is so dense that an oxygen atom is hit before it can shine.",
     draw(k) {
-      const Y = (h) => 420 - (h - 75) * 2.1, x0 = 120, x1 = 500, white = "#e8ebff", green = Lab.colour(557.7), red = Lab.colour(630);
+      const Y = (h) => 420 - (h - 75) * 2.1, x0 = 120, x1 = 500, white = "#e8ebff";
       k.box(x0, 20, x1 - x0, 460, "#0f1530");
-      for (let x = x0 + 26, i = 0; x < x1 - 20; x += 11, i++) {
-        const foot = 6 * Math.sin(i * 0.55), tall = 0.75 + 0.25 * Math.sin(i * 1.7);
-        for (let h = 100; h < 150; h += 5) k.box(x, Y(h + 5) + foot, 11, Y(h) - Y(h + 5), green, (0.9 - (h - 100) / 90) * tall);
-        for (let h = 150; h < 245; h += 5) k.box(x, Y(h + 5) + foot, 11, Y(h) - Y(h + 5), red, 0.95 * (1 - (h - 150) / 115) * tall);
-      }
+      k.g.drawImage(curtain || (curtain = polar(x1 - x0, 460, (y) => 75 + (420 - 20 - y) / 2.1)), x0, 20, x1 - x0, 460);
       for (const h of [100, 150, 200]) { k.line([[x0 - 10, Y(h)], [x0, Y(h)]], k.soft, 1.5); k.text(h + " km", x0 - 16, Y(h) + 6, { align: "right", size: 18, c: k.soft }); }
       // low down: an oxygen atom, and the particle that reaches it first
       k.dot(350, 436, 17, white); k.text("O", 350, 443, { align: "center", bold: true, size: 20, c: "#0f1530" });

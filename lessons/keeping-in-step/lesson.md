@@ -23,7 +23,7 @@ Push a swing at the right moments and it goes higher. Keep pushing at a slightly
 :::
 
 ::: txt
-Every slice of the crystal turns a little infrared into green. The arrow for each slice shows how far its wave is in step with the others: arrows the same way add, opposite arrows cancel.
+Every slice of the crystal turns a little infrared into green. The arrow for each slice shows how far its wave is in step with the others: arrows the same way add, opposite arrows cancel. Both crystals here, barium borate and lithium niobate, are clear and lopsided.
 
 **Guess first.** You make the crystal twice as thick. Do you get twice the green?
 
@@ -41,7 +41,7 @@ Move the depth with no tilt. Then tilt the crystal, or try stripes.
 
 **Green runs slower than infrared.** In most crystals the index is larger for green. So green made later is out of step with the green that has been travelling from further back. After a short way the new green cancels the old, and the energy goes back into the infrared. It is not swallowed.
 
-**First cure: tilt.** In some crystals, green that swings crosswise to the infrared has an index that changes with direction, as in [One crystal, two speeds](../one-crystal-two-speeds/index.html). At one tilt the two indices match. This is *phase matching*.
+**First cure: tilt.** In some crystals, green that swings crosswise to the infrared has an index that changes with direction, as in [One crystal, two speeds](../one-crystal-two-speeds/index.html). At one tilt the two indices match. The tilt is the angle inside the crystal between the light and the crystal's axis. Real crystals are cut so that the light goes in almost straight at the right tilt. This is *phase matching*.
 
 **Second cure: stripes.** Turn the crystal's lopsided direction over, just when the green would begin to cancel. The new arrows then help again. Such a crystal is called *periodically poled*.
 
@@ -75,21 +75,21 @@ Less than a tenth of a degree. Thicker crystals are fussier still.
 ::: txt
 ### 1. The mismatch
 
-The green wave should have twice the wave number of the infrared. The shortfall is
+The green wave should have twice the wave number of the infrared. The mismatch is
 $$\Delta k=2k_1-k_2=\frac{4\pi}{\lambda}(n_1-n_2),$$
 with $\lambda$ the infrared wavelength. Adding the arrows over a length $L$ gives a green power
 $$\propto L^2\,\mathrm{sinc}^2\frac{\Delta k\,L}{2}.$$
 
 ### 2. How far it grows
 
-The green is largest at $\ell=\lambda/4\Delta n$. For barium borate with no tilt, $\Delta n=0.020$: 13.4 µm, and gone after 27 µm.
+The green is largest at $\ell=\lambda/4\Delta n$. For barium borate with no tilt, $\Delta n=0.0198$: 13.4 µm, and gone after 27 µm.
 :::
 
 ::: txt
 ### 3. The tilt
 
 $$\frac{1}{n^2(\theta)}=\frac{\cos^2\theta}{n_o^2}+\frac{\sin^2\theta}{n_e^2}$$
-The indices match at $\theta=22.9^\circ$. A 5 mm crystal gives no green $0.066^\circ$ from there.
+Here $\theta$ is the tilt, and $n_o$ and $n_e$ are the two indices for green. The indices match at $\theta=22.9^\circ$. A 5 mm crystal gives no green $0.066^\circ$ from there.
 
 ### 4. The stripes
 

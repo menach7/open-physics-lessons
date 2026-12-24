@@ -20,7 +20,7 @@
   const GREEN = "rgb(50, 190, 80)", IR = "rgb(150, 60, 90)";
 
   Lab("fig1", { h: 560, label: "An infrared laser, a crystal on a turning table, a screen and a meter; inside the crystal the arrows from each slice added up, and the green against depth",
-    say: (s) => { const r = at(s); return (s.m ? "Lithium niobate, stripes " + (+s.w).toFixed(2) + " micrometres" : "Barium borate tilted " + (+s.a).toFixed(1) + " degrees") + ", depth " + s.z + " micrometres: " + Math.round(100 * r.of) + " percent of the green a perfect match would give."; },
+    say: (s) => { const r = at(s); return (s.m ? "Lithium niobate, stripes " + (+s.w).toFixed(2) + " micrometres" : "Barium borate tilted " + (+s.a).toFixed(1) + " degrees") + ", depth " + s.z + " micrometres: " + Math.round(100 * r.of) + " percent of the green that waves in step would give."; },
     find: [["Without any tilt or stripes, find a depth where all the green has gone again.", (s) => +s.z > 5 && (s.m ? +s.w < 0.05 : +s.a < 0.05) && at(s).now < 0.03 * at(s).top],
       ["Make the green grow all the way to 80 µm or deeper.", (s) => +s.z >= 80 && at(s).of > 0.3]],
     controls: [{ name: "m", label: "Crystal", options: ["Barium borate, tilted", "Lithium niobate, striped"], value: 0 },
@@ -38,9 +38,10 @@
       const quad = (u0, u1, col, a) => { g.fillStyle = col; const c = [corner(u0, -H / 2), corner(u1, -H / 2), corner(u1, H / 2), corner(u0, H / 2)]; g.beginPath(); c.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.fill(); return c; };
       const outline = quad(-W / 2, W / 2, "rgba(0, 150, 200, 0.25)"); if (s.m && +s.w > 0.05) for (let z = +s.w; z < +s.z; z += 2 * +s.w) quad(-W / 2 + W * z / Math.max(1, +s.z), -W / 2 + W * Math.min(+s.z, z + +s.w) / Math.max(1, +s.z), "rgba(0, 90, 130, 0.55)");
       k.line(outline.concat([outline[0]]), k.cyan, 2);
+      if (!s.m) { k.line([corner(-W / 2 - 24, 0), corner(W / 2 + 24, 0)], k.ink, 1.5, [4, 4]); const e = corner(-W / 2 - 28, -10); k.text("axis", e[0], e[1], { align: "right", size: 15 }); }      // the crystal's own axis; the tilt is its angle to the beam
       k.text("crystal on a turning table", 320, Y + 90, { align: "center", c: k.soft, size: 16 });
       k.line([[378, Y], [610, Y]], IR, 6, [10, 6]); if (bright > 0.005) k.line([[378, Y - 9], [610, Y - 9]], GREEN, 2 + 7 * bright);
-      k.box(610, Y - 56, 34, 112, "#12131a"); k.dot(627, Y - 9, 13, "rgba(60, 220, 100, " + bright + ")"); k.text("screen", 627, Y + 76, { align: "center", c: k.soft, size: 16 });
+      k.box(610, Y - 56, 34, 112, "#12131a"); k.dot(627, Y - 9, 13, "rgba(60, 220, 100, " + bright + ")"); k.text("screen", 627, Y - 66, { align: "center", c: k.soft, size: 16 });
       k.line([[710, Y - 46], [860, Y - 46], [860, Y + 42], [710, Y + 42], [710, Y - 46]], k.ink, 2);
       const na = Math.PI * (0.9 - 0.8 * bright); k.line([[785, Y + 32], [785 + 62 * Math.cos(-na), Y + 32 + 62 * Math.sin(-na)]], GREEN, 4);
       k.text("meter: green", 785, Y + 76, { align: "center", c: k.soft, size: 16 });
@@ -51,7 +52,10 @@
       const xs = r.c.map((p) => p[0]), ys = r.c.map((p) => p[1]), mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
       const q = 200 / Math.max(2 * Math.max(Math.max(...xs) - mx, Math.max(...ys) - my), 4), P = (p) => [190 + (p[0] - mx) * q, 408 - (p[1] - my) * q];
       k.line(r.c.map(P), k.line_, 2);
-      if (r.i > 0) { k.line(r.c.slice(0, r.i + 1).map(P), GREEN, 4); const a = P([0, 0]), b = P(r.c[r.i]); if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 8) k.arrow(a[0], a[1], b[0], b[1], k.ink, 3); }
+      if (r.i > 0) { k.line(r.c.slice(0, r.i + 1).map(P), GREEN, 1.5);
+        const turn = s.m && +s.w > 0.05 ? r.i : Math.min(r.i, Math.round(1.064 / (2 * Math.abs(dn(s))) / DZ));      // past one full turn the arrows would only go round again
+        for (let j = 0; j < 8; j++) { const u = P(r.c[Math.floor(turn * j / 8)]), v = P(r.c[Math.floor(turn * (j + 1) / 8)]); if (Math.hypot(v[0] - u[0], v[1] - u[1]) > 6) k.arrow(u[0], u[1], v[0], v[1], GREEN, 3); }      // the slices, eight groups head to tail
+        const a = P([0, 0]), b = P(r.c[r.i]); if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 8) k.arrow(a[0], a[1], b[0], b[1], k.ink, 3); }
       k.dot(P([0, 0])[0], P([0, 0])[1], 6, k.soft);
       k.text("each slice adds a small arrow", 200, 266, { align: "center", bold: true, size: 19 });
       k.text("black: all of them together", 200, 540, { align: "center", c: k.soft, size: 16 });
@@ -60,7 +64,7 @@
       const pl = k.plot({ x: 470, y: 282, w: 390, h: 180, xr: [0, ZMAX], yr: [0, 1.05], xt: [0, 25, 50, 75, 100], yt: [], xl: "depth (µm)", yl: "green" });
       k.line(r.c.map((p, i) => [pl.X(i * DZ), pl.Y(power(p) / top)]), GREEN, 3);
       k.dot(pl.X(+s.z), pl.Y(r.now / top), 7, k.ink);
-      k.text(+s.z > 0 ? Math.round(100 * r.of) + "% of a perfect match at this depth" : "no crystal yet", 665, 546, { align: "center", bold: true, size: 18 });
+      k.text(+s.z > 0 ? Math.round(100 * r.of) + "% of what waves in step would give" : "no crystal yet", 660, 546, { align: "center", bold: true, size: 17 });
     } });
 
   /* ---- fig2: finding the tilt for a 5 mm crystal ---- */

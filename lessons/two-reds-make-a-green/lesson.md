@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Turn a small loudspeaker up too far and you hear tones that were never in the music. A green laser pointer does something like that with light: it has no green laser in it.
+Turn a small loudspeaker up too far and you hear tones that were never in the music. Most green laser pointers do something like that with light: there is no green laser inside.
 :::
 
 ## See it
@@ -19,7 +19,7 @@ Turn a small loudspeaker up too far and you hear tones that were never in the mu
 ::: fig
 <div id="fig1"></div>
 
-[Top: a green pointer opened, not to scale. Below: one electron of the doubling crystal, held as if in a bowl and pushed by the light. The lopsidedness is much exaggerated.]{.soft}
+[Top: a green pointer opened, not to scale. Below: one electron of the doubling crystal, held as if in a bowl and pushed by the light. KTP (potassium titanyl phosphate) is a lopsided crystal often used to make green. The lopsidedness is much exaggerated.]{.soft}
 :::
 
 ::: txt
@@ -57,7 +57,7 @@ A filter after the crystal stops the leftover infrared. Cheap pointers may leave
 ::: fig
 <div id="fig2"></div>
 
-[A crystal that turns 2% green for each watt, when the light is weak. Left: the share turned green. Right: the green power, on scales where each step is ten times.]{.soft}
+[A crystal that turns 2% green for each watt, when the light is weak. Left: the share turned green. Right: the green power. Each step on the infrared scale is ten times; each step on the green scale is a hundred times.]{.soft}
 :::
 
 ::: txt

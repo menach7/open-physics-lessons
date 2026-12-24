@@ -33,7 +33,7 @@ Wider. The atoms fly faster, and each sends out a colour a little shifted by its
 
 </details>
 
-Change the gas, the temperature and how thick the gas is.
+Change the gas, the temperature and how crowded the gas is.
 :::
 :::::
 
@@ -43,13 +43,13 @@ Change the gas, the temperature and how thick the gas is.
 
 **A short life.** An excited atom shines only for a short time. A tone that lasts only a moment has no exact pitch, and light is the same.
 
-**Knocks.** In a thick gas, atoms bump into each other and break the wave. A broken wave has a less exact colour too.
+**Knocks.** In a crowded gas, atoms bump into each other and break the wave. A broken wave has a less exact colour too.
 
 **Two kinds of width.** A short life and knocks widen *every* atom's line in the same way. Motion shifts *each* atom's line differently. The next lesson needs this difference.
 
-### Reading the heat of a star
+### Reading heat from far away
 
-In a thin gas, most of the width comes from motion. So the width of a line tells how hot the gas is, from far away. Astronomers use this on glowing gas in the sky, and physicists on very hot gas in the laboratory, called *plasma*, where no thermometer could survive.
+In a thin gas, with few atoms in it, most of the width comes from motion. So, if the gas is not churning, the width of a line tells how hot it is, from far away. Astronomers use this on glowing gas in the sky, and physicists on very hot gas in the laboratory, called *plasma*, where no thermometer could survive.
 
 ## One atom's wave
 
@@ -93,7 +93,7 @@ Sodium at 300 K: 1320 MHz, 130 times more. The whole line is every atom's line, 
 
 ### What this picture leaves out
 
-Sodium's yellow is really two lines, each split finer still; here it is one. Knocks also shift a line a little, not only widen it. In a real lamp the light is often swallowed and sent out again on its way through, which makes the line wider. Motion across the view hardly shifts anything. The lives used here for the other three gases are rough; they hardly matter beside the motion.
+Sodium's yellow is really two lines, each split finer still; here it is one. Knocks also shift a line a little, not only widen it. In a real lamp the light is often swallowed and sent out again on its way through, which makes the line wider. Motion across the view hardly shifts anything. Streams and eddies in a gas widen a line too, so a width alone gives only the highest temperature it can have. In the picture every gas stays a gas; real sodium and mercury would be frozen at the coldest settings. The lives used here for the other three gases are rough; they hardly matter beside the motion.
 
 ## Say it back
 
@@ -124,7 +124,7 @@ Which widens every atom's line in the same way?
 
 - Its short life. => Every atom has it.
 - Its motion. -> Each atom moves differently.
-- The grating. -> It sorts the colours, and widens them only as far as it cannot tell them apart.
+- The temperature of the gas. -> It sets the speeds, and each atom has its own speed.
 :::
 
 ::: quiz
@@ -168,5 +168,5 @@ $\sqrt2$ times the width at 300 K: about 1860 MHz.
 
 ## Go further
 
-- **Do:** look at a street lamp through the shiny side of an old disc. A yellow sodium lamp shows a few sharp images; a hot filament shows a whole rainbow.
+- **Do:** look at a street lamp through the shiny side of an old disc. A pure yellow (low-pressure) sodium lamp shows a few sharp images; the common orange one shows wide bands, because knocks widen its lines; a hot filament shows a whole rainbow.
 - **Read:** [Spectral line](https://en.wikipedia.org/wiki/Spectral_line), on Wikipedia.

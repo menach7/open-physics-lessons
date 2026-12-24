@@ -22,19 +22,19 @@
 
   Lab("fig1", { h: 560, animate: true, label: "A gas lamp, a slit, a grating and a screen with one bright line; atoms flying and knocking in the lamp; the line of the whole gas",
     say: (s) => "A " + GAS[s.m].name + " lamp at " + s.T + " kelvin. The line is " + size(total(s)) + " wide.",
-    find: [["Which gas gives the narrowest line? Choose it, at 300 K, with the gas thin.", (s) => s.m === 3 && Math.abs(s.T - 300) <= 20 && +s.d < 0.15],
-      ["Thin sodium at 800 K gives a line about 2.2 GHz wide. Cool it until the line is half as wide.", (s) => s.m === 2 && +s.d < 0.15 && Math.abs(s.T - 200) <= 10]],
+    find: [["Which gas gives the narrowest line? Choose it, at 300 K, with few atoms in it: a thin gas.", (s) => s.m === 3 && Math.abs(s.T - 300) <= 20 && +s.d < 0.15],
+      ["A thin gas of sodium at 800 K gives a line about 2.2 GHz wide. Cool it until the line is half as wide.", (s) => s.m === 2 && +s.d < 0.15 && Math.abs(s.T - 200) <= 10]],
     controls: [{ name: "m", label: "Gas", options: ["Helium", "Neon", "Sodium", "Mercury"], value: 2 },
       { name: "T", label: "Temperature", min: 100, max: 1000, step: 10, value: 500, show: (v) => v + " K" },
-      { name: "d", label: "Thickness of the gas", min: 0, max: 1, step: 0.01, value: 0, show: (v) => { const x = knockTime(+v) * 1e9; return "a knock every " + (x >= 995 ? "1 µs" : x >= 1 ? x.toFixed(0) + " ns" : (x * 1000).toFixed(0) + " ps"); } }],
+      { name: "d", label: "Crowding", min: 0, max: 1, step: 0.01, value: 0, show: (v) => { const x = knockTime(+v) * 1e9; return "a knock every " + (x >= 995 ? "1 µs" : x >= 1 ? x.toFixed(0) + " ns" : (x * 1000).toFixed(0) + " ps"); } }],
     draw(k, s, t) {
       const G = GAS[s.m], W = total(s), Y = 110, col = (a) => "rgba(" + G.rgb + ", " + a + ")";
       /* ---- the set-up ---- */
       k.box(24, Y - 50, 56, 100, col(0.85)); k.line([[24, Y - 50], [80, Y - 50], [80, Y + 50], [24, Y + 50], [24, Y - 50]], k.ink, 2);
-      k.text(G.name + " lamp", 52, Y + 78, { align: "center", c: k.soft, size: 16 });
+      k.text(G.name + " lamp", 62, Y - 62, { align: "center", c: k.soft, size: 16 });
       k.box(170, Y - 60, 8, 55, k.ink); k.box(170, Y + 5, 8, 55, k.ink); k.text("slit", 174, Y + 78, { align: "center", c: k.soft, size: 16 });
       k.line([[80, Y], [360, Y]], col(1), 4);
-      k.line([[340, Y + 44], [380, Y - 44]], k.cyan, 8); k.text("grating: it sorts colours", 360, Y + 78, { align: "center", c: k.soft, size: 16 });
+      k.line([[340, Y + 44], [380, Y - 44]], k.cyan, 8); k.text("grating: it sorts colours", 360, Y - 58, { align: "center", c: k.soft, size: 16 });
       k.line([[360, Y], [640, Y - 30]], col(1), 4);
       k.box(640, Y - 76, 230, 132, "#12131a");
       for (const [f, v] of profile(s, 22)) k.box(755 + f * 5, Y - 72, 1.4, 124, col(v));      // 5 px for each GHz
@@ -57,7 +57,8 @@
       const span = Math.max(3, 1.6 * W);
       const g = k.plot({ x: 500, y: 262, w: 370, h: 204, xr: [-span, span], yr: [0, 1.1], xt: [-Math.round(span * 0.66), 0, Math.round(span * 0.66)], yt: [], xl: "frequency, GHz from the middle", yl: "light" });
       for (let i = 0; i < 9; i++) { const f = (i - 4) / 4 * 0.9 * bell(s), h = Math.exp(-4 * Math.LN2 * (f / bell(s)) ** 2), w = sharp(s) / 2;
-        g.curve((x) => h * 0.45 * w * w / ((x - f) ** 2 + w * w), i > 4 ? k.violet : i < 4 ? k.red : k.soft, 1.2, null, 500); }
+        const xs = Array.from({ length: 501 }, (_, n) => -span + 2 * span * n / 500).concat(Math.abs(f) <= span ? [f] : []).sort((a, b) => a - b);
+        k.line(xs.map((x) => [g.X(x), g.Y(h * 0.45 * w * w / ((x - f) ** 2 + w * w))]), i > 4 ? k.violet : i < 4 ? k.red : k.soft, 1.2); }
       k.line(profile(s, span).map(([f, val]) => [g.X(f), g.Y(val)]), col(1), 4);
       k.text("the line is " + size(W) + " wide", 685, 550, { align: "center", bold: true, size: 21 });
     } });
@@ -69,8 +70,8 @@
     say: (s) => "Life " + ns(tau(s)) + ", a knock every " + ns(Tk(s)) + ": the line is " + (life(s) + knocks(s)).toFixed(1) + " megahertz wide.",
     find: [["Make the line twice as wide as the atom's life alone would make it.", (s) => Math.abs((life(s) + knocks(s)) / life(s) - 2) < 0.1],
       ["Make the knocks widen the line ten times more than the short life does.", (s) => knocks(s) >= 10 * life(s)]],
-    controls: [{ name: "tau", label: "The atom's life", min: 2, max: 40, step: 0.5, value: 16, show: (v) => (+v).toFixed(1) + " ns" },
-      { name: "T", label: "Time between knocks", min: 0, max: 3, step: 0.02, value: 2.6, show: (v) => ns(Math.pow(10, v)) }],
+    controls: [{ name: "tau", label: "Atom's life", min: 2, max: 40, step: 0.5, value: 16, show: (v) => (+v).toFixed(1) + " ns" },
+      { name: "T", label: "Between knocks", min: 0, max: 3, step: 0.02, value: 2.6, show: (v) => ns(Math.pow(10, v)) }],
     draw(k, s) {
       /* 100 ns of the wave, drawn with far fewer beats than real */
       let knock = -Math.log(1 - hash(3)) * Tk(s), phase = 0, n = 0; const pts = [], marks = [];

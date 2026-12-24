@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Blow across a bottle and it picks one note. A laser picks its colours in much the same way: from what fits inside it, and from what you feed it.
+Blow across the end of a tube and it picks one note. A laser picks its colours in much the same way: from what fits inside it, and from what you feed it. The internet needs lasers that pick just one.
 :::
 
 ## See it
@@ -19,7 +19,7 @@ Blow across a bottle and it picks one note. A laser picks its colours in much th
 ::: fig
 <div id="fig1"></div>
 
-[Top: the set-up, not to scale. Below left: waves that fit between the mirrors, with far fewer loops than real. Right: the gain of the gas, the loss, and short grey marks for the colours that fit.]{.soft}
+[Top: the set-up, not to scale. Below left: waves that fit between the mirrors, with far fewer loops than real. Right: the gain of the gas, the loss, and short grey marks for the colours that fit. Violet marks a slightly higher frequency, red a slightly lower one; to the eye all are the same red. The gain is drawn as it would be with no laser light; the next figure shows how the light eats into it.]{.soft}
 :::
 
 ::: txt
@@ -47,7 +47,7 @@ Change the length, move one mirror, and pump harder.
 
 ### One colour for each channel
 
-A fibre can carry many messages at once, each on its own colour. So each laser must shine in exactly one colour and stay there. Lasers made for this have fine ridges inside that favour one colour only.
+A fibre can carry many messages at once, each on its own colour. So each laser must shine in exactly one colour and stay there. A plain chip laser can shine in many colours at once. So a row of fine ridges is made along it, half a wave apart inside the chip. Each sends back a little light, and only near one colour do all these bits add up. That colour is fed back best, so it wins.
 
 ## Who wins?
 
@@ -166,12 +166,12 @@ $c/2nL=139$ GHz. In wavelength, $\lambda^2\Delta f/c=0.33$ nm.
 - Wikipedia, [Longitudinal mode](https://en.wikipedia.org/wiki/Longitudinal_mode). The spacing of the colours that fit.
 - Wikipedia, [Helium–neon laser](https://en.wikipedia.org/wiki/Helium%E2%80%93neon_laser). The width of the gain and the number of colours.
 - Wikipedia, [Laser](https://en.wikipedia.org/wiki/Laser). The gain held down by the light.
-- E. Roldán and others, [Multilongitudinal mode emission in ring cavity class B lasers](https://arxiv.org/abs/physics/0412071). Holes in the gain, each colour with its own atoms.
+- E. Roldán and others, [Multilongitudinal mode emission in ring cavity class B lasers](https://arxiv.org/html/physics/0412071v1). Its introduction: holes burnt in the gain let several colours run.
 - Wikipedia, [Saturated absorption spectroscopy](https://en.wikipedia.org/wiki/Saturated_absorption_spectroscopy). One colour meets atoms of one speed.
 - Wikipedia, [Active laser medium](https://en.wikipedia.org/wiki/Active_laser_medium). Atoms left unused by standing waves.
 - Wikipedia, [Distributed-feedback laser](https://en.wikipedia.org/wiki/Distributed-feedback_laser). One colour for fibre links.
 
 ## Go further
 
-- **Do:** blow across a bottle, then pour in some water and blow again. A shorter space holds a higher note.
+- **Do:** blow across the end of a pen cap or a narrow straight tube closed at the bottom, then a shorter one. A shorter space holds a higher note.
 - **Read:** [Mode locking](https://en.wikipedia.org/wiki/Mode_locking), on Wikipedia.

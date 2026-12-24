@@ -15,31 +15,32 @@
     find: [["Make the laser shine in exactly one colour.", (s) => lasing(s, +s.L).length === 1],
       ["Make it shine in exactly four colours.", (s) => lasing(s, +s.L).length === 4]],
     controls: [{ name: "L", label: "Mirrors apart", min: 5, max: 60, step: 1, value: 30, show: (v) => v + " cm" },
-      { name: "move", label: "Right mirror moved out by", min: 0, max: 316, step: 2, value: 0, show: (v) => v + " nm" },
-      { name: "r", label: "Pumping: gain ÷ loss in the middle", min: 0.5, max: 3, step: 0.05, value: 2, show: (v) => (+v).toFixed(2) }],
+      { name: "move", label: "Mirror moved out", min: 0, max: 316, step: 2, value: 0, show: (v) => v + " nm" },
+      { name: "r", label: "Gain ÷ loss", min: 0.5, max: 3, step: 0.05, value: 2, show: (v) => (+v).toFixed(2) }],
     draw(k, s, t) {
       const L = +s.L, run = lasing(s, L), Y = 110, len = 90 + 8.5 * L, x0 = 56, x1 = x0 + len, sp = spacing(L), on = run.length > 0;
       /* ---- the set-up ---- */
       k.box(x0 + 8, Y - 20, len - 16, 40, "rgba(240, 90, 60, " + (+s.r > 0.6 ? 0.35 : 0.12) + ")"); k.line([[x0 + 8, Y - 20], [x1 - 8, Y - 20], [x1 - 8, Y + 20], [x0 + 8, Y + 20], [x0 + 8, Y - 20]], k.ink, 1.5);
-      k.text("gas tube", x0 + len / 2 + 30, Y - 32, { align: "center", c: k.soft, size: 16 });
+      k.text("gas tube", x0 + len / 2 + 30, Y - 46, { align: "center", c: k.soft, size: 16 });
       k.box(x0 - 14, Y - 34, 12, 68, k.ink); k.text("mirror", x0 - 8, Y - 46, { align: "center", c: k.soft, size: 16 });
       const mx = x1 + 2 + 6 * +s.move / 316; k.box(mx, Y - 34, 12, 68, k.ink); k.line([[mx + 12, Y], [mx + 34, Y]], k.soft, 5); k.ring(mx + 41, Y, 8, k.soft, 3);
-      k.text("mirror on a fine screw", Math.min(mx + 6, 610), Y + 58, { align: "center", c: k.soft, size: 16 });
+      k.text("mirror on a fine screw", Math.max(240, Math.min(mx + 6, 610)), Y - 70, { align: "center", c: k.soft, size: 16 });
       if (on) { k.line([[x0, Y], [x1, Y]], k.red, 4); k.line([[mx + 14, Y - 9], [720, Y - 9]], k.red, 2.5); }
       k.box(720, Y - 60, 156, 100, "#12131a");
       for (const f of run) { const h = 8 + 80 * Math.min(1, (+s.r * bell(f) - 1) / 2); k.box(798 + 34 * f - 2, Y + 36 - h, 4, h, colour(f)); }
       k.text("colour meter", 798, Y + 62, { align: "center", c: k.soft, size: 16 });
-      Lab.parts.frame(k, [x0 + 20, Y - 14, x0 + 48, Y + 14], [20, 236], [330, 236]);
+      const fl = x0 - 16, fr = mx + 14;      // the panel shows the whole way from mirror to mirror, so the frame holds both mirrors
+      k.line([[fl, Y - 38], [fr, Y - 38], [fr, Y + 38], [fl, Y + 38], [fl, Y - 38]], k.ink, 2); k.line([[fl, Y + 38], [20, 236]], k.soft, 1.5); k.line([[fr, Y + 38], [330, 236]], k.soft, 1.5);
       /* ---- the waves that fit ---- */
       k.box(20, 236, 310, 306, k.paper); k.line([[20, 236], [330, 236], [330, 542], [20, 542], [20, 236]], k.ink, 2);
-      k.text("waves that fit between the mirrors", 175, 262, { align: "center", bold: true, size: 16 });
+      k.text("the waves that fit", 175, 262, { align: "center", bold: true, size: 17 });
       k.box(38, 278, 6, 210, k.ink); k.box(306, 278, 6, 210, k.ink);
       const show = run.slice().sort((a, b) => Math.abs(a) - Math.abs(b)).slice(0, 4).sort((a, b) => a - b);
       show.forEach((f, i) => { const y = 304 + 52 * i, n = 6 + Math.round((f - show[0]) / sp), pts = [], beat = Math.cos(t * 5 + i);
         for (let q = 0; q <= 262; q += 3) pts.push([44 + q, y - 19 * beat * Math.sin(Math.PI * n * q / 262)]); k.line(pts, colour(f), 2.5); });
       if (!on) k.text("none grows", 175, 386, { align: "center", c: k.soft, size: 17 });
       if (run.length > 4) k.text("(four of them are drawn)", 175, 508, { align: "center", c: k.soft, size: 15 });
-      k.text("really " + (Math.round(2 * L / 100 / LAM / 1000) * 1000).toLocaleString("en-US").replace(/,/g, " ") + " loops, not six", 175, 532, { align: "center", c: k.soft, size: 16 });
+      k.text("really " + (Math.round(2 * L / 100 / LAM / 1000) * 1000).toLocaleString("en-US").replace(/,/g, " ") + " loops, not a handful", 175, 532, { align: "center", c: k.soft, size: 14 });
       /* ---- gain, loss and the comb ---- */
       const g = k.plot({ x: 410, y: 268, w: 460, h: 196, xr: [-2.5, 2.5], yr: [0, 3.2], xt: [-2, -1, 0, 1, 2], yt: [0, 1, 2, 3], xl: "frequency, GHz from the middle of the line", yl: "gain ÷ loss" });
       for (const f of teeth(L, +s.move, 2.5)) k.line([[g.X(f), g.Y(0)], [g.X(f), g.Y(0.35)]], k.soft, 2);
@@ -64,7 +65,7 @@
       ["In the gas, burn exactly three holes.", (s) => s.kind === 1 && state(s).run.length === 3]],
     controls: [{ name: "kind", label: "The atoms", options: ["All alike", "A gas: each its own speed"], value: 0 },
       { name: "r", label: "Pumping", min: 0.5, max: 3, step: 0.05, value: 1, show: (v) => (+v).toFixed(2) },
-      { name: "move", label: "Mirror moved out by", min: 0, max: 316, step: 2, value: 40, show: (v) => v + " nm" }],
+      { name: "move", label: "Mirror moved out", min: 0, max: 316, step: 2, value: 40, show: (v) => v + " nm" }],
     draw(k, s) {
       const r = +s.r, st = state(s);
       const g = k.plot({ x: 80, y: 44, w: 780, h: 248, xr: [-2, 2], yr: [0, 3.2], xt: [-2, -1, 0, 1, 2], yt: [0, 1, 2, 3], xl: "frequency, GHz from the middle of the line", yl: "gain ÷ loss" });

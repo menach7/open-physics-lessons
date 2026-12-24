@@ -40,7 +40,7 @@
         k.dot(x + 4 * ux, y + 4 * uy - 1.6 * s.V, 7, k.ink);
       }
       k.line([[20, 316], [300, 316], [300, 526], [20, 526], [20, 316]], k.ink, 2);
-      if (Math.abs(s.V) > 0.1) { k.arrow(318, 421 + 9 * s.V, 318, 421 - 9 * s.V, k.gold, 3); k.text("field", 320, 500, { align: "center", c: k.soft, size: 16 }); }
+      if (Math.abs(s.V) > 0.1) { k.arrow(318, 421 + 9 * s.V, 318, 421 - 9 * s.V, k.gold, 3); k.text("field", 316, 421 - 9 * Math.abs(s.V) - 10, { align: "center", c: k.soft, size: 15 }); }
       k.text("inside the upper arm", 160, 306, { align: "center", bold: true, size: 18 });
       k.text(Math.abs(s.V) < 0.1 ? "no field: no change" : s.m ? "changes cancel" : s.V > 0 ? "all slow the light" : "all speed it up", 160, 546, { align: "center", size: 16 });
       /* ---- the two waves at the join ---- */

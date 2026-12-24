@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-A car's old FM aerial is about 75 cm long, the wire in a Wi-Fi aerial about 3 cm. Who decided that?
+Cables, pipes and fibres hold a wave in. An aerial lets it go. A car's old FM aerial is about 75 cm long, the wire in a Wi-Fi aerial about 3 cm. Who decided that?
 :::
 
 ## See it
@@ -77,7 +77,7 @@ Turn the shape and look along the wire.
 ::: txt
 ### 1. Adding up the wire
 
-On a thin wire of half-length $l$ the current is close to $I_0\sin k(l-|z|)$, with $k=2\pi/\lambda$. Each bit of wire sends its own small wave. Far away they add to a strength
+On a thin wire of half-length $l$ the current is close to $I_0\sin k(l-|z|)$, with $k=2\pi/\lambda$. Each bit of wire sends its own small wave. Far away they add to a field
 $$E\propto\frac{\cos(kl\cos\theta)-\cos kl}{\sin\theta}$$
 at the angle $\theta$ from the wire. $E$ is the field; the second figure draws its square, the power.
 :::

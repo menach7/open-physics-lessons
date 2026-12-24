@@ -43,7 +43,7 @@ Choose a colour, widen the core, and look through the patterns.
 
 **Only some patterns keep their shape.** Across the core the wave must join smoothly to its fading edge. Only certain shapes do. Each is a *mode*, and each travels at its own speed.
 
-**A thin core has room for one.** The number that counts is $V$. It grows with a wider core, a bluer colour and a larger *numerical aperture*, which says how steeply the fibre can take light in. Below $V=2.405$ only one pattern fits.
+**A thin core has room for one.** The number that counts is called $V$ (no voltage here, only a number). It grows with a wider core, a bluer colour and a larger *numerical aperture*, which says how steeply the fibre can take light in. Below $V=2.405$ only one pattern fits.
 
 ### Long lines and short ones
 
@@ -87,7 +87,7 @@ One pattern if $V<2.405$, the first zero of the Bessel function $J_0$. With $a=4
 ::: txt
 ### 2. The shape of a pattern
 
-Inside the core a pattern is a Bessel function $J_\ell(ur/a)$, outside one that fades, $K_\ell(wr/a)$, each times $\cos\ell\varphi$, with $u^2+w^2=V^2$. They join smoothly only if
+With $r$ the distance from the middle, $\varphi$ the angle round it and $\ell=0,1,2\ldots$ the number of dark lines through the middle: inside the core a pattern is a Bessel function $J_\ell(ur/a)$, the wavy curve that fits round things, outside one that fades, $K_\ell(wr/a)$, each times $\cos\ell\varphi$, with $u^2+w^2=V^2$. They join smoothly only if
 $$\frac{u\,J_{\ell+1}(u)}{J_\ell(u)}=\frac{w\,K_{\ell+1}(w)}{K_\ell(w)}.$$
 The figure solves this. In the first pattern at 1550 nm, 74% of the light is in the core. Measured where the strength has fallen to 14% ($1/e^2$), the spot is 9.7 µm wide, a little wider than the core of 8.2 µm.
 :::

@@ -83,7 +83,7 @@ Lower the frequency and watch the path steepen.
 
 Half a wavelength must fit across the width $a$, so the limit is
 $$f_c=\frac{c}{2a}.$$
-For 10 m that is 15 MHz, and for 22.86 mm it is 6.56 GHz. Put $\sin(\pi x/a)\cos(k_zz-\omega t)$ into the wave equation: $(\pi/a)^2+k_z^2=(\omega/c)^2$. So
+For 10 m that is 15 MHz, and for 22.86 mm it is 6.56 GHz. With $x$ now across the pipe, $z$ along it and $k_z$ the part of the wave vector along it, put $\sin(\pi x/a)\cos(k_zz-\omega t)$ into the wave equation: $(\pi/a)^2+k_z^2=(\omega/c)^2$. So
 $$k_z=\sqrt{\left(\frac{\omega}{c}\right)^2-\left(\frac{\pi}{a}\right)^2}.$$
 Below the limit the number under the root is negative, and the field falls as $e^{-\kappa z}$, with $\kappa=\sqrt{(\pi/a)^2-(\omega/c)^2}$.
 :::

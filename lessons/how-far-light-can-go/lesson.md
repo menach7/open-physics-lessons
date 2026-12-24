@@ -49,7 +49,7 @@ Change the colour and watch what happens inside the glass.
 
 Fibre links use three *windows*: near 850, 1310 and 1550 nm. Cables under the sea use 1550 nm, where the loss is least. Older fibre also held traces of water, which took light near 1383 nm.
 
-The loss of strength with distance is called *attenuation*.
+The loss of power with distance is called *attenuation*.
 
 ## The bottom of the valley
 

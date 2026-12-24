@@ -79,7 +79,7 @@ Turn the light up until mistakes almost stop.
 ::: txt
 ### 1. Before the flashes blur
 
-With $D=17$ ps/(nm km), the spreading is set by $\beta_2=-D\lambda^2/2\pi c\approx-22$ ps²/km. A bell-shaped flash, sent at its best width, arrives with a width (standard deviation) of $\sqrt{|\beta_2|L}$. As a careful rule, keep that within a quarter of one bit's time $1/B$:
+With $D=17$ ps/(nm km), the spreading is set by $\beta_2=-D\lambda^2/2\pi c\approx-22$ ps²/km. A bell-shaped flash, sent at its best width, arrives with a width (standard deviation) of $\sqrt{|\beta_2|L}$. As a careful rule, with $B$ the bit rate and $L$ the length of the fibre, keep that within a quarter of one bit's time, $1/B$:
 $$L=\frac{1}{16\,|\beta_2|\,B^2}.$$
 That is 460 km at 2.5 Gbit/s, 29 km at 10, and 1.8 km at 40.
 :::

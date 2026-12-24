@@ -77,7 +77,7 @@ Compare water, glass and diamond.
 ::: txt
 ### 1. Straight on
 
-Join the electric and the magnetic field along the surface. Going straight from index $n_1$ into $n_2$, the returning field is $r$ times the incoming one and the share of power is
+Join the electric and the magnetic field along the surface. Going straight from index $n_1$ into $n_2$, the returning field is $r$ times the incoming one (the Γ of the cable), and the share of power, here called $R$ (not a resistance), is
 $$R=r^2=\left(\frac{n_1-n_2}{n_1+n_2}\right)^2.$$
 This is the rule of [echoes in a cable](../echoes-in-a-cable/index.html), with an impedance that goes as $1/n$. For glass of 1.5 it gives 4.0%, for water 2.0%, for diamond 17%.
 :::

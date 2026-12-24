@@ -23,7 +23,7 @@ Before an ultrasound scan, a cold jelly goes on the skin. Where air lies between
 :::
 
 ::: txt
-A 50 Ω cable meets a 200 Ω antenna. As in [Echoes in a cable](../echoes-in-a-cable/index.html), part of the wave turns back at the joint: here 36% of the power.
+A 50 Ω cable meets an antenna (an aerial) that takes power from it as a 200 Ω resistor would; [How a wire sends radio](../how-a-wire-sends-radio/index.html) says why. As in [Echoes in a cable](../echoes-in-a-cable/index.html), part of the wave turns back at the joint: here 36% of the power.
 
 **Guess first.** You add a piece of cable in between, so now there are *two* joints. Can that make less come back?
 
@@ -45,7 +45,7 @@ Give the piece a length, then change its impedance. At 100 MHz a wave in the cab
 
 **And all the others.** Part of the wave goes to and fro inside the piece and leaks out again and again. The second echo alone is a little weaker than the first. The later ones make up the difference, and then nothing comes back.
 
-Making the parts of a path fit like this, so that nothing turns back, is called *impedance matching*. One coil or capacitor can do it too, found on [a Smith chart](../how-to-use-a-smith-chart/index.html).
+Making the parts of a path fit like this, so that nothing turns back, is called *impedance matching*. One coil or capacitor can do it too, if it is put at the right place along the cable. [A Smith chart](../how-to-use-a-smith-chart/index.html) shows where.
 
 **Any length?** A piece half a wave long puts the second echo a whole wave late, in step again. It then changes nothing.
 

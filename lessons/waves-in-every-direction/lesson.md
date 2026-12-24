@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-A satellite sends its signal out in every direction. Yet your phone meets flat waves that all come from one side. How?
+So far a wave had a cable or a string to follow. In open space it can go every way. A satellite sends its signal out in every direction. Yet your phone meets flat waves that all come from one side. How?
 :::
 
 ## See it
@@ -81,7 +81,7 @@ Change the angle. Find the one that doubles the spacing.
 
 In space, each part of the field obeys
 $$\frac{\partial^2E}{\partial x^2}+\frac{\partial^2E}{\partial y^2}+\frac{\partial^2E}{\partial z^2}=\frac{1}{c^2}\frac{\partial^2E}{\partial t^2}.$$
-The flat wave $E=E_0\cos(\mathbf k\cdot\mathbf r-\omega t)$ fits if $|\mathbf k|=\omega/c$. With no charge about, field lines neither start nor end, which needs $\mathbf k\cdot\mathbf E_0=0$. So light cannot swing along its own path, as sound in air does.
+The flat wave $E=E_0\cos(\mathbf k\cdot\mathbf r-\omega t)$ fits if $|\mathbf k|=\omega/c$. Here $\omega=2\pi f$ is the frequency counted in radians each second, so $|\mathbf k|=2\pi/\lambda$. With no charge about, field lines neither start nor end, which needs $\mathbf k\cdot\mathbf E_0=0$. So light cannot swing along its own path, as sound in air does.
 :::
 
 ::: txt
@@ -91,7 +91,7 @@ A level line meets crests at the spacing
 $$\lambda_\text{line}=\frac{\lambda}{\sin\theta},$$
 where $\theta$ is the angle from straight above. A source of power $P$, sending evenly, gives at distance $r$
 $$S=\frac{P}{4\pi r^2},\qquad E_0=\sqrt{2\times377\ \Omega\times S}.$$
-Here $S$ is the power for each square metre. In empty space the electric field is 377 Ω times the magnetic field $H$; this is the *impedance of free space*. The 2 is there because $\cos^2$ is a half on average.
+Here $S$ is the power for each square metre. In empty space the electric field is 377 Ω times the magnetic field $H$ (the $B$ of the figure divided by the constant $\mu_0$); this is the *impedance of free space*. The 2 is there because $\cos^2$ is a half on average.
 For 0.10 W at 1 m: 8.0 mW/m² and 2.4 V/m. At 10 m the field is 0.24 V/m.
 :::
 :::::

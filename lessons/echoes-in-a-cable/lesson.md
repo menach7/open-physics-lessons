@@ -81,7 +81,7 @@ A wave going out and one coming back:
 $$V=V_++V_-,\qquad I=\frac{V_+-V_-}{Z}.$$
 The end, a resistor $R$, demands $V=RI$. So
 $$\Gamma=\frac{V_-}{V_+}=\frac{R-Z}{R+Z}.$$
-A cut lets nothing through, so $R$ is endless: $+1$. Crushed, $R=0$: $-1$. With 75 Ω on a 50 Ω cable: $+0.2$, which is $\Gamma^2=4\%$ of the power.
+A cut lets nothing through, so $R$ is endless: $+1$. Crushed, $R=0$: $-1$. With 75 Ω on a 50 Ω cable: $+0.2$. The power of a wave goes as the square of its voltage, so $\Gamma^2=4\%$ of the power turns back.
 :::
 
 ::: txt

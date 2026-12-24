@@ -67,7 +67,7 @@ Stretch it first. The same energy spread over a longer time has a lower peak pow
 
 Choose a stretch and a gain.
 
-This is *chirped pulse amplification*. Donna Strickland and Gérard Mourou shared half of the 2018 Nobel Prize in Physics for it. Its short, strong flashes are used in eye surgery to correct sight. Strong lasers stretch and press with pairs of gratings, not with fibre.
+This is *chirped pulse amplification*. Donna Strickland and Gérard Mourou shared half of the 2018 Nobel Prize in Physics for it. Its short, strong flashes are used in eye surgery to correct sight. Strong lasers stretch and press with pairs of gratings (plates with fine, even lines that send each colour its own way), not with fibre.
 :::
 :::::
 

@@ -83,7 +83,7 @@ Run the time and watch the bars.
 
 For a string, $\partial^2y/\partial t^2=v^2\,\partial^2y/\partial x^2$. Try $y=X(x)\,T(t)$ and divide:
 $$\frac{T''}{v^2T}=\frac{X''}{X}.$$
-The left side depends only on time and the right only on place, so both equal one constant. With both ends held, only
+The left side depends only on time and the right only on place, so both equal one constant. With both ends held, a distance $L$ apart (not the coil $L$ of a cable), only
 $$X=\sin\frac{n\pi x}{L},\qquad n=1,2,3\ldots$$
 fit, and then $T=\cos(n\pi vt/L)$ if the string is let go from rest. This is *separation of variables*.
 :::
@@ -103,7 +103,7 @@ In 10 cm of copper the first falls to 37% in 9.1 s, the third in 1.0 s.
 
 ### What this picture leaves out
 
-How loud an overtone sounds depends on more than its size: its pitch, the guitar's body and your ear all count. Where a shape jumps, the sum overshoots by about 9% of the jump, however many waves you add. And the whole method works because the equations are linear: two solutions added make another.
+How loud one of the higher waves, an *overtone*, sounds depends on more than its size: its pitch, the guitar's body and your ear all count. Where a shape jumps, the sum overshoots by about 9% of the jump, however many waves you add. And the whole method works because the equations are linear: two solutions added make another.
 
 ## Say it back
 

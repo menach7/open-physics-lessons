@@ -81,7 +81,7 @@ Change the spacing and the aim.
 
 $N$ aerials give $N$ equal arrows, each turned by the same angle from the last, [as between two mirrors](../light-between-two-mirrors/index.html). Their sum is as large as
 $$\left|\frac{\sin(Nx/2)}{\sin(x/2)}\right|,\quad x=kd(\sin\theta-\sin\theta_0).$$
-The strength in the figures is the square of this, divided by $N^2$ so that the most is 1. The delay between neighbours is $kd\sin\theta_0$, with $k=2\pi/\lambda$, spacing $d$ and aim $\theta_0$.
+The strength in the figures is the square of this, divided by $N^2$ so that the most is 1. The delay between neighbours is $kd\sin\theta_0$, with $k=2\pi/\lambda$, spacing $d$ and aim $\theta_0$. Here $\theta$ and $\theta_0$ are measured from straight ahead of the panel, not from the wire as in [How a wire sends radio](../how-a-wire-sends-radio/index.html).
 :::
 
 ::: txt

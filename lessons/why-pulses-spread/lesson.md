@@ -81,9 +81,9 @@ Find the start that gives the shortest arrival.
 ::: txt
 ### 1. The colours
 
-A smooth (Gaussian) flash $T$ long holds a band of frequencies about $\Delta\nu=0.44/T$ wide, a band of wavelengths $\Delta\lambda=\lambda^2\Delta\nu/c$. For 50 ps at 1550 nm that is 0.07 nm.
+A bell-shaped (*Gaussian*) flash $T$ long holds a band of frequencies about $\Delta\nu=0.44/T$ wide, a band of wavelengths $\Delta\lambda=\lambda^2\Delta\nu/c$. For 50 ps at 1550 nm that is 0.07 nm. (1 ps, a picosecond, is a thousandth of a nanosecond.)
 
-The fibre's *dispersion* $D$ says how much longer one wavelength takes than another:
+The fibre's *dispersion* $D$ says how much longer one wavelength takes than another in a fibre of length $L$ (this $D$ is not the $D$ of spreading heat):
 $$\Delta t=D\,L\,\Delta\lambda.$$
 With $D=17$ ps/(nm km), light 1 nm wide is spread over 1.7 ns by 100 km.
 :::

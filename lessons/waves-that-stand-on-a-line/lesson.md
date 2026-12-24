@@ -19,7 +19,7 @@ Warm a plate in a microwave oven that does not turn, and some bites come out hot
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the set-up, not to scale. A line with a narrow slot lets a probe read the voltage between core and shield at any place. Top right: at that place, the wave going out, its echo, and the two added. Below: the voltage all along the line. Slowed down about 260 million times.]{.soft}
+[Top left: the set-up, not to scale. A *line* is the engineer’s word for a cable, or any pair of metals, that carries a wave. This one has a narrow slot, so a probe can read the voltage between core and shield at any place. Top right: at that place, the wave going out, its echo, and the two added. Below: the voltage all along the line. Slowed down about 260 million times.]{.soft}
 :::
 
 ::: txt
@@ -85,7 +85,7 @@ Change both, and watch where the quiet places go.
 ::: txt
 ### 1. Adding the two
 
-Let $\Gamma$ be the height of the echo compared with the wave going out, $V_+$, and $d$ the distance from the end. For a resistor on the end, the sum swings by
+Let $\Gamma$ be the height of the echo compared with the wave going out, $V_+$, $d$ the distance from the end, and $\lambda$ the wavelength. For a resistor on the end, the sum swings by
 $$|V|=V_+\sqrt{1+\Gamma^2+2\Gamma\cos\frac{4\pi d}{\lambda}}.$$
 The largest is $V_+(1+|\Gamma|)$ and the smallest $V_+(1-|\Gamma|)$. Their ratio is the *standing wave ratio*:
 $$\text{SWR}=\frac{1+|\Gamma|}{1-|\Gamma|}.$$
@@ -94,7 +94,7 @@ $$\text{SWR}=\frac{1+|\Gamma|}{1-|\Gamma|}.$$
 ::: txt
 ### 2. The spacing
 
-The pattern repeats every half wavelength, because moving $d$ by $\lambda/2$ adds one whole wave to the journey there and back. With $\lambda=v/f$: at 100 MHz and $2.0\times10^8$ m/s, $\lambda=2.0$ m, so quiet places are 1.0 m apart. A 150 Ω end gives $\Gamma=0.50$ and a ratio of 3.
+The pattern repeats every half wavelength, because moving $d$ by $\lambda/2$ adds one whole wave to the journey there and back. With $\lambda=v/f$, where $f$ is the frequency: at 100 MHz and $2.0\times10^8$ m/s, $\lambda=2.0$ m, so quiet places are 1.0 m apart. A 150 Ω end gives $\Gamma=0.50$ and a ratio of 3.
 
 ### 3. The current
 

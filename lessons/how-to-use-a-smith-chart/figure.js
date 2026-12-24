@@ -122,7 +122,7 @@
       k.foot("comes back " + share(f.g), "there: " + looks(f.z), value(Xa));
     } });
 
-  /* ---- fig3: read an aerial: the thin wire of the lesson before last, 1.44 m, on a 50 Ω cable ---- */
+  /* ---- fig3: read an aerial: the thin wire of the lesson before, 1.44 m, on a 50 Ω cable ---- */
   const EULER = 0.5772156649, ETA = 376.73, A = 0.001, C = 299.792, L = 1.44;
   const simp = (fn, a, b) => { const n = 160, h = (b - a) / n; let s = fn(a) + fn(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * fn(a + i * h); return s * h / 3; };
   const Si = (x) => simp((t) => (t ? Math.sin(t) / t : 1), 0, x);

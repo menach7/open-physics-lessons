@@ -107,7 +107,7 @@ Move the frequency and watch both pictures.
 ::: txt
 ### 1. The chart
 
-Write what is at the end as $z=Z/50\,\Omega=r+jx$. Engineers write $j$ for $i$, with $j^2=-1$. The echo is
+Write what is at the end as $z=Z/50\,\Omega=r+jx$, with $r$ the resistance and $x$ the reactance, both as shares of 50 Ω. Engineers write $j$ for $i$, with $j^2=-1$. The echo is
 $$\Gamma=\frac{z-1}{z+1},$$
 and the chart is the flat picture of $\Gamma$. Equal $r$ is a circle with its middle at $r/(1+r)$ and radius $1/(1+r)$. Equal $x$ is a circle with its middle at $(1,\,1/x)$ and radius $1/|x|$.
 :::
@@ -116,7 +116,8 @@ and the chart is the flat picture of $\Gamma$. Equal $r$ is a circle with its mi
 ### 2. Along the line
 
 Going back by $d$ from the end turns the echo:
-$$\Gamma\to\Gamma\,e^{-2j\beta d},\quad\beta=2\pi/\lambda.$$
+$$\Gamma\to\Gamma\,e^{-2j\beta d},$$
+with $\beta=2\pi/\lambda$, the $k$ of the other lessons; on cables engineers write β.
 One full turn needs $d=\lambda/2$. Half a turn gives $-\Gamma$, the dot of $1/z$. That is the quarter-wave rule of [Getting all the power across](../getting-all-the-power-across/index.html).
 :::
 :::::

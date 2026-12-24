@@ -7,7 +7,7 @@
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
 - Anti-Stokes line | light-that-bounces-off-sound | Light sent back with a higher pitch than the light sent in.
 - Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel. | find: coated lens, coating
-- Attenuation | how-far-light-can-go | The loss of strength of a wave as it travels. | find: attenuation
+- Attenuation | how-far-light-can-go | The loss of power of a wave as it travels. | find: attenuation
 - Average, written ⟨x⟩ | how-still-waves-move | The sum of what many tries give, divided by their number. | find: average
 - Back voltage | one-machine-two-jobs | The voltage that a turning motor makes against its battery.
 - Band | why-metal-conducts | A range of energies that electrons in a crystal can have, made of very many steps close together.
@@ -69,7 +69,7 @@
 - Electrostriction | light-that-makes-its-own-sound | The squeeze that light itself puts on glass where the light is strong. | find: electrostriction
 - Energy step | why-a-small-box-has-steps | One of the energies that a trapped particle can have. Also called an energy level.
 - Entanglement | two-spins-one-answer | Two particles share one state, and neither has a state of its own.
-- Erbium-doped fibre amplifier | a-fibre-that-feeds-the-light | A few metres of fibre holding erbium atoms, pumped so that they make passing light stronger. | find: erbium-doped fibre amplifier
+- Erbium-doped fibre amplifier | a-fibre-that-feeds-the-light | Some ten or twenty metres of fibre holding erbium atoms, pumped so that they make passing light stronger. | find: erbium-doped fibre amplifier
 - Evanescent wave | light-that-cannot-get-out | The part of the light that leaks a short way out of glass and carries no energy away. | find: evanescent
 - Excited state | how-atoms-make-light | Any state above the lowest one.
 - Exclusion principle | no-two-alike | No two electrons can be in the same state. Also called Pauli's rule.

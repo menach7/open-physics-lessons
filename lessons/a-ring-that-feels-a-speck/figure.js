@@ -14,27 +14,31 @@
   const W1 = widthAt(1e8);
   const widths = (r) => (more(r) > 0.1 ? W1.toFixed(1) + " and " + (W1 + more(r)).toFixed(1) : "about " + W1.toFixed(1));   // the dip that stays, then the one that moves
 
-  Lab("fig1", { h: 460, animate: true, label: "A ring with one speck on its rim, and the light left in the fibre",
+  Lab("fig1", { h: 500, animate: true, label: "A laser, a fibre, a ring with one speck on its rim and a detector; the ring enlarged, and the light left in the fibre",
     say: (s) => (s.wave ? "The wave with a node at the speck." : "The wave with its crest at the speck.") + (s.r ? " The speck has a radius of " + s.r + " nanometres. The two dips are " + mhz(split(s.r)) + " apart and " : " There is no speck: one dip, ") + widths(s.r) + " megahertz wide.",
     find: [["Make the two dips just separate.", (s) => s.r >= 43 && s.r <= 57]],
     controls: [{ name: "wave", options: ["Crest at the speck", "Node at the speck"], value: 0 },
       { name: "r", label: "Speck radius", min: 0, max: 150, step: 1, value: 20, show: (v) => v + " nm" }],
     draw(k, s, t) {
-      const cx = 200, cy = 232, R = 130, A = 22, at = -Math.PI / 4, swing = Math.cos(3 * t);
+      const cx = 200, cy = 180, R = 118, A = 20, at = -Math.PI / 4, swing = Math.cos(3 * t), mine = s.wave ? 0 : -split(s.r);
+      /* the set-up, small: the laser is tuned to the dip of the wave drawn, and what is left in the fibre goes on to the detector */
+      const sy0 = 392, small = 28, mid = Lab.parts.ringSetup(k, { x: cx, y: sy0, R: small, x0: 20, x1: 380, held: 1, left: left(mine, W1, s.r), name: "", wave: false });
+      if (s.r) k.dot(cx + small * Math.cos(at), sy0 + small * Math.sin(at), 3 + 4 * s.r / 150, k.red);
+      k.line([[cx - 34, sy0 - 34], [cx + 34, sy0 - 34], [cx + 34, sy0 + 34], [cx - 34, sy0 + 34], [cx - 34, sy0 - 34]], k.ink, 2);
+      k.line([[cx - 34, sy0 - 34], [cx - R * 0.72, cy + R * 0.72]], k.soft, 1.5); k.line([[cx + 34, sy0 - 34], [cx + R * 0.72, cy + R * 0.72]], k.soft, 1.5);
       const shape = (a) => (s.wave ? Math.sin(8 * (a - at)) : Math.cos(8 * (a - at)));      // 16 lumps of light
       const loop = (f) => Array.from({ length: 481 }, (_, i) => { const a = i / 480 * 2 * Math.PI, rr = R + f(a); return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; });
-      k.g.globalAlpha = 0.12; k.ring(cx, cy, R, k.cyan, 2 * A + 16); k.g.globalAlpha = 1;      // pale glass, so the wave stands out
+      k.g.globalAlpha = 0.12; k.ring(cx, cy, R, k.cyan, 2 * A + 12); k.g.globalAlpha = 1;      // pale glass, so the wave stands out
       k.ring(cx, cy, R, k.line_, 1.5);
       k.g.globalAlpha = 0.6; k.line(loop((a) => A * Math.abs(shape(a))), k.soft, 1.5); k.line(loop((a) => -A * Math.abs(shape(a))), k.soft, 1.5); k.g.globalAlpha = 1;
-      k.line(loop((a) => A * shape(a) * swing), k.violet, 3.5);
-      const sx = cx + (R + A + 8) * Math.cos(at), sy = cy + (R + A + 8) * Math.sin(at), size = s.r ? 4 + 14 * s.r / 150 : 0;
+      k.line(loop((a) => A * shape(a) * swing), k.gold, 3.5);
+      const sx = cx + (R + A + 7) * Math.cos(at), sy = cy + (R + A + 7) * Math.sin(at), size = s.r ? 4 + 12 * s.r / 150 : 0;
       if (size) { k.dot(sx, sy, size, k.red); k.text("speck", sx + size + 8, sy - 8, { c: k.red, bold: true }); }
       k.text(!s.r ? "no speck yet" : s.wave ? "node at the speck:" : "crest at the speck:", cx, cy - 4, { align: "center", bold: true });
       if (s.r) k.text(s.wave ? "it does not feel it" : "it feels it", cx, cy + 26, { align: "center" });
       const p = k.plot({ x: 470, y: 112, w: 400, h: 270, xr: [-60, 10], yr: [0, 1.04], xl: "colour (MHz from the ring's own)", yl: "left in the fibre", xt: [-60, -40, -20, 0], yt: [0, 0.5, 1] });
       p.curve((x) => left(x, W1, s.r), k.gold, 3, [], 1400);
-      const mine = s.wave ? 0 : -split(s.r);
-      k.arrow(p.X(mine), 394 - 4, p.X(mine), 366, k.violet, 3);
+      k.arrow(p.X(mine), 394 - 4, p.X(mine), 366, k.gold, 3);
       k.text(s.r ? "dips " + mhz(split(s.r)) + " apart" : "no speck: one dip", 470, 34, { bold: true });
       k.text((s.r && more(s.r) <= 0.1 ? "each " : "") + widths(s.r) + " MHz wide", 470, 62, { c: k.soft, size: 18 });
       k.text("← lower frequency", 470, 450, { c: k.soft, size: 18 });

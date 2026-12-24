@@ -19,7 +19,7 @@ A speck too small for any light microscope to show its shape can split one colou
 ::: fig
 <div id="fig1"></div>
 
-[A polystyrene speck on a glass ball of radius 50 µm, light of 1550 nm. $Q$ tells how long light stays in the ball: $Q=10^8$ means some 16 million swings before most of it is gone. A real wave has hundreds of lumps, not 16. Arrow: the dip of the wave drawn.]{.soft}
+[A polystyrene speck on a glass ball of radius 50 µm, light of 1550 nm. $Q$ tells how long light stays in the ball: $Q=10^8$ means some 16 million swings before most of it is gone. A real wave has hundreds of lumps, not 16. Arrow: the dip of the wave drawn; the laser below is tuned to it. The set-up is a drawing, not to scale.]{.soft}
 :::
 
 ::: txt

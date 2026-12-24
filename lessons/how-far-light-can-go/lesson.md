@@ -57,7 +57,7 @@ The loss of strength with distance is called *attenuation*.
 ::: fig
 <div id="fig2"></div>
 
-[Very clean glass. Dashed: the two causes. Black: both together. Each level line is ten times the one below.]{.soft}
+[Very clean glass. Dashed: the two causes. Full line: both together. Each level line is ten times the one below.]{.soft}
 :::
 
 ::: txt
@@ -65,7 +65,7 @@ The loss of strength with distance is called *attenuation*.
 
 <details><summary>Check your guess</summary>
 
-More than half. At 0.2 dB in each kilometre, half is left after 15 km.
+More than half: 58%, at 0.16 dB in each kilometre. In a real cable, at about 0.2 dB, half is left after 15 km.
 
 </details>
 

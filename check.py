@@ -1146,6 +1146,7 @@ _al = lambda l: 0.8 / l ** 4 + 7.81e11 * math.exp(-48.48 / l)      # dB/km, l in
 say("E13: the bottom of the curve, um", min((i / 1000 for i in range(1200, 1701)), key=_al), 1.54, 0.008)
 say("E13: the loss there, dB/km", min(_al(i / 1000) for i in range(1200, 1701)), 0.16, 0.02)
 say("E13: rounded constants give the same bottom", (0.8 / 1.54 ** 4 + 7.8e11 * math.exp(-48.5 / 1.54)) / _al(1.54), 1, 0.02)
+say("E13: left after 15 km of the best of the curve", 10 ** (-_al(1.54) * 15 / 10), 0.58, 0.006)
 say("E13: half left after, km, at 0.2 dB/km", 10 * math.log10(2) / 0.2, 15, 0.005)
 say("E13: left after 100 km at 0.2 dB/km", 10 ** (-0.2 * 100 / 10), 0.01, 1e-9)
 say("E13: after 30 km at 0.2 dB/km", 10 ** (-0.6), 0.25, 0.01)

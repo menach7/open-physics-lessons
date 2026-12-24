@@ -20,7 +20,7 @@ Light from a lamp goes everywhere, in many colours, like a crowd leaving a stati
 ::: fig
 <div id="fig1"></div>
 
-[Two mirrors with atoms between them. The right mirror lets a little light out. The curve shows how much comes out for each pump strength. Brightness is in units chosen for the drawing.]{.soft}
+[Two mirrors with atoms between them. The right mirror lets a little light out. The curve shows how much comes out for each pump strength. Brightness is in units chosen for the drawing. The set-up is a drawing, not to scale.]{.soft}
 :::
 
 ::: txt

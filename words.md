@@ -59,6 +59,7 @@
 - Exclusion principle | no-two-alike | No two electrons can be in the same state. Also called Pauli's rule.
 - Fabry-Perot cavity | light-between-two-mirrors | Two mirrors facing each other. Only the colours that fit between them get through.
 - Faraday rotation | a-one-way-street-for-light | A magnetic field turning the direction in which light swings. | find: Faraday rotation
+- Femtosecond | the-shortest-flash | A millionth of a billionth of a second. | find: femtosecond
 - Fermi energy | no-two-alike | The energy of the highest filled place in a metal at absolute zero. | find: -
 - Fermion | no-two-alike | A particle whose wave changes sign when two of them swap. Electrons are fermions.
 - Ferromagnet | why-iron-remembers | A material, such as iron, whose small magnets hold one another in line.
@@ -105,6 +106,7 @@
 - Malus's rule | a-filter-that-lets-more-through | The light behind a polarising filter goes as the square of the cosine of the angle. | find: goes as the square
 - Meissner effect | metal-without-resistance | A superconductor pushes out the magnetic field that was in it when it was warm.
 - Mode | light-in-circles | One pattern of a wave that fits its place and keeps its shape. | find: -
+- Mode locking | the-shortest-flash | Keeping the crests of a laser's colours in step, so that they give short flashes. | find: mode locking
 - Mode splitting | a-ring-that-feels-a-speck | One colour that fits turning into two close ones, when something joins two waves that had the same colour. | find: split
 - Modulator | a-voltage-that-switches-light | A device that writes a signal onto a steady beam of light. | find: modulator
 - Momentum | you-cannot-pin-it-down | Mass times speed. For light it is Planck's constant divided by the wavelength.

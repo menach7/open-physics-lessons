@@ -90,6 +90,7 @@ PATHS = [
   ("which-colours-a-laser-picks", "Those that fit the mirrors and get enough gain."),
   ("a-laser-in-a-tube-of-gas", "Helium catches the energy and neon gives the light."),
   ("one-giant-flash", 'Shut the light in, let the atoms pile up, then let go.'),
+  ("the-shortest-flash", 'Many colours with their crests together make one sharp flash.'),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),

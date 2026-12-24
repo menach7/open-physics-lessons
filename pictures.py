@@ -689,3 +689,7 @@ def t():      # a rod between mirrors, a raised shutter, one tall narrow pulse
     s += stroke(line([(x, 70 - 56 * math.exp(-((x - 88) / 9) ** 2)) for x in range(36, 190, 2)]), R, 5)
     return s + stroke("M192 112H228", R, 9) + stroke("M36 70H190", I, 3, 0.35)
 PICTURES["one-giant-flash"] = t()
+def t():      # three waves with crests together above, one tall narrow peak below
+    s = "".join(stroke(line([(x, y - 11 * math.cos((x - 120) / f)) for x in range(16, 226, 3)]), c, 4) for y, f, c in ((20, 9.0, R), (46, 7.5, P), (72, 6.2, C)))
+    return s + stroke(line([(x, 140 - 56 * math.exp(-((x - 120) / 9) ** 2) - 3 * abs(math.sin((x - 120) / 7))) for x in range(16, 226, 2)]), R, 5)
+PICTURES["the-shortest-flash"] = t()

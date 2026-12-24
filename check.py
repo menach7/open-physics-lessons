@@ -808,6 +808,31 @@ say("first task reached: share used at r = 2.6 is 90 or more", float(_flash(2.6)
 _f11 = (pathlib.Path(__file__).resolve().parent / "lessons/one-giant-flash/figure.js").read_text(encoding="utf-8")
 say("figure: the two counts as in the lesson", float("n1 = n - h / 2 * n * q, q1 = q + h / 2 * (n - 1) * q" in _f11), 1, 1e-9)
 
+# the-shortest-flash: sums of equal waves, band against length, and the numbers for one laser
+def _pw(N, phase, x):
+    return abs(sum(complex(math.cos(j * x + phase(j)), math.sin(j * x + phase(j))) for j in range(N))) ** 2 / N
+def _hash(i):
+    v = math.sin(i * 12.9898 + 4.1) * 43758.5453
+    return v - math.floor(v)
+say("ten colours in step: peak over average", _pw(10, lambda j: 0, 0), 10, 1e-9)
+say("figure: with 20 to 50 random colours no peak passes 8", float(all(_pw(N, lambda j: 2 * math.pi * _hash(j + 3), 2 * math.pi * i / 2400) <= 8 for N in range(20, 51) for i in range(0, 2400, 2))), 1, 1e-9)
+_c, _l = 299792458, 800e-9
+say("100 nm at 800 nm, THz", _c * 100e-9 / _l ** 2 / 1e12, 47, 0.01)
+say("its shortest flash, fs", 0.441 / (_c * 100e-9 / _l ** 2) * 1e15, 9.4, 0.01)
+say("its length in space, um", 0.441 / (_c * 100e-9 / _l ** 2) * _c * 1e6, 2.8, 0.02)
+say("one swing at 800 nm, fs", _l / _c * 1e15, 2.7, 0.02)
+say("flashes each second in 1.5 m, millions", _c / 3.0 / 1e6, 100, 0.002)
+say("colours in the band", (_c * 100e-9 / _l ** 2) / (_c / 3.0), 470000, 0.01)
+say("peak power at 1 W average, MW", 1.0 / (_c / 3.0) / (0.441 / (_c * 100e-9 / _l ** 2)) / 1e6, 1, 0.07)
+say("helium-neon, 1.5 GHz: ps", 0.441 / 1.5e9 * 1e12, 300, 0.03)
+say("titanium-sapphire, 128 THz: fs", 0.441 / 128e12 * 1e15, 3.4, 0.02)
+say("problem 1: laser length, m", _c * 12.5e-9 / 2, 1.87, 0.01)
+say("problem 2: band for 1 ps, THz", 0.441 / 1e-12 / 1e12, 0.44, 0.01)
+say("problem 2: band for 1 ps, nm", _l ** 2 * (0.441 / 1e-12) / _c * 1e9, 0.94, 0.01)
+say("a band of 120 nm gives at most 3 swings", float(0.441 / (_c * 120e-9 / _l ** 2) / (_l / _c) <= 3.05), 1, 1e-9)
+_f12 = (pathlib.Path(__file__).resolve().parent / "lessons/the-shortest-flash/figure.js").read_text(encoding="utf-8")
+say("figure: same band rule", float("0.441 * LAM * LAM / (C * nm * 1e-9) * 1e15" in _f12), 1, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

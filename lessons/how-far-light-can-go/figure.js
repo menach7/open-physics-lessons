@@ -12,9 +12,9 @@
 
   Lab("fig1", { h: 486, foot: true, animate: true, label: "A lamp, a drum of fibre and a meter; inside the glass, light thrown aside by unevenness and taken up by shaking atoms; and the share left along the fibre",
     say: (s) => { const l = +s.c / 1000, L = length(s); return s.c + " nanometres: after " + km(L) + " of fibre " + pct(leftAfter(l, L)) + " of the light is left."; },
-    find: [["Find the colour that goes furthest.", (s) => Math.abs(+s.c - 1540) <= 20],
+    find: [["Find the colour that goes furthest.", (s) => Math.abs(+s.c - 1540) <= 30],
       ["With 100 km of fibre, find a colour that leaves about 1% of the light.", (s) => Math.abs(length(s) - 100) <= 2 && Math.abs(leftAfter(+s.c / 1000, length(s)) - 0.01) <= 0.0025]],
-    controls: [{ name: "c", label: "Colour", min: 500, max: 1700, step: 10, value: 850, show: (v) => v + " nm" },
+    controls: [{ name: "c", label: "Colour", min: 450, max: 1700, step: 10, value: 850, show: (v) => v + " nm" },
       { name: "z", label: "Length", min: 0, max: 330, step: 1, value: 200, show: (v, s) => km(length(s)) }],
     draw(k, s, t) {
       const nm = +s.c, l = nm / 1000, L = length(s), c = tint(nm), got = leftAfter(l, L), y = 86;
@@ -56,7 +56,7 @@
 
   Lab("fig2", { h: 370, foot: true, label: "Loss in dB per kilometre against colour: the scattering part, the shaking part and their sum, with a lowest point near 1540 nanometres",
     say: (s) => "At " + s.c + " nanometres the glass loses " + loss(+s.c / 1000).toFixed(2) + " decibels in each kilometre.",
-    find: [["Find the colour at the bottom of the curve.", (s) => Math.abs(+s.c - 1540) <= 20]],
+    find: [["Find the colour at the bottom of the curve.", (s) => Math.abs(+s.c - 1540) <= 30]],
     controls: [{ name: "c", label: "Colour", min: 500, max: 1700, step: 10, value: 1000, show: (v) => v + " nm" }],
     draw(k, s) {
       const nm = +s.c, lg = (v) => Math.log10(v), { gold: GOLD, cyan: CYAN, red: RED } = k;

@@ -19,11 +19,11 @@ The light in the fibre cables under the sea has a colour that nobody can see. Wh
 ::: fig
 <div id="fig1"></div>
 
-[A lamp sends light through a drum of fibre to a meter. Left: a tiny piece of the glass, far from to scale. Right: the share of the light left at each distance.]{.soft}
+[A lamp sends light through a drum of fibre to a meter. Left: a tiny piece of the glass, far from to scale. Right: the share of the light left at each distance. Light beyond red cannot be seen; it is drawn here in dull red.]{.soft}
 :::
 
 ::: txt
-A window looks clear. Look into the edge of a pane and it looks green, because that way through the glass is long.
+A window looks clear. Look into the edge of a pane and it looks green: iron in the glass takes the red, and that way through is long. The glass of a fibre has almost no iron. What takes the light there?
 
 **Guess first.** Which goes further in a fibre: blue light, red light, or light beyond red that no eye sees?
 
@@ -89,13 +89,13 @@ $$\text{loss in dB}=10\log_{10}\frac{P_\text{in}}{P_\text{out}}.$$
 
 For very clean glass, with $\lambda$ in µm, in dB/km:
 $$\alpha\approx\frac{0.8}{\lambda^4}+7.8\times10^{11}\,e^{-48.5/\lambda}.$$
-The lowest value is 0.16, at 1.54 µm. Real cable is a little above: about 0.2 dB/km at 1550 nm and 0.4 at 1310 nm. Thick-core fibre loses 2.5 to 3 dB/km at 850 nm.
+The lowest value is 0.16, at 1.54 µm. Common cable is a little above: about 0.2 dB/km at 1550 nm and 0.4 at 1310 nm. Thick-core fibre loses 2.5 to 3 dB/km at 850 nm.
 :::
 :::::
 
 ### What this picture leaves out
 
-The curve is for very clean glass with nothing added; real fibre lies above it, mostly so at short wavelengths. Water traces add a bump near 1383 nm. Sharp bends, joints and splices lose light too. Real values differ from one maker to another.
+The curve is for very clean glass, with a middle value, 0.8, for the scattering. Common fibre lies above it, mostly so at short wavelengths. The purest fibre, made for long sea cables, lies a little below: about 0.15 dB/km at 1550 nm. Water traces add a bump near 1383 nm. Sharp bends, joints and splices lose light too. Real values differ from one maker to another.
 
 ## Say it back
 
@@ -165,7 +165,7 @@ $0.15\times100=15$ dB, so $10^{-1.5}=3.2\%$.
 
 - The FOA, [Measuring loss](https://www.thefoa.org/tech/ref/testing/test/loss.html) and [Optical fiber](https://www.thefoa.org/tech/ref/basic/fiber.html). The windows, scattering, cable values and the water peak.
 - Wikipedia, [Optical fiber](https://en.wikipedia.org/wiki/Optical_fiber). Scattering and infrared absorption.
-- A. Abun and A. V. Gholap, [preprint on step-index fibres](https://www.preprints.org/manuscript/202611.1545), not peer reviewed. The two terms of the curve.
+- A. Abun and A. V. Gholap, [preprint on step-index fibres](https://www.preprints.org/manuscript/202611.1545), not peer reviewed. The two terms of the curve. It gives 0.7 to 0.9 for the scattering constant; this lesson takes 0.8.
 - Wikipedia, [Submarine communications cable](https://en.wikipedia.org/wiki/Submarine_communications_cable). 1550 nm under the sea.
 - Wikipedia, [Float glass](https://en.wikipedia.org/wiki/Float_glass). Green in thick glass, from iron.
 

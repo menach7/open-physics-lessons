@@ -54,6 +54,12 @@ Black again. The middle filter then changes nothing, and the last one stops ever
 
 **One photon at a time.** A photon cannot get through in part. It goes through whole or it is stopped, with a chance that depends on the angle. Then everything looks just like the three magnets in [Spin has only two answers](../spin-has-two-answers/index.html). Light and spin follow the same rule.
 
+### In a calculator screen
+
+The dark numbers on a calculator are places where light is stopped. The screen has two crossed filters with a thin layer of long molecules between them, twisted by a right angle from one filter to the other. The twist turns the light, so it passes both. A small voltage pulls the molecules out of the twist. The light is no longer turned, the second filter stops it, and that spot goes dark. Flat LCD screens also switch dot by dot between two filters, though many turn their molecules in another way.
+
+**Notice it.** Look at a flat screen through polarising sunglasses and tilt your head. At one slant many screens go black.
+
 ### Turning light without loss
 
 ::::: two
@@ -68,7 +74,7 @@ Each filter in the middle loses some light. So would more filters lose more?
 
 It loses *less*. With 24 filters nine tenths come through. With endless filters, all of it would, and the light would have turned by a right angle.
 
-**What if** the slices were not filters but layers of twisted molecules? Then the light would simply follow the twist. That is how the screen of a simple calculator works.
+**What if** the slices were thin layers of twisted molecules? The light would simply follow the twist.
 :::
 :::::
 
@@ -186,6 +192,7 @@ $\tan\theta_B=1.333$ gives $\theta_B=53.1°$ from the upright line. The Sun is t
 
 - OpenStax, *University Physics*, volume 3, [section 1.7](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization).
 - HyperPhysics, [Polarization by a filter](http://hyperphysics.phy-astr.gsu.edu/hbase/phyopt/polcross.html).
+- Wikipedia, [Twisted nematic field effect](https://en.wikipedia.org/wiki/Twisted_nematic_field_effect). How a twisted layer between two filters switches a spot dark.
 - *The Feynman Lectures on Physics*, volume I, [chapter 33](https://www.feynmanlectures.caltech.edu/I_33.html).
 - C. Singh and E. Marshman, [Review of student difficulties in upper-level quantum mechanics](https://arxiv.org/abs/1504.02056), 2015. Why step 4 says that two states are enough.
 

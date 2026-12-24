@@ -20,7 +20,7 @@ Ask a compass needle how far it leans to the north, and any answer is possible. 
 ::: fig
 <div id="fig1"></div>
 
-[Atoms with one free electron spin pass between magnets that pull "up" spins one way and "down" spins the other. The second magnet can be turned about the beam. A grey bar stops one of the two beams.]{.soft}
+[Atoms with one free electron spin leave a hot oven and pass between magnets that pull "up" spins one way and "down" spins the other. Each magnet is drawn as seen looking along the beam: one pole pointed, one hollow, so that the field is uneven, and only an uneven field pulls. The second magnet can be turned about the beam. A grey bar stops one of the two beams.]{.soft}
 :::
 
 ::: txt

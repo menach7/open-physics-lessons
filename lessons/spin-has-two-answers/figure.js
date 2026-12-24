@@ -1,6 +1,20 @@
 (function () {
   "use strict";
   const chance = (s) => Math.cos(s.th * Math.PI / 360) ** 2;
+  /* A magnet seen along the beam, turned by deg: one pointed pole and one hollow one, so that the field is strongest at the
+     point. That unevenness is what pulls the atoms apart. */
+  function poles(k, x, y, deg) {
+    const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180), at = ([u, v]) => [x + 0.98 * (u * c - v * s), y + 0.98 * (u * s + v * c)];
+    for (const t of [-1, -0.5, 0, 0.5, 1]) k.line(Array.from({ length: 9 }, (_, i) => { const q = i / 8; return at([t * (3 + 18 * q * q), -6 + q * (28 - 15 * t * t)]); }), k.soft, 1.2);
+    for (const [shape, col, name, mid] of [[[[-27, -44], [27, -44], [27, -26], [0, -6], [-27, -26]], k.red, "N", -30], [[[-30, 44], [-30, 6], [-21, 6], [-13, 18], [0, 23], [13, 18], [21, 6], [30, 6], [30, 44]], k.cyan, "S", 34]]) {
+      const p = shape.map(at); k.area(p, col); k.line([...p, p[0]], k.ink, 1.2); const [u, v] = at([0, mid]); k.text(name, u, v + 6, { align: "center", bold: true, size: 17, c: k.paper });
+    }
+  }
+  function oven(k) {
+    k.box(2, 230, 40, 60, k.wash); k.line([[42, 252], [42, 230], [2, 230], [2, 290], [42, 290], [42, 268]], k.ink, 2);
+    for (const y of [240, 280]) k.line(Array.from({ length: 9 }, (_, i) => [8 + 3.6 * i, y + (i % 2 ? -5 : 5)]), k.red, 2);
+    k.text("oven", 22, 312, { align: "center", c: k.soft, size: 17 });
+  }
   Lab("fig1", { h: 470, animate: true, warm: 6, label: "A beam of atoms passes two or three magnets",
     say: (s) => { const n = s.n[0] + s.n[1]; return (s.k ? "Three magnets: upright, turned by " + s.th + " degrees, upright." : "Two magnets, the second turned by " + s.th + " degrees.") + (n ? " Of " + n + " atoms, " + Math.round(100 * s.n[0] / n) + " percent said up at the end and the rest down." : " Atoms are on their way."); },
     find: [["Find the angle where one atom in four says “up”.", (s) => !s.k && s.th === 120], ["Send in only “up” atoms and still get “down” from the same question.", (s) => s.k === 1 && s.n[1] > 0]],
@@ -12,7 +26,7 @@
       const p = chance(s), three = s.k;
       s.due += dt * 14;
       while (s.due > 1) {
-        s.due--; const a = { u: 0, pts: [[20, 260], [190, 260]], end: -1 };
+        s.due--; const a = { u: 0, pts: [[34, 260], [190, 260]], end: -1 };
         if (Math.random() < 0.5) a.pts.push([330, 350]);
         else {
           a.pts.push([330, 170], [440, 170]);
@@ -29,9 +43,10 @@
       s.at = s.at.filter((a) => a.xy);
     },
     draw(k, s) {
-      const magnet = (x, y, deg, name) => { const g = k.g; k.box(x, y - 44, 70, 88, k.wash); g.strokeStyle = k.soft; g.lineWidth = 2; g.strokeRect(x, y - 44, 70, 88);
-        Lab.parts.magnet(k, x + 35, y, 60, 24, deg - 90, true); k.text(name, x + 35, y + 68, { align: "center", c: k.soft, size: 17 }); };
+      const magnet = (x, y, deg, name) => { const g = k.g; k.box(x - 19, y - 54, 108, 108, k.wash); g.strokeStyle = k.soft; g.lineWidth = 2; g.strokeRect(x - 19, y - 54, 108, 108);
+        poles(k, x + 35, y, deg); k.text(name, x + 35, y + 76, { align: "center", c: k.soft, size: 17 }); };
       s.at.forEach((a) => a.xy && k.dot(a.xy[0], a.xy[1], 5, k.ink));
+      oven(k);
       k.box(330, 326, 10, 48, k.soft); k.text("stopped", 350, 356, { c: k.soft, size: 17 });
       magnet(155, 260, 0, "upright"); magnet(405, 170, s.th, s.th + "°");
       const x = s.k ? 800 : 760, y = s.k ? [40, 190] : [80, 260], n = s.n[0] + s.n[1], pc = (i) => (n ? (100 * s.n[i] / n).toFixed(0) : 0) + "%";

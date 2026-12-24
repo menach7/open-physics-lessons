@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-A car's old FM aerial is about 75 cm long, a Wi-Fi aerial about 3 cm. Who decided that?
+A car's old FM aerial is about 75 cm long, the wire in a Wi-Fi aerial about 3 cm. Who decided that?
 :::
 
 ## See it
@@ -41,9 +41,9 @@ Tune the length, then the frequency.
 
 **Shaken charge sends waves.** The radio pushes electrons up and down the wire.
 
-**The wire has its own rhythm.** The push runs to the ends and comes back. When the wire is about half a wave long, it comes back in time to [add to the next one](../waves-that-stand-on-a-line/index.html), and a small push makes a large current.
+**The wire has its own rhythm.** The push runs from the middle to the ends, turns round there and comes back. When the wire is about half a wave long, the way there and back takes half a swing. By then the radio is pushing the other way too, so the two [add](../waves-that-stand-on-a-line/index.html), and a small push makes a large current.
 
-**Too short or too long, the pushes get in each other's way**, and little goes out. At one and a half waves the pushes fit again. A wire fed in the middle like this is a *dipole antenna*.
+**Too short or too long, the pushes get in each other's way**, and little goes out. At one and a half waves the pushes fit again. A wire fed in the middle like this is a *dipole antenna* (*antenna* is another word for aerial).
 
 ### Half of it can be a mirror
 
@@ -79,7 +79,7 @@ Turn the shape and look along the wire.
 
 On a thin wire of half-length $l$ the current is close to $I_0\sin k(l-|z|)$, with $k=2\pi/\lambda$. Each bit of wire sends its own small wave. Far away they add to a strength
 $$E\propto\frac{\cos(kl\cos\theta)-\cos kl}{\sin\theta}$$
-at the angle $\theta$ from the wire.
+at the angle $\theta$ from the wire. $E$ is the field; the second figure draws its square, the power.
 :::
 
 ::: txt
@@ -101,7 +101,7 @@ Why is an aerial often about half a wave long?
 
 <details><summary>One possible answer</summary>
 
-Then the push that runs to the ends and back arrives in time, so a large current builds up and sends much power.
+Then the way to the ends and back takes half a swing. The returning push finds the radio pushing the other way too, so the two add, and the large current sends much power.
 
 </details>
 

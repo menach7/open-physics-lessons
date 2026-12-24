@@ -10,7 +10,7 @@
 
   Lab("fig1", { h: 516, foot: true, animate: true, label: "A house with a flat panel of small aerials on its roof, its beam and a satellite crossing the sky; below, the aerials side by side with their waves joining into one slanted front",
     say: (s) => s.n + " aerials with " + s.d + " degrees between neighbours aim the beam " + Math.round(aim(+s.d) / RAD) + " degrees from straight up.",
-    find: [["Turn the beam to 30° from straight up.", (s) => Math.abs(aim(+s.d) / RAD - 30) <= 1.2],
+    find: [["Turn the beam to 30° from straight up.", (s) => Math.abs(Math.abs(aim(+s.d) / RAD) - 30) <= 1.2],
       ["Make the beam narrower than 5°.", (s) => width(+s.n, 0.5, aim(+s.d)) < 5]],
     controls: [{ name: "d", label: "Delay", min: -180, max: 180, step: 5, value: 0, show: (v) => (v < 0 ? "−" : "") + Math.abs(v) + "° each" },
       { name: "n", label: "Aerials", min: 2, max: 32, step: 1, value: 8, show: (v) => String(v) }],

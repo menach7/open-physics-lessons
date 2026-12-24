@@ -69,7 +69,7 @@
   Lab("fig2", { h: 420, foot: true, turn: true, label: "The strength sent in each direction by a straight aerial, as a shape in space around the wire and as a slice through it",
     say: (s) => "An aerial " + (+s.L).toFixed(2) + " waves long sends " + D(+s.L, PI / 2).toFixed(1) + " times as much to the side as something that sends the same everywhere.",
     find: [["Find the length that sends most to the side.", (s) => Math.abs(+s.L - 1.25) <= 0.051],
-      ["Make the pattern break into several beams.", (s) => +s.L >= 1.44]],
+      ["Make the pattern break into several beams.", (s) => +s.L >= 1.34]],
     controls: [{ name: "L", label: "Length", min: 0.1, max: 1.5, step: 0.05, value: 0.5, show: (v) => (+v).toFixed(2) + " waves" }],
     draw(k, s) {
       const L = +s.L, unit = 44, cam = k.camera(232, 206, 1, s.yaw, s.pitch, 2000);

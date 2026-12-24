@@ -758,3 +758,9 @@ def t():      # three fibre ends: one round spot, two lobes, four lobes
     s += dot(50, 75, 14, R) + dot(108, 75, 9, C) + dot(132, 75, 9, C)
     return s + dot(178, 63, 7, P) + dot(202, 63, 7, P) + dot(178, 87, 7, P) + dot(202, 87, 7, P)
 PICTURES["shapes-that-travel"] = t()
+def t():      # a narrow flash, and the same flash later: low, wide, its colours apart
+    s = stroke("M12 124H228", I, 4)
+    s += stroke(line([(18 + i, 124 - 96 * math.exp(-((i - 28) / 10) ** 2)) for i in range(0, 58, 2)]), I, 6)
+    wide = lambda a, b: line([(i, 124 - 42 * math.exp(-((i - 158) / 40) ** 2)) for i in range(a, b + 1, 4)])
+    return s + stroke(wide(94, 138), C, 7) + stroke(wide(138, 178), P, 7) + stroke(wide(178, 222), R, 7)
+PICTURES["why-pulses-spread"] = t()

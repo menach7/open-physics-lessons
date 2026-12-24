@@ -45,6 +45,7 @@
 - Diode | light-from-a-junction | A part that lets current through one way only.
 - Dipole | which-jumps-shine | Two opposite charges, or two opposite poles, a little apart. | find: -
 - Dispersion | why-glass-splits-colours | Different colours travel at different speeds in a material.
+- Dispersion-shifted fibre | why-pulses-spread | Fibre built so that flashes hardly spread at 1550 nm. | find: dispersion-shifted
 - Distributed acoustic sensing | a-fibre-that-listens | Using one optical fibre as a long row of microphones, by timing the faint echoes of flashes of light. | find: distributed acoustic sensing
 - Domain | why-iron-remembers | A region in iron in which all the small magnets point the same way.
 - Doping | light-from-a-junction | Putting a few other atoms into a crystal to give it extra electrons or holes.
@@ -209,6 +210,7 @@
 - Waveguide | waves-in-a-metal-pipe | A pipe that carries waves along its inside. | find: waveguide
 - Wavelength | why-glass-splits-colours | The distance from one crest of a wave to the next. For light it sets the colour.
 - Whispering gallery | light-in-circles | Light, or sound, that runs round the inside of a curved wall.
+- Whistler | why-pulses-spread | A falling radio whistle made by lightning. | find: whistler
 - Work function | light-comes-in-lumps | The least energy needed to pull an electron out of a metal.
 - Zeeman effect | why-a-spin-goes-round | A magnetic field splits one energy into several. | find: two energies
 - Zero-point energy | a-spring-that-never-rests | The energy that is left in the lowest state and cannot be taken out.

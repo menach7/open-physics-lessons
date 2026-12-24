@@ -1106,6 +1106,24 @@ say("E10: problem 1, um", 2.405 * 0.633 / (2 * math.pi * 0.12), 2.0, 0.011)
 say("E10: problem 2, V", _V(25, 1.31, 0.20), 24, 0.002)
 say("E10: problem 2, patterns", _V(25, 1.31, 0.20) ** 2 / 2, 290, 0.01)
 
+# why-pulses-spread: the colour band, the spread and the problems (lengths in km, times in ps)
+_b2 = 17e-6 * 1.55e-6 ** 2 / (2 * math.pi * 2.998e8) * 1e27      # |beta2| in ps^2/km
+_ld = lambda T: (T / 1.665) ** 2 / _b2
+_out = lambda T, L: T * math.sqrt(1 + (L / _ld(T)) ** 2)
+_band = lambda T: 1.55e-6 ** 2 * 0.441 / (2.998e8 * T * 1e-12) * 1e9
+say("E11: beta2, ps^2/km", _b2, 21.7, 0.003)
+say("E11: band of a 50 ps flash, nm", _band(50), 0.07, 0.02)
+say("E11: L_D of 50 ps, km", _ld(50), 41.6, 0.003)
+say("E11: 50 ps after 50 km", _out(50, 50), 78, 0.005)
+say("E11: 50 ps after 100 km", _out(50, 100), 130, 0.005)
+say("E11: 25 ps after 100 km", _out(25, 100), 242, 0.005)
+say("E11: 1 nm wide after 100 km, ps", 17 * 100 * 1, 1700, 1e-9)
+say("E11: the figure's colour sum is as wide as the formula", math.hypot(50, 17 * 100 * _band(50)) / _out(50, 100), 1, 0.005)
+say("E11: shortest at the far end, start ps", min(range(20, 201), key=lambda T: _out(T, 100)), 78, 0.02)
+say("E11: shortest at the far end, arrives ps", min(_out(T, 100) for T in range(20, 201)), 110, 0.01)
+say("E11: problem 1, ps", _out(100, 80), 111, 0.005)
+say("E11: problem 2, ps", 17 * 60 * 0.10, 102, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

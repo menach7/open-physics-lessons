@@ -19,7 +19,7 @@ An ordinary bit is 0 or 1. A quantum bit, or qubit, can lean anywhere in between
 ::: fig
 <div id="fig1"></div>
 
-[Up means "surely 0", down means "surely 1". The height of the tip gives the chances. Drag to look from another side.]{.soft}
+[Up means "surely 0", down means "surely 1". The height of the tip gives the chances. Drag to look from another side. Left, not to scale: a real quantum bit, the spin of one electron on a phosphorus atom in silicon, at about 1 tesla and 0.3 kelvin (University of New South Wales, 2012). The field points down, so up is the electron's resting direction. Its steady turning about the field is left out.]{.soft}
 :::
 
 ::: txt

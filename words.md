@@ -42,6 +42,7 @@
 - Distributed acoustic sensing | a-fibre-that-listens | Using one optical fibre as a long row of microphones, by timing the faint echoes of flashes of light. | find: distributed acoustic sensing
 - Domain | why-iron-remembers | A region in iron in which all the small magnets point the same way.
 - Doping | light-from-a-junction | Putting a few other atoms into a crystal to give it extra electrons or holes.
+- Doppler broadening | why-a-line-is-never-sharp | A line spread out because the atoms move towards and away from you. | find: Doppler
 - Doppler shift | light-switched-by-sound | The change of pitch of a wave when what sends it, or sends it back, is moving. | find: Doppler shift
 - Eddy current | a-magnet-that-falls-slowly | Current that runs in circles inside a piece of metal when the field through it changes.
 - Electric field | what-waves-in-light | How hard, and which way, a charge would be pushed at each place.
@@ -90,6 +91,7 @@
 - Lenz's rule | a-magnet-that-falls-slowly | A current driven by a changing field always works against the change.
 - Lifetime | how-atoms-make-light | The average time an atom stays up before it drops and gives light. | find: lasts
 - Line | a-ring-that-warms-itself | A narrow range of colour that a ring, or another resonator, takes in. | find: line
+- Line width | why-a-line-is-never-sharp | How far one colour of a glowing gas is spread out. | find: width
 - Load | a-current-from-light | Whatever takes the power from a cell or a battery, such as a resistor or a lamp.
 - Longitudinal wave | what-waves-in-sound | A wave in which each bit moves to and fro along the way the wave goes. | find: longitudinal wave, along wave
 - Magnetic bottle | a-force-that-only-turns | A field that is weak in the middle and strong at both ends, and so holds charged particles.

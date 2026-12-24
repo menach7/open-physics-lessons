@@ -668,3 +668,8 @@ def t():      # arrows that curl round, and arrows that line up
         a = i * 0.7; x += 20 * math.cos(a); y -= 20 * math.sin(a); pts.append((x, y))
     return stroke(line(pts), R, 8) + stroke("M108 122L208 30M184 32h24v24", P, 9)
 PICTURES["keeping-in-step"] = t()
+def t():      # many thin lines under one wide bell
+    s = "".join(stroke(f"M{x} 128V{y}", I, 5) for x, y in ((66, 108), (90, 78), (120, 62), (150, 78), (174, 108)))
+    s += stroke(line([(x, 128 - 112 * math.exp(-((x - 120) / 48) ** 2)) for x in range(16, 226, 4)]), P, 8)
+    return s + stroke("M16 132H224", I, 5)
+PICTURES["why-a-line-is-never-sharp"] = t()

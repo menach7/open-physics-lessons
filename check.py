@@ -731,6 +731,20 @@ _out = {n: round(_outside(v), 1) for n, v in _pics["PICTURES"].items() if n not 
 if _out: print("tiles outside 240 by 150:", _out)
 say("home tiles that leave 240 by 150", len(_out), 0, 1e-9)
 
+# why-a-line-is-never-sharp: 1/(2 pi tau) for the life; (2f/c) sqrt(2 ln2 kT/m) for the motion
+_dop = lambda nm, u, T: 2 / (nm * 1e-9) * math.sqrt(2 * math.log(2) * 1.380649e-23 * T / (u * 1.66053907e-27))
+say("sodium life 16.2 ns, MHz", 1 / (2 * math.pi * 16.25e-9) / 1e6, 9.8, 0.005)
+say("sodium at 300 K, MHz", _dop(589.2, 22.99, 300) / 1e6, 1320, 0.005)
+say("motion against life", _dop(589.2, 22.99, 300) * 2 * math.pi * 16.25e-9, 130, 0.04)
+say("neon 632.8 nm at 400 K, MHz", _dop(632.8, 20.18, 400) / 1e6, 1520, 0.01)
+say("mercury 546 nm at 300 K, MHz", _dop(546.1, 200.59, 300) / 1e6, 480, 0.01)
+say("problem 1: a life of 1 us, MHz", 1 / (2 * math.pi * 1e-6) / 1e6, 0.16, 0.01)
+say("problem 2: sodium at 600 K, MHz", _dop(589.2, 22.99, 600) / 1e6, 1860, 0.005)
+say("heavier moves slower: mercury against helium", float(_dop(546.1, 200.59, 300) < _dop(587.6, 4.0026, 300)), 1, 1e-9)
+
+_f8 = (pathlib.Path(__file__).resolve().parent / "lessons/why-a-line-is-never-sharp/figure.js").read_text(encoding="utf-8")
+say("figure: atoms coming towards the slit are violet, and violet lines are at higher frequency", float("dir < -2 ? k.violet" in _f8 and "i > 4 ? k.violet" in _f8), 1, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

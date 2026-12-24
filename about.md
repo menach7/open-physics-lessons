@@ -51,7 +51,7 @@ If something is wrong or unclear, please say so.
 
 ## Your data
 
-There are no accounts, no cookies, no counters and no adverts. Your ticks for finished lessons and your choice of light or dark stay in your own browser. The site is hosted on GitHub Pages, and [GitHub records visitors' IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) for security.
+There are no accounts, no cookies, no counters and no adverts. Your ticks for finished lessons, the last lesson you opened and your choice of light or dark stay in your own browser. The site is hosted on GitHub Pages, and [GitHub records visitors' IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) for security.
 
 ## Use it yourself
 

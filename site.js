@@ -21,6 +21,18 @@
 
     // A lesson is finished when the right answer to each of its questions has been opened.
     const slug = document.body.dataset.lesson, right = new Set();
+
+    // The last lesson opened is remembered, and the home page offers it beside the way to the first one. A first visitor sees nothing new.
+    if (slug) try { localStorage.setItem("last", slug); } catch (e) { /* not saved */ }
+    const start = one(".go");
+    const goOn = () => {
+      let last = null; try { last = localStorage.getItem("last"); } catch (e) { return; }
+      const at = all(".path li").find((li) => li.dataset.lesson === last)?.querySelector("a");
+      one(".goon")?.remove();
+      if (!at || at.getAttribute("href") === start.getAttribute("href")) return;
+      const a = document.createElement("a"); a.className = "goon"; a.href = at.getAttribute("href"); a.textContent = "Go on: " + at.firstChild.textContent; start.after(a);
+    };
+    if (start) { goOn(); addEventListener("pageshow", goOn); }      // also on coming back with the Back button
     document.addEventListener("toggle", (e) => {
       const d = e.target; if (!d.open || !d.matches(".quiz details")) return;
       const quiz = d.parentNode; quiz.dataset.tries = +(quiz.dataset.tries || 0) + 1; if ("ok" in d.dataset) right.add(quiz);

@@ -114,6 +114,8 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .welcome .sub { font-size: clamp(20px, 2vw, 28px); font-weight: 600; margin: -8px 0 14px; }
 .go { pointer-events: auto; display: inline-block; padding: 10px 20px; border-radius: 6px; background: #ffd166; color: #14162b; font-weight: 600; text-decoration: none; }
 .go:hover { background: #ffe09a; }
+.welcome > p:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.goon { pointer-events: auto; color: var(--ink); text-underline-offset: 4px; }
 .hero .panel { position: absolute; right: 16px; top: 12px; margin: 0; padding: 0; background: none; border: 0; }
 .hero .view:has(+ .panel) { border-radius: 10px; }
 /* The home page: the list of paths stays in view at the left, the chosen path's panel is at the right. */
@@ -225,5 +227,5 @@ footer p { max-width: none; }
 @media (min-width: 901px) { .all { grid-template-columns: 304px minmax(0, 1fr); } .cards { gap: 4px; grid-template-columns: minmax(0, 1fr); } .cards a { padding: 6px 12px; gap: 12px; border-radius: 10px; } .cards .sign { width: 26px; height: 26px; }
   .cards a > span { flex: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .cards b { font-size: 16px; white-space: nowrap; } .cards small { white-space: nowrap; } }
 @media (min-width: 860px) { .paths summary { padding-block: 5px; } }      /* and in the menu */
-@media print { .view { background: none; padding: 0; } .bar, .skip, .row, .panel, .next, .hero .view, .go, .search, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; }
+@media print { .view { background: none; padding: 0; } .bar, .skip, .row, .panel, .next, .hero .view, .go, .goon, .search, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; }
   .quiz summary { list-style: none; } }

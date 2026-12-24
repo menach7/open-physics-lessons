@@ -26,3 +26,4 @@ Text for a table on the Words page: sign, how to say it, meaning, lesson folder.
 | θ | theta | An angle. | a-filter-that-lets-more-through |
 | j | jay | What engineers write for i, the number that turns by a quarter: j × j is −1. | how-to-use-a-smith-chart |
 | ω | omega | The frequency counted in radians each second: 2π times f. | waves-in-every-direction |
+| R(α) | R of alpha | A turn of a spin by the angle α, written as a table of four numbers. | a-name-for-a-state |

@@ -26,6 +26,7 @@
 - Bond | why-atoms-hold-together | Two atoms that have less energy together than apart, usually because they share electrons.
 - Boson | no-two-alike | A particle whose wave stays the same when two of them swap. Photons are bosons, and like to be together.
 - Bra | two-ways-at-once | The partner of a ket: the same state, turned round. A bra and a ket together make a number. | find: bra
+- Bra-ket notation | a-name-for-a-state | Dirac’s way of writing states, and questions about them, with upright bars and pointed brackets. | find: bra-ket notation
 - Bragg angle | sound-that-bends-light | The slant at which the weak reflections from a row of even stripes all arrive in step. | find: Bragg angle
 - Brewster's angle | a-filter-that-lets-more-through | The angle at which one kind of polarised light is not reflected at all. | find: one angle
 - Brillouin scattering | light-that-bounces-off-sound | Light sent back by sound in a material, with its pitch moved by the pitch of the sound. | find: Brillouin scattering

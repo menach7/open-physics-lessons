@@ -1321,6 +1321,24 @@ say("E18: problem 1, echo", _G(25), -1 / 3, 1e-9)
 say("E18: problem 1, quarter wave back, ohm", _Zin(25, 0.5).real, 100, 1e-9)
 say("E18: problem 2, share before", abs(_G(complex(50, -50))) ** 2, 0.2, 1e-9)
 
+# a-name-for-a-state: the sentences of the second figure and the two paper problems
+_nsR = lambda a, v: (math.cos(a / 2) * v[0] - math.sin(a / 2) * v[1], math.sin(a / 2) * v[0] + math.cos(a / 2) * v[1])
+_nsd = lambda f, v: f[0] * v[0] + f[1] * v[1]
+_nsU, _nsD, _nsG = (1, 0), (0, 1), (2 ** -0.5, 2 ** -0.5)
+_nsq, _nsh = math.pi / 2, math.pi
+say("L1: <right|turn 90|up>", _nsd(_nsG, _nsR(_nsq, _nsU)), 1, 1e-9)
+say("L1: <up|turn 90|right> is nothing", float(abs(_nsd(_nsU, _nsR(_nsq, _nsG))) < 1e-9), 1, 1e-9)
+say("L1: <up|turn 90|up>", _nsd(_nsU, _nsR(_nsq, _nsU)), 0.707, 0.001)
+say("L1: and its chance", _nsd(_nsU, _nsR(_nsq, _nsU)) ** 2, 0.5, 1e-9)
+say("L1: <up|turn 180|right>", _nsd(_nsU, _nsR(_nsh, _nsG)), -0.707, 0.001)
+say("L1: <up|turn 180|down>", _nsd(_nsU, _nsR(_nsh, _nsD)), -1, 1e-9)
+say("L1: <down|turn 180|up>", _nsd(_nsD, _nsR(_nsh, _nsU)), 1, 1e-9)
+say("L1: 60 degrees apart in the room, the number", _nsd(_nsR(math.radians(60), _nsU), _nsR(0, _nsU)), math.cos(math.radians(30)), 1e-9)
+say("L1: 120 degrees apart, the chance", math.cos(math.radians(60)) ** 2, 0.25, 1e-9)
+say("L1: problem 1, up", 0.60 ** 2, 0.36, 1e-9)
+say("L1: problem 1, both", 0.60 ** 2 + 0.80 ** 2, 1, 1e-9)
+say("L1: problem 2", math.cos(math.radians(20)) ** 2, 0.88, 0.006)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

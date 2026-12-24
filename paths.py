@@ -44,6 +44,7 @@ PATHS = [
   ("a-current-is-a-magnet", "Bend a current into a loop and it has a north and a south."),
   ("turned-or-pulled", "The same field can turn a magnet without pulling it at all."),
   ("spin-has-two-answers", "Ask an electron which way it points. It only ever says up or down."),
+  ("a-name-for-a-state", 'Bars and pointed brackets: a short way to write a plain sentence.'),
   ("why-a-spin-goes-round", "Push a spin over and it goes sideways. Hospitals use this every day."),
   ("turn-it-twice", "Turn a box twice. Swap the two turns and it ends up differently."),
   ("two-spins-one-answer", "Two far-apart particles match better than any plan allows."),

@@ -41,7 +41,9 @@
         s.hidden = !found; s.classList.toggle("on", s.id === chosen);
         card.classList.toggle("none", !found);
         if (!want.length && s.id === chosen) card.setAttribute("aria-current", "true"); else card.removeAttribute("aria-current");
-        card.querySelector("small").textContent = want.length ? count(found, "match", "matches") : ticked ? ticked + " of " + total + " done" : count(total, "lesson", "lessons");
+        const small = card.querySelector("small");
+        small.textContent = want.length ? count(found, "match", "matches") : ticked ? ticked + " of " + total + " ✓" : count(total, "lesson", "lessons");
+        if (!want.length && ticked) small.insertAdjacentHTML("beforeend", '<span class="hide"> done</span>');      // the tick is read out as a word
       });
     };
     if (box) {

@@ -5,7 +5,7 @@
 :root { --paper: #fff; --ink: #14162b; --soft: #565b73; --line: #d5d9e6; --wash: #f2f4fa;
   --red: #c4122f; --cyan: #007a9e; --violet: #4b3cc9; --gold: #8a6100; color-scheme: light; }
 @media screen { :root[data-theme="dark"] { --paper: #0e1022; --ink: #eceefa; --soft: #a9aec8; --line: #333858; --wash: #181b33;
-  --red: #f0566a; --cyan: #15a5c4; --violet: #8f83f0; --gold: #ffd166; color-scheme: dark; } }    /* a dark page still prints dark on white */
+  --red: #f0566a; --cyan: #15a5c4; --violet: #a093ff; --gold: #ffd166; color-scheme: dark; } }    /* a dark page still prints dark on white */
 /* Each path has a colour, a panel colour and a sign (paths.py). build.py puts the four colours on every element of a path. */
 [data-path] { --p: var(--p-light); --panel: var(--panel-light); }
 @media screen { :root[data-theme="dark"] [data-path] { --p: var(--p-dark); --panel: var(--panel-dark); } }

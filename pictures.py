@@ -603,37 +603,38 @@ def t():      # a front of sound half way across a beam
     s = "".join(stroke(f"M70 {y}H170", P, 7) for y in (84, 104, 124))
     return s + stroke("M70 70H170", I, 4) + stroke("M14 62H226", R, 26)
 PICTURES["light-switched-by-sound"] = t()
-def t():      # a fibre with uneven spots and a flash coming back
-    s = stroke("M16 150H224", I, 5) + stroke("M16 180H224", I, 5)
-    s += "".join(stroke(f"M{x} {y}h2", P, 9) for x, y in ((52, 164), (88, 170), (120, 160), (150, 168), (196, 163)))
-    return s + stroke("M150 118H62", R, 8) + stroke("M84 100L58 118L84 136", R, 8) + stroke("M170 40v40M150 92l20-14 20 14", I, 6)
+def t():      # a fibre with uneven spots, a flash coming back, and a walker above
+    s = stroke("M16 94H224", I, 5) + stroke("M16 126H224", I, 5)
+    s += "".join(stroke(f"M{x} {y}h2", P, 9) for x, y in ((52, 108), (88, 114), (120, 104), (150, 112), (196, 107)))
+    return s + stroke("M150 68H62", R, 8) + stroke("M84 50L58 68L84 86", R, 8) + stroke("M180 16v40M162 72l18-16 18 16M166 34h28", I, 6)
 PICTURES["a-fibre-that-listens"] = t()
 def t():      # two peaks along a noisy line, one strong and one weak
-    s = stroke("M16 170L34 166L46 174L58 168L64 60H96L102 170L116 164L130 175L142 168L150 120H174L180 172L194 166L208 174L224 168", P, 7)
-    return s + stroke("M16 200H224", I, 4) + stroke("M70 214H92", R, 10)
+    s = stroke("M16 110L34 106L46 113L58 108L64 24H96L102 110L116 104L130 114L142 108L150 72H174L180 112L194 106L208 113L224 108", P, 7)
+    return s + stroke("M16 132H224", I, 4) + stroke("M70 143H92", R, 8)
 PICTURES["how-well-a-fibre-hears"] = t()
 def t():      # a flash on a drop, and the sound leaving it
-    s = stroke("M80 20L104 76M120 16V72M160 20L136 76", R, 7)
-    s += stroke("M120 100a26 26 0 1 0 .1 0z", R, 8)
-    return s + stroke("M66 92Q40 130 66 168M174 92Q200 130 174 168", P, 7) + stroke("M36 74Q-2 130 36 186M204 74Q242 130 204 186", P, 5) + stroke("M30 210H90l20-18 24 36 20-18H214", I, 6)
+    s = stroke("M82 12L104 48M120 8V44M158 12L136 48", R, 7)
+    s += stroke("M120 66a24 24 0 1 0 .1 0z", R, 8)
+    s += stroke("M80 66Q58 92 80 118M160 66Q182 92 160 118", P, 7) + stroke("M54 52Q22 92 54 132M186 52Q218 92 186 132", P, 5)
+    return s + stroke("M30 138H90l12-10 16 14 14-4H214", I, 4)
 PICTURES["light-you-can-hear"] = t()
 def t():      # arcs from three sides crossing at one vessel
-    s = stroke("M40 60Q120 100 130 200", P, 6) + stroke("M20 130Q120 140 200 90", P, 6) + stroke("M60 196Q110 100 196 60", P, 6)
-    s += stroke("M116 118a9 9 0 1 0 .1 0z", R, 12)
-    return s + "".join(stroke(f"M{x} {y}h12", I, 12) for x, y in ((26, 46), (8, 130), (48, 204)))
+    s = stroke("M46 26Q112 62 124 138", P, 6) + stroke("M24 88Q120 96 204 56", P, 6) + stroke("M64 140Q114 72 190 22", P, 6)
+    s += stroke("M113 80a9 9 0 1 0 .1 0z", R, 12)
+    return s + "".join(stroke(f"M{x} {y}h12", I, 12) for x, y in ((28, 16), (10, 88), (48, 140)))
 PICTURES["seeing-blood-with-sound"] = t()
 def t():      # stripes of sound, light in and an echo back
-    s = "".join(stroke(f"M{x} 40V200", P, 8) for x in (110, 140, 170, 200))
-    s += stroke("M14 92q10 -18 20 0t20 0t20 0", R, 8) + stroke("M74 92l-12 -9M74 92l-12 9", R, 8)
-    return s + stroke("M94 160q-10 -18 -20 0t-20 0t-20 0", C, 8) + stroke("M34 160l12 -9M34 160l12 9", C, 8)
+    s = "".join(stroke(f"M{x} 22V128", P, 8) for x in (110, 140, 170, 200))
+    s += stroke("M14 52q10 -18 20 0t20 0t20 0", R, 8) + stroke("M74 52l-12 -9M74 52l-12 9", R, 8)
+    return s + stroke("M94 104q-10 -18 -20 0t-20 0t-20 0", C, 8) + stroke("M34 104l12 -9M34 104l12 9", C, 8)
 PICTURES["light-that-bounces-off-sound"] = t()
 def t():      # a loop with stripes of sound in it
-    s = stroke("M120 46a74 74 0 1 1 -.1 0", P, 8) + "".join(stroke(f"M{x} 98v44", C, 10) for x in (94, 120, 146))
-    return s + stroke("M120 46l-16 -12M120 46l-16 12", R, 8) + stroke("M120 194l16 -12M120 194l16 12", I, 8)
+    s = stroke("M120 18a57 57 0 1 1 -.1 0", P, 8) + "".join(stroke(f"M{x} 58v34", C, 10) for x in (98, 120, 142))
+    return s + stroke("M120 18l-15 -11M120 18l-15 11", R, 8) + stroke("M120 132l15 -11M120 132l15 11", I, 8)
 PICTURES["light-that-makes-its-own-sound"] = t()
 def t():      # dots thinning out on their way through a block
-    s = stroke("M60 40h120v160h-120Z", I, 8)
-    for y, xs in ((62, (78, 100, 122, 144, 166)), (100, (84, 118, 140, 162)), (138, (96, 134)), (176, (118,))):
-        s += "".join(stroke(f"M{x} {y}h.1", R, 18) for x in xs)
+    s = stroke("M60 14h120v122h-120Z", I, 7)
+    for y, xs in ((34, (78, 100, 122, 144, 166)), (62, (84, 118, 140, 162)), (90, (96, 134)), (118, (118,))):
+        s += "".join(stroke(f"M{x} {y}h.1", R, 16) for x in xs)
     return s
 PICTURES["how-a-material-swallows-light"] = t()

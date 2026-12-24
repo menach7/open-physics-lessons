@@ -1208,6 +1208,25 @@ _half = next(i / 1000 for i in range(100, 400) if _eye(i / 1000) < 0.5)
 say("E14: the eye is half open this many times further than the careful rule", _half * 16, 3, 0.06)
 say("E14: the eye is open at the careful limit", float(_eye(1 / 16) > 0.9), 1, 1e-9)
 
+# a-fibre-that-feeds-the-light: gains, pump limit, noise across 6600 km
+say("E15: gain of 16 dB, times", 10 ** 1.6, 40, 0.005)
+say("E15: boxes 80 km apart", 6600 / 80, 82, 0.01)
+say("E15: zeros in the loss without boxes", 0.2 * 6600 / 10, 132, 1e-9)
+say("E15: pump photons, most that can go over", 980 / 1550, 0.63, 0.005)
+_ph = 6.626e-34 * 2.998e8 / 1.55e-6
+_df = 2.998e8 * 0.1e-9 / 1.55e-6 ** 2
+say("E15: the 58 of the noise rule, dB", -10 * math.log10(_ph * _df / 1e-3), 58, 0.002)
+_snr = lambda L: 58 + 0 - 5 - 0.2 * L - 10 * math.log10(6600 / L)
+say("E15: signal over noise at 40 km, dB", _snr(40), 23, 0.015)
+say("E15: at 80 km", _snr(80), 18, 0.015)
+say("E15: at 160 km", _snr(160), 5, 0.05)
+say("E15: the widest spacing that keeps 15 dB, km", max(L for L in range(40, 161, 2) if _snr(L) >= 15), 98, 1e-9)
+say("E15: problem 1, gain", 10 ** 2, 100, 1e-9)
+say("E15: problem 2, mW", 100 * 980 / 1550, 63, 0.005)
+_g = lambda p, nm: 25 / (1 + ((nm - 1545) / 24) ** 8) * (2 * p / (p + 10) - 1)
+say("E15: figure, no gain and no loss at 10 mW", float(abs(_g(10, 1550)) < 1e-9), 1, 1e-9)
+say("E15: figure, 16 dB can be reached", float(any(abs(_g(p, 1550) - 16) <= 0.6 for p in range(101))), 1, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

@@ -783,3 +783,11 @@ def t():      # an eye pattern: flashes laid on top of each other
     s += stroke(path(34, 116), R, 4) + stroke(path(116, 34), R, 4)
     return s + stroke("M121 44V106", I, 3)
 PICTURES["how-many-bits-fit"] = t()
+def t():      # a thin wave goes into a coil of fibre and comes out tall
+    def wave(x0, x1, a):
+        return line([(x0 + i, 75 + a * math.sin(i / 7.0)) for i in range(int(x1 - x0) + 1)])
+    s = stroke(wave(10, 80, 8), R, 4) + stroke(wave(164, 232, 40), R, 4)
+    for x in (108, 122, 136):
+        s += f'<circle cx="{x}" cy="75" r="30" fill="none" stroke="{I}" stroke-width="4"/>'
+    return s + dot(122, 130, 9, P)
+PICTURES["a-fibre-that-feeds-the-light"] = t()

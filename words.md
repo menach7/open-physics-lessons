@@ -66,6 +66,7 @@
 - Electrostriction | light-that-makes-its-own-sound | The squeeze that light itself puts on glass where the light is strong. | find: electrostriction
 - Energy step | why-a-small-box-has-steps | One of the energies that a trapped particle can have. Also called an energy level.
 - Entanglement | two-spins-one-answer | Two particles share one state, and neither has a state of its own.
+- Erbium-doped fibre amplifier | a-fibre-that-feeds-the-light | A few metres of fibre holding erbium atoms, pumped so that they make passing light stronger. | find: erbium-doped fibre amplifier
 - Evanescent wave | light-that-cannot-get-out | The part of the light that leaks a short way out of glass and carries no energy away. | find: evanescent
 - Excited state | how-atoms-make-light | Any state above the lowest one.
 - Exclusion principle | no-two-alike | No two electrons can be in the same state. Also called Pauli's rule.

@@ -89,5 +89,6 @@ PATHS = [
   ("how-well-a-fibre-hears", "How close, how high and how faint a fibre can hear."),
   ("light-you-can-hear", "A flash of light makes a drop give a click."),
   ("seeing-blood-with-sound", "Light finds the blood, sound draws where it is."),
+  ("light-that-bounces-off-sound", "The glass hums, and light picks out one of its sounds."),
  ]),
 ]

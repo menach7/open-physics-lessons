@@ -622,3 +622,8 @@ def t():      # arcs from three sides crossing at one vessel
     s += stroke("M116 118a9 9 0 1 0 .1 0z", R, 12)
     return s + "".join(stroke(f"M{x} {y}h12", I, 12) for x, y in ((26, 46), (8, 130), (48, 204)))
 PICTURES["seeing-blood-with-sound"] = t()
+def t():      # stripes of sound, light in and an echo back
+    s = "".join(stroke(f"M{x} 40V200", P, 8) for x in (110, 140, 170, 200))
+    s += stroke("M14 92q10 -18 20 0t20 0t20 0", R, 8) + stroke("M74 92l-12 -9M74 92l-12 9", R, 8)
+    return s + stroke("M94 160q-10 -18 -20 0t-20 0t-20 0", C, 8) + stroke("M34 160l12 -9M34 160l12 9", C, 8)
+PICTURES["light-that-bounces-off-sound"] = t()

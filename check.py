@@ -561,6 +561,26 @@ say("quiz: distance after 10 us, mm", 1500 * 10e-6 * 1000, 15)
 say("problem 1: oxygen for ratio 1.2", (1405 - 691 * 1.2) / (887 + 367 * 1.2), 0.43)
 say("problem 2: distances, mm (30 and 36)", 1500 * (20e-6 + 24e-6) * 1000, 66)
 
+# light-that-bounces-off-sound: n = 1.468, 1550 nm, v = 5730 m/s; water at 532 nm
+n, lam, v = 1.468, 1550e-9, 5730
+f = 2 * n * v / lam
+say("stripes apart, nm", lam / (2 * n) * 1e9, 528)
+say("pitch of that sound, GHz", f / 1e9, 10.85, 0.002)
+say("move in wavelength, nm", lam ** 2 * f / 299792458 * 1e9, 0.087)
+say("line width for a life of 10 ns, MHz (about 30)", 1 / (math.pi * 10e-9) / 1e6, 30, 0.07)
+say("way gone in 10 ns, um (about 60)", v * 10e-9 * 1e6, 60, 0.05)
+say("light in glass, one wave, um", lam / n * 1e6, 1.056)
+# the sign: a sound running away from the light lowers the pitch (a receding mirror), one coming raises it
+u = 299792458 / n
+say("away from the light: pitch lower (1 = yes)", float((u - v) / (u + v) < 1), 1)
+say("towards the light: pitch higher (1 = yes)", float((u + v) / (u - v) > 1), 1)
+echo = lambda d: (math.sin(20 * 2 * math.pi * n * d / 1.55) / (20 * math.sin(2 * math.pi * n * d / 1.55))) ** 2
+say("echo at 0.528 um, of the most", echo(0.528), 1)
+say("echo at 0.4 um, under a tenth (1 = yes)", float(echo(0.4) < 0.1), 1)
+say("25 MHz by stretch alone, millionths", 25 / 0.05, 500)
+say("problem 1: water at 532 nm, GHz", 2 * 1.333 * 1480 / 532e-9 / 1e9, 7.4)
+say("problem 2: 40 MHz of stretch, millionths", 40 / 0.05, 800)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

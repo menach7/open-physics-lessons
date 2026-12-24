@@ -50,6 +50,7 @@
 - Electromagnetic wave | what-waves-in-light | An electric and a magnetic field that keep each other going through space. Radio, light and X-rays are such waves. | find: two fields keep each other going
 - Electron pair (Cooper pair) | metal-without-resistance | Two electrons in a superconductor that act as one. All pairs share one wave. | find: a pair
 - Electron volt (eV) | light-comes-in-lumps | A small amount of energy: what an electron gains from 1 volt. $1.6\times10^{-19}$ joules.
+- Electronvolt | a-laser-in-a-tube-of-gas | A small unit of energy, the size that single atoms trade. | find: electronvolts
 - Electrostriction | light-that-makes-its-own-sound | The squeeze that light itself puts on glass where the light is strong. | find: electrostriction
 - Energy step | why-a-small-box-has-steps | One of the energies that a trapped particle can have. Also called an energy level.
 - Entanglement | two-spins-one-answer | Two particles share one state, and neither has a state of its own.

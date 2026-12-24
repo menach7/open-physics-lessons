@@ -678,3 +678,9 @@ def t():      # a bell of gain, a line of loss, and the comb teeth that rise abo
     s = "".join(stroke(f"M{x} 132V{f(g(x))}", P, 9) for x in (80, 120, 160)) + "".join(stroke(f"M{x} 132V118", I, 6) for x in (40, 200))
     return s + stroke(line([(x, g(x)) for x in range(16, 226, 4)]), R, 6) + stroke("M16 86H224", I, 5, 1, ' stroke-dasharray="14 10"') + stroke("M16 134H224", I, 4)
 PICTURES["which-colours-a-laser-picks"] = t()
+def t():      # a glass tube between two mirrors, small helium and large neon atoms, a red beam out
+    s = stroke("M40 75H190", R, 8) + stroke("M190 75H236", R, 12)
+    s += stroke("M46 45H184M46 105H184", I, 5) + stroke("M30 30V120M196 30V120", I, 13)
+    s += "".join(stroke(f"M{x} {y}h0.1", P, 15) for x, y in ((66, 62), (98, 92), (128, 60), (162, 90))) + "".join(stroke(f"M{x} {y}h0.1", R, 26) for x, y in ((80, 88), (146, 66)))
+    return s
+PICTURES["a-laser-in-a-tube-of-gas"] = t()

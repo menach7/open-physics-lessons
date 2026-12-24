@@ -761,6 +761,31 @@ say("problem 2: chip spacing, nm", (850e-9) ** 2 / (2 * 3.6 * 0.30e-3) * 1e9, 0.
 _f9 = (pathlib.Path(__file__).resolve().parent / "lessons/which-colours-a-laser-picks/figure.js").read_text(encoding="utf-8")
 say("figure: a mirror moved outwards lowers each colour", float("m * sp - move / 316 * sp" in _f9), 1, 1e-9)
 
+# a-laser-in-a-tube-of-gas: steps from NIST (cm-1), the red photon, and the chosen rate model of fig1
+_cm = 8065.544
+_he, _lo, _red = 166277.4403 / _cm, 150858.5079 / _cm, 1239.842 / 632.99
+_up = _lo + _red
+say("helium waiting step, eV", _he, 20.62, 0.001)
+say("neon lower step, eV", _lo, 18.70, 0.001)
+say("neon upper step, eV", _up, 20.66, 0.001)
+say("gap, eV", _up - _he, 0.05, 0.08)
+say("kT at 400 K, eV", 8.617e-5 * 400, 0.034, 0.02)
+say("best share of the energy, percent", _red / _up * 100, 9.5, 0.01)
+say("problem 1: photons each second", 1e-3 / (6.626e-34 * 299792458 / 633e-9), 3.2e15, 0.01)
+say("problem 2: share of power, percent", 1e-3 / (1500 * 5e-3) * 100, 0.013, 0.03)
+def _rates(x, I, w):
+    passed = I * x * (1 - x) / (1 - x + 0.03); up = passed + 0.05 * I * (1 - x); direct = 2 * I * (1 - x); waiting = (up + direct) * w / 10
+    return math.floor(2 * up + 0.5), math.floor(2 * 0.1 * (up + direct + 0.3 * I * waiting) + 0.5)
+_settings = [(I, w / 2) for I in range(3, 21) for w in range(2, 21)]
+say("figure: pure neon never has more up than down", float(all(_rates(0, I, w)[0] <= _rates(0, I, w)[1] for I, w in _settings)), 1, 1e-9)
+say("figure: 90% helium always has more up than down", float(all(_rates(0.9, I, w)[0] > _rates(0.9, I, w)[1] for I, w in _settings)), 1, 1e-9)
+_best = max(range(0, 96, 5), key=lambda x: _rates(x / 100, 10, 2)[0] - _rates(x / 100, 10, 2)[1])
+say("figure: the best share of helium lies from 80 to 91 percent", float(80 <= _best <= 91), 1, 1e-9)
+say("figure: the lower-step dots fit (at most 60)", float(max(_rates(x / 100, I, w)[1] for x in range(0, 96, 5) for I, w in _settings) <= 60), 1, 1e-9)
+say("fig2: widest tube that lasers at loss 0.5, mm", 2 / 0.5, 4, 1e-9)
+_f10 = (pathlib.Path(__file__).resolve().parent / "lessons/a-laser-in-a-tube-of-gas/figure.js").read_text(encoding="utf-8")
+say("figure: the check uses the figure's own rates", float(all(t in _f10 for t in ("I * x * (1 - x) / (1 - x + 0.03)", "0.05 * I * (1 - x)", "2 * I * (1 - x)", "0.1 * (up + direct + 0.3 * I * waiting)", "const gain = (w) => 2 / w"))), 1, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

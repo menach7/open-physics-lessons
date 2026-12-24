@@ -156,7 +156,7 @@ What pulls a clear bead towards the brightest part of the beam?
 An air bubble in water sits in the same beam. Where does it go?
 
 - To the brightest place. -> A bubble bends light the opposite way.
-- Out of the beam. => It is thinner than water to light, so every push changes sign.
+- Out of the beam. => It is thinner than water to light, so every sideways push changes sign.
 - It feels nothing, as it is only air. -> It bends light strongly at its surface.
 :::
 
@@ -187,8 +187,8 @@ Tiny, but the motor molecules in a cell pull with forces of this size.
 
 <details><summary>Worked answer</summary>
 
-$$\kappa=\frac{k_BT}{\langle x^2\rangle}=\frac{4.05\times10^{-21}}{(10^{-8})^2}=4.0\times10^{-5}\ \text{N/m}=40\ \text{pN/µm}.$$
-You have measured a force in piconewtons just by watching it shake.
+$$k=\frac{k_BT}{\langle x^2\rangle}=\frac{4.05\times10^{-21}}{(10^{-8})^2}=4.0\times10^{-5}\ \text{N/m}=40\ \text{pN/µm}.$$
+You have measured the stiffness of a spring made of light, just by watching the bead shake.
 
 </details>
 :::

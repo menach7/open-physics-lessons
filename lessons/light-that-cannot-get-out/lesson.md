@@ -58,6 +58,8 @@ Yes, if the gap is thinner than a wavelength. The light that "only reaches out t
 ::::: two
 ::: fig
 <div id="fig2"></div>
+
+[How much light crosses the gap between two pieces of glass. A ridge of a finger touches: gap zero, the light goes out. A valley leaves a wide gap: the light stays in.]{.soft}
 :::
 
 ::: txt
@@ -121,7 +123,7 @@ Core 1.450, coat 1.445. The limit is $\arcsin(1.445/1.450)=85.2^\circ$, so rays 
 
 ### What this picture leaves out
 
-The figures use light polarised along the surface. For the other polarisation the numbers differ a little but the limit is the same. A real beam is also not infinitely wide, and it comes back shifted sideways by about a wavelength, as if it had gone a little way outside.
+The figures use light polarised along the surface. For the other polarisation the numbers differ (at 45° up to 2.5 times as much gets across), but the limit is the same. A real beam is also not infinitely wide, and it comes back shifted sideways by about a wavelength, as if it had gone a little way outside.
 
 ## Say it back
 

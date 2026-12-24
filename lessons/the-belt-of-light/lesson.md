@@ -23,7 +23,7 @@ Light can circle inside a glass bead for a very long time. A thin fibre can feed
 :::
 
 ::: txt
-The light in the ball is a standing wave, like the electron cloud of an atom. It can take only certain shapes.
+The light runs round the ball, but inward and up and down it keeps a fixed shape, like the electron cloud of an atom. It can take only certain shapes.
 
 **Guess first.** Does the light fill the whole ball?
 
@@ -132,7 +132,7 @@ You could see the light inside a glowing bead with one of these simple modes. Wh
 
 - The whole ball lit evenly. -> The light cannot sit near the middle: the circles there are too short.
 - A thin bright band just under the surface at the equator. => That is the belt.
-- One bright line along the path of a single ray. -> A mode is a standing wave that fills the whole belt, all the way round.
+- One bright line along the path of a single ray. -> A mode is a wave of fixed shape that fills the whole belt, all the way round.
 :::
 
 ::: quiz

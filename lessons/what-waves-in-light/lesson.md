@@ -48,7 +48,7 @@ The frequency, by the opposite factor. The speed does not. Radio, light and X-ra
 
 **The two fields keep each other going.** You saw that [a changing magnetic field makes an electric one](../a-magnet-that-falls-slowly/index.html). It also works the other way: a changing electric field makes a magnetic one. So one change makes the next, a little further on. Nothing else is needed, no water and no air.
 
-**Nothing moves sideways.** What travels is a pattern of pushes, with its energy. Bright sunlight has about 870 V/m at the peaks. An electron in its way is shaken. A piece of dust is not, since it has no charge to spare.
+**Nothing moves sideways.** What travels is a pattern of pushes, with its energy. Bright sunlight has about 870 V/m at the peaks. An electron in its way is shaken. A piece of dust as a whole is not: it has as much plus as minus charge, and the two pushes cancel. Only the electrons inside it are shaken a little.
 
 **The speed is fixed.** Maxwell worked it out in 1862 from measurements with coils and charged plates, and got the speed of light. That is how we learned what light is.
 
@@ -210,4 +210,4 @@ $\lambda=2\times6.1=12.2$ cm. $c=\lambda f=0.122\times2.45\times10^9=2.99\times1
 
 - **Try:** [Radio waves](https://phet.colorado.edu/en/simulations/radio-waves), PhET. Shake an electron and watch another one follow.
 - **Read:** [Tour of the electromagnetic spectrum](https://science.nasa.gov/ems/01_intro/), NASA. From radio to gamma rays, with pictures.
-- **Do:** the chocolate experiment. Take out the turning plate, put in a flat bar, and heat it for about 20 seconds, only until the first spots melt. Measure the distance between them. The number 2.45 GHz is on the back of most ovens. (The spots are hot. Let them cool before you eat your data.)
+- **Do:** the chocolate experiment. Take out the turning plate, put a flat bar without its wrapper on an ordinary plate that stands still, and heat it for about 20 seconds, only until the first spots melt. Measure the distance between them. The number 2.45 GHz is on the back of most ovens. (The spots are hot. Let them cool before you eat your data.)

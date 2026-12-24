@@ -87,7 +87,7 @@ With $\Delta\lambda/\lambda=\Delta f/f$ this is 5.3 nm.
 
 ### 3. Adding the laps
 
-Let each lap multiply the wave by $\rho e^{i\varphi}$, where $\rho<1$ is the loss in amplitude and $\varphi=2\pi\cdot(\text{waves per lap})$. All laps together:
+Let each lap multiply the wave by $\rho e^{i\varphi}$, where $\rho<1$ is the share of the amplitude that is kept after each lap (the slider in the figure) and $\varphi=2\pi\cdot(\text{waves per lap})$. All laps together:
 $$1+\rho e^{i\varphi}+\rho^2e^{2i\varphi}+\dots=\frac1{1-\rho e^{i\varphi}} .$$
 Its strength is
 $$S=\frac1{|1-\rho e^{i\varphi}|^2}=\frac1{(1-\rho)^2+4\rho\sin^2(\varphi/2)} .$$

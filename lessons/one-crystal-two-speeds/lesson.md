@@ -19,7 +19,7 @@ Put a clear piece of calcite on this page and every word appears twice. Vikings 
 ::: fig
 <div id="fig1"></div>
 
-[A dot and a word seen through a block of calcite, from straight above. The small arrows show the direction in which the light of each image swings.]{.soft}
+[A dot and a word seen through a block of calcite, from straight above. The small arrows show the direction in which the light of each image swings. The outline of the block is only a sketch.]{.soft}
 :::
 
 ::: txt
@@ -61,7 +61,7 @@ The images fade in turn. When one is gone, the other is brightest, a quarter tur
 ::: fig
 <div id="fig2"></div>
 
-[Light goes in the direction of the grey arrow. The two red lines across it give the two indices: the longer, the slower. The oval is drawn flatter than it is, so that you can see it.]{.soft}
+[Light goes in the direction of the grey arrow. The red line and the red dot (a line that points straight at you) give the two indices: the longer, the slower. The oval is drawn flatter than it is, so that you can see it.]{.soft}
 :::
 
 ::: txt

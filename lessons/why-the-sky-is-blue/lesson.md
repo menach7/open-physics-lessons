@@ -56,7 +56,7 @@ Almost nothing. At the horizon the light crosses about 38 times as much air as f
 ::: fig
 <div id="fig2"></div>
 
-[One molecule in sunlight. Slowed down enormously. The wave that comes to you is drawn taller where more power goes. The eye marks where you look from.]{.soft}
+[One molecule in sunlight. Slowed down enormously. The wave that comes to you is drawn taller where more power goes. The eye marks where you look from. The wave is always drawn in the page; its real swing is given by the two bars.]{.soft}
 :::
 
 ::: txt

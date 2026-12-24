@@ -19,7 +19,7 @@ Hold a magnifying glass between a window and a wall. At the right distance, the 
 ::: fig
 <div id="fig1"></div>
 
-[A lens with a focal length of 10 cm. Violet: light from the top of the letter. Blue: light from its foot. Heights are drawn larger than lengths. Below, what appears on the screen.]{.soft}
+[A lens with a focal length of 10 cm: light from very far away meets 10 cm behind it. Violet: light from the top of the letter. Blue: light from its foot. Heights are drawn larger than lengths. Below, what appears on the screen.]{.soft}
 :::
 
 ::: txt
@@ -75,7 +75,7 @@ When all ways take the *same time*. Then all waves arrive in step, and their arr
 
 </details>
 
-**Try this.** Make the lens a little too weak. The arrows curl up, and hardly anything is left. You met such arrows in [Two ways at once](../two-ways-at-once/index.html).
+**Try this.** The strength of a lens is 1 divided by its focal length in metres. Here 10 per metre is right. Make the lens a little too weak. The arrows curl up, and hardly anything is left. You met such arrows in [Two ways at once](../two-ways-at-once/index.html).
 :::
 :::::
 

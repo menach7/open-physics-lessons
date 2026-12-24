@@ -88,7 +88,7 @@ Half rings, as if from a single point. Nothing is left of the beam.
 ::: txt
 Your pupil is a gap too. So every point of light becomes a small disc, and two points too close together become one.
 
-A lens can be perfect and still do this. Only a **larger opening** helps. This is why telescopes are big.
+A lens can be perfect and still do this. Only a **larger opening** helps. This is one reason why telescopes are big. The other is that they catch more light.
 
 **What if** your pupil were as wide as a dinner plate? You could read a newspaper across a football field. Some birds of prey get part of the way with large eyes.
 :::

@@ -85,7 +85,7 @@ It grows with the volume. Here $n=1.57$, in air.
 
 Let $a$ and $b$ be the two travelling waves. The speck shifts each and feeds one into the other, by the same $g$:
 $$\frac{da}{dt}=ig(a+b),\qquad\frac{db}{dt}=ig(a+b).$$
-Add them, and $a+b$ turns at $2g$ more: its frequency is lower by $2g$. Subtract them, and $a-b$ does not change at all. It is the same move as with [two wells](../why-atoms-hold-together/index.html).
+The waves themselves turn as $e^{-i\omega t}$. Add them: $a+b$ gets an extra turn $e^{+2igt}$, the other way round, so its frequency is lower by $2g$. Subtract them, and $a-b$ does not change at all. It is the same move as with [two wells](../why-atoms-hold-together/index.html).
 
 ### 3. How large the splitting is
 

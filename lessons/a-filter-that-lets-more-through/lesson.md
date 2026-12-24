@@ -64,7 +64,7 @@ Black again. The middle filter then changes nothing, and the last one stops ever
 ::: txt
 Each filter in the middle loses some light. So would more filters lose more?
 
-**Guess, then try.** Turn the light by 90° in many small steps, with many filters.
+**Guess, then try.** Start with light that already vibrates upright. Turn it by 90° in many small steps, with many filters.
 
 It loses *less*. With 24 filters nine tenths come through. With endless filters, all of it would, and the light would have turned by a right angle.
 
@@ -90,7 +90,7 @@ The best is $\frac18$, at 45°.
 
 ### 3. Many small steps
 
-$N$ filters, each turned by $90°/N$ from the last:
+Light that vibrates upright meets $N$ filters, each turned by $90°/N$ from the last:
 $$\left(\cos\frac{\pi}{2N}\right)^{2N}\approx1-\frac{\pi^2}{4N}\longrightarrow1 .$$
 :::
 

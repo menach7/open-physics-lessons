@@ -42,7 +42,7 @@ None, for light of the ring's own colour. All of it goes into the ring.
 
 </details>
 
-Then move **Colour**. A few megahertz away, the ring hardly takes the light.
+Then move **Colour**. Ten megahertz away, the ring hardly takes the light.
 :::
 :::::
 

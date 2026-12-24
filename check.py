@@ -544,6 +544,20 @@ say("share of the peak kept by a 28 ns flash (figure's answer)", kept(28.2), 0.9
 say("share of the peak kept by a 32 ns flash (just under 90 %)", kept(31.6), 0.895, 0.004)
 say("problem 1: width for 0.20 us, mm", 1500 * 0.20e-6 * 1000, 0.30)
 
+# seeing-blood-with-sound: Prahl's table [with, without oxygen] at 750 and 850 nm; which is louder; time to distance
+ox, no = (518, 1058), (1405, 691)
+R = lambda s_: (s_ * ox[0] + (1 - s_) * no[0]) / (s_ * ox[1] + (1 - s_) * no[1])
+say("ratio at full oxygen", R(1), 0.49)
+say("ratio at 70 per cent", R(0.7), 0.83)
+say("ratio with none", R(0), 2.03)
+say("without oxygen louder at 750 nm and fainter at 850 (1 = yes)", float(no[0] > ox[0] and no[1] < ox[1]), 1)
+say("the solved formula gives back s = 0.3", (1405 - 691 * R(0.3)) / (887 + 367 * R(0.3)), 0.3, 1e-3)
+say("time for 3 cm, us", 0.03 / 1500 * 1e6, 20)
+say("wavelength at 5 MHz, mm", 1500 / 5e6 * 1000, 0.3)
+say("quiz: distance after 10 us, mm", 1500 * 10e-6 * 1000, 15)
+say("problem 1: oxygen for ratio 1.2", (1405 - 691 * 1.2) / (887 + 367 * 1.2), 0.43)
+say("problem 2: distances, mm (30 and 36)", 1500 * (20e-6 + 24e-6) * 1000, 66)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

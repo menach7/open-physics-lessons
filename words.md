@@ -104,6 +104,7 @@
 - Paramagnetism | pulled-in-or-pushed-out | The pull towards a magnet of materials with unpaired electrons.
 - Phase | two-ways-at-once | Where a wave is in its cycle, like the direction of a clock hand.
 - Photoacoustic effect | light-you-can-hear | Sound made when light that changes suddenly warms something. | find: photoacoustic effect
+- Photoacoustic imaging | seeing-blood-with-sound | A picture drawn from the sounds that a flash of light makes inside the body. | find: photoacoustic imaging
 - Photoelectric effect | light-comes-in-lumps | Light knocks electrons out of a metal.
 - Photon | light-comes-in-lumps | The smallest amount of light of one colour. It carries the energy $hf$.
 - Planck's constant | light-comes-in-lumps | The number that joins frequency and energy, $h=6.63\times10^{-34}$ joule seconds. $\hbar$ is $h/2\pi$.

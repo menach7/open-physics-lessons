@@ -617,3 +617,8 @@ def t():      # a flash on a drop, and the sound leaving it
     s += stroke("M120 100a26 26 0 1 0 .1 0z", R, 8)
     return s + stroke("M66 92Q40 130 66 168M174 92Q200 130 174 168", P, 7) + stroke("M36 74Q-2 130 36 186M204 74Q242 130 204 186", P, 5) + stroke("M30 210H90l20-18 24 36 20-18H214", I, 6)
 PICTURES["light-you-can-hear"] = t()
+def t():      # arcs from three sides crossing at one vessel
+    s = stroke("M40 60Q120 100 130 200", P, 6) + stroke("M20 130Q120 140 200 90", P, 6) + stroke("M60 196Q110 100 196 60", P, 6)
+    s += stroke("M116 118a9 9 0 1 0 .1 0z", R, 12)
+    return s + "".join(stroke(f"M{x} {y}h12", I, 12) for x, y in ((26, 46), (8, 130), (48, 204)))
+PICTURES["seeing-blood-with-sound"] = t()

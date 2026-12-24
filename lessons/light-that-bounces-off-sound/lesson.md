@@ -86,9 +86,9 @@ $$\Lambda=\frac{\lambda}{2n}=528\ \text{nm}.$$
 
 ### 2. Its pitch
 
-With $v=5730$ m/s in the middle of the fibre,
-$$f=\frac{v}{\Lambda}=\frac{2nv}{\lambda}=10.85\ \text{GHz}.$$
-In wavelength the light moves by $\lambda^2f/c=0.087$ nm.
+Fibres send back a pitch of about 11 GHz, here 10.85. Pitch, speed and spacing are tied by
+$$f=\frac{v}{\Lambda}=\frac{2nv}{\lambda}.$$
+So the sound in the middle of the fibre runs at $v=5730$ m/s, a little slower than in pure glass, where it is 5960. In wavelength the light moves by $\lambda^2f/c=0.087$ nm.
 :::
 
 ::: txt
@@ -176,6 +176,7 @@ $40/0.05=800$ millionths: 0.8 mm for each metre.
 - X. Bao and L. Chen, [Recent progress in Brillouin scattering based fiber sensors](https://www.mdpi.com/1424-8220/11/4/4152), Sensors, 2011. The glass's own hum as the source, the sound's life and the line's width, and dams.
 - Y. Muanenda, C. J. Oton and F. Di Pasquale, [Application of Raman and Brillouin scattering phenomena in distributed optical fiber sensing](https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2019.00155/full), Frontiers in Physics, 2019. About 11 GHz, and the move with stretch and warmth.
 - T. Kapa, A. Schreier and K. Krebber, [A 100-km BOFDA assisted by Raman amplification](https://www.mdpi.com/1424-8220/19/7/1527), Sensors, 2019. Watching dykes and high-voltage cables.
+- Fosco Connect, [Nonlinear optical effects](https://www.fiberoptics4sale.com/blogs/wave-optics/nonlinear-optical-effects). The sound in pure glass: 5.96 km/s.
 - X. Gui and others, [Intelligent distributed optical fiber sensing in transportation infrastructures](https://arxiv.org/abs/2601.13891), arXiv, 2026. A fibre loose in a tube is not strained, so it gives the warmth alone.
 
 ## Go further

@@ -566,6 +566,8 @@ n, lam, v = 1.468, 1550e-9, 5730
 f = 2 * n * v / lam
 say("stripes apart, nm", lam / (2 * n) * 1e9, 528)
 say("pitch of that sound, GHz", f / 1e9, 10.85, 0.002)
+say("sound speed that gives 10.85 GHz, m/s", 10.85e9 * lam / (2 * n), 5730, 0.001)
+say("slower than in pure glass, 5960 m/s (1 = yes)", float(v < 5960), 1)
 say("move in wavelength, nm", lam ** 2 * f / 299792458 * 1e9, 0.087)
 say("line width for a life of 10 ns, MHz (about 30)", 1 / (math.pi * 10e-9) / 1e6, 30, 0.07)
 say("way gone in 10 ns, um (about 60)", v * 10e-9 * 1e6, 60, 0.05)

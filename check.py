@@ -1319,6 +1319,8 @@ for line in [x.strip() for x in (root / "signs.md").read_text(encoding="utf-8").
 from units import glue
 want = "<p>10\u00a0Ω, 3\u00a0m/s, 2\u00a0A, 200\u00a0000, 7 million. 1. A speck</p><h3>2. A wave</h3><code>10 m</code>"
 if glue(want.replace("\u00a0", " ")) != want: wrong("units.py", "does not keep numbers and units together as it should: " + repr(glue(want.replace("\u00a0", " "))))
+held = '<p><span class="keep">(<math display="inline"><mi>p</mi></math>),</span> and</p>'
+if glue(held.replace('<span class="keep">', "").replace("</span>", "")) != held: wrong("units.py", "does not keep a formula with the bracket and comma that touch it")
 for page in [*root.glob("*.html"), *root.glob("lessons/*/index.html")]:
     text = page.read_text(encoding="utf-8")
     if page.name != "preview.html" and glue(text) != text: wrong(page.relative_to(root), "a number and its unit can break over two lines: build it again")

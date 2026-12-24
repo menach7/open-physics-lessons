@@ -1,4 +1,5 @@
 """Keep a number and its unit on one line: glue(page) puts a no-break space between them in the running text of a built page.
+It also keeps a short formula on one line with the stop, comma or bracket that touches it.
 Tags, their attributes (ids, links, the words a search looks in), formulas, figures, code and scripts stay as they are."""
 import re
 
@@ -18,17 +19,29 @@ GROUP = re.compile(r"(?<=\d)[ ](?=\d{3}(?![\d]))")        # 200 000
 AFTER = re.compile(rf"^[ \n]+({UNIT}[.,;:)]*)")      # the unit after a formula, with its stop
 SKIP = {"head", "math", "script", "style", "svg", "code", "pre", "textarea"}
 TAG = re.compile(r"<!--.*?-->|<(/?)([a-zA-Z][\w-]*)((?:\"[^\"]*\"|'[^']*'|[^'\">])*?)(/?)>", re.S)
+STOP = re.compile(r"^(?:’s|-\w+)?[.,;:!?)\]”’]*")       # what may not be left alone at the start of a line after a formula
+OPEN = re.compile(r"[(\[“]+$")                             # nor alone at the end of the line before one
+HELD = re.compile(r'<span class="keep">[(\[“]*$')           # already held: glue() on a built page changes nothing
+SHORT = 16      # signs in a formula that may be held to its neighbours; a longer one must stay free, so that site.js can let it scroll
 NUMBER = re.compile(r"<mn>[^<]*</mn>(?:</m(?:row|sup|sub|style)>|\s)*(?:<annotation|</semantics>|</math>)")      # a formula that ends in a number
 
+def short(math):
+    return 'display="inline"' in math and len("".join(re.sub(r"<annotation.*?</annotation>|<[^>]+>", "", math, flags=re.S).split())) <= SHORT
+
 def glue(page):
-    out, at, inside, formula, first, number = [], 0, [], 0, 0, False
+    out, at, inside, formula, first, number, held = [], 0, [], 0, 0, False, False
     for tag in [*TAG.finditer(page), None]:
         end = tag.start() if tag else len(page)
         text = page[at:end]
-        if text and not inside:
+        if not inside:
             unit = number and AFTER.match(text)      # "2.0 × 10⁸" in a formula, then " m/s": a browser may break there despite a no-break space
-            if unit:
-                out.insert(first, '<span class="keep">'); text = NBSP + unit[1] + "</span>" + text[unit.end():]
+            after = NBSP + unit[1] if unit else STOP.match(text)[0] if held else ""
+            rest = text[unit.end() if unit else len(after):]
+            before = OPEN.search(out[first - 1]) if held and first else None
+            if unit or after or before:
+                if before: out[first - 1] = out[first - 1][:before.start()]
+                out.insert(first, '<span class="keep">' + (before[0] if before else "")); text = after + "</span>" + rest
+            held = False      # only what comes straight after the formula, never across a tag
             text = GROUP.sub(NBSP, PAIR.sub(rf"\1{NBSP}", text))
         if end > at: number = False
         out.append(text)
@@ -40,7 +53,9 @@ def glue(page):
         if close:
             if inside and inside[-1] == name:
                 inside.pop()
-                if name == "math" and not inside: number = bool(NUMBER.search(page, formula, at))
+                if name == "math" and not inside:
+                    number = bool(NUMBER.search(page, formula, at))
+                    held = short(page[formula:at]) and not HELD.search(page[max(0, formula - 40):formula])
             elif name in ("sup", "span", "strong", "em", "b"): number = bool(re.search(rf"{END}(?:</\w+>)+$", page[max(0, at - 40):at]))
         elif name in SKIP and not empty:
             if not inside: formula, first = tag.start(), len(out) - 1

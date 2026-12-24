@@ -31,7 +31,7 @@ Nobody made a sound in the fibre. But warm glass hums with faint sound of every 
 
 <details><summary>Check your guess</summary>
 
-For stripes half a wave of light apart. Then each echo is one whole wave behind the one before, and all are in step.
+For stripes half a wave of light apart, as long as the wave is inside the glass. Then each echo is one whole wave behind the one before, and all are in step.
 
 </details>
 
@@ -73,7 +73,7 @@ One line cannot tell. 500 millionths of stretch and 25 °C of warming move it ju
 
 ### Watching a dam
 
-Send short flashes, and the time an echo takes says where it comes from, as in [A fibre that listens](../a-fibre-that-listens/index.html). Its pitch says how much that stretch of fibre is pulled or warmed. So one fibre watches kilometres of dam, dyke or power cable for a wall that settles or a hot spot on a cable. To tell stretch from warmth, builders use special fibres.
+Send short flashes, and the time an echo takes says where it comes from, as in [A fibre that listens](../a-fibre-that-listens/index.html). Its pitch says how much that piece of fibre is pulled or warmed. So one fibre watches kilometres of dam, dyke or power cable for a wall that settles or a hot spot on a cable. To tell stretch from warmth, a second fibre can lie loose in a tube beside the first. It is not pulled, so it feels only the warmth, and its move is taken away.
 
 ## The maths
 
@@ -81,7 +81,7 @@ Send short flashes, and the time an echo takes says where it comes from, as in [
 ::: txt
 ### 1. Which sound
 
-The echoes are in step when the stripes are half a wave of light apart. In glass of index $n=1.468$, light of $\lambda=1550$ nm gives
+The echoes are in step when the stripes are half a wave of light apart. In glass the light goes $n$ times slower, so its wave is $n$ times shorter: 1550 nm in air is 1056 nm in glass of index $n=1.468$. So
 $$\Lambda=\frac{\lambda}{2n}=528\ \text{nm}.$$
 
 ### 2. Its pitch
@@ -176,6 +176,7 @@ $40/0.05=800$ millionths: 0.8 mm for each metre.
 - X. Bao and L. Chen, [Recent progress in Brillouin scattering based fiber sensors](https://www.mdpi.com/1424-8220/11/4/4152), Sensors, 2011. The glass's own hum as the source, the sound's life and the line's width, and dams.
 - Y. Muanenda, C. J. Oton and F. Di Pasquale, [Application of Raman and Brillouin scattering phenomena in distributed optical fiber sensing](https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2019.00155/full), Frontiers in Physics, 2019. About 11 GHz, and the move with stretch and warmth.
 - T. Kapa, A. Schreier and K. Krebber, [A 100-km BOFDA assisted by Raman amplification](https://www.mdpi.com/1424-8220/19/7/1527), Sensors, 2019. Watching dykes and high-voltage cables.
+- X. Gui and others, [Intelligent distributed optical fiber sensing in transportation infrastructures](https://arxiv.org/abs/2601.13891), arXiv, 2026. A fibre loose in a tube is not strained, so it gives the warmth alone.
 
 ## Go further
 

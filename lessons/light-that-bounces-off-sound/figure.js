@@ -11,13 +11,13 @@
 
   Lab("fig1", { h: 520, animate: true, warm: 1, label: "A fibre in a dam wall with a screen showing the pitch of its echo, and the glass inside with one faint sound wave",
     say: (s) => "Stripes of sound " + (+s.L).toFixed(3) + " micrometres apart, running " + (s.d ? "towards" : "away from") + " the light. " + Math.round(100 * share(+s.L)) + " percent of the best echo comes back.",
-    find: [["Find the sound that sends the light back.", (s) => share(+s.L) > 0.9], ["Make the echo come back with a higher pitch than the light sent in.", (s) => share(+s.L) > 0.9 && s.d === 1]],
+    find: [["Find the sound that sends the light back.", (s) => share(+s.L) > 0.99], ["Make the echo come back with a higher pitch than the light sent in.", (s) => share(+s.L) > 0.99 && s.d === 1]],
     controls: [{ name: "L", label: "Stripes apart", min: 0.3, max: 0.8, step: 0.004, value: 0.4, show: (v) => (+v).toFixed(3) + " µm" },
       { name: "d", label: "Sound runs", options: ["Away", "Towards"], value: 0 },
       { name: "o", label: "Stretch", min: 0, max: 1000, step: 10, value: 0, show: (v) => v + " millionths" },
       { name: "w", label: "Warmed by", min: 0, max: 40, step: 1, value: 0, show: (v) => v + " °C" }],
     draw(k, s, t) {
-      const L = +s.L, S = share(L), fB = F0 + moved(s.o, s.w) / 1000, v = V0 * fB / F0, found = S > 0.9;
+      const L = +s.L, S = share(L), fB = F0 + moved(s.o, s.w) / 1000, v = V0 * fB / F0, found = S > 0.99;                 // only 0.528 µm: there the two pitches on the panel agree
       /* ---- the set-up: a dam wall seen from the dry side ---- */
       k.box(14, 108, 426, 26, k.cyan, 0.3); k.text("water behind", 436, 126, { align: "right", c: k.soft, size: 15 });
       k.box(14, 134, 426, 124, k.gold, 0.22); k.line([[14, 134], [440, 134]], k.ink, 2); k.line([[14, 258], [440, 258]], k.ink, 2);
@@ -50,10 +50,10 @@
       k.text("sound runs " + (s.d ? "← towards the light" : "away →"), L0 + 12, 78, { size: 16, c: k.soft });
       const x0 = 640; k.line([[x0, 258], [x0 + Lp, 258]], k.ink, 2); k.line([[x0, 252], [x0, 264]], k.ink, 2); k.line([[x0 + Lp, 252], [x0 + Lp, 264]], k.ink, 2);
       k.text("stripes " + L.toFixed(3) + " µm", R0 - 10, 290, { align: "right", size: 16 });
-      k.text("light 1.056 µm", L0 + 10, 290, { size: 16, c: k.soft });
+      k.text("light in the glass: 1.056 µm", L0 + 10, 290, { size: 16, c: k.soft });
       k.line([[L0, 56], [R0, 56], [R0, 296], [L0, 296], [L0, 56]], k.ink, 2);
       /* ---- what comes of it ---- */
-      k.text("this sound: pitch " + (v / L / 1000).toFixed(2) + " GHz, speed " + v.toFixed(0) + " m/s", 678, 330, { align: "center", size: 18 });
+      k.text("this sound: pitch " + (found ? fB : v / L / 1000).toFixed(2) + " GHz, speed " + v.toFixed(0) + " m/s", 678, 330, { align: "center", size: 18 });
       k.text("light that comes back, from " + SENDS + " stripes", 678, 366, { align: "center", size: 18, c: k.soft });
       k.box(498, 380, 360, 20, k.soft, 0.22); k.box(498, 380, 360 * S, 20, k.gold, 0.95);
       k.text(Math.round(100 * S) + "% of the most", 678, 426, { align: "center", size: 18 });

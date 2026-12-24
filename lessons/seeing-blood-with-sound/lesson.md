@@ -4,7 +4,7 @@ topic: photoacoustic imaging and gas sensing
 time: 25
 needs: light-you-can-hear
 goals:
-- Say why sound can draw a sharper picture deep in the body than light.
+- Say why sound can draw a sharper picture than light, a few centimetres into the body.
 - Say how several detectors find where a sound began.
 - Say how two colours of light read the oxygen in blood.
 ---
@@ -49,7 +49,7 @@ Two. A third detector is needed to say which.
 
 **Light blurs, sound does not.** Within about a millimetre of skin, light has been knocked about so often that it forgets its direction. The sound from the vessels is scattered hundreds of times less.
 
-**Arcs cross where the sound began.** Draw every detector's arcs and add them. Where many cross, the screen grows dark: there is a vessel. This is *photoacoustic imaging*.
+**Arcs cross where the sound began.** Draw every detector's arcs and add them. Where many cross, the colour on the screen is strongest: there is a vessel. This is *photoacoustic imaging*.
 
 **Two colours read the oxygen.** Blood that carries oxygen and blood that has given it up swallow colours differently. Flash once in each of two colours and compare the loudness.
 
@@ -75,7 +75,7 @@ Now set the oxygen for an artery, and then for a vein.
 
 ### Finding small vessels
 
-A tumour grows new small blood vessels to feed itself. Light and sound together can show them deep under the skin, and how much oxygen their blood holds, without X-rays. Doctors and researchers are building this into scanners.
+A tumour grows new small blood vessels to feed itself. Light and sound together can show them a few centimetres under the skin, and how much oxygen their blood holds, without X-rays. Doctors and researchers are building this into scanners.
 
 ### Smelling a gas by ear
 
@@ -105,7 +105,7 @@ $R$ is 0.49 at full oxygen, 0.83 at 70%, and 2.03 with none.
 
 ### What this picture leaves out
 
-The two colours do not reach a deep vessel with the same strength, and a real scanner must correct for that. Sound goes a little faster in muscle than in fat. Real arms are not flat slices, the arcs are drawn much wider than real ones, and real scanners use many more detectors.
+Light fades on its way in, so this sees a few centimetres deep and no further, and the deeper a vessel lies, the fainter its click; the picture gives all three the same light. The two colours do not reach a deep vessel with the same strength, and a real scanner must correct for that. Sound goes a little faster in muscle than in fat. Real arms are not flat slices, the arcs are drawn much wider than real ones, and real scanners use many more detectors.
 
 ## Say it back
 
@@ -174,6 +174,7 @@ It began 30 mm from the first and 36 mm from the second. Two circles cross in tw
 ## Sources
 
 - M. Xu and L. V. Wang, [Photoacoustic imaging in biomedicine](https://authors.library.caltech.edu/72157/1/1.2195024.pdf). Light loses its way within about 1 mm, sound is scattered far less, and detectors on a circle.
+- L. Li and L. V. Wang, [Recent advances in photoacoustic tomography](https://www.its.caltech.edu/~coil/epub/2021/Li-2021-BME%20Frontiers.pdf), BME Frontiers, 2021. How deep it reaches: some centimetres of living tissue.
 - Wikipedia, [Photoacoustic imaging](https://en.wikipedia.org/wiki/Photoacoustic_imaging). Arrays of detectors, and the oxygen in blood.
 - S. Prahl, [Optical absorption of haemoglobin](https://omlc.org/spectra/hemoglobin/summary.html), OMLC. The four numbers in the ratio.
 - S. Mallidi, G. P. Luke and S. Emelianov, [Photoacoustic imaging in cancer detection, diagnosis, and treatment guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC3080445/). Tumour vessels and their oxygen.

@@ -709,3 +709,8 @@ def t():      # a cable cut open, charged behind a front that runs to the right
     s += "".join(stroke(f"M{x} 66V46M{x} 84V104", C, 6) for x in (34, 62, 90, 118))
     return s + stroke("M140 22V128", R, 6, 1, ' stroke-dasharray="12 8"') + stroke("M150 56H200M184 44L204 56L184 68", R, 6)
 PICTURES["a-wave-on-a-wire"] = t()
+def t():      # a pulse going right to a cut end, and its echo on the way back
+    s = stroke("M14 116H196", I, 7) + stroke("M196 30V128", C, 5, 1, ' stroke-dasharray="8 8"')
+    s += stroke("M30 112C52 112 52 44 70 44S88 112 110 112", R, 6) + stroke("M118 112C136 112 136 70 150 70S164 112 182 112", P, 5)
+    return s + stroke("M46 26H94M80 16L96 26L80 36", R, 5) + stroke("M178 48H130M144 38L128 48L144 58", P, 5)
+PICTURES["echoes-in-a-cable"] = t()

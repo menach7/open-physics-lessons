@@ -97,6 +97,7 @@ PATHS = [
  ]),
  ("Follow the signal", "From a pulse on a wire to an antenna that points without moving.", [
   ("a-wave-on-a-wire", 'Close a switch, and the far end hears of it a little later.'),
+  ("echoes-in-a-cable", 'Find a break under the street from the time of its echo.'),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),

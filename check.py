@@ -900,6 +900,26 @@ say("problem 2: ohms", math.sqrt(300e-9 / 53e-12), 75, 0.01)
 say("fig2 task: speed kept", 1 / math.sqrt(500e-9 * 50e-12), 2.0e8, 0.002)
 say("fig2 task: ohms doubled", math.sqrt(500e-9 / 50e-12), 100, 0.002)
 
+# echoes-in-a-cable: reflection sizes, fault distance, switching-on steps, problems
+_Z = 50
+_g = lambda r: (r - _Z) / (r + _Z)
+say("75 ohms on 50: gamma", _g(75), 0.2, 1e-9)
+say("75 ohms on 50: power share", _g(75) ** 2, 0.04, 1e-9)
+say("1 us of echo at 2e8 m/s, m", 2.0e8 * 1e-6 / 2, 100, 1e-9)
+_a, _gl, _gs = _Z / (10 + _Z), _g(200), _g(10)
+_v, _add, _steps = 0, _a * (1 + _gl), []
+for _n in range(60):
+    _v += _add
+    _steps.append(_v)
+    _add *= _gl * _gs
+for _n, _q in enumerate((1.33, 0.80, 1.01, 0.93)):
+    say("switching on, step %d, V" % (_n + 1), _steps[_n], _q, 0.01)
+say("switching on, last value, V", _steps[-1], 200 / 210, 1e-9)
+say("switching on, circuit rule, V", 200 / 210, 0.95, 0.01)
+say("problem 1: break, m", 2.45e8 * 0.84e-6 / 2, 103, 0.01)
+say("problem 2: gamma", _g(150), 0.5, 1e-9)
+say("problem 2: power share", _g(150) ** 2, 0.25, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

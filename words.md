@@ -46,6 +46,7 @@
 - Doping | light-from-a-junction | Putting a few other atoms into a crystal to give it extra electrons or holes.
 - Doppler broadening | why-a-line-is-never-sharp | A line spread out because the atoms move towards and away from you. | find: Doppler
 - Doppler shift | light-switched-by-sound | The change of pitch of a wave when what sends it, or sends it back, is moving. | find: Doppler shift
+- Echo | echoes-in-a-cable | A wave that comes back from where something changes. | find: echo
 - Eddy current | a-magnet-that-falls-slowly | Current that runs in circles inside a piece of metal when the field through it changes.
 - Electric field | what-waves-in-light | How hard, and which way, a charge would be pushed at each place.
 - Electro-optic effect | a-voltage-that-switches-light | A voltage changing the speed of light in a crystal. | find: electro-optic effect
@@ -136,6 +137,7 @@
 - Population inversion | light-that-copies-itself | More atoms high than low. A laser needs it.
 - Precession | why-a-spin-goes-round | The axis of a top, or of a spin in a field, swings round in a circle.
 - Probability | two-ways-at-once | The chance of something, from 0 (never) to 1 (always). | find: chance
+- Pulse | echoes-in-a-cable | A short burst: a push that rises and falls once. | find: pulse
 - Q-switching | one-giant-flash | Holding a laser shut while its atoms fill up, then opening it for one short, strong flash. | find: -
 - Quality factor (Q) | light-in-circles | How well something keeps ringing. High Q means small loss. | find: number usually quoted
 - Quantum | light-comes-in-lumps | A smallest amount that cannot be divided. From the Latin word for "how much". | find: lumps
@@ -175,6 +177,7 @@
 - Symmetry | how-few-numbers-a-crystal-needs | A turn or flip that leaves a thing looking as it did before. | find: looks the same
 - Tempered glass | squeezed-plastic-shows-colours | Glass cooled quickly, so that stress is locked in and makes it strong. | find: tempered
 - Tensor | stretch-squeeze-and-slide | A set of numbers that belong together and change by a fixed rule when you turn your view. | find: tensor
+- Time-domain reflectometer | echoes-in-a-cable | A box that sends a pulse down a cable and times its echoes. | find: time-domain reflectometer
 - Torque | turned-or-pulled | A twist. It turns things instead of moving them along.
 - Total internal reflection | light-that-cannot-get-out | Light inside glass that hits the surface at a flat slant and all turns back.
 - Transverse wave | what-waves-in-sound | A wave in which each bit moves sideways to the way the wave goes. | find: transverse wave, across wave

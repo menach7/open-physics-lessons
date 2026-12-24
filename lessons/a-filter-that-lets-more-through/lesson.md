@@ -68,11 +68,15 @@ The dark numbers on a calculator are places where light is stopped. The screen h
 :::
 
 ::: txt
-Each filter in the middle loses some light. So would more filters lose more?
+Each filter in the middle loses some light.
 
-**Guess, then try.** Start with light that already vibrates upright. Turn it by 90° in many small steps, with many filters.
+**Guess first.** Start with light that already vibrates upright. Turn it by 90° in many small steps, with many filters. Does more get through with more filters, or less?
 
-It loses *less*. With 24 filters nine tenths come through. With endless filters, all of it would, and the light would have turned by a right angle.
+<details><summary>Check your guess</summary>
+
+More: it loses *less*. With 24 filters nine tenths come through. With endless filters, all of it would, and the light would have turned by a right angle.
+
+</details>
 
 **What if** the slices were thin layers of twisted molecules? The light would simply follow the twist.
 :::

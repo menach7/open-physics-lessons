@@ -37,6 +37,7 @@
   /* fig2: how far the ring's own colours have drifted from the even marks. */
   Lab("fig2", { h: 250, label: "How far the ring's own colours are from the even marks",
     say: (s) => "The ring's own colour stays within half a line width of the even mark out to line " + reach(s.D) + " either side of the pump.",
+    find: [["Make the stretch under the dashed line twice as wide as at the start.", (s) => reach(s.D) >= 2 * reach(5)]],
     controls: [{ name: "D", label: "Unevenness of the ring, D₂/2π", min: 1, max: 20, step: 0.1, value: 5, show: (v) => v.toFixed(1) + " kHz" }],
     draw(k, s) {
       const x0 = 70, x1 = 870, M = 48, X = (m) => x0 + (m + M) / (2 * M) * (x1 - x0), top = 56, bot = 190, Y = (mhz) => bot - Math.min(mhz, 3) / 3 * (bot - top);

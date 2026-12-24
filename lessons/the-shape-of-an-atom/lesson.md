@@ -64,7 +64,15 @@ The grey curve is the pull of the nucleus plus the cost of turning. The dashed l
 
 The electron does not stop there. The red parts of its cloud lie **outside** the crossing points, where its wave fades just as it does inside a wall. For n = 1 that is 24% of the time.
 
-**Try this.** Set n = 4 and raise ℓ from 0 to 3. The valley gets shallower (the picture is stretched each time to fill the frame; the energy stays at −0.85 eV), the two crossings move together, and at ℓ = 3 the cloud becomes one clean hump. With m = 3 as well, it is a flat ring, the closest an electron comes to an orbit.
+**Guess first.** Set n = 4 and raise ℓ from 0 to 3. Does the cloud get more humps, or fewer?
+
+<details><summary>Check your guess</summary>
+
+Fewer. The empty shells go one by one, and at ℓ = 3 one clean hump is left. The valley gets shallower (the picture is stretched each time to fill the frame; the energy stays at −0.85 eV), and the two crossings move together.
+
+</details>
+
+With ℓ = 3 and m = 3 the cloud is a flat ring, the closest an electron comes to an orbit.
 :::
 :::::
 

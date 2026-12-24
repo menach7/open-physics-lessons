@@ -55,7 +55,17 @@ Turn **Power** up past 1. Then make the ring more even.
 ::: txt
 **Why it stops.** The ring's own colours are not quite evenly spaced. Far from the pump an even mark misses the ring's colour, and no light can build up there.
 
-New light builds up where the curve is below the dashed line. Make the ring more even and watch that stretch grow.
+New light builds up where the curve is below the dashed line.
+
+**Guess first.** Make the ring four times as even. Is that stretch then four times as wide?
+
+<details><summary>Check your guess</summary>
+
+Only twice. The miss grows as the square of the line number.
+
+</details>
+
+Make the ring more even and watch that stretch grow.
 :::
 :::::
 

@@ -62,7 +62,15 @@ It starts well, then falls behind and undoes its own work. The arrow never gets 
 :::
 
 ::: txt
-Here is the chance that the spin has turned over after one push, against the rhythm of the push. A **weaker, longer** push gives a sharper line. That is why the best clocks and scanners push gently and for a long time.
+Here is the chance that the spin has turned over after one push, against the rhythm of the push.
+
+**Guess first.** Push more weakly and for longer. Does the peak get wider or narrower?
+
+<details><summary>Check your guess</summary>
+
+Narrower. A long push has time to notice that it is slightly out of step. That is why the best clocks and scanners push gently and for a long time.
+
+</details>
 
 ### Inside the scanner
 

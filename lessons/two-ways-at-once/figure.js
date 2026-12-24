@@ -16,18 +16,41 @@
   const disc = (x, y, r) => Array.from({ length: 25 }, (_, i) => [x + r * Math.cos(2 * Math.PI * i / 24), y + r * Math.sin(2 * Math.PI * i / 24)]);
   const open = (s) => [-1, 1].filter((q) => s.m === 2 || (q < 0) === (s.m === 0));      // -1: slit 1, the upper one; 1: slit 2
 
+  /* The wave between the wall and the screen. Each open slit sends a beam that widens to the panel's own pattern on the screen,
+     so its strength there is the chance P. Where two beams overlap, their waves add and cancel, as much as V allows: watched
+     fully, the two strengths only add and there are no empty lanes. Crests are rings from the open slit, or from between the two; at V = 1 they step across the empty lanes, as the true sum does. */
+  const X0 = WALL + 5, X1 = SCREEN - 5, FW = 188, FH = 480, field = Lab.ripples(FW, FH), RING = 24;      // RING: from crest to crest, in the picture only
+  let made = "";
+  function wave(s) {
+    const key = s.m + " " + (s.m < 2 ? 0 : s.D); if (key === made) return; made = key;
+    const V = s.m < 2 ? 0 : Math.sqrt(1 - (s.D / 100) ** 2);
+    field.set((i, j) => {
+      const x = X0 + i / FW * (X1 - X0), y = CY - HALF + j / FH * 2 * HALF, far = (x - WALL) / (SCREEN - WALL), wide = 0.1 + 0.9 * far;
+      const to = (v) => (v / (HALF * wide)) * M * 1e-3;                 // the direction, as an angle, of a place v units from a beam's middle
+      const [A1, A2] = [-1, 1].map((q) => (open(s).includes(q) ? Math.abs(sinc(Math.PI * a * to(y - CY - q * GAP * (1 - far)) / lam)) / wide ** 0.25 : 0));
+      const f = Math.PI * d * to(y - CY) / lam;                         // half the angle between the two waves' clock hands
+      const amp = Math.min(1, Math.sqrt(A1 * A1 + A2 * A2 + 2 * V * A1 * A2 * Math.cos(2 * f)) * (s.m < 2 ? 0.9 : 0.6));
+      const from = Math.hypot(x - WALL, y - CY - (s.m < 2 ? open(s)[0] * GAP : 0));      // rings from the open slit, or from between the two
+      const p = 2 * Math.PI * from / RING + (s.m < 2 ? 0 : Math.atan2(V * (A1 - A2) * Math.sin(f), (A1 + A2) * (V * Math.cos(f) + 1 - V)));
+      return [amp * Math.cos(p), amp * Math.sin(p)];
+    });
+  }
   function setup(k, s) {
     const calm = s.rate > CALM, u = s.clock - s.start;                 // u: seconds since the electron being shown set off
     const name = (str, x, y, o) => k.text(str, x, y, { c: k.soft, size: 18, align: "center", ...o });
     name("seen from above", 12, 26, { align: "left" });
 
-    // the wave: only from the open slits, faint; no line from the source to any dot
-    const arc = (q, r, alpha) => { const y = CY + q * GAP; k.g.globalAlpha = alpha; k.line(Array.from({ length: 41 }, (_, i) => { const a = (i / 40 - 0.5) * Math.PI * 0.96; return [WALL + 5 + r * Math.cos(a), y + r * Math.sin(a)]; }), k.violet, 2.5); k.g.globalAlpha = 1; };
-    k.g.save(); k.g.beginPath(); k.g.rect(WALL + 5, CY - HALF - 4, SCREEN - WALL - 13, 2 * HALF + 8); k.g.clip();
-    if (calm) for (const q of open(s)) for (let r = 34; r < 260; r += 34) arc(q, r, 0.2);      // a beam: the rings stand still
-    else if (u < TELL + 0.25) { const lead = (u - 0.12) / (TELL - 0.12) * 215, fade = Math.min(1, (TELL + 0.25 - u) / 0.25);
-      for (const q of open(s)) for (const [back, alpha] of [[0, 0.55], [18, 0.34], [36, 0.18]]) if (lead > back) arc(q, lead - back, alpha * fade); }
-    k.g.restore();
+    // the wave: only from the open slits; no line from the source to any dot, and no dot on its way
+    wave(s);
+    const g = k.g, show = (alpha, from, to, img) => {      // the part of the wave between two distances from the middle of the wall
+      g.save(); g.beginPath(); g.arc(WALL, CY, to, -Math.PI / 2, Math.PI / 2); g.arc(WALL, CY, from, Math.PI / 2, -Math.PI / 2, true); g.clip();
+      g.globalAlpha = alpha; g.drawImage(img, X0, CY - HALF, X1 - X0, 2 * HALF); g.restore(); g.globalAlpha = 1;
+    };
+    if (calm) show(0.85, 0, 320, field.paint(0));      // a beam: the wave stands still
+    else if (u < TELL + 0.25) {
+      const lead = (u - 0.12) / (TELL - 0.12) * 215, fade = Math.min(1, (TELL + 0.25 - u) / 0.25), img = field.paint(9 * s.clock);
+      for (const [back, alpha] of [[0, 1], [30, 0.6], [56, 0.28]]) if (lead > back) show(alpha * fade, Math.max(0, lead - back - (back ? 26 : 30)), lead - back, img);
+    }
 
     // the source: a short glow each time the electron being shown sets off
     const glow = calm ? 0.3 : u < 0.3 ? 0.6 * (1 - u / 0.3) : 0;

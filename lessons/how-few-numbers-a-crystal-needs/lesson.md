@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Turn a marble, and you see no difference. Turn a sugar cube, and it looks the same only after certain turns. A squeezed solid changes its speed of light. What it can do is set by the turns it does not notice.
+A glass fibre on a bridge can tell how much the bridge stretches, if you know what stretching does to light in glass. That could take 36 numbers. Glass needs only two. Why so few? Turn a marble, and you see no difference.
 :::
 
 ## See it
@@ -49,7 +49,7 @@ It reads as at 0°. A quarter turn brings the cube pattern, seen face on, back t
 
 **Six in, six out.** A change of shape takes six numbers: three stretches and three slides. Light in a crystal sees an egg of indices, as in [Three speeds in one crystal](../three-speeds-in-one-crystal/index.html). It too takes six numbers to say how the egg changes. A rule from the one to the other is a table of 6 × 6, or 36 numbers.
 
-**A turn that is not noticed.** Turn a crystal in a way that leaves its atoms looking as before. Its table must stay as before. But the turn can change the sign of a slide, while a stretch keeps its sign. An entry that would link the two has to equal minus itself. It is zero.
+**A turn that is not noticed.** Turn a sugar cube, and it looks the same only after certain turns. Turn a crystal in a way that leaves its atoms looking as before. Its table must stay as before. But the turn can change the sign of a slide, while a stretch keeps its sign. An entry that would link the two has to equal minus itself. It is zero.
 
 **Glass needs only two.** Pull a cube crystal along an edge, and one pair of numbers in the table sets how far apart its two speeds move. Pull it at 45° to the edges, and for the crystal that is partly a slide, so a third number sets it. In glass no turn matters, so both pulls must give the same answer. That ties the third number to the other two.
 
@@ -75,7 +75,7 @@ Now find the material that needs three, and the one that needs two.
 
 ### A fibre as a ruler
 
-A glass fibre can carry fine marks that send back one colour of light. Stretch the fibre, and the marks move apart, so the colour changes. Fibres like this are fixed to bridges and pipes to measure how much they stretch.
+Back to the bridge. The fibre on it carries fine marks that send back one colour of light. Stretch the fibre, and the marks move apart, so the colour changes. Fibres like this are fixed to bridges and pipes to measure how much they stretch.
 
 The stretch also lowers the index of the glass. So light sees only 0.78 of the fibre's stretch, and every such sensor needs that factor.
 

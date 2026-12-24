@@ -24,19 +24,21 @@ a { color: var(--violet); text-underline-offset: 3px; }
 .bar #theme { margin-left: auto; }
 /* One row from 860 px up: the gaps and the letters give way first. */
 @media (min-width: 860px) { .bar { flex-wrap: nowrap; white-space: nowrap; } }
-@media (min-width: 860px) and (max-width: 1100px) { .bar { gap: 10px clamp(9px, 1.5vw, 20px); padding-inline: 2vw; font-size: 16px; } .bar #theme { font-size: 15px; padding-inline: 10px; } }
+@media (min-width: 860px) and (max-width: 1100px) { .bar { gap: 10px clamp(9px, 1.5vw, 20px); padding-inline: 2vw; font-size: 16px; } .bar #theme { font-size: 14px; padding-inline: 10px; } }
 button { font: inherit; font-size: 16px; color: var(--ink); background: var(--wash); border: 1px solid var(--line);
   border-radius: 6px; padding: 6px 14px; cursor: pointer; }
 button:hover { border-color: var(--ink); }
 button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 main { padding: 0 4vw 80px; max-width: 1600px; margin: 0 auto; }
-h1 { font-size: 52px; line-height: 1.1; letter-spacing: -0.02em; margin: 48px 0 12px; }
-h2 { font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; margin: 72px 0 16px; }
+h1 { font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; margin: 48px 0 12px; }
+h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; margin: 72px 0 16px; }
 h3 { font-size: 21px; margin: 32px 0 8px; }
 p, ul, ol { max-width: 68ch; margin: 0 0 16px; }
-.lead { font-size: 23px; line-height: 1.45; max-width: 60ch; }
+.lead { font-size: 21px; line-height: 1.45; max-width: 60ch; }
 .soft { color: var(--soft); font-size: 16px; }
 .two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+/* The physics part takes the width: where no figure stands beside them, its paragraphs run in two columns, none split. */
+@media screen and (min-width: 1100px) { .flow { columns: 2; column-gap: 56px; max-width: calc(136ch + 56px); } .flow > * { break-inside: avoid; } }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
 .view { background: var(--stage); border: 1px solid var(--edge); border-radius: 10px; padding: 16px 18px; }
 canvas { display: block; width: 100%; }
@@ -48,7 +50,7 @@ math[display="block"] { margin: 12px 0; padding-block: 6px; font-size: 21px; ove
 math.long { display: block math; overflow-x: auto; overflow-y: hidden; }     /* set by site.js */
 @media print { math.long { overflow: visible; } }
 mi.violet { color: var(--violet); } mi.cyan { color: var(--cyan); } mi.red { color: var(--red); } mi.gold { color: var(--gold); }
-.card { border-left: 6px solid var(--red); padding: 6px 0 6px 22px; font-size: 23px; line-height: 1.45; max-width: 60ch; }
+.card { border-left: 6px solid var(--red); padding: 6px 0 6px 22px; font-size: 21px; line-height: 1.45; max-width: 60ch; }
 .pick { margin: 0; }
 .row:has(> .pick + .pick) { column-gap: 40px; }
 /* The controls under a figure, in one panel joined to its lower edge: the sliders in two equal columns, with name, slider and value
@@ -131,7 +133,7 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .cards a { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border: 2px solid transparent; border-radius: 12px; background: var(--panel); color: var(--ink); text-decoration: none; line-height: 1.25; }
 .cards a:hover, .cards a[aria-current] { border-color: var(--p); }
 .cards a.none { opacity: .55; }
-.cards b { display: block; font-size: 17px; }
+.cards b { display: block; font-size: 16px; }
 .cards i { font-style: normal; }
 .cards small { display: block; font-size: 14px; font-weight: 600; color: var(--p); }
 .home section[data-path] { background: var(--panel); border-radius: 14px; padding: 20px 24px 8px; margin: 4px 0 20px; scroll-margin-top: 12px; }
@@ -139,7 +141,7 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
 .head .sign { width: 44px; height: 44px; }
 .head h2 { margin: 0; font-size: 28px; }
-.head p { margin: 0; font-size: 17px; }
+.head p { margin: 0; font-size: 16px; }
 .head .count { margin-left: auto; font-weight: 600; color: var(--p); white-space: nowrap; }
 .path li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
 .path li.done a::before { content: "✓ "; color: var(--p); }
@@ -208,7 +210,7 @@ footer { padding: 20px 4vw 40px; border-top: 1px solid var(--line); font-size: 1
 footer p { max-width: none; }
 /* The first screen of a lesson: the figure on the left, the opening words beside it. On a phone they follow each other. */
 .name { display: flex; flex-wrap: wrap; gap: 0 28px; align-items: center; margin: 14px 0 8px; }
-.name h1 { font-size: 44px; margin: 0; flex-basis: 100%; }
+.name h1 { font-size: 38px; margin: 0; flex-basis: 100%; }
 .name p { margin: 0; }
 .name .topic { display: flex; align-items: center; gap: 9px; color: var(--p); font-size: 21px; font-weight: 600; line-height: 1.35; }
 .name .soft { margin-left: auto; max-width: none; }      /* the minutes and what to read first: at the right of the physics name, so a long list does not push the figure down */
@@ -219,14 +221,14 @@ footer p { max-width: none; }
 /* Groups of buttons share the top line at one height. */
 .open > .fig .row .pick { margin-block: 0; }
 .open .lead { font-size: 21px; }
-.open h2 { font-size: 24px; margin: 14px 0 10px; }
+.open h2 { font-size: 21px; margin: 14px 0 10px; }
 .open .goals { margin-top: 16px; align-self: start; }
 .two:has(> .fig) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; }
 .name .topic .sign { width: 22px; height: 22px; }
-@media (max-width: 640px) { .home section[data-path] { margin: 0 -4vw; padding: 18px 4vw 8px; border-radius: 0; } .head .count { display: none; } .head .sign { width: 36px; height: 36px; } .head h2 { font-size: 26px; } }
+@media (max-width: 640px) { .home section[data-path] { margin: 0 -4vw; padding: 18px 4vw 8px; border-radius: 0; } .head .count { display: none; } .head .sign { width: 36px; height: 36px; } .head h2 { font-size: 28px; } }
 @media (max-width: 1100px) { .path { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .all { display: block; } .cards { position: static; max-height: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
-  .cards a { flex-direction: column; justify-content: center; gap: 4px; padding: 10px 4px; text-align: center; } .cards i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .cards b { font-size: 16px; text-transform: capitalize; } .cards small { font-size: 13px; } }
+  .cards a { flex-direction: column; justify-content: center; gap: 4px; padding: 10px 4px; text-align: center; } .cards i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .cards b { font-size: 16px; text-transform: capitalize; } .cards small { font-size: 14px; } }
 /* Narrower than one row: "Menu" and the light or dark button share a line, and the entries open below them, one under the other.
    Not a row that slides sideways: that hides entries. */
 @media (max-width: 859px) {
@@ -243,9 +245,9 @@ footer p { max-width: none; }
 /* A short window, as on a small laptop: less blank space above and inside the figure, so that it and its sliders fit on one screen. */
 @media (min-width: 901px) and (max-height: 800px) { body[data-lesson] .bar { padding-block: 5px; } .name { margin: 6px 0 2px; } .name h1 { font-size: 38px; } .open > .fig .view { padding-block: 4px; } .open > .fig .row { margin: 5px 0; } .open > .fig .row:first-child { margin-top: 0; } .open > .fig .panel { padding: 3px 14px 5px; margin-bottom: 5px; } .open > .fig .sliders { row-gap: 0; } .open > .fig .panel input[type="range"] { height: 24px; } .open > .fig .buttons { margin-top: 2px; } .open > .fig .panel button { padding-block: 2px; } }
 @media (max-width: 900px) { .name .soft { margin-left: 0; flex-basis: 100%; } }     /* on a phone: title, physics name, minutes */
-@media (max-width: 900px) { .two:has(> .fig), .open { grid-template-columns: minmax(0, 1fr); gap: 0; } .two:has(> .fig) { gap: 24px; } .open > *, .open > .fig { grid-column: 1; grid-row: auto; } .open > .fig { margin-bottom: 20px; } .open h2 { margin: 20px 0 10px; } .name h1 { font-size: 36px; } .two, .start, .open { grid-template-columns: minmax(0, 1fr); gap: 24px; } h1 { font-size: 38px; } }
+@media (max-width: 900px) { .two:has(> .fig), .open { grid-template-columns: minmax(0, 1fr); gap: 0; } .two:has(> .fig) { gap: 24px; } .open > *, .open > .fig { grid-column: 1; grid-row: auto; } .open > .fig { margin-bottom: 20px; } .open h2 { margin: 20px 0 10px; } .two, .start, .open { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 @media (max-width: 900px) { .hero { display: block; } .welcome { position: static; width: auto; margin: 0 0 20px; padding: 0; } .hero #hero .view { height: auto; display: block; } .hero .panel { top: auto; bottom: 14px; right: auto; left: 14px; } }
-@media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .path p { font-size: 15px; } .hero .view canvas { width: 230%; margin-left: -130%; } .hero .view::before { content: none; } body { font-size: 17px; } h2 { margin-top: 52px; }
+@media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .hero .view canvas { width: 230%; margin-left: -130%; } .hero .view::before { content: none; } h2 { margin-top: 52px; }
   .view { overflow-x: auto; padding: 14px; } .view canvas { width: 640px; } .view::before { content: "Slide the picture sideways, or turn your phone."; position: sticky; left: 0; display: block; width: max-content; font-size: 14px; color: var(--soft); }
   .panel { padding-inline: 14px; } .sliders { grid-template-columns: minmax(0, 1fr); } .slider { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name value" "slider slider"; } .slider > label { grid-area: name; } .slider > .val { grid-area: value; } .slider > input { grid-area: slider; } input[type="range"] { height: 36px; } .next { flex-direction: column; gap: 16px; } }
 /* Fifteen paths on a screen 720 high: on a computer each path is one line, sign, name and number of lessons. */

@@ -49,7 +49,7 @@
     k.dot = (x, y, r = 6, c = k.red, a = 1) => { list.push({ t: "dot", p: [[x, y]], w: r, c, a }); };
     k.ring = (x, y, r, c = k.ink, w = 2, dash = []) => { list.push({ t: "ring", p: [[x, y], [r, 0]], c, w, dash, a: ga }); };
     k.arrow = (x0, y0, x1, y1, c = k.ink, w = 3) => { list.push({ t: "arrow", p: [[x0, y0], [x1, y1]], c, w, a: ga }); };
-    k.text = (s, x, y, { c = k.ink, size = 20, align = "left", bold = false, math = false } = {}) => { list.push({ t: "text", s: String(s).replace(/(^|[^\d\w])-(?=\d)/g, "$1−"), p: [[x, y]], w: Math.max(size, Math.min(size * 1.25, 14.5 / px)), c, align, font: `${math ? "italic " : bold ? "600 " : ""}`, face: math ? MATH : FONT, a: 1 }); };
+    k.text = (s, x, y, { c = k.ink, size = 20, align = "left", bold = false, math = false } = {}) => { list.push({ t: "text", s: String(s).replace(/(^|[^\d\w])-(?=\d)/g, "$1−"), p: [[x, y]], w: Math.max(size, Math.min(size * 1.25, 14.5 / px), 13 / px), c, align, font: `${math ? "italic " : bold ? "600 " : ""}`, face: math ? MATH : FONT, a: 1 }); };
     /* The result bar under the picture (foot: true makes room for it): the first entry bold, three at most. An entry is words, or
        [words, colour]. The entries shrink together if they would touch. */
     k.foot = (...entries) => {

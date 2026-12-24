@@ -173,6 +173,8 @@ def lesson(slug):
     leads = f'<p class="leads">This lesson helps with {leads}.</p>\n' if leads else ""
     data = {"@context": "https://schema.org", "@type": "LearningResource", "name": f["title"], "description": LINE[slug], "keywords": f["topic"], "inLanguage": "en", "isAccessibleForFree": True, "timeRequired": f"PT{f['time']}M",
             "license": "https://creativecommons.org/licenses/by/4.0/", "educationalLevel": "Upper secondary to undergraduate", "teaches": f["goals"], "author": {"@type": "Person", "name": AUTHOR}}
+    a, b = body.index('<h2 id="the-physics">'), body.index('<h2 id="the-maths">')
+    body = body[:a] + flow(body[a:b]) + body[b:]
     cut = body.index("</div>", body.index('class="lead"')) + 6
     at = body.index('<h2 id="see-it">'); end = body.index("<h2", at + 5); see = body[at:end].strip(); wrap = '<h2 id="see-it">See it</h2>\n<div class="two">'
     assert see.startswith(wrap) and see.endswith("</div>"), slug
@@ -252,6 +254,29 @@ def signs():
                 f'<td>{said_[2 * n]}</td><td>{mean} <a href="lessons/{s}/index.html">{title(s)}</a></td></tr>\n')
     return ('<section id="signs-part">\n<h2 id="signs">Signs, and how to say them</h2>\n<table class="signs"><thead><tr><th scope="col">Sign</th><th scope="col">Say</th>'
             f'<th scope="col">Meaning</th></tr></thead><tbody>\n{out}</tbody></table>\n</section>')
+
+def flow(part):
+    """Wraps each run of two or more paragraphs or lists that stand by themselves (not beside a figure, not in any box)
+    in <div class="flow">, which site.css sets in two columns."""
+    out, run, depth, start, done = [], [], 0, 0, 0
+    def close():
+        nonlocal done
+        if len(run) > 1: out.append(part[done:run[0][0]] + '<div class="flow">\n' + part[run[0][0]:run[-1][1]] + "\n</div>"); done = run[-1][1]
+        run.clear()
+    for m in re.finditer(r"<(/?)(div|p|ul|ol|table|details|figure|aside|section|h[2-6])\b[^>]*>", part):
+        end, tag = m[1], m[2]
+        if not end:
+            if depth == 0:
+                start = m.start()
+                if tag not in ("p", "ul", "ol"): close()
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0 and tag in ("p", "ul", "ol"):
+                if run and part[run[-1][1]:start].strip(): close()
+                run.append((start, m.end()))
+    close()
+    return "".join(out) + part[done:]
 
 def others(rows, quiz):
     letter, out = "", '<h1>Words</h1>\n<p class="lead">The words these lessons use, in plain language. Each one links to the lesson that shows it.</p>\n<p>For a sign such as ψ or Δ, see <a href="#signs">Signs, and how to say them</a>.</p>\n<p class="search"><label for="find">Find a word</label> <input id="find" type="search" autocomplete="off" spellcheck="false"> <span id="found" role="status"></span></p>\n<dl class="words">'

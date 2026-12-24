@@ -81,7 +81,7 @@ A store filled to twice the limit gives up 80% of it. At three times, 94%.
 
 Count the lifted atoms $n$ in units of the limit, the light $q$ in the same units, and time in photon stays. Once the shutter is open,
 $$\frac{dn}{dt}=-nq,\qquad\frac{dq}{dt}=(n-1)q.$$
-Each atom that drops makes one photon; one photon in each stay leaks out.
+Each atom that drops makes one photon; each photon leaks out after about one stay.
 :::
 
 ::: txt
@@ -90,12 +90,12 @@ Each atom that drops makes one photon; one photon in each stay leaks out.
 Divide the two and add up. From a start at $r$ to the end at $n_f$, the share used $\eta=1-n_f/r$ obeys
 $$\eta=-\frac{\ln(1-\eta)}{r}.$$
 The height is $r-1-\ln r$, and the length is about $r\eta/(r-1-\ln r)$ photon stays.
-:::
-:::::
 
-::: more Numbers for a small laser
+### 3. Numbers for a small laser
+
 A laser 30 cm long with one mirror that returns half the light keeps a photon about 2.9 ns. Filled to three times the limit it flashes for about 9 ns. A flash of 0.10 J in 10 ns is 10 MW.
 :::
+:::::
 
 ### What this picture leaves out
 

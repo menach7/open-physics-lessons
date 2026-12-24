@@ -88,12 +88,12 @@ The peak is $N^2$ and the average $N$: the peak is $N$ times the average. It rep
 For a bell-shaped flash of length $\Delta t$ made of a band $\Delta f$ wide,
 $$\Delta t\ge\frac{0.441}{\Delta f}.$$
 Helium-neon, 1.5 GHz wide: about 300 ps at best. Titanium-sapphire, 128 THz wide: about 3.4 fs.
-:::
-:::::
 
-::: more Numbers for one laser
+### 3. Numbers for one laser
+
 A band 100 nm wide at 800 nm is 47 THz: at best 9.4 fs, a piece of light 2.8 µm long. In a laser 1.5 m long it holds about 470 000 colours and flashes 100 million times a second. At 1 W on average, each flash then carries 10 nJ, about 1 MW while it lasts.
 :::
+:::::
 
 ### What this picture leaves out
 

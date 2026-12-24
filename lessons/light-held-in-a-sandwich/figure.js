@@ -15,8 +15,12 @@
   /* Threshold current, kA/cm2, in two parts: to fill the layer until it is clear, and to add the gain that repays the losses. */
   const parts = (d, al) => { const c = 1.602e-19 * d * 1e-4 / 2e-9 / 1e3; return { fill: c * 1.5e18, gain: c * 48 / (share(d, al) * 2.5e-16) }; };
 
+  /* The share of one kind of charge that heat lifts over a wall of this height in eV, as drawn: heat gives about 0.026 eV. */
+  const out = (wall) => Math.min(1, 3 * Math.exp(-wall / 0.026));
+  const low = (al) => al > 0 && Math.max(out(0.79 * al / 100), out(0.46 * al / 100)) > 0.5;
+
   Lab("fig1", { h: 612, foot: true, animate: true, warm: 1.5, label: "A laser chip cut open; the energy steps across its layers with the caught electrons and holes; and the light's strength across them",
-    say: (s) => "A layer " + (+s.d).toFixed(2) + " micrometres thick with " + s.al + " percent aluminium outside: " + (+s.al ? "electrons and holes are held, and " + Math.round(100 * share(+s.d, +s.al)) + " percent of the light is in the layer." : "one material: nothing holds the electrons or the light."),
+    say: (s) => "A layer " + (+s.d).toFixed(2) + " micrometres thick with " + s.al + " percent aluminium outside: " + (low(+s.al) ? "walls too low: heat lifts electrons or holes out of the layer." : +s.al ? "electrons and holes are held, and " + Math.round(100 * share(+s.d, +s.al)) + " percent of the light is in the layer." : "one material: nothing holds the electrons or the light."),
     find: [["Hold at least half of the light inside the layer.", (s) => share(+s.d, +s.al) >= 0.5], ["With no aluminium, make the layer 0.40 µm or more. Is anything held?", (s) => +s.al === 0 && +s.d >= 0.4]],
     controls: [{ name: "d", label: "Thickness of the layer", min: 0.02, max: 0.5, step: 0.01, value: 0.1, show: (v) => (+v).toFixed(2) + " µm" },
       { name: "al", label: "Aluminium outside", min: 0, max: 40, step: 5, value: 30, show: (v) => v + "%" }],
@@ -40,8 +44,11 @@
       const up = 0.79 * x * 200, down = 0.46 * x * 200, Ec = 150, Ev = 228;
       k.line([[410, Ec - up], [X(-half), Ec - up], [X(-half), Ec], [X(half), Ec], [X(half), Ec - up], [870, Ec - up]], k.ink, 3);
       k.line([[410, Ev + down], [X(-half), Ev + down], [X(-half), Ev], [X(half), Ev], [X(half), Ev + down], [870, Ev + down]], k.ink, 3);
-      for (let i = 0; i < 16; i++) { const u = (hash(i) + t * (0.06 + 0.1 * hash(i + 3))) % 1, y = held ? (u - 0.5) * d * 0.86 : (u - 0.5) * 0.98;
-        k.dot(X(y), Ec - 7 - 4 * hash(i + 8), 4.5, CYAN); const v = (hash(i + 30) + t * (0.05 + 0.09 * hash(i + 33))) % 1, z = held ? (v - 0.5) * d * 0.86 : (v - 0.5) * 0.98; k.ring(X(z), Ev + 7 + 4 * hash(i + 38), 4.5, GOLD, 2.5); }
+      const le = held ? out(0.79 * x) : 1, lh = held ? out(0.46 * x) : 1;      // the shares that wander outside the layer
+      const place = (u, n, leak) => (hash(n) < leak ? (u - 0.5) * 0.98 : (u - 0.5) * d * 0.86);
+      for (let i = 0; i < 16; i++) {
+        const y = place((hash(i) + t * (0.06 + 0.1 * hash(i + 3))) % 1, i + 60, le), z = place((hash(i + 30) + t * (0.05 + 0.09 * hash(i + 33))) % 1, i + 90, lh);
+        k.dot(X(y), Ec - (Math.abs(y) > half ? up : 0) - 7 - 4 * hash(i + 8), 4.5, CYAN); k.ring(X(z), Ev + (Math.abs(z) > half ? down : 0) + 7 + 4 * hash(i + 38), 4.5, GOLD, 2.5); }
       k.text("electrons", 414, 76, { size: 15 }); k.text("holes", 414, 290, { size: 15 });
       if (held) k.text("walls " + (0.79 * x).toFixed(2) + " and " + (0.46 * x).toFixed(2) + " eV", 866, 290, { align: "right", size: 15 });
       /* ---- the light across the same span ---- */
@@ -50,7 +57,7 @@
       const f = profile(d, al);
       k.line(Array.from({ length: 391 }, (_, i) => { const y = -1 + 2 * i / 390; return [g.X(y), g.Y(f(y))]; }), RED, 3.5);
       k.text("the layer", g.X(half) + 6, g.Y(1.08), { size: 15 });
-      k.foot(held ? Math.round(100 * G) + "% of the light is in the layer" : "one material: nothing holds electrons or light");
+      k.foot(low(al) ? "walls too low: heat lifts them out" : held ? Math.round(100 * G) + "% of the light is in the layer" : "one material: nothing holds electrons or light");
     } });
 
   Lab("fig2", { h: 396, foot: true, label: "The current a chip laser needs against the thickness of its thin layer, in two parts",

@@ -32,8 +32,8 @@
       const L = 500, R = 850, J = 118;
       k.box(L, 56, R - L, 50, CYAN, 0.12); k.box(L, 130, R - L, 50, GOLD, 0.12); k.box(L, 106, R - L, 24, c.beam, on ? 0.25 + 0.3 * strong : 0.1);
       k.line([[L, 56], [L, 180]], k.ink, 5); k.line([[R, 56], [R, 180]], k.ink, 5);
-      const many = Math.round(4 + I / 3);
-      for (let i = 0; i < many; i++) { const x = L + 14 + (R - L - 28) * hash(i), f = (t * (0.3 + 0.2 * hash(i + 5)) + hash(i + 9)) % 1; k.dot(x, 85 + 27 * f, 5, k.ink); k.ring(L + 14 + (R - L - 28) * hash(i + 50), 151 - 27 * f, 5, k.ink, 2); }
+      const many = Math.round(4 + Math.min(I, ITH) / 3);      // above the start the number held stays put: every extra pair becomes light
+      for (let i = 0; i < many; i++) { const x = L + 14 + (R - L - 28) * hash(i), f = (t * (0.3 + 0.2 * hash(i + 5)) * (1 + 3 * strong) + hash(i + 9)) % 1; k.dot(x, 85 + 27 * f, 5, k.ink); k.ring(L + 14 + (R - L - 28) * hash(i + 50), 151 - 27 * f, 5, k.ink, 2); }
       if (on) for (let row = 0; row < 3; row++) k.line(Array.from({ length: 141 }, (_, i) => { const x = L + 6 + (R - L - 12) * i / 140; return [x, J - 6 + 6 * row + (2 + 3 * strong) * Math.sin(i * 0.5 - 9 * t + 2 * row)]; }), c.beam, 1.8);
       else for (let i = 0; i < Math.round(I / 4); i++) { const x = L + 30 + (R - L - 60) * hash(i + 20), q = 2 * Math.PI * hash(i + 40), r = 8 + 26 * ((t * 0.8 + hash(i)) % 1); k.arrow(x, J, x + r * Math.cos(q), J + r * Math.sin(q), c.beam, 1.8); }
       if (on) k.arrow(R + 3, J, R + 26, J, c.beam, 5);

@@ -47,12 +47,12 @@
       for (let i = 0; i < dense; i++) {
         const vx = gauss(i * 3) * v * 14, vy = gauss(i * 3 + 1) * v * 14, x = fold(40 + 370 * hash(i + 5) + vx * t, 34, 416), y = fold(290 + 220 * hash(i + 9) + vy * t, 282, 524);
         const dir = vx * (Math.floor((((40 + 370 * hash(i + 5) + vx * t - 34) % 764) + 764) % 764 / 382) ? -1 : 1);
-        const shade = dir < -2 ? k.violet : dir > 2 ? k.red : k.soft;
+        const shade = dir > 2 ? k.violet : dir < -2 ? k.red : k.soft;      // violet: moving right, to the slit
         k.dot(x, y, rad, shade);
         if (+s.d > 0.05 && ((t * (0.4 + 2 * +s.d) + hash(i + 33)) % 1) < 0.12 * +s.d) k.ring(x, y, rad + 7, k.ink, 2);
       }
       k.line([[20, 238], [430, 238], [430, 538], [20, 538], [20, 238]], k.ink, 2);
-      k.text("← towards the slit", 34, 262, { c: k.soft, size: 16 }); k.text("inside the lamp", 225, 556, { align: "center", bold: true, size: 18 });
+      k.text("towards the slit →", 416, 262, { align: "right", c: k.soft, size: 16 }); k.text("inside the lamp", 225, 556, { align: "center", bold: true, size: 18 });
       /* ---- the line ---- */
       const span = Math.max(3, 1.6 * W);
       const g = k.plot({ x: 500, y: 262, w: 370, h: 204, xr: [-span, span], yr: [0, 1.1], xt: [-Math.round(span * 0.66), 0, Math.round(span * 0.66)], yt: [], xl: "frequency, GHz from the middle", yl: "light" });

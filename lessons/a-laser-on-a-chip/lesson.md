@@ -39,7 +39,7 @@ Raise the current, then change the crystal.
 
 ## The physics
 
-**More ready to drop than to rise.** A large current packs many electrons and holes into one thin layer. Then passing light makes more photons than the layer swallows, and grows, as in [Light that copies itself](../light-that-copies-itself/index.html).
+**More ready to drop than to rise.** A large current packs many electrons and holes into one thin layer. Then passing light makes more photons than the layer swallows, and grows, as in [Light that copies itself](../light-that-copies-itself/index.html). Once the chip lases, every extra pair that comes in soon gives light, so the number waiting in the layer stays where it was at the start.
 
 **Poor mirrors, huge gain.** The crystal is split cleanly at both ends. Each cut face sends back about a third of the light. That is enough, because the gain is so large.
 

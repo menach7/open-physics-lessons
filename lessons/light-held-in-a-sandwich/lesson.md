@@ -86,12 +86,12 @@ With 3.6, 3.4, 850 nm and 0.1 µm: $\Gamma=0.28$.
 The layer must be filled until it is clear, then give gain $g$ through only the share $\Gamma$ of the light:
 $$J=\frac{ed}{\tau}\left(n_0+\frac{g}{\Gamma a}\right).$$
 With $\tau=2$ ns, $n_0=1.5\times10^{18}$ per cm³, $a=2.5\times10^{-16}$ cm², $g=48$ per cm and 0.1 µm: 1.76 kA/cm².
-:::
-:::::
 
-::: more How much of the power comes out as light
+### 3. The power
+
 At 60 mA the chip of the last lesson needs 1.5 V, plus 2 Ω times the current: 1.62 V. It takes 97 mW and gives 35 mW of light, 36%. At 100 mA the share is 45%.
 :::
+:::::
 
 ### What this picture leaves out
 

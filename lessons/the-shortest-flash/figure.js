@@ -22,12 +22,13 @@
       if (locked && N > 1) {
         const h = Math.min(52, 12 + N * 1.4), at = u < 0.5 ? 46 + 304 * 2 * u : 350 - 304 * 2 * (u - 0.5);
         k.line(bump(46, 350, at, h), RED, 3);
-        const out = 360 + 110 * (((u + 0.5) % 1) / 0.36);                          // what leaked out when the flash met the right mirror
+        const out = 360 + 110 * (((u + 0.5) % 1) / 0.18);                          // what leaked out when the flash met the right mirror
         if (out < 448) k.line(bump(Math.max(360, out - 3 * width), Math.min(450, out + 3 * width), out, h * 0.45), RED, 2.5);
       } else {
         const wob = (x) => Y - 7 - 6 * (locked ? 0 : Math.sin(x * 0.11 + 7 * t) * Math.sin(x * 0.037 - 4 * t));
         k.line(Array.from({ length: 101 }, (_, i) => [46 + 3.04 * i, wob(46 + 3.04 * i)]), RED, 2.5);
-        k.line(Array.from({ length: 31 }, (_, i) => [360 + 3 * i, wob(360 + 3 * i)]), RED, 2);
+        const gone = (x) => Y - 7 - 6 * (locked ? 0 : Math.sin(x * 0.11 - 7 * t) * Math.sin(x * 0.037 - 4 * t));      // outside, it can only move away
+        k.line(Array.from({ length: 31 }, (_, i) => [360 + 3 * i, gone(360 + 3 * i)]), RED, 2);
       }
       k.text("mirror", 41, 194, { align: "center", c: k.soft, size: 16 }); k.text("mirror", 355, 194, { align: "center", c: k.soft, size: 16 });
       k.text("crystal", 127, 174, { align: "center", c: k.soft, size: 16 }); k.text("light out", 418, 174, { align: "center", c: k.soft, size: 16 });

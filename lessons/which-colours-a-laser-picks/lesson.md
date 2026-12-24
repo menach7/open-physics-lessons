@@ -87,7 +87,7 @@ For $L=30$ cm: 500 MHz. Moving a mirror by half a wave, 316 nm, slides the comb 
 
 The gain is a bell of width $W$, about 1.5 GHz. If its peak is $r$ times the loss, the part above the loss is
 $$W\sqrt{\log_2 r}$$
-wide. For $r=2$ that is $W$ itself: room for 3 or 4 colours at 30 cm, and never more than 2 under 10 cm.
+wide. For $r=2$ that is $W$ itself: room for 3 or 4 colours at 30 cm, and never more than one under 10 cm.
 
 All of them lie within about 0.002 nm of each other, so the eye sees one red.
 :::

@@ -743,7 +743,7 @@ say("problem 2: sodium at 600 K, MHz", _dop(589.2, 22.99, 600) / 1e6, 1860, 0.00
 say("heavier moves slower: mercury against helium", float(_dop(546.1, 200.59, 300) < _dop(587.6, 4.0026, 300)), 1, 1e-9)
 
 _f8 = (pathlib.Path(__file__).resolve().parent / "lessons/why-a-line-is-never-sharp/figure.js").read_text(encoding="utf-8")
-say("figure: atoms coming towards the slit are violet, and violet lines are at higher frequency", float("dir < -2 ? k.violet" in _f8 and "i > 4 ? k.violet" in _f8), 1, 1e-9)
+say("figure: atoms coming towards the slit are violet, and violet lines are at higher frequency", float("dir > 2 ? k.violet" in _f8 and "towards the slit →" in _f8 and "i > 4 ? k.violet" in _f8), 1, 1e-9)
 
 # which-colours-a-laser-picks: comb spacing c/2L; bell of width 1.51 GHz; lasing where r * bell > 1
 _c, _W = 299792458, 1.51e9
@@ -753,6 +753,7 @@ say("spacing at 30 cm, MHz", _c / 0.6 / 1e6, 500, 0.002)
 say("width above the loss at r = 2, GHz", _W * math.sqrt(math.log2(2)) / 1e9, 1.5, 0.01)
 say("colours at 30 cm, r = 2: fewest", min(_n(0.30, 2, i / 200) for i in range(200)), 3, 1e-9)
 say("colours at 30 cm, r = 2: most", max(_n(0.30, 2, i / 200) for i in range(200)), 4, 1e-9)
+say("most colours under 10 cm at r = 2", max(_n(L / 100, 2, i / 200) for L in range(5, 10) for i in range(200)), 1, 1e-9)
 say("most colours under 10 cm, up to r = 3", max(_n(L / 100, 3, i / 200) for L in range(5, 11) for i in range(200)), 2, 1e-9)
 say("spread of the colours, nm", (633e-9) ** 2 * 1.5e9 / _c * 1e9, 0.002, 0.03)
 say("problem 1: spacing at 15 cm, GHz", _c / 0.30 / 1e9, 1.0, 0.002)
@@ -860,6 +861,8 @@ def _level(r):
     return (a + b) / 2
 _edge = lambda n: _level(n / 4.7e17) + _level(n / 9.0e18)
 say("fig2: clear at the band edge at 1.3e18, not yet at 1.2e18", float(_edge(1.2e18) < -0.15 and abs(_edge(1.3e18)) < 0.15), 1, 1e-9)
+say("figure: light that has left the laser moves away from it (1 = yes)", float("Math.sin(x * 0.11 - 7 * t) * Math.sin(x * 0.037 - 4 * t)" in _f12 and (0.11 - 0.037) * (7 - 4) > 0 and (0.11 + 0.037) * (7 + 4) > 0), 1, 1e-9)
+say("figure: the flash outside is as fast as inside", (110 / 0.18) / (304 * 2), 1, 0.02)
 _f13 = (pathlib.Path(__file__).resolve().parent / "lessons/a-laser-on-a-chip/figure.js").read_text(encoding="utf-8")
 say("figure: same threshold and slope", float("const ITH = 26.4, SLOPE = 1.04" in _f13), 1, 1e-9)
 
@@ -882,7 +885,11 @@ say("problem 1: D for 0.2 um", 2 * math.pi * 0.2 / 0.85 * math.sqrt(3.6 ** 2 - 3
 say("problem 2: share, percent", 50 / (80 * 1.7) * 100, 37, 0.01)
 say("problem 2: heat, mW", 80 * 1.7 - 50, 86, 0.01)
 say("first task reached at 0.17 um", float(_gam(0.17) >= 0.5 and _gam(0.1) < 0.5), 1, 1e-9)
+say("figure: the number held stops growing at the start (1 = yes)", float("Math.round(4 + Math.min(I, ITH) / 3)" in _f13), 1, 1e-9)
 _f14 = (pathlib.Path(__file__).resolve().parent / "lessons/light-held-in-a-sandwich/figure.js").read_text(encoding="utf-8")
+_out = lambda wall: min(1, 3 * math.exp(-wall / 0.026))
+say("figure: at 30% aluminium almost none get out (1 = yes)", float("Math.min(1, 3 * Math.exp(-wall / 0.026))" in _f14 and max(_out(0.79 * 0.30), _out(0.46 * 0.30)) < 0.02), 1, 1e-9)
+say("figure: at 5% aluminium most get out (1 = yes)", float(min(_out(0.79 * 0.05), _out(0.46 * 0.05)) > 0.5), 1, 1e-9)
 say("figure: same index step and current numbers", float("N1 - (0.2 / 30) * al" in _f14 and "c * 48 / (share(d, al) * 2.5e-16)" in _f14 and "c * 1.5e18" in _f14), 1, 1e-9)
 
 # a-wave-on-a-wire: speed and impedance of the cable, arrival times, drift, problems
@@ -946,6 +953,7 @@ for f in lessons:
 
 for page in [*root.glob("*.html"), *root.glob("lessons/*/index.html")]:
     text = page.read_text(encoding="utf-8")
+    if ":::" in text: wrong(page.relative_to(root), "a ::: block that did not turn into a page: it shows as raw text")
     if "<merror" in text or "@BOOK" in text: wrong(page.relative_to(root), "text that did not turn into a page properly")
     for link in re.findall(r'(?:href|src)="([^"#:]+)"', text):
         if not (page.parent / link).exists(): wrong(page.relative_to(root), "dead link " + link)

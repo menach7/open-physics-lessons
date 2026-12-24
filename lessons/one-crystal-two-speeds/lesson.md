@@ -19,7 +19,7 @@ Put a clear piece of calcite on this page and every word appears twice. Vikings 
 ::: fig
 <div id="fig1"></div>
 
-[A dot and a word seen through a block of calcite, from straight above. The small arrows show the direction in which the light of each image swings. The outline of the block is only a sketch.]{.soft}
+[A dot and a word seen through a block of calcite: on the left from straight above, on the right on a printed page, seen at a slant. The small arrows show the direction in which the light of each image swings. Both views are sketches.]{.soft}
 :::
 
 ::: txt

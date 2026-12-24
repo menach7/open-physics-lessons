@@ -39,17 +39,17 @@ Turn the pump down to nothing, then up.
 
 ## The physics
 
-**A few metres of the fibre hold erbium atoms.** A pump laser, at 980 nm, lifts them to a higher state.
+**Ten or twenty metres of the fibre hold erbium atoms.** A pump laser, at 980 nm, lifts them to a higher state.
 
 **Passing light makes them give out copies of itself**, with the same colour, step and direction. This is [stimulated emission](../light-that-copies-itself/index.html).
 
-**Without the pump they take light instead.** Only with more atoms raised than not does the fibre give more than it takes.
+**Without the pump they take light instead.** Only when about half of the atoms are raised does the fibre give as much as it takes; with more, it gives more.
 
-**The colours fit.** Erbium amplifies from about 1525 to 1565 nm, just where [glass loses least](../how-far-light-can-go/index.html). This is the *erbium-doped fibre amplifier*.
+**The colours fit.** Erbium amplifies best from about 1525 to 1565 nm, just where [glass loses least](../how-far-light-can-go/index.html). This is the *erbium-doped fibre amplifier*.
 
 ### Under the sea
 
-Long sea cables carry such boxes at regular distances. Each is fed by an electric current sent from the shore through the cable. Amplifiers of this kind were first used in a sea cable in 1995.
+Long sea cables carry such boxes at regular distances. Each is fed by an electric current sent from the shore through the cable. Amplifiers of this kind first went to work in a sea cable in 1994, between Florida and the Caribbean.
 
 ## Noise adds up
 
@@ -57,7 +57,7 @@ Long sea cables carry such boxes at regular distances. Each is fed by an electri
 ::: fig
 <div id="fig2"></div>
 
-[One colour, 1 mW at the start. It loses 0.2 dB in each kilometre and each box gives it back. The noise is that in a band 0.1 nm wide.]{.soft}
+[One colour, 1 mW at the start. It loses 0.2 dB in each kilometre and each box gives it back. The noise is that in a band 0.1 nm wide. Compare the two at the same place: both fall and rise together.]{.soft}
 :::
 
 ::: txt
@@ -89,9 +89,9 @@ One pump photon can give at most one signal photon, which has less energy. So at
 ::: txt
 ### 2. How much noise
 
-A box with noise figure $F$ and gain $G$ adds $F\,G\,hf$ watts of noise for each hertz. In 0.1 nm, after $N$ boxes, the signal stands above the noise by about, in dB,
+A box with gain $G$ adds $F\,G\,hf$ watts of noise for each hertz. $F$ is its *noise figure*: how much worse it is than the least possible noise, $hf$. In a band 0.1 nm wide, after $N$ boxes, the signal stands above the noise by about, in dB,
 $$58+P-F-\text{loss}-10\log_{10}N.$$
-$P$ is the power of one colour in dBm, and the loss is that of one stretch. With $P=0$ and $F=5$: 23 dB at a spacing of 40 km, 18 dB at 80, 5 dB at 160.
+Here all is in dB: $P$ is the power of one colour in dBm (0 dBm is 1 mW), $F$ the noise figure, and the loss is that of one stretch. The 58 is there because $hf$ in a band 0.1 nm wide is 58 dB below 1 mW. With $P=0$ and $F=5$ dB (3.2 times): 23 dB at a spacing of 40 km, 18 dB at 80, 5 dB at 160.
 :::
 :::::
 
@@ -127,7 +127,7 @@ The box in the sea
 Erbium fibre with no pump
 
 - takes light away. => Atoms in the low state absorb.
-- passes it unchanged. -> That needs half the atoms raised.
+- passes it unchanged. -> That needs about half the atoms raised.
 - makes it stronger. -> Nothing has been put in to give.
 :::
 
@@ -167,7 +167,9 @@ $100\times980/1550\approx$ **63 mW**.
 
 - Wikipedia, [Optical amplifier](https://en.wikipedia.org/wiki/Optical_amplifier). Erbium, the pump colours, the copies, the band, noise and noise figure.
 - Wikipedia, [Population inversion](https://en.wikipedia.org/wiki/Population_inversion). Why atoms mostly in the low state take light.
-- Wikipedia, [Submarine communications cable](https://en.wikipedia.org/wiki/Submarine_communications_cable). Power from the shore, and 1995.
+- Wikipedia, [Submarine communications cable](https://en.wikipedia.org/wiki/Submarine_communications_cable). Power from the shore.
+- Wikipedia, [Columbus II](https://en.wikipedia.org/wiki/Columbus_II). The first sea cables with erbium amplifiers, 1994.
+- FiberOptics4Sale, [Erbium-doped fiber amplifiers](https://www.fiberoptics4sale.com/blogs/wave-optics/erbium-doped-fiber-amplifiers-edfas). Without pump light the fibre takes in the signal; typical lengths.
 
 The rule for the noise is worked out here from the noise figure.
 

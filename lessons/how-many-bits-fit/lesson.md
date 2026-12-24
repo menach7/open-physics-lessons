@@ -57,7 +57,7 @@ If one colour cannot go faster, send many at once, each with its own message: mo
 ::: fig
 <div id="fig2"></div>
 
-[Twenty bits and the photons counted in each. The receiver reads 1 if it counts any. Below: how likely each count is for a flash.]{.soft}
+[Twenty bits and the photons counted in each. The receiver reads 1 if it counts any. Below: how likely each count is for a flash. Half of the bits are dark, and those are always read rightly.]{.soft}
 :::
 
 ::: txt
@@ -89,13 +89,13 @@ That is 460 km at 2.5 Gbit/s, 29 km at 10, and 1.8 km at 40.
 
 A laser flash with $N$ photons on average holds none with chance $e^{-N}$. Half the bits are dark, and here they are always read rightly, so the share of wrong bits is
 $$\tfrac12 e^{-N}.$$
-With $N=20$ that is about one in a thousand million. Power $P$ brings $P/(hf\,B)$ photons for each bit: 1 µW at 10 Gbit/s brings 780.
+With $N=20$ that is about one in a thousand million. Average power $P$ brings $P/(hf\,B)$ photons for each bit: 1 µW at 10 Gbit/s brings 780. Half the bits are dark, so a flash holds twice as many.
 :::
 :::::
 
 ### What this picture leaves out
 
-The rule in 1 is careful: in the first figure the eye is still half open about three times further. Special fibre or computing at the receiver reaches much further still. The first figure has spreading only, no loss and no noise. The second has a perfect counter that never counts a photon that is not there; a real receiver does worse.
+The rule in 1 is careful: in the first figure the eye is still half open about three times further. Real plain lines at 10 Gbit/s usually stop at 60 to 80 km. Special fibre or computing at the receiver reaches much further still. The first figure has spreading only, no loss and no noise. The second has a perfect counter that never counts a photon that is not there; a real receiver does worse.
 
 ## Say it back
 

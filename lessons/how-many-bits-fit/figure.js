@@ -86,7 +86,9 @@
   const rnd = (i) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
   const draw1 = (mean, u) => { let p = Math.exp(-mean), sum = p, n = 0; while (u > sum && n < 200) { n++; p *= mean / n; sum += p; } return n; };
   const chance = (mean, n) => { let p = Math.exp(-mean); for (let i = 1; i <= n; i++) p *= mean / i; return p; };
-  const oneIn = (mean) => { const v = 2 * Math.exp(mean), f = (x) => (x < 10 ? x.toFixed(1) : Math.round(x)); return v < 1000 ? "1 bit in " + Math.round(v) : v < 1e6 ? "1 bit in " + f(v / 1e3) + " thousand" : v < 1e9 ? "1 bit in " + f(v / 1e6) + " million" : v < 1e12 ? "1 bit in " + f(v / 1e9) + " thousand million" : "under 1 bit in a million million"; };
+  const many = (v) => { const f = (x) => (x < 10 ? x.toFixed(1) : Math.round(x)); return v < 1000 ? String(Math.round(v)) : v < 1e6 ? f(v / 1e3) + " thousand" : v < 1e9 ? f(v / 1e6) + " million" : v < 1e12 ? f(v / 1e9) + " thousand million" : ""; };
+  const oneIn = (mean) => { const n = many(2 * Math.exp(mean)); return n ? "1 bit in " + n : "under 1 bit in a million million"; };
+  const dark = (mean) => { if (Math.exp(-mean) >= 0.001) return (100 * Math.exp(-mean)).toPrecision(2) + "% of flashes"; const n = many(Math.exp(mean)); return n ? "1 flash in " + n : "under 1 in a million million"; };
   const SENT = "10110100111001011010";
 
   Lab("fig2", { h: 430, foot: true, animate: true, label: "Twenty bit slots with the photons counted in each, and below them how likely each count is",
@@ -109,6 +111,6 @@
       for (let n = 0; n <= 60; n++) { const v = chance(mean, n); k.box(P.X(n - 0.4), P.Y(v), P.X(n + 0.4) - P.X(n - 0.4), P.Y(0) - P.Y(v), n === 0 ? k.red : k.gold); }
       if (chance(mean, 0) < 0.03 * high) k.dot(P.X(0), P.Y(0) - 4, 4, k.red);
       k.text("none", P.X(0) - 20, P.Y(0) - 4, { align: "right", c: k.red, size: 15, bold: true });      // beside its bar, clear of the others
-      k.foot("wrong: " + oneIn(mean), "", "no photon: " + (Math.exp(-mean) >= 0.001 ? (100 * Math.exp(-mean)).toPrecision(2) + "% of flashes" : "very rare"));
+      k.foot("wrong: " + oneIn(mean), "", "no photon: " + dark(mean));
     } });
 })();

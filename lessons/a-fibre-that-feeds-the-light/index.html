@@ -48,20 +48,20 @@ Check your guess
 <aside class="goals" aria-label="About this lesson"><p>Afterwards you can:</p><ul><li>Say how a piece of fibre can make light stronger.</li><li>Say why it takes light away without a pump.</li><li>Say why the boxes in the sea stand close.</li></ul></aside></div>
 <h2 id="the-physics">The physics</h2>
 <div class="flow">
-<p><strong>A few metres of the fibre hold erbium atoms.</strong> A pump laser, at 980 nm, lifts them to a higher state.</p>
+<p><strong>Ten or twenty metres of the fibre hold erbium atoms.</strong> A pump laser, at 980 nm, lifts them to a higher state.</p>
 <p><strong>Passing light makes them give out copies of itself</strong>, with the same colour, step and direction. This is <a href="../light-that-copies-itself/index.html">stimulated emission</a>.</p>
-<p><strong>Without the pump they take light instead.</strong> Only with more atoms raised than not does the fibre give more than it takes.</p>
-<p><strong>The colours fit.</strong> Erbium amplifies from about 1525 to 1565 nm, just where <a href="../how-far-light-can-go/index.html">glass loses least</a>. This is the <em><button type="button" class="word" popovertarget="word-0">erbium-doped fibre amplifier</button></em>.</p>
+<p><strong>Without the pump they take light instead.</strong> Only when about half of the atoms are raised does the fibre give as much as it takes; with more, it gives more.</p>
+<p><strong>The colours fit.</strong> Erbium amplifies best from about 1525 to 1565 nm, just where <a href="../how-far-light-can-go/index.html">glass loses least</a>. This is the <em><button type="button" class="word" popovertarget="word-0">erbium-doped fibre amplifier</button></em>.</p>
 </div>
 <h3 id="under-the-sea">Under the sea</h3>
-<p>Long sea cables carry such boxes at regular distances. Each is fed by an electric current sent from the shore through the cable. Amplifiers of this kind were first used in a sea cable in 1995.</p>
+<p>Long sea cables carry such boxes at regular distances. Each is fed by an electric current sent from the shore through the cable. Amplifiers of this kind first went to work in a sea cable in 1994, between Florida and the Caribbean.</p>
 <h2 id="noise-adds-up">Noise adds up</h2>
 <div class="two">
 <div class="fig">
 <div id="fig2">
 
 </div>
-<p><span class="soft">One colour, 1 mW at the start. It loses 0.2 dB in each kilometre and each box gives it back. The noise is that in a band 0.1 nm wide.</span></p>
+<p><span class="soft">One colour, 1 mW at the start. It loses 0.2 dB in each kilometre and each box gives it back. The noise is that in a band 0.1 nm wide. Compare the two at the same place: both fall and rise together.</span></p>
 </div>
 <div class="txt">
 <p>Some raised atoms let go by themselves (<a href="../light-that-copies-itself/index.html"><em>spontaneous emission</em></a>). Their light is not in step with the signal. It is noise, and every box adds some.</p>
@@ -84,9 +84,9 @@ Check your guess
 </section>
 <section id="how-much-noise" class="txt">
 <h3>2. How much noise</h3>
-<p>A box with noise figure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> and gain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mspace width="0.167em"></mspace><mi>G</mi><mspace width="0.167em"></mspace><mi>h</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">F\,G\,hf</annotation></semantics></math> watts of noise for each hertz. In 0.1 nm, after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> boxes, the signal stands above the noise by about, in dB,
+<p>A box with gain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mspace width="0.167em"></mspace><mi>G</mi><mspace width="0.167em"></mspace><mi>h</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">F\,G\,hf</annotation></semantics></math> watts of noise for each hertz. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> is its <em>noise figure</em>: how much worse it is than the least possible noise, <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">hf</annotation></semantics></math>.</span> In a band 0.1 nm wide, after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> boxes, the signal stands above the noise by about, in dB,
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>58</mn><mo>+</mo><mi>P</mi><mo>−</mo><mi>F</mi><mo>−</mo><mtext mathvariant="normal">loss</mtext><mo>−</mo><mn>10</mn><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>10</mn></msub><mi>N</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">58+P-F-\text{loss}-10\log_{10}N.</annotation></semantics></math>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> is the power of one colour in dBm, and the loss is that of one stretch. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P=0</annotation></semantics></math> and <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">F=5</annotation></semantics></math>:</span> 23 dB at a spacing of 40 km, 18 dB at 80, 5 dB at 160.</p>
+Here all is in dB: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> is the power of one colour in dBm (0 dBm is 1 mW), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> the noise figure, and the loss is that of one stretch. The 58 is there because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">hf</annotation></semantics></math> in a band 0.1 nm wide is 58 dB below 1 mW. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P=0</annotation></semantics></math> and <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">F=5</annotation></semantics></math> dB</span> (3.2 times): 23 dB at a spacing of 40 km, 18 dB at 80, 5 dB at 160.</p>
 </section>
 </div>
 <h3 id="what-this-picture-leaves-out">What this picture leaves out</h3>
@@ -104,7 +104,7 @@ One possible answer
 </div>
 <h2 id="check-yourself">Check yourself</h2>
 <div class="quiz" role="group" aria-labelledby="ask1"><p id="ask1">1. The box in the sea</p><details name="q1" data-ok><summary>makes the light stronger as light.</summary><p><strong>Yes.</strong> It does not read the message.</p></details><details name="q1"><summary>reads the bits and sends them again.</summary><p><strong>Not quite.</strong> No electric signal is made of them.</p></details><details name="q1"><summary>lets the light through untouched.</summary><p><strong>Not quite.</strong> It copies it many times over.</p></details></div>
-<div class="quiz" role="group" aria-labelledby="ask2"><p id="ask2">2. Erbium fibre with no pump</p><details name="q2" data-ok><summary>takes light away.</summary><p><strong>Yes.</strong> Atoms in the low state absorb.</p></details><details name="q2"><summary>passes it unchanged.</summary><p><strong>Not quite.</strong> That needs half the atoms raised.</p></details><details name="q2"><summary>makes it stronger.</summary><p><strong>Not quite.</strong> Nothing has been put in to give.</p></details></div>
+<div class="quiz" role="group" aria-labelledby="ask2"><p id="ask2">2. Erbium fibre with no pump</p><details name="q2" data-ok><summary>takes light away.</summary><p><strong>Yes.</strong> Atoms in the low state absorb.</p></details><details name="q2"><summary>passes it unchanged.</summary><p><strong>Not quite.</strong> That needs about half the atoms raised.</p></details><details name="q2"><summary>makes it stronger.</summary><p><strong>Not quite.</strong> Nothing has been put in to give.</p></details></div>
 <div class="quiz" role="group" aria-labelledby="ask3"><p id="ask3">3. With the boxes twice as far apart, and the gain turned up to match,</p><details name="q3" data-ok><summary>the noise at the end grows, though there are fewer boxes.</summary><p><strong>Yes.</strong> Much more gain in each.</p></details><details name="q3"><summary>the noise at the end shrinks.</summary><p><strong>Not quite.</strong> Each box now adds far more.</p></details><details name="q3"><summary>the noise stays the same.</summary><p><strong>Not quite.</strong> It depends on the gain.</p></details></div>
 <h2 id="try-it-on-paper">Try it on paper</h2>
 <div class="two">
@@ -131,7 +131,9 @@ Worked answer
 <ul>
 <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Optical_amplifier">Optical amplifier</a>. Erbium, the pump colours, the copies, the band, noise and noise figure.</li>
 <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Population_inversion">Population inversion</a>. Why atoms mostly in the low state take light.</li>
-<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Submarine_communications_cable">Submarine communications cable</a>. Power from the shore, and 1995.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Submarine_communications_cable">Submarine communications cable</a>. Power from the shore.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Columbus_II">Columbus II</a>. The first sea cables with erbium amplifiers, 1994.</li>
+<li>FiberOptics4Sale, <a href="https://www.fiberoptics4sale.com/blogs/wave-optics/erbium-doped-fiber-amplifiers-edfas">Erbium-doped fiber amplifiers</a>. Without pump light the fibre takes in the signal; typical lengths.</li>
 </ul>
 <p>The rule for the noise is worked out here from the noise figure.</p>
 <h2 id="go-further">Go further</h2>

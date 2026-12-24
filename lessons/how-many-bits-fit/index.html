@@ -61,7 +61,7 @@ Check your guess
 <div id="fig2">
 
 </div>
-<p><span class="soft">Twenty bits and the photons counted in each. The receiver reads 1 if it counts any. Below: how likely each count is for a flash.</span></p>
+<p><span class="soft">Twenty bits and the photons counted in each. The receiver reads 1 if it counts any. Below: how likely each count is for a flash. Half of the bits are dark, and those are always read rightly.</span></p>
 </div>
 <div class="txt">
 <p><strong>Guess first.</strong> A flash holds 10 photons on average. How often does one hold none at all?</p>
@@ -86,11 +86,11 @@ That is 460 km at 2.5 Gbit/s, 29 km at 10, and 1.8 km at 40.</p>
 <h3>2. Counting photons</h3>
 <p>A laser flash with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> photons on average holds none with chance <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>N</mi></mrow></msup><annotation encoding="application/x-tex">e^{-N}</annotation></semantics></math>.</span> Half the bits are dark, and here they are always read rightly, so the share of wrong bits is
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>e</mi><mrow><mi>−</mi><mi>N</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\tfrac12 e^{-N}.</annotation></semantics></math>
-With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">N=20</annotation></semantics></math> that is about one in a thousand million. Power <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> brings <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mi>f</mi><mspace width="0.167em"></mspace><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P/(hf\,B)</annotation></semantics></math> photons for each bit: 1 µW at 10 Gbit/s brings 780.</p>
+With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">N=20</annotation></semantics></math> that is about one in a thousand million. Average power <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> brings <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mi>f</mi><mspace width="0.167em"></mspace><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P/(hf\,B)</annotation></semantics></math> photons for each bit: 1 µW at 10 Gbit/s brings 780. Half the bits are dark, so a flash holds twice as many.</p>
 </section>
 </div>
 <h3 id="what-this-picture-leaves-out">What this picture leaves out</h3>
-<p>The rule in 1 is careful: in the first figure the eye is still half open about three times further. Special fibre or computing at the receiver reaches much further still. The first figure has spreading only, no loss and no noise. The second has a perfect counter that never counts a photon that is not there; a real receiver does worse.</p>
+<p>The rule in 1 is careful: in the first figure the eye is still half open about three times further. Real plain lines at 10 Gbit/s usually stop at 60 to 80 km. Special fibre or computing at the receiver reaches much further still. The first figure has spreading only, no loss and no noise. The second has a perfect counter that never counts a photon that is not there; a real receiver does worse.</p>
 <h2 id="say-it-back">Say it back</h2>
 <p>Why does a line that is four times faster reach sixteen times less far?</p>
 <details>

@@ -175,6 +175,14 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .search { font-size: 18px; max-width: none; }
 .search label { font-weight: 600; margin-right: 8px; }
 input[type="search"] { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--soft); border-radius: 6px; padding: 7px 12px; width: 18em; max-width: 100%; }
+/* Signs, and how to say them. The signs are set as in formulas: in the text face, ∝ is tiny and π looks like another letter. */
+.signs { width: 100%; max-width: 1000px; }
+.signs th, .signs td { padding: 8px 16px 8px 0; text-align: left; vertical-align: top; }
+.signs .sym, .math-font { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math, serif; }
+.signs .sym { font-size: 23px; font-weight: 400; line-height: 1.2; white-space: nowrap; }
+.signs td:nth-child(2) { white-space: nowrap; }
+.signs a { font-size: 16px; }
+@media (max-width: 640px) { .signs th, .signs td { padding-right: 10px; } .signs td:nth-child(2) { white-space: normal; min-width: 5em; } }
 .words { columns: 2 440px; column-gap: 56px; }
 .words div { break-inside: avoid; margin: 0 0 16px; }
 .words dt { font-weight: 600; }

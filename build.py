@@ -236,11 +236,28 @@ def home(rows):
 {body}</div></div>
 <p class="soft">Start anywhere. Each path goes from left to right. Stop before the maths and you still have the idea. A tick means you got every question in that lesson right. Your ticks, and the last lesson you opened, are kept only in your browser.</p>''', "home", ' class="home"', '<script src="lab.js"></script>\n<script src="hero.js"></script>\n')
 
+def signs():
+    """The table of signs at the foot of the Words page, from the table in signs.md: sign, how to say it, meaning, lesson folder.
+    "\\|" in a cell is a plain bar, "^( )" a raised part; a lone x, n or ℓ is slanted."""
+    lines = [x.strip() for x in read(ROOT / "signs.md").splitlines() if x.startswith("|")][2:]      # without the head of the table
+    rows = [[c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", x[1:-1])] for x in lines]
+    said_ = re.findall(r"<li>(.*?)</li>", pandoc("\n".join("- " + c for _, say, meaning, _ in rows for c in (say, meaning))), re.S)      # one pandoc run: its quotes and dashes
+    slant = lambda t: re.sub(r"(?<![^\W\d_])([xnℓ])(?![^\W\d_])", r"<i>\1</i>", t)
+    out = ""
+    for n, (sign, say, meaning, s) in enumerate(rows):
+        assert s in ORDER, (sign, s)
+        shown = slant(re.sub(r"\^\((.*?)\)", r"<sup>\1</sup>", html.escape(sign, quote=False)))
+        mean = re.sub(r"([πφ])", r'<span class="math-font">\1</span>', slant(said_[2 * n + 1]))
+        out += (f'<tr data-find="{html.escape(" ".join([sign, say, meaning]).lower(), quote=True)}"><th scope="row" class="sym">{shown}</th>'
+                f'<td>{said_[2 * n]}</td><td>{mean} <a href="lessons/{s}/index.html">{title(s)}</a></td></tr>\n')
+    return ('<section id="signs-part">\n<h2 id="signs">Signs, and how to say them</h2>\n<table class="signs"><thead><tr><th scope="col">Sign</th><th scope="col">Say</th>'
+            f'<th scope="col">Meaning</th></tr></thead><tbody>\n{out}</tbody></table>\n</section>')
+
 def others(rows, quiz):
-    letter, out = "", '<h1>Words</h1>\n<p class="lead">The words these lessons use, in plain language. Each one links to the lesson that shows it.</p>\n<p class="search"><label for="find">Find a word</label> <input id="find" type="search" autocomplete="off" spellcheck="false"> <span id="found" role="status"></span></p>\n<dl class="words">'
+    letter, out = "", '<h1>Words</h1>\n<p class="lead">The words these lessons use, in plain language. Each one links to the lesson that shows it.</p>\n<p>For a sign such as ψ or Δ, see <a href="#signs">Signs, and how to say them</a>.</p>\n<p class="search"><label for="find">Find a word</label> <input id="find" type="search" autocomplete="off" spellcheck="false"> <span id="found" role="status"></span></p>\n<dl class="words">'
     for w, s, m, _ in rows:
         out += f'<div data-find="{html.escape((w + " " + m).lower(), quote=True)}"><dt>{w}</dt><dd>{short(m)} <a href="lessons/{s}/index.html">{title(s)}</a></dd></div>\n'
-    page("Words", "A plain-language list of words in quantum physics, magnetism and optics.", out + "</dl>", "words")
+    page("Words", "A plain-language list of words in quantum physics, magnetism and optics.", out + "</dl>\n" + signs(), "words")
     blocks = "".join(f'<section data-lesson="{s}"><h2><a href="lessons/{s}/index.html">{title(s)}</a></h2>{quiz[s]}</section>\n' for s in ORDER)
     n = 0
     def fresh(m):

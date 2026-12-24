@@ -89,6 +89,7 @@
       const sift = () => {      // shows the lessons of the course, or else those that have every word
         let n = 0;
         items.forEach((x) => { x.hidden = course ? !course.has(x.dataset.lesson) : !want.every((w) => words(x).includes(w)); n += !x.hidden; });
+        const table = one("#signs-part"); if (table) table.hidden = !table.querySelector("tbody tr:not([hidden])");      // no heading over nothing
         if (box) show();
         return n;
       };

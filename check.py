@@ -1242,6 +1242,15 @@ for line in (root / "words.md").read_text(encoding="utf-8").splitlines():
     if key in seen: wrong("words.md", f'"{seen[key]}" and "{word}" are the same word: keep one')
     seen[key] = word
 
+# signs.md, the table of signs on the Words page: four cells in each row, a lesson that exists, no sign twice.
+seen = set()
+for line in [x.strip() for x in (root / "signs.md").read_text(encoding="utf-8").splitlines() if x.startswith("|")][2:]:
+    cells = [c.strip() for c in re.split(r"(?<!\\)\|", line[1:-1])]
+    if len(cells) != 4 or not all(cells): wrong("signs.md", "a row needs four cells (write a bar inside a cell as \\|): " + line); continue
+    if cells[3] not in names: wrong("signs.md", "no such lesson: " + cells[3])
+    if cells[0] in seen: wrong("signs.md", "the sign is there twice: " + cells[0])
+    seen.add(cells[0])
+
 # A number and its unit stay on one line (units.py puts a no-break space between them in every built page).
 from units import glue
 want = "<p>10\u00a0Ω, 3\u00a0m/s, 2\u00a0A, 200\u00a0000, 7 million. 1. A speck</p><h3>2. A wave</h3><code>10 m</code>"

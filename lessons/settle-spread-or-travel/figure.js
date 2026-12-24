@@ -39,7 +39,7 @@
       k.text("3000 km of cable in the sea", 450, Y - 20, { align: "center", c: k.soft, size: 16 });
       k.line([[750, Y], [778, Y]], k.ink, 2); k.ring(796, Y, 18, k.ink, 2); const q = Math.max(0, Math.min(1.15, V[N] / settled(+s.r, 1))), th = 0.9 * q - 0.45; k.line([[796 - 12 * Math.sin(th), Y + 12 * Math.cos(th)], [796 + 12 * Math.sin(th), Y - 12 * Math.cos(th)]], k.ink, 4);
       k.line([[796, Y - 4], [870, Y - 40 + 60 * q]], RED, 2); k.dot(870, Y - 40 + 60 * q, 6, RED);
-      k.text("mirror instrument", 796, Y + 40, { align: "center", c: k.soft, size: 16 });
+      k.text("mirror instrument", 796, Y + 48, { align: "center", c: k.soft, size: 16 });
       /* the way back: the other side of the battery and of the instrument, both joined to the sea */
       k.line([[66, Y + 17], [66, Y + 22], [184, Y + 22]], k.ink, 2); k.line([[796, Y + 18], [796, Y + 22], [746, Y + 22]], k.ink, 2);
       for (const x of [184, 746]) k.line([[x, Y + 15], [x, Y + 26]], k.ink, 4);

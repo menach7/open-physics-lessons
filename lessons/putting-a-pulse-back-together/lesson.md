@@ -43,7 +43,7 @@ Choose the drum, then look along the way.
 
 **Sort the other way.** A *dispersion-compensating* fibre treats colours the opposite way. In it the longer wavelengths gain time.
 
-**A little goes a long way.** Such fibre typically has $D=-100$ ps/(nm km) at 1550 nm, against $+17$ in the line. So 17 km of it undo 100 km.
+**A little goes a long way.** Such fibre often has $D$ near $-100$ ps/(nm km) at 1550 nm, against $+17$ in the line. So 17 km of it undo 100 km.
 
 ## Stretch, strengthen, squeeze
 
@@ -67,7 +67,7 @@ Stretch it first. The same energy spread over a longer time has a lower peak pow
 
 Choose a stretch and a gain.
 
-This is *chirped pulse amplification*. Donna Strickland and Gérard Mourou shared the Nobel Prize in Physics in 2018 for it. Its short, strong flashes are used in eye surgery to correct sight. Strong lasers stretch and press with pairs of gratings, not with fibre.
+This is *chirped pulse amplification*. Donna Strickland and Gérard Mourou shared half of the 2018 Nobel Prize in Physics for it. Its short, strong flashes are used in eye surgery to correct sight. Strong lasers stretch and press with pairs of gratings, not with fibre.
 :::
 :::::
 
@@ -164,7 +164,7 @@ $2.0\times10^{-3}/(50\times10^{-15})=40$ GW. Stretched: $2.0\times10^{-3}/(200\t
 ## Sources
 
 - Wikipedia, [Dispersion (optics)](https://en.wikipedia.org/wiki/Dispersion_(optics)). Cancelling with a fibre of the opposite sign.
-- MapYourTech, [Dispersion compensation](https://www.slideshare.net/slideshow/dispersion-compensation/57999064). Compensating fibre with about $-100$ ps/(nm km).
+- [Symmetrical dispersion compensation for high speed optical links](https://arxiv.org/abs/1112.2058), arXiv 1112.2058. Compensating fibre with up to about $-100$ ps/(nm km).
 - Wikipedia, [Chirped pulse amplification](https://en.wikipedia.org/wiki/Chirped_pulse_amplification). Stretching, amplifying, pressing, and damage to the amplifier.
 - American Physical Society, [The 2018 Nobel Prize in Physics](https://www.aps.org/apsnews/2018/11/the-2018-nobel-prize-in-physics). Strickland, Mourou and eye surgery.
 

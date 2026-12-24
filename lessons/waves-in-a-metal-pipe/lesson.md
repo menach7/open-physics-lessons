@@ -169,7 +169,7 @@ $\sqrt{1-(3.75/5.0)^2}=0.66$. The wave in open air is 6.0 cm long, so along the 
 
 - Wikipedia, [Waveguide](https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)). Pipes for microwaves and their uses.
 - S. Ellingson, *Electromagnetics II*, [section 6.10](https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_II_(Ellingson)/06:_Waveguides/6.10:_Rectangular_Waveguide-_Propagation_Characteristics). Cutoff, the two speeds, and the 22.86 mm pipe.
-- RF Essentials, [Circular waveguide cutoff](https://rfessentials.com/rf-knowledge-base/how-do-i-calculate-the-cutoff-frequency-of-the-dominant-mode-in-a-circular-waveg/). The longest wave in a round pipe.
+- Cochran and Heinrich, [Circular waveguides](https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Book%3A_Applications_of_Maxwells_Equations_(Cochran_and_Heinrich)/12%3A_Waveguides/12.05%3A_Circular_Waveguides), Physics LibreTexts, section 12.5. The longest wave in a round pipe.
 - P.T. de Boer, [How does a waveguide work?](https://www.pa3fwm.nl/technotes/tn21-how-does-a-waveguide-work.html). The two zigzag waves.
 - Wikipedia, [Microwave oven](https://en.wikipedia.org/wiki/Microwave_oven) and [Leaky feeder](https://en.wikipedia.org/wiki/Leaky_feeder). The door and the cable in the tunnel.
 - Indiana Public Media, [Driving through a tunnel](https://www.ipm.org/amomentofscience/driving-through-a-tunnel/). AM and FM in a tunnel.

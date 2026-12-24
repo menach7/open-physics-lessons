@@ -38,10 +38,10 @@
       k.line([[20, y - 24], [110, y - 24], [110, y + 24], [20, y + 24], [20, y - 24]], k.ink, 2); k.text("laser", 65, y + 6, { align: "center", size: 16 });
       k.text("flashing", 65, y + 46, { align: "center", c: k.soft, size: 16 });
       k.line([[110, y], [190, y]], light, 4);
-      k.line([[190, y], [250, y]], k.soft, 4); for (const d of [0, 14, 28]) k.ring(300 + d, y, 44, k.soft, 4); k.line([[378, y], [610, y]], k.soft, 4);
+      k.line([[190, y], [250, y]], k.soft, 4); for (const d of [0, 14, 28]) k.ring(300 + d, y, 44, k.soft, 4); k.line([[378, y], [602, y]], k.soft, 4);
       k.text(L + " km of fibre on a drum", 314, y - 56, { align: "center", c: k.soft, size: 16 });
-      k.line([[610, y - 24], [690, y - 24], [690, y + 24], [610, y + 24], [610, y - 24]], k.ink, 2); k.text("detector", 650, y + 6, { align: "center", size: 16 });
-      k.line([[690, y], [730, y]], k.ink, 2);
+      k.line([[602, y - 24], [698, y - 24], [698, y + 24], [602, y + 24], [602, y - 24]], k.ink, 2); k.text("detector", 650, y + 6, { align: "center", size: 16 });
+      k.line([[698, y], [730, y]], k.ink, 2);
       k.line([[730, y - 44], [860, y - 44], [860, y + 44], [730, y + 44], [730, y - 44]], k.ink, 2);
       k.line(times.map((t) => [795 + t * 0.15, y + 30 - 62 * f(t).reduce((a, b) => a + b, 0)]), k.ink, 2);
       k.text("what it records", 795, y - 54, { align: "center", c: k.soft, size: 16 });
@@ -53,8 +53,8 @@
       stack(k, f, times, P.X, P.Y, 0.85);
       k.line(times.map((t) => [P.X(t), P.Y(gauss(t, T))]), k.ink, 1.5, [6, 5]);
       k.text("dashed: the flash as it started", 846, 212, { align: "right", c: k.soft, size: 15 });
-      HUES.forEach((c, i) => k.box(640 + 18 * i, 240, 18, 12, c));
-      k.text("shorter", 634, 251, { align: "right", c: k.soft, size: 15 }); k.text("longer waves", 772, 251, { c: k.soft, size: 15 });
+      HUES.forEach((c, i) => k.box(620 + 18 * i, 240, 18, 12, c));
+      k.text("shorter", 614, 251, { align: "right", c: k.soft, size: 15 }); k.text("longer waves", 752, 251, { c: k.soft, size: 15 });
       k.foot("arrives " + ps(out) + " long", "started " + T + " ps long", "band of colours: " + band(T).toFixed(2) + " nm");
     } });
 
@@ -62,7 +62,7 @@
   const far = (T) => after(T, 17, 100);
   Lab("fig2", { h: 366, foot: true, label: "The width of a flash after 100 kilometres of ordinary fibre against its width at the start, with the two flashes drawn",
     say: (s) => "A flash of " + s.t + " picoseconds is " + ps(far(+s.t)) + " long after 100 kilometres.",
-    find: [["Find the flash that ends up shortest after 100 km.", (s) => far(+s.t) <= 109.9]],
+    find: [["Find the flash that ends up shortest after 100 km.", (s) => Math.round(far(+s.t)) <= 110]],
     controls: [{ name: "t", label: "Flash", min: 20, max: 200, step: 1, value: 40, show: (v) => v + " ps" }],
     draw(k, s) {
       const T = +s.t, out = far(T);

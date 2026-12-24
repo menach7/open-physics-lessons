@@ -95,7 +95,7 @@ The figure solves this. In the first pattern at 1550 nm, 74% of the light is in 
 
 ### What this picture leaves out
 
-The fibre here has a sharp step and only a small difference of index; real profiles are shaped with care. Patterns that come in two turned versions, or two directions of swing, are counted once. A bend or a squeeze moves light from one pattern to another. On a screen far from the end the pattern changes somewhat from the one at the end face. The values, 4.1 µm and NA 0.12, are chosen to behave like ordinary long-line fibre.
+The fibre here has a sharp step and only a small difference of index; real profiles are shaped with care. Patterns that come in two turned versions, or two directions of swing, are counted once. A bend or a squeeze moves light from one pattern to another. On a screen far from the end the pattern changes somewhat from the one at the end face. Makers fit a bell curve to the spot and so give a slightly larger width, 10.4 µm. The values, 4.1 µm and NA 0.12, are chosen to behave like ordinary long-line fibre.
 
 ## Say it back
 
@@ -166,6 +166,7 @@ $V=2\pi\times25\times0.20/1.31=24$, so about $V^2/2=290$.
 - Wikipedia, [Single-mode optical fiber](https://en.wikipedia.org/wiki/Single-mode_optical_fiber). Core sizes and long links.
 - Wikipedia, [Normalized frequency](https://en.wikipedia.org/wiki/Normalized_frequency_(fiber_optics)). V, the limit for one pattern, and the number of patterns.
 - Wikipedia, [Multi-mode optical fiber](https://en.wikipedia.org/wiki/Multi-mode_optical_fiber). Thick cores, joining and short distances.
+- Corning, [SMF-28e+ data sheet](https://www.corning.com/media/worldwide/csm/documents/Corning%20SMF28e%2B%C2%AE%20Photonic%20Specialty%20Fiber.pdf). A real fibre: core 8.2 µm, NA 0.12, spot 10.4 µm at 1550 nm.
 
 ## Go further
 

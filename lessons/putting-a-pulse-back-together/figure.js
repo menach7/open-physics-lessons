@@ -31,17 +31,17 @@
       k.line([[100, y], [150, y]], light, 4); k.line([[150, y], [430, y]], k.soft, 4);
       for (const g of [0, 14, 28]) k.ring(226 + g, y, 40, k.soft, 4);
       k.text("100 km of line", 240, y - 54, { align: "center", c: k.soft, size: 16 });
-      k.line([[430, y], [620, y]], k.violet, 4); k.line([[430, y - 9], [430, y + 9]], k.ink, 2);
+      k.line([[430, y], [612, y]], k.violet, 4); k.line([[430, y - 9], [430, y + 9]], k.ink, 2);
       if (l > 0) { const r = 14 + 22 * Math.sqrt(l / 30); for (const g of [0, 9, 18]) k.ring(516 + g, y, r, k.violet, 3); }
       k.text("special fibre", 525, y - 54, { align: "center", c: k.soft, size: 16 });
-      k.line([[620, y - 24], [700, y - 24], [700, y + 24], [620, y + 24], [620, y - 24]], k.ink, 2); k.text("detector", 660, y + 6, { align: "center", size: 16 });
-      k.line([[700, y], [732, y]], k.ink, 2);
+      k.line([[612, y - 24], [708, y - 24], [708, y + 24], [612, y + 24], [612, y - 24]], k.ink, 2); k.text("detector", 660, y + 6, { align: "center", size: 16 });
+      k.line([[708, y], [732, y]], k.ink, 2);
       k.line([[732, y - 40], [862, y - 40], [862, y + 40], [732, y + 40], [732, y - 40]], k.ink, 2);
       const last = parts(end);
       k.line(times.map((t) => [797 + t * 0.21, y + 28 - 56 * last(t).reduce((a, b) => a + b, 0)]), k.ink, 2);
       k.text("what it records", 797, y - 54, { align: "center", c: k.soft, size: 16 });
       /* where we look */
-      const mx = x <= 100 ? 110 + 3.2 * x : 430 + 172 * (x - 100) / Math.max(l, 0.5);
+      const mx = x <= 100 ? 110 + 3.2 * x : 430 + 162 * (x - 100) / Math.max(l, 0.5);
       k.ring(mx, y, 13, k.ink, 2);
       k.line([[mx - 12, y + 6], [40, 196]], k.soft, 1.5); k.line([[mx + 12, y + 6], [880, 196]], k.soft, 1.5);
       k.line([[40, 196], [880, 196], [880, 474], [40, 474], [40, 196]], k.ink, 1.5);
@@ -54,8 +54,8 @@
       k.line(times.map((t, i) => [P.X(t), P.Y(base[i])]), k.ink, 1.5);
       k.line(times.map((t) => [P.X(t), P.Y(gauss(t, T))]), k.ink, 1.5, [6, 5]);
       k.text("dashed: the flash as it started", 846, 222, { align: "right", c: k.soft, size: 15 });
-      HUES.forEach((c, i) => k.box(640 + 18 * i, 250, 18, 12, c));
-      k.text("shorter", 634, 261, { align: "right", c: k.soft, size: 15 }); k.text("longer waves", 772, 261, { c: k.soft, size: 15 });
+      HUES.forEach((c, i) => k.box(620 + 18 * i, 250, 18, 12, c));
+      k.text("shorter", 614, 261, { align: "right", c: k.soft, size: 15 }); k.text("longer waves", 752, 261, { c: k.soft, size: 15 });
       k.foot("here " + Math.round(width(acc)) + " ps long", Math.abs(acc) <= 30 ? "colours together" : acc > 0 ? "shorter waves first" : "longer waves first", "sorting " + minus(Math.round(acc)) + " ps/nm");
     } });
 

@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-A short flash goes into 100 km of fibre and comes out nearly three times as long. Nothing scattered it. What stretched it?
+A short flash goes into 100 km of fibre and comes out more than twice as long. Nothing scattered it. What stretched it?
 :::
 
 ## See it
@@ -169,6 +169,7 @@ $\Delta t=17\times60\times0.10=102$ ps.
 
 - Wikipedia, [Dispersion (optics)](https://en.wikipedia.org/wiki/Dispersion_(optics)). Colours at different speeds, and pulses that broaden.
 - FiberOptics4Sale, [Single-mode fibers for communications](https://www.fiberoptics4sale.com/blogs/wave-optics/single-mode-fibers-for-communications). 17 ps/(nm km) at 1550 nm, and the quiet point near 1310 nm.
+- [Dispersion compensation using high-positive dispersive optical fibers](https://arxiv.org/abs/1609.00934), arXiv 1609.00934. $D=17$ ps/(nm km).
 - Wikipedia, [Dispersion-shifted fiber](https://en.wikipedia.org/wiki/Dispersion-shifted_fiber). The quiet point moved to 1550 nm.
 - Wikipedia, [Whistler](https://en.wikipedia.org/wiki/Whistler_(radio)). Lightning, the thin gas above the air and the falling whistle.
 

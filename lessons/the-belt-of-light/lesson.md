@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Light can circle inside a glass bead for a very long time. A thin fibre can feed it and a tiny speck can disturb it, but only if they reach the light. So where in the ball is it?
+Whisper at the wall under a great dome, and a friend far round the wall can hear you. Light does the same in a glass bead: it clings to the rim. A thin fibre or a tiny speck must reach it there. So where exactly in the ball is it?
 :::
 
 ## See it
@@ -45,7 +45,13 @@ Then choose how many lumps of light the belt has, going inward and going up and 
 
 **Three whole numbers.** One counts the lumps going inward. One counts the lumps up and down. The third counts the waves round the ball, a few hundred here.
 
-**Why the place matters.** A little of the light reaches just outside the glass. A thin fibre beside the belt can [pass light in](../getting-light-into-a-ring/index.html). A speck on the belt [gives itself away](../a-ring-that-feels-a-speck/index.html): one colour splits into two, because a standing wave with a crest on the speck is slowed and one with a gap there is not. The distance between the two colours tells the speck's size. Near a pole there is hardly any light to feed or disturb.
+**Why the place matters.** A little of the light reaches just outside the glass. A thin fibre beside the belt can [pass light in](../getting-light-into-a-ring/index.html).
+
+### A trap for specks
+
+Water with tiny specks flows past the bead. A speck is noticed only if it sticks on the belt; near a pole there is hardly any light for it to touch. The smaller the belt, the larger the share of its light one speck meets. So small beads with thin belts notice smaller specks.
+
+A speck on the belt [gives itself away](../a-ring-that-feels-a-speck/index.html): one colour splits into two, because a standing wave with a crest on the speck is slowed and one with a gap there is not. The distance between the two colours tells the speck's size.
 
 ### Many belts, many combs
 
@@ -182,6 +188,7 @@ $e\,f/l=0.005\times193\ \text{THz}/283=3.4$ GHz.
 - Wikipedia, [Airy function](https://en.wikipedia.org/wiki/Airy_function). The function and its zeros.
 - M. Cai, O. Painter and K. J. Vahala, "Observation of critical coupling in a fiber taper to a silica-microsphere whispering-gallery mode system", *Physical Review Letters* 85, 74 (2000), [abstract](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.85.74). A thin fibre beside the ball passes light in.
 - J. Zhu and others, [On-chip single nanoparticle detection and sizing by mode splitting](https://arxiv.org/abs/0912.0078) (2009). A speck is felt according to how much of the light reaches it.
+- X. Jiang and others, [Whispering gallery microsensors: a review](https://arxiv.org/abs/1805.00062) (2018). Specks in water, and why one counts for more when the light fills less room.
 
 ## Go further
 

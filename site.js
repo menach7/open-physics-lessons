@@ -153,8 +153,14 @@
     // Long equations that slide sideways can be reached with the keyboard.
     // A formula inside a sentence cannot break, so one wider than its paragraph gets a line of its own that slides.
     const wide = () => all("math").forEach((m) => {
-      if (m.getAttribute("display") !== "block") { m.classList.remove("long"); const p = m.parentElement; if (!p.clientWidth || m.getBoundingClientRect().width <= p.clientWidth + 1) { m.removeAttribute("tabindex"); return; } m.classList.add("long"); }
-      if (m.scrollWidth > m.clientWidth + 1) m.setAttribute("tabindex", "0"); else m.removeAttribute("tabindex");
+      let f = m;
+      if (m.getAttribute("display") !== "block") {
+        if (m.parentElement.matches(".keep")) f = m.parentElement;      // a formula and what is held to it, such as its unit, slide together
+        f.classList.remove("long"); let p = f.parentElement; while (p && !p.clientWidth) p = p.parentElement;
+        if (!p || f.getBoundingClientRect().width <= p.clientWidth + 1) { f.removeAttribute("tabindex"); return; }
+        f.classList.add("long");
+      }
+      if (f.scrollWidth > f.clientWidth + 1) f.setAttribute("tabindex", "0"); else f.removeAttribute("tabindex");
     });
     wide(); addEventListener("resize", wide); document.addEventListener("toggle", wide, true);     // formulas in a folded answer have no width until it opens
 

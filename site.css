@@ -48,7 +48,8 @@ details p:last-child { margin: 10px 0 4px; }
 math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
 math[display="block"] { margin: 12px 0; padding-block: 6px; font-size: 21px; overflow-x: auto; overflow-y: hidden; }     /* the padding holds what reaches above and below a tall formula, which the clipping would cut */
 math.long { display: block math; overflow-x: auto; overflow-y: hidden; }     /* set by site.js */
-@media print { math.long { overflow: visible; } }
+.keep.long { display: block; overflow-x: auto; overflow-y: hidden; padding-block: 4px; }      /* the same, for a formula held to its unit */
+@media print { math.long, .keep.long { overflow: visible; } }
 mi.violet { color: var(--violet); } mi.cyan { color: var(--cyan); } mi.red { color: var(--red); } mi.gold { color: var(--gold); }
 .card { border-left: 6px solid var(--red); padding: 6px 0 6px 22px; font-size: 21px; line-height: 1.45; max-width: 60ch; }
 .pick { margin: 0; }

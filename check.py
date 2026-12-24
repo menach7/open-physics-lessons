@@ -1168,6 +1168,41 @@ say("E13: after 30 km at 0.2 dB/km", 10 ** (-0.6), 0.25, 0.01)
 say("E13: problem 1, km", (10 * math.log10(1000) - 3) / 0.2, 135, 1e-9)
 say("E13: problem 2", 10 ** (-0.15 * 100 / 10), 0.032, 0.012)
 
+# how-many-bits-fit: spreading rule, photon counting, and the eye of the figure
+import cmath as _cm
+_b2 = 17e-6 * 1.55e-6 ** 2 / (2 * math.pi * 2.998e8)      # s^2/m
+say("E14: beta2, ps^2/km", _b2 * 1e27, 22, 0.02)
+_lim = lambda B: 1 / (16 * _b2 * B ** 2) / 1000
+say("E14: careful limit at 2.5 Gbit/s, km", _lim(2.5e9), 460, 0.006)
+say("E14: careful limit at 10 Gbit/s, km", _lim(10e9), 29, 0.008)
+say("E14: careful limit at 40 Gbit/s, km", _lim(40e9), 1.8, 0.006)
+_bl = _b2 * 30e3
+say("E14: best width squared is beta2 L", min(s0 ** 2 + (_bl / (2 * s0)) ** 2 for s0 in (i * 1e-13 for i in range(1, 600))) / _bl, 1, 1e-3)
+say("E14: one flash in e^10 is empty", math.exp(10), 22000, 0.002)
+say("E14: and in e^20", math.exp(20), 5e8, 0.031)
+say("E14: wrong bits with 20 photons, per thousand million", 0.5 * math.exp(-20) * 1e9, 1, 0.04)
+_ph = 6.626e-34 * 2.998e8 / 1.55e-6
+say("E14: photons per bit, 1 uW at 10 Gbit/s", 1e-6 / (_ph * 1e10), 780, 0.002)
+say("E14: problem 1, km", _lim(20e9), 7.2, 0.01)
+say("E14: problem 2, photons", 1e-5 / (_ph * 1e10), 7800, 0.003)
+def _fft(a, sign):
+    n = len(a)
+    if n == 1: return a
+    e, o = _fft(a[0::2], sign), _fft(a[1::2], sign)
+    t = [_cm.exp(sign * 2j * math.pi * k / n) * o[k] for k in range(n // 2)]
+    return [e[k] + t[k] for k in range(n // 2)] + [e[k] - t[k] for k in range(n // 2)]
+def _eye(x):
+    bits = "00000100011001010011101011011111"
+    A = _fft([float(bits[i // 16]) for i in range(512)], -1)
+    for n in range(512):
+        w = 2 * math.pi * (n if n < 256 else n - 512) / 32
+        A[n] *= math.exp(-(0.2 * w) ** 2 / 2) * _cm.exp(1j * x * w * w / 2)
+    p = [abs(v / 512) ** 2 for v in _fft(A, 1)]
+    return max(min(p[b * 16 + o] for b in range(32) if bits[b] == "1") - max(p[b * 16 + o] for b in range(32) if bits[b] == "0") for o in range(16))
+_half = next(i / 1000 for i in range(100, 400) if _eye(i / 1000) < 0.5)
+say("E14: the eye is half open this many times further than the careful rule", _half * 16, 3, 0.06)
+say("E14: the eye is open at the careful limit", float(_eye(1 / 16) > 0.9), 1, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

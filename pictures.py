@@ -776,3 +776,10 @@ def t():      # light that fades along a fibre, some of it thrown aside
         s += stroke(f"M{x} {75 + 14 * up}l16 {30 * up}", R, 4)
     return s + stroke("M14 62H228", I, 3) + stroke("M14 88H228", I, 3)
 PICTURES["how-far-light-can-go"] = t()
+def t():      # an eye pattern: flashes laid on top of each other
+    def path(a, b):
+        return "M14 " + str(a) + "C50 " + str(a) + " 50 " + str(b) + " 86 " + str(b) + "H156C192 " + str(b) + " 192 " + str(a) + " 228 " + str(a)
+    s = stroke("M14 34H228", I, 4) + stroke("M14 116H228", I, 4)
+    s += stroke(path(34, 116), R, 4) + stroke(path(116, 34), R, 4)
+    return s + stroke("M121 44V106", I, 3)
+PICTURES["how-many-bits-fit"] = t()

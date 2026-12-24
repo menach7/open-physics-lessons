@@ -17,6 +17,7 @@
 - Biaxial | three-speeds-in-one-crystal | Having two directions in which light is not split into two speeds. | find: biaxial
 - Birefringence | one-crystal-two-speeds | A crystal in which light has two speeds, depending on the direction in which it vibrates.
 - Bistable | a-ring-that-warms-itself | Able to rest in either of two states for the same input. Which one depends on how it got there.
+- Bit rate | how-many-bits-fit | How many bits are sent each second. | find: bit rate
 - Black body | why-hot-things-glow | A thing that absorbs all light that falls on it. When hot, it glows in a way that depends only on its temperature. | find: black one
 - Bloch sphere | the-quantum-bit | The ball on which the state of a quantum bit is drawn as an arrow.
 - Bohr magneton | a-current-is-a-magnet | The strength of one electron's own magnet, about $9.3\times10^{-24}$ joules per tesla.
@@ -68,6 +69,7 @@
 - Evanescent wave | light-that-cannot-get-out | The part of the light that leaks a short way out of glass and carries no energy away. | find: evanescent
 - Excited state | how-atoms-make-light | Any state above the lowest one.
 - Exclusion principle | no-two-alike | No two electrons can be in the same state. Also called Pauli's rule.
+- Eye pattern | how-many-bits-fit | All the bits of a signal laid on top of each other; an open middle means 1 and 0 can be told apart. | find: eye pattern
 - Fabry-Perot cavity | light-between-two-mirrors | Two mirrors facing each other. Only the colours that fit between them get through.
 - Faraday rotation | a-one-way-street-for-light | A magnetic field turning the direction in which light swings. | find: Faraday rotation
 - Femtosecond | the-shortest-flash | A millionth of a billionth of a second. | find: femtosecond

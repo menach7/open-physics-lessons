@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many bits fit: bit rate and dispersion limit | Waving at Photons</title>
+<meta name="description" content="Bit rate and dispersion limit: Why a fibre cannot flash ever faster. A free lesson with pictures you can move.">
+<meta property="og:title" content="How many bits fit: bit rate and dispersion limit">
+<meta property="og:description" content="Bit rate and dispersion limit: Why a fibre cannot flash ever faster. A free lesson with pictures you can move.">
+<link rel="canonical" href="https://menach7.github.io/waving-at-photons/lessons/how-many-bits-fit/index.html">
+<meta property="og:url" content="https://menach7.github.io/waving-at-photons/lessons/how-many-bits-fit/index.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://menach7.github.io/waving-at-photons/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230c0f1f%22/%3E%3Cpath%20d%3D%22M3%2016q3.25-13%206.5%200t6.5%200%206.5%200%206.5%200%22%20fill%3D%22none%22%20stroke%3D%22%23a093ff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223.5%22%20fill%3D%22%23ffd166%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "How many bits fit", "description": "Why a fibre cannot flash ever faster.", "keywords": "bit rate and dispersion limit", "inLanguage": "en", "isAccessibleForFree": true, "timeRequired": "PT30M", "license": "https://creativecommons.org/licenses/by/4.0/", "educationalLevel": "Upper secondary to undergraduate", "teaches": ["Say why faster flashes reach less far.", "Read an eye pattern.", "Say why each flash needs enough photons."], "author": {"@type": "Person", "name": "Menachem Guttmann"}}</script>
+</head>
+<body data-lesson="how-many-bits-fit">
+<a class="skip" href="#main">Skip to the lesson</a>
+<nav class="bar" aria-label="Site"><button class="burger" type="button" aria-expanded="false" aria-controls="entries">Menu</button><div class="links" id="entries"><a href="../../index.html">Home</a><details class="menu"><summary>All lessons</summary><div class="paths" style="--rows:7"><details name="menu-path" data-path="electron" style="--p-light:#4b3cc9;--p-dark:#a093ff;--panel-light:#efedfb;--panel-dark:#1d1a48"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 17q3-13 6 0t6 0"/><circle cx="23.5" cy="16" r="6" fill="currentColor" stroke="none"/></svg>Follow the electron</summary><div><a href="../../lessons/light-comes-in-lumps/index.html">Light comes in lumps</a><a href="../../lessons/two-ways-at-once/index.html">Two ways at once</a><a href="../../lessons/one-photon-two-roads/index.html">One photon, two roads</a><a href="../../lessons/you-cannot-pin-it-down/index.html">You cannot pin it down</a><a href="../../lessons/why-a-small-box-has-steps/index.html">Why a small box has steps</a><a href="../../lessons/how-still-waves-move/index.html">How still waves move</a><a href="../../lessons/a-spring-that-never-rests/index.html">A spring that never rests</a><a href="../../lessons/through-the-wall/index.html">Through the wall</a></div></details><details name="menu-path" data-path="atom" style="--p-light:#00756a;--p-dark:#35c9b4;--panel-light:#e4f3f1;--panel-dark:#0b3034"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="14" ry="5.6" transform="rotate(35 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.6" transform="rotate(-35 16 16)"/><circle cx="16" cy="16" r="3.2" fill="currentColor" stroke="none"/></svg>Follow the atom</summary><div><a href="../../lessons/the-shape-of-an-atom/index.html">The shape of an atom</a><a href="../../lessons/how-atoms-make-light/index.html">How an atom makes light</a><a href="../../lessons/which-jumps-shine/index.html">Which jumps shine</a><a href="../../lessons/no-two-alike/index.html">No two alike</a><a href="../../lessons/why-atoms-hold-together/index.html">Why atoms hold together</a><a href="../../lessons/why-metal-conducts/index.html">Why metal conducts and glass does not</a><a href="../../lessons/light-from-a-junction/index.html">Light from a junction</a><a href="../../lessons/a-current-from-light/index.html">A current from light</a><a href="../../lessons/why-hot-things-glow/index.html">Why hot things glow</a><a href="../../lessons/light-that-copies-itself/index.html">Light that copies itself</a></div></details><details name="menu-path" data-path="spin" style="--p-light:#ad1f78;--p-dark:#f583c4;--panel-light:#f9e9f3;--panel-dark:#3a1538"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V4M9.5 10.5 16 3.5l6.5 7"/><path d="M12.5 16.6C7 17.2 3 18.8 3 20.8c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5c0-2-4-3.6-9.5-4.2"/></svg>Follow the spin</summary><div><a href="../../lessons/a-current-is-a-magnet/index.html">A current is a magnet</a><a href="../../lessons/turned-or-pulled/index.html">Turned or pulled</a><a href="../../lessons/spin-has-two-answers/index.html">Spin has only two answers</a><a href="../../lessons/why-a-spin-goes-round/index.html">Why a spin goes round</a><a href="../../lessons/turn-it-twice/index.html">Turn it twice</a><a href="../../lessons/two-spins-one-answer/index.html">Two spins, one answer</a><a href="../../lessons/the-quantum-bit/index.html">The quantum bit</a></div></details><details name="menu-path" data-path="magnet" style="--p-light:#b23a0e;--p-dark:#ff9166;--panel-light:#fcebe4;--panel-dark:#431b1c"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 20v-5.5a8 8 0 0 1 16 0V20" stroke-width="6.5" stroke-linecap="butt"/><path d="M8 23v5.5M24 23v5.5" stroke-width="6.5" stroke-linecap="butt"/></svg>Follow the magnet</summary><div><a href="../../lessons/a-magnet-that-falls-slowly/index.html">A magnet that falls slowly</a><a href="../../lessons/a-force-that-only-turns/index.html">A force that only turns</a><a href="../../lessons/one-machine-two-jobs/index.html">One machine, two jobs</a><a href="../../lessons/pulled-in-or-pushed-out/index.html">Pulled in or pushed out</a><a href="../../lessons/metal-without-resistance/index.html">Metal without resistance</a><a href="../../lessons/why-iron-remembers/index.html">Why iron remembers</a><a href="../../lessons/flip-the-spins/index.html">Flip the spins and the iron turns</a></div></details><details name="menu-path" data-path="light" style="--p-light:#7d5a00;--p-dark:#ffd166;--panel-light:#faf1d8;--panel-dark:#352a0c"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 28 26H4Z"/><path d="M1 19.5 10 15.5M22 15.5l9 2M22.5 17l8 5.5"/></svg>Follow the light</summary><div><a href="../../lessons/what-waves-in-light/index.html">What waves in light?</a><a href="../../lessons/why-glass-splits-colours/index.html">Why glass splits colours</a><a href="../../lessons/why-the-sky-is-blue/index.html">Why the sky is blue</a><a href="../../lessons/light-that-cannot-get-out/index.html">Light that cannot get out</a><a href="../../lessons/how-a-lens-makes-a-picture/index.html">How a lens makes a picture</a><a href="../../lessons/squeeze-light-and-it-spreads/index.html">Squeeze light and it spreads</a><a href="../../lessons/colours-of-a-soap-film/index.html">Colours of a soap film</a><a href="../../lessons/a-filter-that-lets-more-through/index.html">A filter that lets more through</a><a href="../../lessons/one-crystal-two-speeds/index.html">One crystal, two speeds</a><a href="../../lessons/holding-a-bead/index.html">Holding a bead with light</a></div></details><details name="menu-path" data-path="ring" style="--p-light:#0063ad;--p-dark:#66b8ff;--panel-light:#e4f0fa;--panel-dark:#0c2a4d"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13.5" r="10"/><path d="M2 28h28"/><circle cx="23.5" cy="7" r="4" fill="currentColor" stroke="none"/></svg>Follow the ring</summary><div><a href="../../lessons/light-between-two-mirrors/index.html">Light between two mirrors</a><a href="../../lessons/light-in-circles/index.html">Light in circles</a><a href="../../lessons/getting-light-into-a-ring/index.html">Getting light into a ring</a><a href="../../lessons/the-belt-of-light/index.html">The belt of light</a><a href="../../lessons/a-ring-that-feels-a-speck/index.html">A ring that feels a speck</a><a href="../../lessons/a-ring-that-warms-itself/index.html">A ring that warms itself</a><a href="../../lessons/a-ruler-made-of-light/index.html">A ruler made of light</a></div></details><details name="menu-path" data-path="laser" style="--p-light:#2a7519;--p-dark:#8bdc6c;--panel-light:#e8f4e3;--panel-dark:#14320f"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 16H31" stroke-width="4"/><path d="M10 3v5M10 24v5M1 16h2.5M3.6 9.6l3 3M3.6 22.4l3-3M16.4 9.6l-3 3M16.4 22.4l-3-3"/><circle cx="10" cy="16" r="3.6" fill="currentColor" stroke="none"/></svg>Follow the laser</summary><div><a href="../../lessons/how-a-material-swallows-light/index.html">How a material swallows light</a><a href="../../lessons/how-long-light-remembers/index.html">How long light remembers</a><a href="../../lessons/crystals-that-turn-light/index.html">Crystals that turn light</a><a href="../../lessons/a-voltage-that-switches-light/index.html">A voltage that switches light</a><a href="../../lessons/a-one-way-street-for-light/index.html">A one-way street for light</a><a href="../../lessons/two-reds-make-a-green/index.html">Two reds make a green</a><a href="../../lessons/keeping-in-step/index.html">Keeping in step</a><a href="../../lessons/why-a-line-is-never-sharp/index.html">Why a line is never sharp</a><a href="../../lessons/which-colours-a-laser-picks/index.html">Which colours a laser picks</a><a href="../../lessons/a-laser-in-a-tube-of-gas/index.html">A laser in a tube of gas</a><a href="../../lessons/one-giant-flash/index.html">One giant flash</a><a href="../../lessons/the-shortest-flash/index.html">The shortest flash</a><a href="../../lessons/a-laser-on-a-chip/index.html">A laser on a chip</a><a href="../../lessons/light-held-in-a-sandwich/index.html">Light held in a sandwich</a></div></details><details name="menu-path" data-path="signal" style="--p-light:#46536e;--p-dark:#b4c3e2;--panel-light:#eaeef6;--panel-dark:#262f45" open><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 24h6V8h8v16h7V8h9"/></svg>Follow the signal</summary><div><a href="../../lessons/a-wave-on-a-wire/index.html">A wave on a wire</a><a href="../../lessons/echoes-in-a-cable/index.html">Echoes in a cable</a><a href="../../lessons/waves-that-stand-on-a-line/index.html">Waves that stand on a line</a><a href="../../lessons/getting-all-the-power-across/index.html">Getting all the power across</a><a href="../../lessons/settle-spread-or-travel/index.html">Settle, spread or travel</a><a href="../../lessons/any-shape-from-simple-shapes/index.html">Any shape from simple shapes</a><a href="../../lessons/waves-in-every-direction/index.html">Waves in every direction</a><a href="../../lessons/how-much-comes-back/index.html">How much comes back</a><a href="../../lessons/waves-in-a-metal-pipe/index.html">Waves in a metal pipe</a><a href="../../lessons/shapes-that-travel/index.html">Shapes that travel</a><a href="../../lessons/why-pulses-spread/index.html">Why pulses spread</a><a href="../../lessons/putting-a-pulse-back-together/index.html">Putting a pulse back together</a><a href="../../lessons/how-far-light-can-go/index.html">How far light can go</a><a href="../../lessons/how-many-bits-fit/index.html" aria-current="page">How many bits fit</a></div></details><details name="menu-path" data-path="sound" style="--p-light:#8a2bb0;--p-dark:#d79bff;--panel-light:#f5e9fb;--panel-dark:#321245"><summary><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="16" r="4" fill="currentColor" stroke="none"/><path d="M13 9.5a9 9 0 0 1 0 13M18.5 5.5a15 15 0 0 1 0 21M24 1.5a21 21 0 0 1 0 29"/></svg>Follow the sound</summary><div><a href="../../lessons/what-waves-in-sound/index.html">What waves in sound?</a><a href="../../lessons/stretch-squeeze-and-slide/index.html">Stretch, squeeze and slide</a><a href="../../lessons/three-speeds-in-one-crystal/index.html">Three speeds in one crystal</a><a href="../../lessons/squeezed-plastic-shows-colours/index.html">Squeezed plastic shows colours</a><a href="../../lessons/how-few-numbers-a-crystal-needs/index.html">How few numbers a crystal needs</a><a href="../../lessons/sound-that-bends-light/index.html">Sound that bends light</a><a href="../../lessons/light-switched-by-sound/index.html">Light switched by sound</a><a href="../../lessons/a-fibre-that-listens/index.html">A fibre that listens</a><a href="../../lessons/how-well-a-fibre-hears/index.html">How well a fibre hears</a><a href="../../lessons/light-you-can-hear/index.html">Light you can hear</a><a href="../../lessons/seeing-blood-with-sound/index.html">Seeing blood with sound</a><a href="../../lessons/light-that-bounces-off-sound/index.html">Light that bounces off sound</a><a href="../../lessons/light-that-makes-its-own-sound/index.html">Light that makes its own sound</a></div></details></div></details><a href="../../words.html">Words</a><a href="../../practice.html">Practice</a><a href="../../problems.html">Problems</a><a href="../../projects.html">Do it yourself</a><a href="../../teach.html">For teachers</a><a href="../../about.html">About</a></div><button id="theme" type="button">Light or dark</button></nav>
+<main id="main">
+<div class="name"><h1>How many bits fit</h1><p class="topic" data-path="signal" style="--p-light:#46536e;--p-dark:#b4c3e2;--panel-light:#eaeef6;--panel-dark:#262f45"><svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 24h6V8h8v16h7V8h9"/></svg>Bit rate and dispersion limit</p><p class="soft">About 30 minutes. Best after <a href="../why-pulses-spread/index.html">Why pulses spread</a> and <a href="../how-far-light-can-go/index.html">How far light can go</a>.</p></div>
+<div class="open"><div class="lead">
+<p>A film comes to you as flashes of light. Why not simply flash faster?</p>
+</div>
+<h2 id="see-it">See it</h2>
+
+<div class="fig">
+<div id="fig1">
+
+</div>
+<p><span class="soft">A laser sends a film as flashes: on for 1, off for 0. Below, the light that reaches the receiver: bit after bit on the left, all bits laid on top of each other on the right. The light is drawn at full strength.</span></p>
+</div>
+<div class="txt">
+<p>Speak fast in a church with an echo, and the words run into each other. Flashes in a fibre do the same, for <a href="../why-pulses-spread/index.html">each one spreads</a>.</p>
+<p><strong>Guess first.</strong> You send four times as many flashes each second. Is the longest line four times shorter?</p>
+<details>
+<summary>
+Check your guess
+</summary>
+<p>Sixteen times shorter. The flashes stand four times closer, and a shorter flash holds more colours, so it also spreads four times as fast.</p>
+</details>
+<p>Change the rate and the length.</p>
+</div>
+
+<aside class="goals" aria-label="About this lesson"><p>Afterwards you can:</p><ul><li>Say why faster flashes reach less far.</li><li>Read an eye pattern.</li><li>Say why each flash needs enough photons.</li></ul></aside></div>
+<h2 id="the-physics">The physics</h2>
+<p><strong>Flashes run together.</strong> As they spread, they spill into their neighbours.</p>
+<p><strong>The eye.</strong> Lay all the bits on top of each other. While a gap stays open in the middle, the receiver can tell 1 from 0. This picture is called an <em><button type="button" class="word" popovertarget="word-1">eye pattern</button></em>.</p>
+<p><strong>Each flash needs light.</strong> <a href="../light-comes-in-lumps/index.html">Light comes in photons</a>, and their number in a flash varies by chance. A flash with none looks like dark.</p>
+<p>How many bits pass each second is the <em><button type="button" class="word" popovertarget="word-0">bit rate</button></em>.</p>
+<h3 id="many-colours-one-fibre">Many colours, one fibre</h3>
+<p>If one colour cannot go faster, send many at once, each with its own message: modern systems carry 160 colours. Long lines also use the light’s phase and both directions of its swing, to put more bits in each flash.</p>
+<h2 id="enough-photons">Enough photons</h2>
+<div class="two">
+<div class="fig">
+<div id="fig2">
+
+</div>
+<p><span class="soft">Twenty bits and the photons counted in each. The receiver reads 1 if it counts any. Below: how likely each count is for a flash.</span></p>
+</div>
+<div class="txt">
+<p><strong>Guess first.</strong> A flash holds 10 photons on average. How often does one hold none at all?</p>
+<details>
+<summary>
+Check your guess
+</summary>
+<p>About once in 22 000 flashes. With 20 photons on average, about once in 500 million.</p>
+</details>
+<p>Turn the light up until mistakes almost stop.</p>
+</div>
+</div>
+<h2 id="the-maths">The maths</h2>
+<div class="two">
+<section id="before-the-flashes-blur" class="txt">
+<h3>1. Before the flashes blur</h3>
+<p>With <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">D=17</annotation></semantics></math> ps</span>/(nm km), the spreading is set by <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>2</mn></msub><mo>=</mo><mi>−</mi><mi>D</mi><msup><mi>λ</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mi>π</mi><mi>c</mi><mo>≈</mo><mi>−</mi><mn>22</mn></mrow><annotation encoding="application/x-tex">\beta_2=-D\lambda^2/2\pi c\approx-22</annotation></semantics></math> ps²/km.</span> A bell-shaped flash, sent at its best width, arrives with a width (standard deviation) of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>β</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">|</mo><mi>L</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{|\beta_2|L}</annotation></semantics></math>. As a careful rule, keep that within a quarter of one bit’s time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">1/B</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>16</mn><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">|</mo><msub><mi>β</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">|</mo><mspace width="0.167em"></mspace><msup><mi>B</mi><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">L=\frac{1}{16\,|\beta_2|\,B^2}.</annotation></semantics></math>
+That is 460 km at 2.5 Gbit/s, 29 km at 10, and 1.8 km at 40.</p>
+</section>
+<section id="counting-photons" class="txt">
+<h3>2. Counting photons</h3>
+<p>A laser flash with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> photons on average holds none with chance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>N</mi></mrow></msup><annotation encoding="application/x-tex">e^{-N}</annotation></semantics></math>. Half the bits are dark, and here they are always read rightly, so the share of wrong bits is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>e</mi><mrow><mi>−</mi><mi>N</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\tfrac12 e^{-N}.</annotation></semantics></math>
+With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">N=20</annotation></semantics></math> that is about one in a thousand million. Power <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> brings <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mi>f</mi><mspace width="0.167em"></mspace><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P/(hf\,B)</annotation></semantics></math> photons for each bit: 1 µW at 10 Gbit/s brings 780.</p>
+</section>
+</div>
+<h3 id="what-this-picture-leaves-out">What this picture leaves out</h3>
+<p>The rule in 1 is careful: in the first figure the eye is still half open about three times further. Special fibre or computing at the receiver reaches much further still. The first figure has spreading only, no loss and no noise. The second has a perfect counter that never counts a photon that is not there; a real receiver does worse.</p>
+<h2 id="say-it-back">Say it back</h2>
+<p>Why does a line that is four times faster reach sixteen times less far?</p>
+<details>
+<summary>
+One possible answer
+</summary>
+<p>Each bit has a quarter of the time, and each shorter flash holds more colours, so it spreads four times as fast.</p>
+</details>
+<div class="card">
+<p>Faster flashes run together sooner: the distance falls as the square of the rate. And each flash must hold enough photons.</p>
+</div>
+<h2 id="check-yourself">Check yourself</h2>
+<div class="quiz" role="group" aria-labelledby="ask1"><p id="ask1">1. When the eye has closed,</p><details name="q1" data-ok><summary>the receiver can no longer tell 1 from 0 for sure.</summary><p><strong>Yes.</strong> Some ones are as low as some zeros.</p></details><details name="q1"><summary>the fibre is broken.</summary><p><strong>Not quite.</strong> The light still arrives.</p></details><details name="q1"><summary>the light has become too weak.</summary><p><strong>Not quite.</strong> Here spreading closes it, not weakness.</p></details></div>
+<div class="quiz" role="group" aria-labelledby="ask2"><p id="ask2">2. You double the bit rate. Spreading now limits the line to</p><details name="q2" data-ok><summary>a quarter of the length.</summary><p><strong>Yes.</strong> The square of the rate.</p></details><details name="q2"><summary>half the length.</summary><p><strong>Not quite.</strong> Shorter flashes also spread faster.</p></details><details name="q2"><summary>the same length.</summary><p><strong>Not quite.</strong> The flashes are closer now.</p></details></div>
+<div class="quiz" role="group" aria-labelledby="ask3"><p id="ask3">3. A flash sent as 1 can be read as 0 because</p><details name="q3" data-ok><summary>by chance it may hold no photon.</summary><p><strong>Yes.</strong> Rarely, if there are many on average.</p></details><details name="q3"><summary>photons slow down on the way.</summary><p><strong>Not quite.</strong> All colours here arrive, only spread a little.</p></details><details name="q3"><summary>its colour changes in the glass.</summary><p><strong>Not quite.</strong> The fibre makes no new colour here.</p></details></div>
+<h2 id="try-it-on-paper">Try it on paper</h2>
+<div class="two">
+<div class="txt">
+<p><strong>1.</strong> With the same careful rule, how long may a 20 Gbit/s line be?</p>
+<details>
+<summary>
+Worked answer
+</summary>
+<p>Twice the rate of 10 Gbit/s, so a quarter of 29 km: <strong>7.2 km</strong>.</p>
+</details>
+</div>
+<div class="txt">
+<p><strong>2.</strong> 1 mW goes into 100 km of fibre that loses 0.20 dB/km. The rate is 10 Gbit/s. How many photons arrive for each bit, on average?</p>
+<details>
+<summary>
+Worked answer
+</summary>
+<p>20 dB leaves 10 µW. One photon at 1550 nm carries <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.28</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>19</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.28\times10^{-19}</annotation></semantics></math> J,</span> so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup><mrow><mn>1.28</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>19</mn></mrow></msup><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></mrow></mfrac></mstyle><mo>≈</mo></mrow><annotation encoding="application/x-tex">\dfrac{10^{-5}}{1.28\times10^{-19}\times10^{10}}\approx</annotation></semantics></math> <strong>7800</strong>.</p>
+</details>
+</div>
+</div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Eye_pattern">Eye pattern</a>. The eye and its closing.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Shot_noise">Shot noise</a> and <a href="https://en.wikipedia.org/wiki/Coherent_state">Coherent state</a>. Photon numbers of laser light vary as a Poisson distribution.</li>
+<li><a href="https://arxiv.org/abs/1609.00934">Dispersion compensation using high-positive dispersive optical fibers</a>, arXiv 1609.00934. <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">D=17</annotation></semantics></math> ps</span>/(nm km).</li>
+<li>FiberOptics4Sale, <a href="https://www.fiberoptics4sale.com/blogs/wave-optics/single-mode-fibers-for-communications">Single-mode fibers for communications</a>. At 10 Gbit/s the limit of a plain line is usually reached at 60 to 80 km.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Wavelength-division_multiplexing">Wavelength-division multiplexing</a> and <a href="https://en.wikipedia.org/wiki/Fiber-optic_communication">Fiber-optic communication</a>. Many colours, phase and two polarisations.</li>
+</ul>
+<p>The eye in the first figure and the rule in the maths are worked out here.</p>
+<h2 id="go-further">Go further</h2>
+<ul>
+<li><strong>Do:</strong> clap in a stairwell, faster and faster, until the claps blur into their echoes.</li>
+<li><strong>Read:</strong> <a href="../putting-a-pulse-back-together/index.html">Putting a pulse back together</a>, how spreading is undone.</li>
+</ul>
+
+<nav class="next" aria-label="Before and next"><a href="../how-far-light-can-go/index.html">Before: How far light can go</a><a href="../what-waves-in-sound/index.html">Next: What waves in sound?</a></nav>
+<div popover class="meaning" id="word-1"><b>Eye pattern</b> <span>All the bits of a signal laid on top of each other; an open middle means 1 and 0 can be told apart.</span> <a href="../../words.html">All words</a></div>
+<div popover class="meaning" id="word-0"><b>Bit rate</b> <span>How many bits are sent each second.</span> <a href="../../words.html">All words</a></div>
+</main>
+<footer><p>For learning only; it may contain mistakes. <a href="../../about.html#please-note">Please note</a></p><p>Free to use, share and change with credit: text and figures <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. Menachem Guttmann. <a href="../../about.html">How this was made</a> <a href="https://github.com/menach7/waving-at-photons/issues">Report a mistake</a></p></footer>
+<script src="../../lab.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

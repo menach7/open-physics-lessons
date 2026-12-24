@@ -152,16 +152,25 @@
 
     // Long equations that slide sideways can be reached with the keyboard.
     // A formula inside a sentence cannot break, so one wider than its paragraph gets a line of its own that slides.
-    const wide = () => all("math").forEach((m) => {
-      let f = m;
-      if (m.getAttribute("display") !== "block") {
-        if (m.parentElement.matches(".keep")) f = m.parentElement;      // a formula and what is held to it, such as its unit, slide together
-        f.classList.remove("long"); let p = f.parentElement; while (p && !p.clientWidth) p = p.parentElement;
-        if (!p || f.getBoundingClientRect().width <= p.clientWidth + 1) { f.removeAttribute("tabindex"); return; }
-        f.classList.add("long");
-      }
-      if (f.scrollWidth > f.clientWidth + 1) f.setAttribute("tabindex", "0"); else f.removeAttribute("tabindex");
-    });
+    // First it is cut before its later "=" signs, so that it takes several lines; what is held to it, such as its unit, stays with
+    // the last piece. A piece that is still too wide slides, together with what is held to it.
+    const block = (e) => { do e = e.parentElement; while (getComputedStyle(e).display === "inline"); return e; };
+    const cut = (m) => {
+      const row = m.querySelector("semantics > mrow") || m.querySelector("mrow"), parts = [[]]; if (!row || row.parentElement.closest("mrow")) return;
+      let signs = 0; for (const kid of row.children) { if (kid.localName === "mo" && /^[=≈]$/.test(kid.textContent) && signs++) { parts.push([]); kid.setAttribute("form", "infix"); } parts.at(-1).push(kid); }
+      if (parts.length < 2) return;
+      const held = m.closest(".keep"), pieces = parts.map((kids) => { const piece = m.cloneNode(false), line = row.cloneNode(false); line.append(...kids); piece.append(line); return piece; }), last = pieces.pop();
+      (held || m).before(...pieces.flatMap((piece) => [piece, " "])); m.replaceWith(last);
+    };
+    const fits = (e) => { const w = block(e).clientWidth; return !w || e.getBoundingClientRect().width <= w + 1; };
+    const wide = () => {
+      all('math[display="inline"]').forEach((m) => { const f = m.closest(".keep") || m; m.classList.remove("long"); f.classList.remove("long"); if (!fits(f)) cut(m); });
+      all("math").forEach((m) => {
+        let f = m;
+        if (m.getAttribute("display") !== "block") { f = m.closest(".keep") || m; if (fits(f)) { f.removeAttribute("tabindex"); return; } f.classList.add("long"); }
+        if (f.scrollWidth > f.clientWidth + 1) f.setAttribute("tabindex", "0"); else f.removeAttribute("tabindex");
+      });
+    };
     wide(); addEventListener("resize", wide); document.addEventListener("toggle", wide, true);     // formulas in a folded answer have no width until it opens
 
     // The menu closes with Escape or a click elsewhere. On a narrow screen Escape closes the list of entries behind "Menu" too.

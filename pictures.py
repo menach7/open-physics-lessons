@@ -746,3 +746,8 @@ def t():      # light meets a surface: most goes through, some comes back
     s += stroke("M38 16L118 86", P, 8) + stroke("M118 86L198 16", R, 3) + stroke("M118 86L160 150", P, 7)
     return s + stroke("M118 20V140", I, 2, .5, ' stroke-dasharray="4 7"')
 PICTURES["how-much-comes-back"] = t()
+def t():      # a short wave runs through a pipe, a long one dies at its mouth
+    s = stroke("M10 34H230", I, 6) + stroke("M10 116H230", I, 6)
+    s += stroke(line([(18 + i, 58 - 16 * math.sin(2 * math.pi * i / 48)) for i in range(0, 205, 3)]), R, 4)
+    return s + stroke(line([(18 + i, 92 - 22 * math.exp(-i / 34) * math.cos(2 * math.pi * i / 150)) for i in range(0, 205, 4)]), C, 5)
+PICTURES["waves-in-a-metal-pipe"] = t()

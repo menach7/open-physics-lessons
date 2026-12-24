@@ -36,6 +36,7 @@
 - Cross section | why-the-sky-is-blue | An area that says how much light or how many particles something catches.
 - Curie temperature | why-iron-remembers | The temperature above which iron loses its order. For iron it is 770 °C.
 - Current | a-current-is-a-magnet | Charge on the move.
+- Cutoff | waves-in-a-metal-pipe | The lowest frequency that travels along a pipe. | find: cutoff
 - Cyclotron | a-force-that-only-turns | A machine that speeds up particles while a magnetic field keeps them going round.
 - Decay length | through-the-wall | The distance over which a wave in a wall falls to about a third. | find: -
 - Diamagnetism | pulled-in-or-pushed-out | The weak push away from a magnet that every material feels.
@@ -203,6 +204,7 @@
 - Wave packet | how-still-waves-move | A short lump of waves that moves along like a particle.
 - Wave plate | one-crystal-two-speeds | A slice of crystal that delays one part of the light and so changes its polarisation. | find: such sheets
 - Wave vector | waves-in-every-direction | An arrow along a wave's path, longer when the crests are closer. | find: wave vector
+- Waveguide | waves-in-a-metal-pipe | A pipe that carries waves along its inside. | find: waveguide
 - Wavelength | why-glass-splits-colours | The distance from one crest of a wave to the next. For light it sets the colour.
 - Whispering gallery | light-in-circles | Light, or sound, that runs round the inside of a curved wall.
 - Work function | light-comes-in-lumps | The least energy needed to pull an electron out of a metal.

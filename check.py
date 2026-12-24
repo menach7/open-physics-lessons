@@ -1036,6 +1036,20 @@ say("E8: problem 2", 0.96 ** 10, 0.66, 0.01)
 say("E8: ten times straight on is at 80.5 degrees", float(_av(1.5, 79.9) < 0.40 < _av(1.5, 81.1)), 1)
 say("E8: the fields along the surface join for both swings", float(all(abs(1 + (math.cos(math.radians(d)) - 1.5 * math.sqrt(1 - (math.sin(math.radians(d)) / 1.5) ** 2)) / (math.cos(math.radians(d)) + 1.5 * math.sqrt(1 - (math.sin(math.radians(d)) / 1.5) ** 2)) - 2 * math.cos(math.radians(d)) / (math.cos(math.radians(d)) + 1.5 * math.sqrt(1 - (math.sin(math.radians(d)) / 1.5) ** 2))) < 1e-12 for d in (0, 30, 60, 85))), 1)
 
+# waves-in-a-metal-pipe: limits, the tunnel, the 22.86 mm pipe, the hole and the problems
+_fc = lambda a: 2.998e8 / (2 * a)
+say("E9: tunnel 10 m, limit MHz", _fc(10) / 1e6, 15, 0.002)
+say("E9: AM in the tunnel falls to 1/e, m", 1 / math.sqrt((math.pi / 10) ** 2 - (2 * math.pi * 1e6 / 2.998e8) ** 2), 3.2, 0.01)
+say("E9: pipe 22.86 mm, limit GHz", _fc(0.02286) / 1e9, 6.56, 0.002)
+_cos = math.sqrt(1 - (_fc(0.02286) / 1e10) ** 2)
+say("E9: at 10 GHz, crests apart mm", 2.998e8 / 1e10 / _cos * 1000, 39.7, 0.002)
+say("E9: at 10 GHz, pulse speed", _cos, 0.755, 0.002)
+say("E9: half the speed of light at, GHz", _fc(0.02286) / math.sqrt(0.75) / 1e9, 7.57, 0.002)
+say("E9: square hole 1.5 mm, 1/e in mm", 1.5 / math.pi, 0.48, 0.01)
+say("E9: problem 1, GHz", _fc(0.04) / 1e9, 3.75, 0.002)
+say("E9: problem 2, root", math.sqrt(1 - (3.75 / 5) ** 2), 0.66, 0.005)
+say("E9: problem 2, cm", 6.0 / math.sqrt(1 - (3.75 / 5) ** 2), 9.1, 0.005)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

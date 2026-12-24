@@ -1430,6 +1430,14 @@ say("N3: problem 1, carbon's parts (u)", 6 * _mH + 6 * _mn, 12.09894, 1e-6)
 say("N3: problem 1, MeV", _mMiss(6, 6, 12) * _mu, 92.2, 1e-3)
 say("N3: problem 2, battery (kg)", 15 * 3600 / _mc2, 6.0e-13, 3e-3)
 
+# nobody-knows-which-one-is-next: halving, the dice, and a gram of radium
+say("N4: iodine left after 30 days", 2 ** (-30 / 8.02), 0.075, 6e-3)
+say("N4: radium-226, changes each second in one gram", math.log(2) / (1600 * 3.15576e7) * 6.02214076e23 / 226.0254, 3.7e10, 0.015)
+say("N4: raggedness with 400 atoms", 1 / math.sqrt(400), 0.05, 1e-9)
+say("N4: throws to take out half the dice", math.log(2) / math.log(6 / 5), 3.8, 2e-3)
+say("N4: problem 1, radon after two half-lives", 2 ** (-7.64 / 3.82), 0.25, 1e-9)
+say("N4: problem 2, one part in 1024", math.log2(1024), 10, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

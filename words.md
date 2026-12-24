@@ -101,6 +101,7 @@
 - Generator | one-machine-two-jobs | A machine that turns motion into electricity.
 - Gradient force | holding-a-bead | The pull of light on a small bead towards the brightest place. | find: pulled to it
 - Ground state | why-a-small-box-has-steps | The lowest energy a system can have.
+- Half-life | nobody-knows-which-one-is-next | The time in which half of a crowd of radioactive atoms has changed. | find: half-life
 - Hole | light-from-a-junction | An empty place in an almost full band. It moves like a positive charge.
 - Hund's rule | no-two-alike | Shapes of equal energy get one electron each first, all with the same spin.
 - Hysteresis | why-iron-remembers | The magnetism of iron depends on what happened to it before. | find: iron stays as it was
@@ -182,6 +183,7 @@
 - Quantum well | light-held-in-a-sandwich | A layer so thin that an electron in it can have only certain energies. | find: quantum well
 - Radiation pressure | holding-a-bead | The push of light on whatever it hits. | find: pushes
 - Radiation resistance | how-a-wire-sends-radio | The resistance that would use up as much power as the aerial sends out as waves. | find: radiation resistance
+- Radioactive | nobody-knows-which-one-is-next | Said of atoms whose nucleus will one day change and throw something out. | find: radioactive
 - Rayleigh scattering | a-fibre-that-listens | Light thrown off in all directions, some of it back, by unevenness far smaller than its wavelength. | find: Rayleigh scattering
 - Reactance | how-to-use-a-smith-chart | The number of ohms of a coil or a capacitor at one frequency. It stores energy and gives it back. | find: reactance
 - Real image | how-a-lens-makes-a-picture | A picture that can be caught on a screen, because the light really meets there. | find: picture

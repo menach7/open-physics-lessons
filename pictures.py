@@ -836,3 +836,9 @@ def t():      # a tipped balance: parts on the low pan, one atom on the high pan
     return (stroke("M120 50V128M92 130H148", I, 6) + stroke("M34 66L206 34", I, 6) + stroke("M34 66L12 108H56ZM206 34L184 76H228Z", C, 3) +
             dot(24, 97, 9, P) + dot(44, 97, 9, P) + dot(34, 82, 9, P) + dot(206, 64, 11, P))
 PICTURES["lighter-than-its-parts"] = t()
+def t():      # a box of atoms, half of them changed
+    import random
+    r = random.Random(4); gone = set(r.sample(range(28), 14))
+    return "".join((stroke(f"M{x-10} {y}a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", I, 3) if i in gone else dot(x, y, 11, P))
+                   for i, (x, y) in enumerate((36 + 28 * c, 33 + 28 * d) for d in range(4) for c in range(7)))
+PICTURES["nobody-knows-which-one-is-next"] = t()

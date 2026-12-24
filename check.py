@@ -1339,6 +1339,36 @@ say("L1: problem 1, up", 0.60 ** 2, 0.36, 1e-9)
 say("L1: problem 1, both", 0.60 ** 2 + 0.80 ** 2, 1, 1e-9)
 say("L1: problem 2", math.cos(math.radians(20)) ** 2, 0.88, 0.006)
 
+# an-address-for-every-electron: the figure's rule against NIST's ground shells for elements 1 to 54 (as the NIST table prints them)
+_adN = ("1s|1s2|1s2 2s|1s2 2s2|1s2 2s2 2p|1s2 2s2 2p2|1s2 2s2 2p3|1s2 2s2 2p4|1s2 2s2 2p5|1s2 2s2 2p6|" +
+        "|".join("[Ne]3s%s" % t for t in ("", "2", "2 3p", "2 3p2", "2 3p3", "2 3p4", "2 3p5", "2 3p6")) + "|[Ar]4s|[Ar]4s2|[Ar]3d 4s2|[Ar]3d2 4s2|[Ar]3d3 4s2|[Ar]3d5 4s|[Ar]3d5 4s2|[Ar]3d6 4s2|[Ar]3d7 4s2|[Ar]3d8 4s2|[Ar]3d10 4s|[Ar]3d10 4s2|" +
+        "|".join("[Ar]3d10 4s2 4p%s" % t for t in ("", "2", "3", "4", "5", "6")) + "|[Kr]5s|[Kr]5s2|[Kr]4d 5s2|[Kr]4d2 5s2|[Kr]4d4 5s|[Kr]4d5 5s|[Kr]4d5 5s2|[Kr]4d7 5s|[Kr]4d8 5s|[Kr]4d10|[Kr]4d10 5s|[Kr]4d10 5s2|" +
+        "|".join("[Cd]5p%s" % t for t in ("", "2", "3", "4", "5", "6"))).split("|")
+_adCores = {"Ne": "1s2 2s2 2p6", "Ar": "1s2 2s2 2p6 3s2 3p6", "Kr": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6", "Cd": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2"}
+def _adParts(t):
+    if t.startswith("["): t = _adCores[t[1:3]] + " " + t[4:]
+    return {w[:2]: int(w[2:] or 1) for w in t.split()}
+def _adRule(z):
+    order = [(1, 0), (2, 0), (2, 1), (3, 0), (3, 1), (4, 0), (3, 2), (4, 1), (5, 0), (4, 2), (5, 1)]
+    left, got = z, {}
+    for n, l in order:
+        k = min(left, 2 * (2 * l + 1))
+        if k: got["%d%s" % (n, "spdf"[l])] = k
+        left -= k
+    move = {24: 1, 29: 1, 41: 1, 42: 1, 44: 1, 45: 1, 46: 2, 47: 1}.get(z, 0)
+    if move:
+        d = max(k for k in got if k[1] == "d"); s = "%ds" % (int(d[0]) + 1)
+        got[s] -= move; got[d] += move
+    return {k: v for k, v in got.items() if v}
+say("L2: NIST rows read", len(_adN), 54, 1e-9)
+say("L2: elements where the figure's rule and NIST differ", 1 + sum(_adRule(z) != _adParts(_adN[z - 1]) for z in range(1, 55)), 1, 1e-9)
+say("L2: room in s, p, d, f", float([2 * (2 * l + 1) for l in range(4)] == [2, 6, 10, 14]), 1, 1e-9)
+say("L2: shell 4 holds", sum(2 * (2 * l + 1) for l in range(4)), 32, 1e-9)
+say("L2: arsenic", 18 + 2 + 10 + 3, 33, 1e-9)
+say("L2: first with ten d electrons", next(z for z in range(1, 55) if any(k[1] == "d" and v == 10 for k, v in _adRule(z).items())), 29, 1e-9)
+say("L2: problem 1, bromine", float(_adRule(35) == _adParts("[Ar]3d10 4s2 4p5")), 1, 1e-9)
+say("L2: problem 2, tin", 36 + 2 + 10 + 2, 50, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

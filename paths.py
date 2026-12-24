@@ -33,6 +33,7 @@ PATHS = [
   ("how-atoms-make-light", "Two states beat, the cloud swings, and light comes out."),
   ("which-jumps-shine", "Put two shapes together. The shapes decide whether light can come out."),
   ("no-two-alike", "Every electron needs a place of its own. That builds the table of elements."),
+  ("an-address-for-every-electron", 'Read [Ar] 4s² 3d¹⁰ 4p³ aloud, and see why there are letters.'),
   ("why-atoms-hold-together", "One shared electron can hold two nuclei together. It depends on the step."),
   ("why-metal-conducts", "Many atoms in a row turn sharp energies into bands."),
   ("light-from-a-junction", "An electron falls into an empty place, and the gap picks the colour."),

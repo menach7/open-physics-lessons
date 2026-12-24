@@ -815,3 +815,11 @@ def t():      # a bar, an arrow, a pointed bracket
     return (stroke("M62 28V122", I, 7) + stroke("M92 108L146 46", R, 7) + stroke("M120 46H146V72", R, 7)
             + stroke("M164 28L194 75L164 122", I, 7))
 PICTURES["a-name-for-a-state"] = t()
+def t():      # four boxes, lettered s, p, d, f
+    box = "".join(stroke(f"M{x} 50h44v52h-44z", I, 4) for x in (20, 72, 124, 176))
+    s = stroke("M50 66C44 61 34 63 35 70C36 77 50 75 50 83C50 90 40 91 34 86", R, 5)
+    p = stroke("M86 64V98M86 68C106 60 110 90 86 84", R, 5)
+    d = stroke("M154 54V88M154 72C134 62 130 94 154 85", R, 5)
+    f = stroke("M206 59C196 52 194 62 194 70V94M184 72H206", R, 5)
+    return box + s + p + d + f
+PICTURES["an-address-for-every-electron"] = t()

@@ -26,7 +26,7 @@
     controls: [{ name: "L", label: "Length", min: 0.1, max: 3, step: 0.01, value: 0.5, show: (v) => metres(+v) },
       { name: "f", label: "Frequency", min: 50, max: 200, step: 1, value: 100, show: (v) => v + " MHz" }],
     draw(k, s, t) {
-      const L = +s.L, f = +s.f, w = wire(L, f), lam = C / f, ax = 90, ay = 112, scale = 52, half = L * scale / 2, ph = 5 * t;
+      const L = +s.L, f = +s.f, w = wire(L, f), lam = C / f, ax = 90, ay = 112, scale = 52, half = L * scale / 2, ph = 5 * t * f / 100;      // the clock follows the frequency, so crests keep one speed
       /* ---- the set-up ---- */
       k.line([[20, ay - 22], [66, ay - 22], [66, ay + 22], [20, ay + 22], [20, ay - 22]], k.ink, 2); k.text("radio", 43, ay + 6, { align: "center", size: 15 });
       k.line([[66, ay], [ax, ay]], k.ink, 2);
@@ -41,16 +41,19 @@
       k.dot(818, ay, 17, k.paper); if (w.share > 0.02) k.dot(818, ay, 17, k.gold, w.share); k.ring(818, ay, 17, k.ink, 2);
       k.text("a far aerial", 800, ay - 52, { align: "center", c: k.soft, size: 15 }); k.text("and lamp", 818, ay + 40, { align: "center", c: k.soft, size: 15 });
       /* ---- in the wire ---- */
-      k.ring(ax, ay, 12, k.ink, 1.5); k.line([[ax - 9, ay + 8], [20, 214]], k.soft, 1.5); k.line([[ax + 9, ay + 8], [330, 214]], k.soft, 1.5);
+      const tip = Math.max(5, half) + 6;      // a narrow frame round the whole aerial
+      k.line([[ax - 7, ay - tip], [ax + 7, ay - tip], [ax + 7, ay + tip], [ax - 7, ay + tip], [ax - 7, ay - tip]], k.ink, 1.2);
+      k.line([[ax - 7, ay + tip], [20, 214]], k.soft, 1.5); k.line([[ax + 7, ay + tip], [330, 214]], k.soft, 1.5);
       k.line([[20, 214], [330, 214], [330, 494], [20, 494], [20, 214]], k.ink, 1.5);
       const x0 = 130, y0 = 354, H = 112, kl2 = w.k * L / 2, cur = (u) => w.I * Math.sin(kl2 * (1 - Math.abs(u)));      // u: -1 to 1 along the wire
       k.line([[x0, y0 - H], [x0, y0 + H]], k.line_, 16);
       for (let i = -9; i <= 9; i++) { const u = i / 10, a = cur(u); k.dot(x0, y0 - u * H + 9 * a * Math.sin(ph), 4.5, k.cyan); }
-      const prof = Array.from({ length: 81 }, (_, i) => { const u = -1 + i / 40; return [x0 + 40 + 55 * cur(u), y0 - u * H]; });
-      k.line([[x0 + 40, y0 - H], [x0 + 40, y0 + H]], k.soft, 1); k.line(prof, k.red, 3);
+      const prof = Array.from({ length: 81 }, (_, i) => { const u = -1 + i / 40; return [x0 + 65 + 55 * cur(u), y0 - u * H]; });
+      k.line([[x0 + 65, y0 - H], [x0 + 65, y0 + H]], k.soft, 1); k.line(prof, k.red, 3);
+      k.text("the whole wire, enlarged", 322, 486, { align: "right", c: k.soft, size: 14 });
       k.text("electrons", x0 - 16, y0 + 5, { align: "right", c: k.cyan, size: 15, bold: true });
-      k.text("current", x0 + 40, y0 - H - 8, { align: "center", c: k.red, size: 15, bold: true });
-      const q = Math.cos(ph) * Math.min(1, w.I);
+      k.text("current", x0 + 65, y0 - H - 8, { align: "center", c: k.red, size: 15, bold: true });
+      const q = Math.sin(ph) * Math.min(1, w.I);      // in step with how far the electrons are from their places
       if (Math.abs(q) > 0.25) { k.text(q > 0 ? "+" : "−", x0 - 22, y0 - H + 8, { align: "center", size: 24, bold: true }); k.text(q > 0 ? "−" : "+", x0 - 22, y0 + H + 6, { align: "center", size: 24, bold: true }); }
       /* ---- what goes out at each frequency ---- */
       const P = k.plot({ x: 440, y: 254, w: 430, h: 190, xr: [50, 200], yr: [0, 1.08], xt: [50, 100, 150, 200], yt: [0, 0.5, 1], xl: "frequency (MHz)", yl: "share that goes out, for this length" });

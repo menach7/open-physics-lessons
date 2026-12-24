@@ -97,14 +97,14 @@
     controls: [{ name: "n", label: "Photons", min: 1, max: 40, step: 1, value: 3, show: (v) => v + " in a flash" }],
     draw(k, s, t) {
       const mean = +s.n, round = Math.floor(t / 1.6);
-      k.text("sent", 24, 36, { c: k.soft, size: 15 }); k.text("photons counted", 82, 66, { c: k.soft, size: 15 }); k.text("read", 24, 212, { c: k.soft, size: 15 });
+      k.text("sent", 24, 36, { c: k.soft, size: 15 }); k.text("photons counted", 82, 66, { c: k.soft, size: 15 }); k.text("read", 24, 217, { c: k.soft, size: 15 });
       for (let i = 0; i < 20; i++) {
         const x = 80 + 40 * i, on = SENT[i] === "1", n = on ? draw1(mean, rnd(round * 20 + i + 1)) : 0, wrong = on && n === 0;
         k.text(SENT[i], x + 19, 36, { align: "center", size: 17, bold: true });
         k.box(x + 3, 76, 32, 100, wrong ? k.red : k.wash, wrong ? 0.28 : 1);
         for (let d = 0; d < Math.min(n, 60); d++) k.dot(x + 9 + 10 * (d % 3), 171 - 4.8 * Math.floor(d / 3), 2.4, k.gold);
-        k.text(String(n), x + 19, 192, { align: "center", c: k.soft, size: 15 });
-        k.text(n > 0 ? "1" : "0", x + 19, 212, { align: "center", size: 17, bold: true, c: wrong ? k.red : k.ink });
+        k.text(String(n), x + 19, 191, { align: "center", c: k.soft, size: 15 });
+        k.text(n > 0 ? "1" : "0", x + 19, 217, { align: "center", size: 17, bold: true, c: wrong ? k.red : k.ink });
       }
       let high = 0; for (let n = 0; n <= 60; n++) high = Math.max(high, chance(mean, n));
       const P = k.plot({ x: 90, y: 254, w: 770, h: 116, xr: [-1, 61], yr: [0, 1.08 * high], xt: [0, 10, 20, 30, 40, 50, 60], yt: [], xl: "photons counted in one flash", yl: "how likely" });

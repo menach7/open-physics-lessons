@@ -29,7 +29,7 @@ Shake one end of a rope, and a wave runs off. Shake charge to and fro, and radio
 
 <details><summary>Check your guess</summary>
 
-No. About half a wave, a little under 1.5 m, sends best. At 3 m almost nothing goes out from a radio made for the short one.
+No. About half a wave, a little under 1.5 m, sends best. At one whole wave, 3 m, almost nothing goes out from a radio made for the short one.
 
 </details>
 
@@ -43,7 +43,7 @@ Tune the length, then the frequency.
 
 **The wire has its own rhythm.** The push runs to the ends and comes back. When the wire is about half a wave long, it comes back in time to [add to the next one](../waves-that-stand-on-a-line/index.html), and a small push makes a large current.
 
-**Too short or too long, the pushes get in each other's way**, and little goes out. A wire fed in the middle like this is a *dipole antenna*.
+**Too short or too long, the pushes get in each other's way**, and little goes out. At one and a half waves the pushes fit again. A wire fed in the middle like this is a *dipole antenna*.
 
 ### Half of it can be a mirror
 

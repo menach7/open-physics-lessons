@@ -43,7 +43,7 @@ Sweep both ways. Then turn **Power** down and do it again.
 
 **Going to longer waves, you push the line.** The laser meets the line from its short side. The ring warms and the line moves on ahead, so the light builds up for a long way and then lets go all at once.
 
-**Coming back, you meet it for a moment.** From the long side the line moves towards the laser. They rush past each other: the ring fills suddenly, then follows the cold line.
+**Coming back, you meet it late.** From the long side the line moves towards the laser. They rush past each other: the ring fills suddenly. From there on it follows the same warmed curve as on the way out, back down.
 
 **It holds itself on the laser.** On the pushing side a small slip corrects itself. If the laser creeps towards the line, the ring warms and the line moves away again. No electronics are needed, though a long slow drift still wins. On the other side the same slip runs away. Combs of colours are usually started on the pushing side: [A ruler made of light](../a-ruler-made-of-light/index.html). Combs that make short pulses sit on the other side, which is harder to reach.
 
@@ -113,7 +113,7 @@ Why does the ring draw a different curve in each direction?
 
 <details><summary>One possible answer</summary>
 
-The light warms the ring, and the warmth moves the line. Going to longer waves the line is pushed ahead of the laser, and the ring stays filled for a long way. Coming back, the line and the laser move towards each other and meet only briefly.
+The light warms the ring, and the warmth moves the line. Going to longer waves the line is pushed ahead of the laser, and the ring stays filled for a long way. Coming back, the ring stays cold and nearly empty until the laser is much closer, and then fills in one jump.
 
 </details>
 

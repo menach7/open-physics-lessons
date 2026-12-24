@@ -38,7 +38,7 @@ There is a *least* bend. Come from one side and the bend shrinks, stops, and gro
 
 <details><summary>Check your guess</summary>
 
-A few thin lines with dark between them. Mercury atoms send out only certain colours, for the reason in [How an atom makes light](../how-atoms-make-light/index.html). A prism turns this into a way to tell what a lamp is made of. The Sun is different. Its surface is dense, hot gas that takes in and gives out light of every colour, like any glowing body, so it gives a full rainbow. See [Why hot things glow](../why-hot-things-glow/index.html).
+A few thin lines with dark between them. Mercury atoms send out only certain colours, for the reason in [How an atom makes light](../how-atoms-make-light/index.html). A prism turns this into a way to tell what a lamp is made of. The Sun is different. Its surface is hot gas, thinner than air but so deep that no light passes straight through. It takes in and gives out light of every colour, like any glowing body, so it gives a full rainbow. See [Why hot things glow](../why-hot-things-glow/index.html).
 
 </details>
 :::

@@ -164,7 +164,7 @@ What makes neighbouring atoms in iron line up?
 
 - The magnetic pull between them. -> It is about two thousand times too weak. It would be beaten by heat at less than one degree above absolute zero.
 - The magnetic field of the Earth. -> Iron orders just as well far from the Earth.
-- Electric repulsion, together with the rule that no two electrons are alike. => Electrons with the same spin keep out of each other's way, and that can lower the energy.
+- Electric repulsion, together with the rule that no two electrons can be in the same state. => Electrons with the same spin keep out of each other's way, and that can lower the energy.
 :::
 
 ## Try it on paper

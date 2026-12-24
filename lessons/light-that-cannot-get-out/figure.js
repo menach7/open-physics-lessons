@@ -31,7 +31,7 @@
     controls: [{ name: "a", label: "Slant", min: 42, max: 80, step: 1, value: 45, show: (v) => v + "°" }, { name: "d", label: "Gap", min: 0, max: 1200, step: 10, value: 300, show: (v) => v + " nm" }],
     draw(k, s) {
       const p = k.plot({ x: 60, y: 50, w: 800, h: 270, xr: [0, 1200], yr: [0, 1.02], xl: "gap (nm), red light of 633 nm", yl: "share that gets across", xt: [0, 300, 600, 900, 1200], yt: [0, 0.5, 1] }), f = (d) => gap(s.a * D, d / 633);
-      p.curve(f, k.violet, 3, [], 500); k.dot(p.X(s.d), p.Y(f(s.d)), 8, k.violet); k.text((100 * f(s.d)).toPrecision(2).replace(/e.*/, "") + "% gets across", 860, 90, { align: "right", bold: true, size: 24 });
+      p.curve(f, k.violet, 3, [], 500); const c = 100 * f(s.d); k.dot(p.X(s.d), p.Y(f(s.d)), 8, k.violet); k.text((c >= 99.5 ? "100" : c < 0.01 ? "less than 0.01" : String(+c.toPrecision(2))) + "% gets across", 860, 90, { align: "right", bold: true, size: 24 });
       k.text("reach of the fading light: " + (633 / (2 * Math.PI * Math.sqrt((n * Math.sin(s.a * D)) ** 2 - 1))).toFixed(0) + " nm", 860, 124, { align: "right" });
     } });
 })();

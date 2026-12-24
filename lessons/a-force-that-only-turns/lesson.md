@@ -187,11 +187,11 @@ $1/t=qB/2\pi m=1.60\times10^{-19}/(2\pi\times1.67\times10^{-27})=1.5\times10^7$.
 :::
 
 ::: txt
-**2.** An electron of the polar lights has 10 keV and a speed of $5.8\times10^7$ m/s. The field of the Earth there is 50 µT. How wide are its circles, at most?
+**2.** An electron of the polar lights has 10 keV and a speed of $5.8\times10^7$ m/s. The field of the Earth there is 50 µT. How large is the radius of its circles, at most?
 
 <details><summary>Worked answer</summary>
 
-$r=mv/qB=9.11\times10^{-31}\times5.8\times10^7/(1.60\times10^{-19}\times5\times10^{-5})=6.6$ m. (With $\gamma=1.02$ it is 6.8 m.) So the electron follows a field line like a bead on a wire, and the light forms thin curtains.
+$r=mv/qB=9.11\times10^{-31}\times5.8\times10^7/(1.60\times10^{-19}\times5\times10^{-5})=6.6$ m. (With $\gamma=1.02$ it is 6.7 m.) So the electron follows a field line like a bead on a wire, and the light forms thin curtains.
 
 </details>
 :::

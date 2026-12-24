@@ -62,7 +62,7 @@
     change(s) { this.init(s); },
     step(s, dt) {
       const w0 = kinds[s.p].sense * slow * s.B, w = w0 * (1 + s.off / 100);
-      for (let i = 0; i < 6; i++) { s.v = spin(s.v, s.on ? [w1 * Math.cos(s.ph), w1 * Math.sin(s.ph), w0] : [0, 0, w0], dt / 6); s.ph += w * dt / 6; }
+      for (let i = 0; i < 6; i++) { s.v = spin(s.v, s.on ? [kinds[s.p].sense * w1 * Math.cos(s.ph), kinds[s.p].sense * w1 * Math.sin(s.ph), w0] : [0, 0, w0], dt / 6); s.ph += w * dt / 6; }
       s.path.push(s.v); if (s.path.length > 700) s.path.shift();
     },
     draw(k, s) {

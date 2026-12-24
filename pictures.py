@@ -656,3 +656,8 @@ def t():      # an arrow through a ring, and one stopped on the way back
     s = stroke("M24 52H200M178 38l24 14-24 14", R, 8) + stroke("M108 20a14 32 0 1 0 .1 0z", P, 9)
     return s + stroke("M216 106H136M156 94l-22 12 22 12", R, 8) + stroke("M108 84v44", I, 12)
 PICTURES["a-one-way-street-for-light"] = t()
+def t():      # two slow waves in, one fast wave out
+    w = lambda x0, y, n, a: line([(x0 + i, y - a * math.sin(n * i / 80 * 2 * math.pi)) for i in range(0, 81, 2)])
+    s = stroke(w(16, 48, 2, 16), R, 7) + stroke(w(16, 102, 2, 16), R, 7)
+    return s + stroke("M106 34h28v82h-28Z", I, 7) + stroke(w(144, 75, 4, 22), C, 7)
+PICTURES["two-reds-make-a-green"] = t()

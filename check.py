@@ -661,6 +661,17 @@ say("problem 2: field at V = 40", math.pi / 4 / (40 * 0.02), 0.98, 0.01)
 say("turn 45: passes going", math.cos(math.radians(45 - 45)) ** 2, 1, 1e-9)
 say("turn 45: stopped coming back", math.cos(math.radians(45 + 45)) ** 2 + 1, 1, 1e-9)
 
+# two-reds-make-a-green: share = tanh^2 sqrt(eta P); a bent swing E + c E^2
+_sh = lambda P: math.tanh(math.sqrt(0.02 * P)) ** 2
+say("1 W turned green", _sh(1), 0.020, 0.02)
+say("10 W turned green", _sh(10), 0.18, 0.03)
+say("100 W turned green", _sh(100), 0.79, 0.01)
+say("problem 1: three times the weak light", (1.5 / 0.5) ** 2, 9, 1e-9)
+say("problem 2: 1550 nm doubled", 1550 / 2, 775, 1e-9)
+_x = [0.4 * math.cos(2 * math.pi * i / 64) for i in range(64)]
+_y = [v + 0.25 * v * v for v in _x]
+say("part at twice the rhythm, c A^2 / 2", 2 * abs(sum(y * complex(math.cos(4 * math.pi * i / 64), -math.sin(4 * math.pi * i / 64)) for i, y in enumerate(_y))) / 64, 0.25 * 0.4 ** 2 / 2, 1e-6)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

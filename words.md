@@ -135,6 +135,7 @@
 - Refractive index | why-glass-splits-colours | How many times slower light is in a material than in empty space.
 - Resonance | light-in-circles | A small push at just the right rhythm builds up to something large.
 - Scattering | why-the-sky-is-blue | Light that hits something small and goes off in other directions.
+- Second-harmonic generation | two-reds-make-a-green | Light of one frequency making light of twice that frequency in a lopsided crystal. | find: second-harmonic generation
 - Selection rule | which-jumps-shine | A rule that says which jumps in an atom can give light.
 - Semiconductor | why-metal-conducts | A crystal with a small gap. It conducts a little, and more when warm.
 - Shear | stretch-squeeze-and-slide | A slide of one layer past the next, which changes the angles of a square. | find: shear

@@ -20,7 +20,7 @@ Each mirror lets only 1% of the light through. How can two of them, one behind t
 ::: fig
 <div id="fig1"></div>
 
-[Light comes from the left. In the middle is the sum of all the trips between the mirrors, drawn slowed down, with its largest height as a faint line. A real gap holds thousands of waves, not twenty. These mirrors lose no light.]{.soft}
+[A laser's light comes from the left. In the middle is the sum of all the trips between the mirrors, drawn slowed down, with its largest height as a faint line; the violet glow is how bright it is there. A real gap holds thousands of waves, not twenty. These mirrors lose no light.]{.soft}
 :::
 
 ::: txt

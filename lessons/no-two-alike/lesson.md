@@ -48,7 +48,7 @@ Lithium, sodium and potassium each have one lonely electron in a new shell. That
 
 **Electrons are perfectly alike.** Not like twins, whom a mother can tell apart. Swap two electrons and nothing in the world has changed. No mark, no record.
 
-**Swapping turns the sign.** The wave of two electrons changes its sign when you swap them. The chance does not notice, since it is the wave squared. But this small minus sign has a large effect. Particles whose wave turns sign like this are called *fermions*.
+**Swapping turns the sign.** The wave of two electrons changes its sign when you swap them. The chance does not notice, since it is the square of the wave’s size. But this small minus sign has a large effect. Particles whose wave turns sign like this are called *fermions*.
 
 **So no two can be in the same state.** If they were, swapping them would change nothing *and* turn the sign. Only zero does both. This is the Pauli principle, also called the *exclusion principle*.
 

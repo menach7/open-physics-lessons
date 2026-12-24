@@ -48,9 +48,10 @@
       arrow(k, Q, A, U, k.cyan, 5);
       k.line([Q, at(Q, B, U - 10)], k.violet, 3, [9, 7]);      // the question is dashed, so both show when they lie together
       const end = at(Q, B, U - 16), far = at(Q, B, U); k.arrow(end[0], end[1], far[0], far[1], k.violet, 3);
-      beside(k, "|ψ⟩", tip, A, side, 16, { c: k.cyan, bold: true, size: 22 });
-      beside(k, "|φ⟩", at(Q, B, U), B, -side, 16, { c: k.violet, bold: true, size: 22 });
-      if (d >= 30) { arc(k, Q, 66, Math.min(A, B), Math.max(A, B), k.soft, 1.5); const t = at(Q, (A + B) / 2, 92); k.text(d / 2 + "°", t[0], t[1] + 5, { align: "center", size: 16 }); }
+      const off = (deg) => (Math.abs(Math.cos(deg * RAD)) < 0.4 ? 26 : 16);      // above or below the tip, the name needs more room
+      beside(k, "|ψ⟩", tip, A, side, off(A), { c: k.cyan, bold: true, size: 22 });
+      beside(k, "|φ⟩", at(Q, B, U), B, -side, off(B), { c: k.violet, bold: true, size: 22 });
+      if (d >= 30) { arc(k, Q, 66, Math.min(A, B), Math.max(A, B), k.soft, 1.5); const t = at(Q, (A + B) / 2, d < 50 ? 175 : 92);      /* a narrow angle: further out, off the gold bar */ k.text(d / 2 + "°", t[0], t[1] + 5, { align: "center", size: 16 }); }
       k.foot("chance of yes: " + chance(n), "⟨φ|ψ⟩ = " + num(n), d + "° in the room, " + d / 2 + "° in the diagram");
     } });
 

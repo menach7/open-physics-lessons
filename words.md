@@ -3,7 +3,7 @@
 - Absorption | how-atoms-make-light | An atom or crystal takes in light and goes up in energy. | find: -
 - Air mass | why-the-sky-is-blue | How much air light crosses, compared with coming straight down.
 - Airy function | the-belt-of-light | The shape of a wave pressed against a wall by an even push. It wiggles near the wall and fades away farther off.
-- Amplitude | two-ways-at-once | The height of a wave. In quantum physics it can also turn, like a clock hand. Its square gives the chance.
+- Amplitude | two-ways-at-once | The height of a wave. In quantum physics it can also turn, like a clock hand. The square of its size gives the chance.
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
 - Anti-Stokes line | light-that-bounces-off-sound | Light sent back with a higher pitch than the light sent in.
 - Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel. | find: coated lens, coating
@@ -225,7 +225,7 @@
 - Uncertainty rule | you-cannot-pin-it-down | The sharper the place, the wider the spread of momentum. Their product is never below $\hbar/2$. | find: smaller the spot
 - Undercoupled | getting-light-into-a-ring | A fibre so far that the ring leaks to it more slowly than it loses light by itself.
 - Uniaxial | three-speeds-in-one-crystal | Having one direction in which light is not split into two speeds. | find: uniaxial
-- Wave function | two-ways-at-once | The wave that describes a quantum particle. Its square gives the chance of finding it.
+- Wave function | two-ways-at-once | The wave that describes a quantum particle. The square of its size gives the chance of finding it.
 - Wave packet | how-still-waves-move | A short lump of waves that moves along like a particle.
 - Wave plate | one-crystal-two-speeds | A slice of crystal that delays one part of the light and so changes its polarisation. | find: such sheets
 - Wave vector | waves-in-every-direction | An arrow along a wave's path, longer when the crests are closer. | find: wave vector

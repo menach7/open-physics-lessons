@@ -58,7 +58,7 @@ Yes, for one photon in four. Closing a road lets photons arrive where none came 
 
 **But both roads count.** If the photon simply took one road, chosen at random, the second half-mirror would split it again, half and half. That never gives a silent detector. So "it took one road, we just don't know which" is wrong. So is "it broke into two halves": half a photon is never found.
 
-**The rule** is the same as for [two slits](../two-ways-at-once/index.html). Each road has an arrow with a length and a direction. Add the arrows of the roads that lead to the same click. The square of the result is the chance.
+**The rule** is the same as for [two slits](../two-ways-at-once/index.html). Each road has an arrow with a length and a direction. Add the arrows of the roads that lead to the same click. The square of the result’s length is the chance.
 
 **The roads are compared, not only used.** Make the upper road half a wavelength longer, 316 nm, and all photons move to the other detector. No photon "on the lower road only" could know this.
 

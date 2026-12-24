@@ -43,13 +43,13 @@ Lean the spin and the magnet, and watch the gold shadow.
 
 **Three parts.** The *ket* $|\psi\rangle$ says which state you have. The *bra* $\langle\varphi|$ asks "is it this one?" It is the partner of a ket, not a half of it. Put together, $\langle\varphi|\psi\rangle$ is a *bra-ket*: a number, called the *amplitude* for a "yes".
 
-**The number is not yet the chance.** The chance of a "yes" is its square. A shadow half as long as the arrow means one "yes" in four.
+**The number is not yet the chance.** The chance of a "yes" is the square of its size. A shadow half as long as the arrow means one "yes" in four. (The number can also carry a phase, like a clock hand. Its size is the length of the hand.)
 
 **Half the angle.** Two states that never answer "yes" to each other have no shadow, so in the diagram they stand at right angles. In the room they point opposite ways.
 
 ### Where it is used
 
-This way of writing is called *bra-ket notation*. Paul Dirac settled it in 1939. In quantum physics and quantum computing it is used all the time to name states.
+This way of writing is called *bra-ket notation*. Paul Dirac introduced it in a short paper in 1939. In quantum physics and quantum computing it is used all the time to name states.
 
 ## Make a sentence
 
@@ -57,7 +57,7 @@ This way of writing is called *bra-ket notation*. Paul Dirac settled it in 1939.
 ::: fig
 <div id="fig2"></div>
 
-[A start, something done to it, and a question. $R(90^\circ)$ means "turn the spin by 90°". The diagram now goes all the way round, so an arrow can point to minus "up".]{.soft}
+[A start, something done to it, and a question. $R(90^\circ)$ means "turn the spin by 90°", always the same way round: up, right, down, left, up. The diagram now goes all the way round, so an arrow can point to minus "up".]{.soft}
 :::
 
 ::: txt
@@ -75,7 +75,7 @@ A longer line of signs is still one sentence. You read it from the right: first 
 
 <details><summary>Check your answer</summary>
 
-$\langle\mathrm{up}|R(180^\circ)|\mathrm{down}\rangle$. Its number is −1 and the chance is 100%. The minus sign does not change a chance, because the square of −1 is 1.
+$\langle\mathrm{up}|R(180^\circ)|\mathrm{down}\rangle$. Its number is −1 and the chance is 100%. The minus sign does not change a chance: the size of −1 is 1, and its square is 1.
 
 </details>
 
@@ -91,9 +91,10 @@ Build your sentences with the buttons.
 
 Every state of one spin is so much of "up" and so much of "down":
 $$|\psi\rangle=a\,|\mathrm{up}\rangle+b\,|\mathrm{down}\rangle,\qquad|a|^2+|b|^2=1.$$
+The numbers $a$ and $b$ may be complex: each has a size and a phase, like a clock hand with a length and a direction.
 Its bra is
 $$\langle\psi|=a^*\langle\mathrm{up}|+b^*\langle\mathrm{down}|.$$
-The star turns the phase of a number the other way round. For a plain number it does nothing.
+The star turns the hand the other way round. A number without a phase, like 0.6 or −1, stays as it is.
 
 ### 2. The number
 
@@ -105,24 +106,24 @@ and the chance of "yes" is $|\langle\varphi|\psi\rangle|^2$. A state asked about
 ::: txt
 ### 3. Doing something
 
-A turn by $\alpha$ about a level axis is a table of four numbers:
+A turn by $\alpha$ about the level axis that carries "up" to "right" is a table of four numbers:
 $$R(\alpha)=\begin{pmatrix}\cos\frac\alpha2&-\sin\frac\alpha2\\\sin\frac\alpha2&\cos\frac\alpha2\end{pmatrix}.$$
 "Right" is $(1,1)/\sqrt2$. A turn of 90° makes "up", $(1,0)$, into exactly that, so $\langle\mathrm{right}|R(90^\circ)|\mathrm{up}\rangle=1$.
 
 ### 4. Every question has an answer
 
 $$|\mathrm{up}\rangle\langle\mathrm{up}|+|\mathrm{down}\rangle\langle\mathrm{down}|=1.$$
-Read it so: ask "up" and ask "down", and the two chances add to 1.
+Here 1 means "leave the state as it is". Put a state on both sides, $\langle\psi|$ in front and $|\psi\rangle$ behind, and the line becomes $|\langle\mathrm{up}|\psi\rangle|^2+|\langle\mathrm{down}|\psi\rangle|^2=1$: the chances of "up" and "down" add to 1.
 
 ### 5. Any label will do
 
-Inside the bracket you may write what you like: $|0\rangle$, $|1\rangle$, $|n{=}2\rangle$, $|{\uparrow}\rangle$. And $\langle x|\psi\rangle$ asks "is it at the place $x$?": it is the wave $\psi(x)$ of [Two ways at once](../two-ways-at-once/index.html). Its square is then the chance for each metre, since a place is not one of two answers.
+Inside the bracket you may write what you like: $|0\rangle$, $|1\rangle$, $|n{=}2\rangle$, $|{\uparrow}\rangle$. And $\langle x|\psi\rangle$ asks "is it at the place $x$?": it is the wave $\psi(x)$ of [Two ways at once](../two-ways-at-once/index.html). The square of its size is then the chance for each metre, since a place is not one of two answers.
 :::
 :::::
 
 ### What this picture leaves out
 
-The diagram shows only states whose two numbers are plain ones. Most states also have a phase, and they do not fit on a flat page. The turn in the second figure is about one axis only.
+The diagram shows only states whose two numbers have no phase. Most states also have a phase, and they do not fit on a flat page. The turn in the second figure is about one axis only.
 
 ## Say it back
 
@@ -130,12 +131,12 @@ Read $\langle\mathrm{down}|R(180^\circ)|\mathrm{up}\rangle$ aloud as a plain sen
 
 <details><summary>One possible answer</summary>
 
-"Start with up, turn it by 180°: is it now down?" The number is 1, so the chance of "yes", its square, is 100%.
+"Start with up, turn it by 180°: is it now down?" The number is 1, so the chance of "yes", the square of its size, is 100%.
 
 </details>
 
 ::: card
-A ket names a state. A bra asks "is it this one?". Together they give a number, and its square is the chance of "yes". Read from right to left.
+A ket names a state. A bra asks "is it this one?". Together they give a number, and the square of its size is the chance of "yes". Read from right to left.
 :::
 
 ## Check yourself
@@ -151,7 +152,7 @@ The number $\langle\mathrm{down}|\mathrm{up}\rangle$ is
 ::: quiz
 You find $\langle\varphi|\psi\rangle=0.5$. The chance of "yes" is
 
-- 25%. => The chance is the square of the number.
+- 25%. => The chance is the square of the number's size.
 - 50%. -> That is the number itself, not yet squared.
 - 100%. -> Only a number of size 1 gives that.
 :::
@@ -191,6 +192,7 @@ In the diagram the arrows are 20° apart. The chance is $\cos^2 20°=$ **0.88**.
 ## Sources
 
 - Wikipedia, [Bra–ket notation](https://en.wikipedia.org/wiki/Bra%E2%80%93ket_notation). Kets as states, Dirac and 1939, and its use in quantum computing.
+- P. A. M. Dirac, [A new notation for quantum mechanics](https://doi.org/10.1017/S0305004100021162), 1939. The paper itself.
 - Wikipedia, [Probability amplitude](https://en.wikipedia.org/wiki/Probability_amplitude). The chance as the square of an amplitude's size.
 
 ## Go further

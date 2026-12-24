@@ -161,11 +161,11 @@ You cool the molecule to absolute zero. What do its atoms do?
 :::
 
 ::: quiz
-How do the energy steps of a spring go, from the bottom up?
+Light of 4.7 µm lifts carbon monoxide from its lowest step to the next. Which light lifts it one step more?
 
-- They are all equal. => Each is $hf$.
-- They get wider. -> That is a box with hard walls.
-- They get closer together. -> That is an atom, and also a real bond that is close to breaking.
+- About the same light. => All steps of a spring are equal. (In a real bond they shrink a little.)
+- Light of half the wavelength. -> That photon carries twice the energy, enough for two steps.
+- Light of a longer wave, since the steps get much closer. -> That happens in an atom. In a bond it shows only near breaking.
 :::
 
 ## Try it on paper

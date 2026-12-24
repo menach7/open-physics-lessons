@@ -161,11 +161,13 @@ $s=(1405-829)/(887+440)=0.43$: 43%.
 :::
 
 ::: txt
-**2.** A click arrives after 20 µs at one detector and after 24 µs at another. What do you know?
+**2.** A click arrives after 20 µs at one detector and after 24 µs at another. What do you know? The detectors hear pitches up to 30 MHz. How fine a detail can they show?
 
 <details><summary>Worked answer</summary>
 
 It began 30 mm from the first and 36 mm from the second. Two circles cross in two places of a plane, so one more detector is needed.
+
+The detail is about $c/f=1500/(30\times10^6)=50$ µm. Such high pitches fade quickly in the body, so this works only near the skin.
 
 </details>
 :::

@@ -86,6 +86,13 @@ say("C of silica from its p numbers, 1e-12 per Pa", 1.46**3 * (0.270 - 0.121) * 
 say("M2 of tellurium dioxide, 1e-15 s3/kg", 2.26**6 * 0.34**2 / (6000 * 4200**3) * 1e15, 35, 0.02)
 say("e to the 21, in billions", math.exp(21) / 1e9, 1.32, 0.01)
 say("pressure from 4.4 mJ per cm3 in blood, Pa", 0.2 * 4.4e-3 / 1e-6, 880, 0.001)
+# education audit, batch E6: the new problems
+say("2 nm box, E3 - E2 in eV", 5 * 0.376 / 4, 0.47, 0.01)
+say("2 nm box, the pattern repeats in fs", 4.136 / (5 * 0.376 / 4), 8.8, 0.01)
+say("two layers of tape, waves of 633 nm", 0.012 * 26 / 0.633, 0.49, 0.01)
+say("power in an 8 ns flash of 0.10 J, MW", 0.10 / 8e-9 / 1e6, 12.5)
+say("finest detail at 30 MHz, um", 1500 / 30e6 * 1e6, 50)
+say("bridge: stretch in millionths", (65 - 25) / 0.05, 800)
 say("waves in a lap", L * 1.45 / 1.55e-6, 294); say("spacing (GHz)", c / 1.45 / L / 1e9, 658); say("spacing (nm)", 1.55e-6**2 / 1.45 / L * 1e9, 5.3)
 say("stays for (ns)", tau * 1e9, 82); say("path (m)", c / 1.45 * tau, 17); say("laps", c / 1.45 * tau / L, 54000)
 # holding-a-bead, one-crystal-two-speeds

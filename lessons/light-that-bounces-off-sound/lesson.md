@@ -162,11 +162,11 @@ $f=2nv/\lambda=2\times1.333\times1480/(532\times10^{-9})=7.4$ GHz.
 :::
 
 ::: txt
-**2.** The line has moved by 40 MHz in a fibre that is no warmer. How much longer is each metre of it?
+**2.** Two fibres lie side by side on a bridge. One is glued to it, and its line has moved by 65 MHz. The other lies loose in a tube and cannot be stretched; its line has moved by 25 MHz. How much warmer is the bridge, and how much is it stretched?
 
 <details><summary>Worked answer</summary>
 
-$40/0.05=800$ millionths: 0.8 mm for each metre.
+The loose fibre feels only warmth: 25 °C. The other 40 MHz come from the stretch: $40/0.05=800$ millionths, 0.8 mm for each metre.
 
 </details>
 :::

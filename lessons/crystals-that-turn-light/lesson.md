@@ -153,11 +153,11 @@ The swing turns by $30^\circ$. The filter passes $\cos^2 30^\circ=75\%$.
 :::
 
 ::: txt
-**2.** A quarter-wave sheet at $45^\circ$ makes a circle. How much passes a filter after it?
+**2.** You stick two layers of packing tape on glass, the same way round, 26 µm together, with $\Delta n=0.012$. What do they do to red light of 633 nm that swings at $45^\circ$ to the tape?
 
 <details><summary>Worked answer</summary>
 
-A circle swings equally in all directions, so any filter passes 50%.
+$0.012\times26/0.633=0.49$ of a wave, almost exactly half. So it is a half-wave sheet, and it turns the swing by $2\times45^\circ=90^\circ$. Between crossed filters the tape looks bright.
 
 </details>
 :::

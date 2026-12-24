@@ -145,11 +145,11 @@ You fill the store from twice to four times the limit. The flash is
 
 ::::: two
 ::: txt
-**1.** A laser gives ten flashes of 0.10 J each second. What is its average power?
+**1.** A laser gives ten flashes of 0.10 J each second. Each lasts 8 ns. What are its average power and its power during a flash?
 
 <details><summary>Worked answer</summary>
 
-$10\times0.10=1.0$ J each second, which is 1.0 W.
+On average $10\times0.10=1.0$ W. During a flash $0.10/(8\times10^{-9})=12.5$ MW, twelve million times as much.
 
 </details>
 :::

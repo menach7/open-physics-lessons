@@ -189,11 +189,11 @@ $E_3-E_1=8\times0.376=3.01$ eV, so $T=4.136/3.01=1.4$ fs. Both waves are even ab
 :::
 
 ::: txt
-**2.** The same box, now an equal mix of steps 2 and 3. How often does the pattern repeat? Does the average place move?
+**2.** An equal mix of steps 2 and 3, now in a box twice as wide, 2.0 nm. How often does the pattern repeat? Does the average place move?
 
 <details><summary>Worked answer</summary>
 
-$E_3-E_2=5\times0.376=1.88$ eV, so $T=4.136/1.88=2.2$ fs. It does move. One wave is even about the middle and the other odd, as with steps 1 and 2.
+Energies go as $1/L^2$, so all are four times smaller: $E_3-E_2=5\times0.376/4=0.47$ eV and $T=4.136/0.47=8.8$ fs. It does move. One wave is even about the middle and the other odd, as with steps 1 and 2.
 
 </details>
 :::

@@ -175,11 +175,11 @@ Mix *s* with *d, m = 0*. The shape changes a lot. Why is it dark?
 :::
 
 ::: quiz
-Mix *s* with *p, m = 1*. What does the centre of the charge do?
+An electron is in a *d* state (ℓ = 2). Which lower state can it reach quickly by sending out light?
 
-- It swings up and down. -> That happens when m stays the same.
-- It goes round in a circle. => m changes by one, so the lean turns once in each beat. The light along the axis is circularly polarised.
-- It stays put. -> ℓ changes by one and m by one. That is allowed.
+- The lowest one, 1*s*, since that is the largest drop. -> ℓ would change by two. The centre of that mix stays put.
+- A *p* state. => ℓ changes by one, so the mix leans and swings.
+- Any lower state. -> The energy would allow it, but most mixes do not swing.
 :::
 
 ::: quiz

@@ -153,11 +153,11 @@ A compass needle floats on a cork in a bowl of water. What does the field of the
 :::
 
 ::: quiz
-What must a field do to *pull* a magnet along?
+At one spot a large magnet and a small one make equally strong fields. Which of them pulls a tiny magnet harder there?
 
-- Be very strong. -> A strong even field only turns it. Strength is not enough.
-- Point straight at the magnet. -> Direction decides how it turns. The pull needs something else.
-- Change from place to place. => Then one end is pulled harder than the other is pushed.
+- The large one. -> Its field changes slowly from place to place, so the two ends feel almost the same.
+- The small one. => You are close to it, and its field falls off quickly from one end of the tiny magnet to the other.
+- Both the same. -> That is true for the twist. The pull needs a change in the field.
 :::
 
 ::: quiz

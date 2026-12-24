@@ -32,6 +32,10 @@
     draw(k, s, t) {
       if (s.wave) k.g.drawImage(buf, 0, 0, 560, 560);
       else { const cam = k.camera(260, 260, 255, s.yaw, s.pitch); k.g.drawImage(sky(s.pts, cam, t), 0, 0, 560, 560); const e = 560 / 520, [a, b] = cam(0, 0, 0.93), [c, d] = cam(0, 0, -0.93); k.g.globalAlpha = 0.5; k.arrow(c * e, d * e, a * e, b * e, k.soft, 1.5); k.g.globalAlpha = 1; k.text("drag, or use the arrow keys", 8, 550, { c: k.soft, size: 17 }); }
+      { // a size bar on the picture: the largest round length that stays short
+        const ppn = (s.wave ? 280 : 274.6) / (s.half * 0.0529), len = [0.1, 0.2, 0.5, 1, 2].filter((v) => v * ppn <= 170).pop(), x1 = 546, x0 = x1 - len * ppn;
+        k.line([[x0, 530], [x1, 530]], k.ink, 2.5); for (const x of [x0, x1]) k.line([[x, 522], [x, 538]], k.ink, 2.5); k.text(len + " nm", (x0 + x1) / 2, 514, { align: "center", size: 18 });
+      }
       k.text(s.n + "spdf"[s.l] + (s.l ? ", m = " + s.m : ""), 600, 48, { size: 30, bold: true });
       k.text("energy " + (-13.6057 / s.n ** 2).toFixed(2) + " eV", 600, 88);
       k.text("empty shells: " + (s.n - s.l - 1), 600, 128); k.text("cuts through the middle: " + s.l, 600, 156);

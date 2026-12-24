@@ -1524,6 +1524,24 @@ say("bonds in a 1 nm chain, at 0.14 nm each", round(1 / 0.14), 7); say("ammonia 
 say("hydrogen chloride: tremble on the lowest step (pm)", 1e12 * math.sqrt(1.054572e-34 / (2 * 0.980 * 1.66054e-27 * 2 * math.pi * 2.997925e10 * 2886)), 7.7)
 say("speed of the electron in hydrogen (km/s)", 2.997925e5 / 137.036, 2188)
 
+# the pictures of the home projects: one for each, in the order of projects.md, and the numbers they draw, read back off the drawing
+from project_pictures import PROJECT_PICTURES
+titles, heads = [t for t, _, _ in PROJECT_PICTURES], re.findall(r"^## \d\. (.+)$", (root / "projects.md").read_text(encoding="utf-8"), re.M)
+if titles != heads: wrong("project_pictures.py", f"the pictures are {titles}, the projects {heads}")
+drawings = {t: s for t, _, s in PROJECT_PICTURES}
+spots = [float(x) for x in re.findall(r'<ellipse cx="([\d.]+)"', drawings["The speed of light from chocolate"])]
+say("chocolate picture: half a wave at 2.45 GHz, 14 units to the cm", (spots[1] - spots[0]) / 14, 6.1)
+dots = [(420 + (float(x) - 212) / 96 * 260, 1.3 + (158 - float(y)) / 108 * 1.4) for x, y in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="5" fill="#', drawings["Planck's constant from four lamps"])]
+say("lamp picture: slope of the four points, h/e (V s)", (dots[-1][1] - dots[0][1]) / (dots[-1][0] - dots[0][0]) * 1e-12, h / e, 0.01)
+
+def half_width(d):                                                   # the width of a peak at half its height, from the corners of its outline
+    p = [tuple(map(float, q.split())) for q in d.split("L")][1:-1]; base = p[0][1]; level = (base + min(y for _, y in p)) / 2
+    at = [x0 + (level - y0) / (y1 - y0) * (x1 - x0) for (x0, y0), (x1, y1) in zip(p, p[1:]) if (y0 - level) * (y1 - level) < 0 and level < base - 20]
+    return max(at) - min(at)
+
+peaks = [half_width(d) for d in re.findall(r'<path d="M([^"]+?)Z" fill="var\(--(?:cyan|violet)\)"', drawings["A short sound has no pitch"])]
+say("sound picture: the peak of the tone a third as long is wider by", peaks[1] / peaks[0], 3)
+
 if "links" in sys.argv[1:]:
     where = {u: f.parent.name for f in lessons for u in re.findall(r"\]\((https?://(?:[^\s()]|\([^\s()]*\))+)\)", f.read_text(encoding="utf-8"))}
     def visit(u): return u, subprocess.run(["curl", "-sL", "-m", "20", "-A", "Mozilla/5.0", "-o", "/dev/null", "-w", "%{http_code}", u], capture_output=True, encoding="utf-8").stdout

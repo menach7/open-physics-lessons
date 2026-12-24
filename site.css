@@ -256,3 +256,6 @@ footer p { max-width: none; }
   .cards a > span { flex: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .cards b { font-size: 16px; white-space: nowrap; } .cards small { white-space: nowrap; } }
 @media (min-width: 860px) { .paths summary { padding-block: 5px; } }      /* and in the menu */
 @media print { .view { background: none; padding: 0; } .bar, .skip, .row, .panel, .next, .hero .view, .go, .goon, .search, .courses, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; } }
+/* the picture of a home project, under its title */
+.project { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 0 16px; }
+@media print { h2:has(+ .project) { break-after: avoid; } .project { break-inside: avoid; break-before: avoid; } }

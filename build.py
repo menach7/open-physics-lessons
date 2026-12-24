@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
 from paths import COURSES, MARKS, PATHS
 from pictures import PICTURES
+from project_pictures import PROJECT_PICTURES, picture
 from units import glue
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -278,6 +279,12 @@ def flow(part):
     close()
     return "".join(out) + part[done:]
 
+def drawn(body):
+    """The page of home projects, with the picture of each under its title (project_pictures.py)."""
+    body, n = re.subn(r"<h2[^>]*>(\d)\.\s.*?</h2>", lambda m: m[0] + "\n" + picture(int(m[1]) - 1), body, flags=re.S)
+    assert n == len(PROJECT_PICTURES), ("projects.md and project_pictures.py differ in number", n)
+    return body
+
 def others(rows, quiz):
     letter, out = "", '<h1>Words</h1>\n<p class="lead">The words these lessons use, in plain language. Each one links to the lesson that shows it.</p>\n<p>For a sign such as ψ or Δ, see <a href="#signs">Signs, and how to say them</a>.</p>\n<p class="search"><label for="find">Find a word</label> <input id="find" type="search" autocomplete="off" spellcheck="false"> <span id="found" role="status"></span></p>\n<dl class="words">'
     for w, s, m, _ in rows:
@@ -301,7 +308,8 @@ def others(rows, quiz):
     tries = "".join(f'<h3 {colours(p)}>{sign(p)}{p}</h3>\n<ul class="tries">{"".join(small(s) for s, _ in L)}</ul>\n' for p, _, L in PATHS)
     courses = "\n\n".join(f"**{name} ({len(L)} lessons).** {note}\n" + ", ".join(f"[{title(s)}](lessons/{s}/index.html)" for s in L) + "." for name, note, L in COURSES)
     for f, about in [("problems", "Ten longer problems in quantum physics, magnetism and light, solved step by step."), ("projects", "Projects and small experiments in physics with things from home."), ("teach", "How to use these lessons in class, with times, goals and matching textbook sections."), ("about", "How these lessons were made, the research behind them, and what has not been tested.")]:
-        text = read(ROOT / f"{f}.md"); page(dict(PAGES)[f], about, space(pandoc(text.replace("@COUNT", str(len(ORDER))).replace("@EXPERIMENTS", tries).replace("@COURSES", courses).replace("@TABLE", "<!--TABLE-->"))).replace("<!--TABLE-->", table), f)
+        text = read(ROOT / f"{f}.md"); body = space(pandoc(text.replace("@COUNT", str(len(ORDER))).replace("@EXPERIMENTS", tries).replace("@COURSES", courses).replace("@TABLE", "<!--TABLE-->"))).replace("<!--TABLE-->", table)
+        page(dict(PAGES)[f], about, drawn(body) if f == "projects" else body, f)
 
 def missing():
     """404.html, which GitHub shows for an address with no page. It can appear at any depth, so its links are full ones."""

@@ -11,6 +11,7 @@ A mistake or an unclear sentence? Open an issue and say which lesson and what is
 | `parts.js` | Parts of a set-up that several figures draw (a battery, a frame with lines). Loaded only where a figure uses `Lab.parts` |
 | `paths.py` | The paths, each with its colour and sign, and their lessons in order with one line for each |
 | `pictures.py` | One picture for each lesson, for its tile on the home page |
+| `project_pictures.py` | One picture for each project in `projects.md`, shown under its title |
 | `words.md` | The word list: one line for each word. See **Words** below |
 | `problems.md`, `projects.md`, `teach.md`, `about.md` | Four of the pages. The list of small experiments is collected from the **Do:** lines of the lessons |
 | `build.py` | Makes all the `.html` files and `find.js`, the words the home page search looks in. Do not edit those by hand |

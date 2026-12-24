@@ -126,3 +126,17 @@ PATHS = [
   ("light-that-makes-its-own-sound", "Much light builds its own sound and is sent back."),
  ]),
 ]
+
+# Short courses, for the home page and the teachers' page: name, a line for the teacher (or ""), the lessons in order.
+_electron = [s for s, _ in PATHS[0][2]]
+COURSES = [
+ ("Light and atoms, no integrals", "For the last years of school. Use the figures, the physics and the first problem of each.",
+  ["light-comes-in-lumps", "two-ways-at-once", "how-atoms-make-light", "light-from-a-junction", "why-hot-things-glow", "light-that-copies-itself"]),
+ ("A first course in quantum mechanics", "*Follow the electron* from start to end, then three lessons from other paths.",
+  _electron + ["the-shape-of-an-atom", "spin-has-two-answers", "two-spins-one-answer"]),
+ ("Magnets", "", ["a-current-is-a-magnet", "turned-or-pulled", "a-magnet-that-falls-slowly", "a-force-that-only-turns", "one-machine-two-jobs",
+  "pulled-in-or-pushed-out", "metal-without-resistance", "why-iron-remembers"]),
+ ("Waves of light", "", ["why-glass-splits-colours", "squeeze-light-and-it-spreads", "colours-of-a-soap-film", "a-filter-that-lets-more-through", "one-crystal-two-speeds"]),
+ ("Pictures and light", "For school optics.", ["what-waves-in-light", "why-glass-splits-colours", "light-that-cannot-get-out", "how-a-lens-makes-a-picture", "squeeze-light-and-it-spreads"]),
+ ("Quantum technology", "", ["two-ways-at-once", "one-photon-two-roads", "spin-has-two-answers", "turn-it-twice", "two-spins-one-answer", "the-quantum-bit"]),
+]

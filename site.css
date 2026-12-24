@@ -119,6 +119,13 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .hero .panel { position: absolute; right: 16px; top: 12px; margin: 0; padding: 0; background: none; border: 0; }
 .hero .view:has(+ .panel) { border-radius: 10px; }
 /* The home page: the list of paths stays in view at the left, the chosen path's panel is at the right. */
+/* The short courses, one quiet line under the search box. */
+#every { font-size: 14px; padding: 3px 9px; margin-left: 8px; }
+.courses { display: flex; flex-wrap: wrap; gap: 6px 5px; align-items: center; margin: -4px 0 16px; font-size: 16px; color: var(--soft); }
+.courses > span { margin-right: 1px; }
+.courses button { font-size: 14px; padding: 3px 9px; background: transparent; }
+.courses button small { font-size: 14px; color: var(--soft); margin-left: 4px; }
+.courses button[aria-pressed="true"], .courses button[aria-pressed="true"] small { background: var(--ink); color: var(--paper); }
 .all { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 20px; align-items: start; }
 .cards { position: sticky; top: 8px; display: grid; gap: 6px; max-height: calc(100vh - 16px); overflow: auto; padding: 4px; }
 .cards a { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border: 2px solid transparent; border-radius: 12px; background: var(--panel); color: var(--ink); text-decoration: none; line-height: 1.25; }
@@ -237,4 +244,4 @@ footer p { max-width: none; }
 @media (min-width: 901px) { .all { grid-template-columns: 304px minmax(0, 1fr); } .cards { gap: 4px; grid-template-columns: minmax(0, 1fr); } .cards a { padding: 6px 12px; gap: 12px; border-radius: 10px; } .cards .sign { width: 26px; height: 26px; }
   .cards a > span { flex: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .cards b { font-size: 16px; white-space: nowrap; } .cards small { white-space: nowrap; } }
 @media (min-width: 860px) { .paths summary { padding-block: 5px; } }      /* and in the menu */
-@media print { .view { background: none; padding: 0; } .bar, .skip, .row, .panel, .next, .hero .view, .go, .goon, .search, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; } }
+@media print { .view { background: none; padding: 0; } .bar, .skip, .row, .panel, .next, .hero .view, .go, .goon, .search, .courses, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; } }

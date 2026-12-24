@@ -43,19 +43,20 @@
     // The home page shows one path at a time, named in the address (index.html#ring). Without this script every path shows.
     const box = one(".all"), cards = all(".cards a"), paths = box ? all("section", box) : [];
     const find = one("#find"), items = all(box ? ".path li" : "[data-find]");
-    let chosen = "", want = [];
+    let chosen = "", want = [], course = null;      // course: the lessons of the short course that is chosen
     const named = () => { const h = location.hash.slice(1); if (paths.some((s) => s.id === h)) chosen = h; else if (!h) chosen = paths[0].id; chosen ||= paths[0].id; };
     const count = (n, one_, many) => n + " " + (n === 1 ? one_ : many);
     const show = () => {
-      box.classList.toggle("one", !want.length);      // a search looks through every path
+      const some = want.length || course;
+      box.classList.toggle("one", !some);      // a search, or a short course, looks through every path
       paths.forEach((s, i) => {
         const card = cards[i], total = all(".path li", s).length, found = all(".path li:not([hidden])", s).length, ticked = all(".path li.done", s).length;
         s.hidden = !found; s.classList.toggle("on", s.id === chosen);
         card.classList.toggle("none", !found);
-        if (!want.length && s.id === chosen) card.setAttribute("aria-current", "true"); else card.removeAttribute("aria-current");
+        if (!some && s.id === chosen) card.setAttribute("aria-current", "true"); else card.removeAttribute("aria-current");
         const small = card.querySelector("small");
-        small.textContent = want.length ? count(found, "match", "matches") : ticked ? ticked + " of " + total + " ✓" : count(total, "lesson", "lessons");
-        if (!want.length && ticked) small.insertAdjacentHTML("beforeend", '<span class="hide"> done</span>');      // the tick is read out as a word
+        small.textContent = course ? count(found, "lesson", "lessons") : want.length ? count(found, "match", "matches") : ticked ? ticked + " of " + total + " ✓" : count(total, "lesson", "lessons");
+        if (!some && ticked) small.insertAdjacentHTML("beforeend", '<span class="hide"> done</span>');      // the tick is read out as a word
       });
     };
     if (box) {
@@ -85,12 +86,32 @@
       };
       // If the file cannot be had, the words on the page are searched instead.
       const words = (x) => x.dataset.find ?? window.FIND?.[x.dataset.lesson] ?? x.textContent.toLowerCase();
+      const sift = () => {      // shows the lessons of the course, or else those that have every word
+        let n = 0;
+        items.forEach((x) => { x.hidden = course ? !course.has(x.dataset.lesson) : !want.every((w) => words(x).includes(w)); n += !x.hidden; });
+        if (box) show();
+        return n;
+      };
+      // The short courses on the home page: one press shows a course's lessons; the same press, or "All lessons", brings all back.
+      const courses = one(".courses"), every = one("#every"), ways = courses ? all("button", courses) : [];
+      const pick = (b) => {
+        course = b ? new Set(b.dataset.course.split(" ")) : null;
+        ways.forEach((x) => x.setAttribute("aria-pressed", x === b));
+        if (every) every.hidden = !b;
+      };
+      if (courses) {
+        courses.hidden = false;
+        [...ways, every].forEach((b) => b.addEventListener("click", () => {
+          const on = b !== every && b.getAttribute("aria-pressed") !== "true";
+          find.value = ""; want = []; pick(on ? b : null);
+          const n = sift(); one("#found").textContent = on ? n + " lessons: " + b.dataset.name : "";
+          if (b === every) ways[0].focus();      // the button that was pressed has gone
+        }));
+      }
       const search = () => {
         const q = find.value.toLowerCase().split(/\s+/).filter(Boolean);
         if (q.length && find.dataset.words && !window.FIND && !failed) { load(); one("#found").textContent = "Searching…"; return; }
-        want = q; let n = 0;
-        items.forEach((x) => { x.hidden = !want.every((w) => words(x).includes(w)); n += !x.hidden; });
-        if (box) show();
+        want = q; pick(null); const n = sift();
         one("#found").textContent = !want.length ? "" : n ? n + " found" : "Nothing found. Try a shorter word.";
       };
       find.addEventListener("focus", load);

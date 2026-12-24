@@ -4,7 +4,7 @@
 import html, json, pathlib, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
-from paths import MARKS, PATHS
+from paths import COURSES, MARKS, PATHS
 from pictures import PICTURES
 from units import glue
 
@@ -23,6 +23,8 @@ ORDER = [s for _, _, L in PATHS for s, _ in L]
 bare = [s for s in ORDER if s not in PICTURES]
 if bare: sys.exit(f'pictures.py: no picture for {", ".join(bare)}. Add PICTURES["{bare[0]}"], see "A lesson\'s picture" in CONTRIBUTING.md.')
 LINE = {s: line for _, _, L in PATHS for s, line in L}
+for name, _, lessons_ in COURSES:
+    if set(lessons_) - set(ORDER): sys.exit(f'paths.py: the course "{name}" names a lesson that is not there: {", ".join(sorted(set(lessons_) - set(ORDER)))}')
 read = lambda f: f.read_text(encoding="utf-8")
 
 for p, _, _ in PATHS:
@@ -220,10 +222,14 @@ def home(rows):
     cards = "".join(f'<a href="#{KEY[p]}" {colours(p)}>{sign(p)}<span><b>{p.replace("Follow the ", "<i>Follow the </i>", 1)}</b><small>{len(L)} lessons</small></span></a>\n' for p, _, L in PATHS if L)
     body = "".join(f'<section id="{KEY[p]}" {colours(p)}><div class="head">{sign(p)}<div><h2>{p}</h2>\n<p>{d}</p></div><p class="count">{len(L)} lessons</p></div>\n<ol class="path">\n' + "\n".join(
         f'<li data-lesson="{s}"><svg viewBox="0 0 240 150" aria-hidden="true">{PICTURES[s]}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p class="topic">{topic(s)}</p><p>{line}</p></li>' for s, line in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
+    courses = ('<div class="courses" role="group" aria-labelledby="courses" hidden><span id="courses">Short courses:</span>'
+               + "".join(f'<button type="button" data-course="{" ".join(L)}" data-name="{name}" aria-pressed="false">{name} <small>{len(L)}<span class="hide"> lessons</span></small></button>' for name, _, L in COURSES)
+               + '</div>')      # shown by site.js
     page(FULL, "Free short lessons on quantum physics, magnetism and light, with pictures you can move.", f'''<div class="hero"><div class="welcome"><h1>{SITE}</h1><p class="sub">An open source lesson</p>
 <p class="lead">Short lessons on quantum physics, magnetism and light, with pictures you can move. Each one starts with what you see, then the physics, then the maths.</p>
 <p><a class="go" href="lessons/{ORDER[0]}/index.html">Start with the first lesson</a></p></div><div id="hero"></div></div>
-<p class="search"><label for="find">Find a lesson</label> <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="laser, spin, rainbow" data-words="find.js"> <span id="found" role="status"></span></p>
+<p class="search"><label for="find">Find a lesson</label> <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="laser, spin, rainbow" data-words="find.js"> <span id="found" role="status"></span> <button type="button" id="every" hidden>All lessons</button></p>
+{courses}
 <div class="all"><nav class="cards" aria-label="Paths">
 {cards}</nav>
 <div>
@@ -251,8 +257,9 @@ def others(rows, quiz):
         + "</tbody></table></div>\n" for p, _, L in PATHS if L)
     small = lambda s: "".join(f'<li>{x[0].upper() + x[1:]} <a href="lessons/{s}/index.html">{title(s)}</a></li>\n' for x in re.findall(r"^- \*\*Do:\*\* (.+)$", read(ROOT / "lessons" / s / "lesson.md"), re.M))
     tries = "".join(f'<h3 {colours(p)}>{sign(p)}{p}</h3>\n<ul class="tries">{"".join(small(s) for s, _ in L)}</ul>\n' for p, _, L in PATHS)
+    courses = "\n\n".join(f"**{name} ({len(L)} lessons).** {note}\n" + ", ".join(f"[{title(s)}](lessons/{s}/index.html)" for s in L) + "." for name, note, L in COURSES)
     for f, about in [("problems", "Ten longer problems in quantum physics, magnetism and light, solved step by step."), ("projects", "Projects and small experiments in physics with things from home."), ("teach", "How to use these lessons in class, with times, goals and matching textbook sections."), ("about", "How these lessons were made, the research behind them, and what has not been tested.")]:
-        text = read(ROOT / f"{f}.md"); page(dict(PAGES)[f], about, space(pandoc(text.replace("@COUNT", str(len(ORDER))).replace("@EXPERIMENTS", tries).replace("@TABLE", "<!--TABLE-->"))).replace("<!--TABLE-->", table), f)
+        text = read(ROOT / f"{f}.md"); page(dict(PAGES)[f], about, space(pandoc(text.replace("@COUNT", str(len(ORDER))).replace("@EXPERIMENTS", tries).replace("@COURSES", courses).replace("@TABLE", "<!--TABLE-->"))).replace("<!--TABLE-->", table), f)
 
 def missing():
     """404.html, which GitHub shows for an address with no page. It can appear at any depth, so its links are full ones."""

@@ -66,6 +66,15 @@
       eyes = eyes || Array.from({ length: 81 }, (_, i) => { const l = 380 + 5 * i; return [l, 0.362 * lob(l, 442, 0.0624, 0.0374) + 1.056 * lob(l, 599.8, 0.0264, 0.0323) - 0.065 * lob(l, 501.1, 0.049, 0.0382), 0.821 * lob(l, 568.8, 0.0213, 0.0247) + 0.286 * lob(l, 530.9, 0.0613, 0.0322), 1.217 * lob(l, 437, 0.0845, 0.0278) + 0.681 * lob(l, 459, 0.0385, 0.0725)]; });
       const s = eyes.reduce((q, [l, x, y, z]) => { const r = (1000 / l) ** 5 / Math.expm1(1.438777e7 / (l * T)); return [q[0] + r * x, q[1] + r * y, q[2] + r * z]; }, [0, 0, 0]), [X, Y, Z] = s, m = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.204 * Y + 1.057 * Z].map((v) => Math.max(0, v)), top = Math.max(...m); return "rgb(" + m.map((v) => { v /= top; return Math.round(255 * (v < 0.0031 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)); }).join(",") + ")";
     },
+    /* A hydrogen lamp, drawn: a glass tube from x to x + w at height y, a metal end at each side, wired to a high voltage
+       under it. Its glow is the pink-purple of hydrogen in a spark. */
+    hydrogenLamp(k, x, y, w, { h = 40, drop = 70 } = {}) {
+      const r = h / 2, side = (cx, from) => Array.from({ length: 13 }, (_, i) => { const u = from + Math.PI * i / 12; return [cx + r * Math.cos(u), y + r * Math.sin(u)]; }), tube = [...side(x + w - r, -Math.PI / 2), ...side(x + r, Math.PI / 2)];
+      k.area(tube, "#d86bc8", 0.55); k.line([...tube, tube[0]], k.ink, 2);
+      for (const [l, out] of [[x + 6, x - 10], [x + w - 16, x + w + 10]]) { k.box(l, y - r * 0.6, 10, r * 1.2, k.soft); k.line([[l + 5, y], [out, y], [out, y + drop], [x + w / 2 + (out < x + w / 2 ? -66 : 66), y + drop]], k.ink, 2); }
+      const hv = [[x + w / 2 - 66, y + drop - 18], [x + w / 2 + 66, y + drop - 18], [x + w / 2 + 66, y + drop + 18], [x + w / 2 - 66, y + drop + 18]];
+      k.area(hv, k.paper); k.line([...hv, hv[0]], k.ink, 2.5); k.text("high voltage", x + w / 2, y + drop + 6, { align: "center", size: 18 });
+    },
     /* Where an enlarged view comes from: a frame from (l, t) to (r, b), and a line from its right corners to the points a and z. */
     frame(k, [l, t, r, b], a, z) {
       k.line([[r, t], a], k.soft, 1.5); k.line([[r, b], z], k.soft, 1.5);

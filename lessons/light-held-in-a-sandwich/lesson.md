@@ -19,7 +19,7 @@ In a sandwich the bread keeps the filling where it is. The first chip lasers nee
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the chip cut open. Top right: the energy an electron or hole has in each layer. Below: how strong the light is, across the layers.]{.soft}
+[Top left: the chip cut open. Top right: the energy an electron or hole has in each layer, turned on its side: the layers lie flat on the left and stand upright on the right. For an electron up is more energy, for a hole down. The gap between the two lines is not to scale. Below: how strong the light is, across the layers.]{.soft}
 :::
 
 ::: txt
@@ -166,7 +166,7 @@ It takes $80\times1.7=136$ mW. $50/136=37\%$, and 86 mW is heat.
 - Wikipedia, [Laser diode](https://en.wikipedia.org/wiki/Laser_diode). The early chips, the sandwich today and the Nobel Prize.
 - Wikipedia, [Double heterostructure](https://en.wikipedia.org/wiki/Double_heterostructure). Electrons and holes held in the narrow gap.
 - Ioffe Institute, [aluminium gallium arsenide](http://www.ioffe.ru/SVA/NSM/Semicond/AlGaAs/bandstr.html). The gap and the walls.
-- D. E. Aspnes and others, [optical constants with 31.5% aluminium](https://refractiveindex.info/?shelf=other&book=AlAs-GaAs&page=Aspnes-31.5), at refractiveindex.info. The lower index.
+- S. Adachi, [optical constants with 31.5% aluminium](https://refractiveindex.info/?shelf=other&book=AlAs-GaAs&page=Adachi-0.315), at refractiveindex.info. The lower index.
 
 ## Go further
 

@@ -36,11 +36,11 @@
       k.line([[298, mid - U], [298, mid + U]], k.ink, 2); k.line([[293, mid - U], [303, mid - U]], k.ink, 2); k.line([[293, mid + U], [303, mid + U]], k.ink, 2);
       k.text("2 µm", 306, mid + 5, { size: 15 });
       k.text("the chip cut open (layers to scale)", 190, 30, { align: "center", bold: true, size: 17 });
-      Lab.parts.frame(k, [225, mid - 14, 253, mid + 14], [400, 46], [400, 300]);
+      Lab.parts.frame(k, [225, mid - 21, 253, mid + 21], [400, 46], [400, 300]);      // 42 units: the 1.04 µm that the panel shows
       /* ---- energy steps across the layers: 1 um is 460 units, 1 eV is 200 ---- */
       const X = (y) => 640 + 460 * y, half = d / 2;
       k.box(400, 46, 480, 254, k.paper); k.line([[400, 46], [880, 46], [880, 300], [400, 300], [400, 46]], k.ink, 2);
-      k.text("energy steps across it (higher is more energy)", 640, 36, { align: "center", bold: true, size: 17 });
+      k.text("energy steps across it", 640, 36, { align: "center", bold: true, size: 17 });
       const up = 0.79 * x * 200, down = 0.46 * x * 200, Ec = 150, Ev = 228;
       k.line([[410, Ec - up], [X(-half), Ec - up], [X(-half), Ec], [X(half), Ec], [X(half), Ec - up], [870, Ec - up]], k.ink, 3);
       k.line([[410, Ev + down], [X(-half), Ev + down], [X(-half), Ev], [X(half), Ev], [X(half), Ev + down], [870, Ev + down]], k.ink, 3);
@@ -69,7 +69,7 @@
       const curve = (fn, c, w, dash) => k.line(Array.from({ length: 193 }, (_, i) => { const d = 0.02 + 0.48 * i / 192; return [g.X(d), g.Y(Math.min(8, fn(parts(d, 30))))]; }), c, w, dash);
       curve((p) => p.fill, CYAN, 2.5, [7, 5]); curve((p) => p.gain, GOLD, 2.5, [2, 4]); curve((p) => p.fill + p.gain, RED, 3.5);
       const p = parts(+s.d, 30); k.dot(g.X(+s.d), g.Y(Math.min(8, p.fill + p.gain)), 8, k.ink);
-      k.line([[560, 66], [590, 66]], RED, 3.5); k.text("all of it", 598, 72, { size: 16 }); k.line([[560, 90], [590, 90]], CYAN, 2.5, [7, 5]); k.text("to fill the layer", 598, 96, { size: 16 }); k.line([[560, 114], [590, 114]], GOLD, 2.5, [2, 4]); k.text("to repay the losses", 598, 120, { size: 16 });
+      k.line([[180, 66], [210, 66]], RED, 3.5); k.text("all of it", 218, 72, { size: 16 }); k.line([[180, 90], [210, 90]], CYAN, 2.5, [7, 5]); k.text("to fill the layer", 218, 96, { size: 16 }); k.line([[180, 114], [210, 114]], GOLD, 2.5, [2, 4]); k.text("to repay the losses", 218, 120, { size: 16 });
       k.foot((p.fill + p.gain).toFixed(2) + " kA/cm², " + Math.round(100 * share(+s.d, 30)) + "% of the light in the layer");
     } });
 })();

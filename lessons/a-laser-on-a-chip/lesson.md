@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-The light of a laser pointer comes from a crystal no larger than a grain of salt. It is built much like a small indicator lamp, driven much harder.
+The light of a red laser pointer comes from a crystal no larger than a grain of salt. It is built much like a small indicator lamp, driven much harder.
 :::
 
 ## See it
@@ -19,17 +19,17 @@ The light of a laser pointer comes from a crystal no larger than a grain of salt
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the set-up, not to scale. Top right: the junction, with a row of its atoms to scale. Below: light given out against the current, and its colours. Both crystals are drawn with the current curve of gallium arsenide; a real nitride chip needs more.]{.soft}
+[Top left: the set-up, not to scale. Top right: the junction from one end of the chip to the other, not to scale; under it a few of its atoms, enlarged far more, with their own scale. As much light leaves at the left end, not drawn; the graph counts both ends. Below: light given out against the current, and its colours. The 870 nm light cannot be seen; it is drawn red. Both crystals are drawn with the current curve of gallium arsenide; a real nitride chip needs more.]{.soft}
 :::
 
 ::: txt
-A chip of two layers of crystal meets at a *junction*, as in [Light from a junction](../light-from-a-junction/index.html). One layer brings electrons, the other *holes*: places where an electron is missing. Where they meet, an electron drops into a hole and gives a photon.
+In the chip, two layers of crystal meet at a *junction*, as in [Light from a junction](../light-from-a-junction/index.html). One layer brings electrons, the other *holes*: places where an electron is missing. Where they meet, an electron drops into a hole and gives a photon.
 
 **Guess first.** You double the current from 10 to 20 mA. Does the chip become a laser?
 
 <details><summary>Check your guess</summary>
 
-No. It glows about twice as much, still every way. A laser starts only past a certain current, here about 26 mA.
+No. It glows about twice as much, still every way. A laser starts only past a certain current, here between 26 and 27 mA.
 
 </details>
 
@@ -47,7 +47,7 @@ Raise the current, then change the crystal.
 
 ### Light in a thread, on a disc, on a face
 
-Chip lasers send messages through glass threads and read CDs, DVDs and Blu-ray discs. A current switches them on and off, and their narrow beam can be aimed into a thread or onto a tiny spot. A kind that shines out of its face, not its edge, throws the dots that let a phone know your face. Tens of thousands of those are made together on one slice of crystal.
+Chip lasers send messages through glass threads and read CDs, DVDs and Blu-ray discs. A current switches them on and off, and a lens can gather their light into a thread or onto a tiny spot. A kind that shines out of its face, not its edge, throws the dots that let a phone know your face. Tens of thousands of those are made together on one slice of crystal.
 
 ## How many electrons?
 
@@ -85,7 +85,7 @@ Here $n$ is the refractive index, about 3.6, so $R=32\%$.
 ::: txt
 ### 2. Numbers
 
-With $L=0.30$ mm and $\alpha=10$ per cm, the mirrors cost 38 per cm, together 48 per cm. A layer 0.1 µm thick and 5 µm wide then needs 1.76 kA/cm², which is 26 mA.
+With $L=0.30$ mm and $\alpha=10$ per cm, the mirrors cost 38 per cm, together 48 per cm. A layer 0.1 µm thick and 5 µm wide then needs 1.76 kA/cm² (worked out in [the next lesson](../light-held-in-a-sandwich/index.html)), which is 26 mA.
 
 Above threshold nearly every extra electron gives a photon: take 92 in 100. Of the photons, 38 in 48 leave through the two ends. That makes 1.04 mW for each mA.
 :::
@@ -93,7 +93,7 @@ Above threshold nearly every extra electron gives a photon: take 92 in 100. Of t
 
 ### What this picture leaves out
 
-Real chips have extra layers round the thin one; see the next lesson. Heat raises the threshold. The beam spreads wide, because the opening it leaves by is about as small as the wave, as in [Squeeze light and it spreads](../squeeze-light-and-it-spreads/index.html).
+The 26 mA is for a chip with extra layers round the thin one, as real chips have; two plain layers would need more than an ampere. See [the next lesson](../light-held-in-a-sandwich/index.html). Heat raises the threshold. The beam spreads wide, because the opening it leaves by is about as small as the wave, as in [Squeeze light and it spreads](../squeeze-light-and-it-spreads/index.html).
 
 ## Say it back
 
@@ -163,7 +163,7 @@ $1.04\times(45-26.4)=19$ mW.
 
 - Wikipedia, [Laser diode](https://en.wikipedia.org/wiki/Laser_diode). The junction, threshold, the cut faces and the uses.
 - Wikipedia, [Gallium arsenide](https://en.wikipedia.org/wiki/Gallium_arsenide) and [Gallium nitride](https://en.wikipedia.org/wiki/Gallium_nitride). Gaps and crystals.
-- D. E. Aspnes and others, [optical constants of gallium arsenide](https://refractiveindex.info/?shelf=main&book=GaAs&page=Aspnes), at refractiveindex.info. The index near the gap.
+- K. Papatryfonos and others, [optical constants of gallium arsenide](https://refractiveindex.info/?shelf=main&book=GaAs&page=Papatryfonos), at refractiveindex.info. The index near the gap.
 - Ioffe Institute, [gallium arsenide](http://www.ioffe.ru/SVA/NSM/Semicond/GaAs/bandstr.html). The bands, for the second figure.
 - Wikipedia, [Vertical-cavity surface-emitting laser](https://en.wikipedia.org/wiki/Vertical-cavity_surface-emitting_laser). The dots for faces.
 

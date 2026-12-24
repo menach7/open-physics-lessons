@@ -6,13 +6,13 @@
   const arrive = (m) => LEN / speed(m) * 1e9;                                      // nanoseconds
   const hash = (i) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
 
-  Lab("fig1", { h: 620, label: "A battery, a switch, twenty metres of cable and a resistor; the cable cut open where the front is; and the front's place along the cable",
-    say: (s) => { const x = speed(+s.m) * s.t * 1e-9; return insulation[+s.m].name + " insulation, " + s.t + " nanoseconds after closing the switch: " + (x >= LEN ? "the front has reached the far end." : "the front is " + x.toFixed(1) + " metres along."); },
-    find: [["With solid plastic, find the moment the far end first knows.", (s) => +s.m === 2 && +s.t >= 100 && +s.t <= 102], ["Choose the fastest insulation, and find when its front arrives.", (s) => +s.m === 0 && +s.t >= 67 && +s.t <= 69]],
+  Lab("fig1", { h: 580, foot: true, label: "A battery, a switch, twenty metres of cable and a resistor; the cable cut open where the front is; and the front's place along the cable",
+    say: (s) => { const x = speed(+s.m) * s.t * 1e-9; return insulation[+s.m].name + " insulation, " + s.t + " nanoseconds after closing the switch: " + (s.t >= Math.round(arrive(+s.m)) ? "the front has reached the far end." : "the front is " + x.toFixed(1) + " metres along."); },
+    find: [["With solid plastic, find the moment the far end first knows.", (s) => +s.m === 2 && +s.t >= 100 && +s.t <= 101], ["Choose the fastest insulation, and find when its front arrives.", (s) => +s.m === 0 && +s.t >= 67 && +s.t <= 69]],
     controls: [{ name: "m", label: "Insulation", options: insulation.map((x) => x.name), value: 2 },
       { name: "t", label: "Time since the switch closed", min: 0, max: 120, step: 1, value: 40, show: (v) => v + " ns" }],
     draw(k, s) {
-      const m = +s.m, x = Math.min(LEN, speed(m) * s.t * 1e-9), there = speed(m) * s.t * 1e-9 >= LEN, e = insulation[m].e;
+      const m = +s.m, there = s.t >= Math.round(arrive(m)), x = there ? LEN : Math.min(LEN, speed(m) * s.t * 1e-9), e = insulation[m].e;      // to the whole nanosecond the slider shows
       /* ---- the set-up ---- */
       const X0 = 110, X1 = 330, Y = 120, at = X0 + (X1 - X0) * x / LEN;
       Lab.parts.battery(k, 50, 180, "9 V");
@@ -43,14 +43,14 @@
       if (x > 0 && !there) { k.line([[F, mid - 92], [F, mid + 92]], RED, 3, [6, 5]); k.arrow(F, mid + 108, F + 56, mid + 108, RED, 4); k.text("front", F - 8, mid + 114, { align: "right", bold: true, size: 16 }); }
       k.text("shield", 446, 66, { size: 15 }); k.text("core", 876, mid + 5, { align: "right", size: 15 }); k.text("arrows: electric field", 876, 66, { align: "right", size: 15 });
       /* ---- where the front is ---- */
-      const g = k.plot({ x: 80, y: 370, w: 780, h: 170, xr: [0, LEN], yr: [0, 9], xt: [0, 5, 10, 15, 20], yt: [0, 3, 6, 9], xl: "distance along the cable (m)", yl: "voltage (V)" });
+      const g = k.plot({ x: 80, y: 364, w: 780, h: 160, xr: [0, LEN], yr: [0, 9], xt: [0, 5, 10, 15, 20], yt: [0, 3, 6, 9], xl: "distance along the cable (m)", yl: "voltage (V)" });
       const V = x <= 0 ? [[g.X(0), g.Y(0)], [g.X(LEN), g.Y(0)]] : there ? [[g.X(0), g.Y(9)], [g.X(LEN), g.Y(9)]] : [[g.X(0), g.Y(9)], [g.X(x), g.Y(9)], [g.X(x), g.Y(0)], [g.X(LEN), g.Y(0)]];
       k.line(V, RED, 3.5);
-      k.text(there ? "the lamp lights: the front took " + Math.round(arrive(m)) + " ns" : x <= 0 ? "switch open: nothing yet" : "front at " + x.toFixed(1) + " m, the far end knows nothing", 450, 608, { align: "center", bold: true, size: 20 });
+      if (there) k.foot("the lamp lights: the front took " + Math.round(arrive(m)) + " ns"); else if (x <= 0) k.foot("switch open: nothing yet"); else k.foot("front at " + x.toFixed(1) + " m", "the far end knows nothing");
     } });
 
   /* ---- fig2: the cable as coils and capacitors ---- */
-  Lab("fig2", { h: 440, animate: true, warm: 1.6, label: "A cable drawn as a chain of coils and capacitors, with a pulse running along it",
+  Lab("fig2", { h: 420, foot: true, animate: true, warm: 1.6, label: "A cable drawn as a chain of coils and capacitors, with a pulse running along it",
     say: (s) => { const v = 1 / Math.sqrt(s.L * 1e-9 * s.C * 1e-12), z = Math.sqrt(s.L * 1e-9 / (s.C * 1e-12)); return "Speed " + (v / 1e8).toFixed(2) + " times ten to the eighth metres a second, " + Math.round(z) + " ohms."; },
     find: [["Keep the speed and double the ohms the battery sees.", (s) => +s.L === 500 && +s.C === 50]],
     controls: [{ name: "L", label: "Coil, in each metre", min: 125, max: 500, step: 25, value: 250, show: (v) => v + " nH" }, { name: "C", label: "Capacitor, in each metre", min: 50, max: 200, step: 10, value: 100, show: (v) => v + " pF" }],
@@ -73,6 +73,6 @@
         if (hot > 0.05) k.box(xc - plate, top + 30, 2 * plate, 12, "rgba(230, 50, 50, " + (0.7 * hot).toFixed(2) + ")");
       }
       k.text("each metre: coils (the wire's own) and capacitors (the two metals)", 470, 402, { align: "center", c: k.soft, size: 16 });
-      k.text("speed " + (v / 1e8).toFixed(2) + " × 10⁸ m/s, and " + Math.round(Z) + " Ω", 450, 432, { align: "center", bold: true, size: 20 });
+      k.foot("speed " + (v / 1e8).toFixed(2) + " × 10⁸ m/s", "impedance " + Math.round(Z) + " Ω");
     } });
 })();

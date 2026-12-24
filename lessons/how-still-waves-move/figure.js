@@ -24,7 +24,7 @@
       const at = (time) => X(0.5 + swing(s) * Math.cos(w * time)); k.dot(at(t), y, 10, k.red);
       k.line(Array.from({ length: 200 }, (_, i) => [at(t - i / 200 * 8), y + 14 + i]), k.red, 2.5); k.text("now", 100, y + 22, { c: k.soft, size: 18, align: "right" }); k.text("earlier", 100, y + 212, { c: k.soft, size: 18, align: "right" }); k.arrow(82, y + 185, 82, y + 40, k.line_, 3);
       for (const [n, p, x] of [[a, 1 - share(s), 800], [b, share(s), 850]]) { if (!p && s.a === s.b) continue; const u = W * n * n * t; k.ring(x, 60 + (x - 800) * 1.4, 26, k.soft, 2); k.arrow(x, 60 + (x - 800) * 1.4, x + 24 * Math.sin(u), 60 + (x - 800) * 1.4 - 24 * Math.cos(u), k.cyan, 4); }
-      k.text("the two clocks", 890, 190, { c: k.soft, size: 17, align: "right" });
+      k.text("the two", 846, 190, { c: k.soft, size: 17, align: "center" }); k.text("clocks", 846, 212, { c: k.soft, size: 17, align: "center" });
       const still = s.a === s.b || !share(s) || share(s) === 1; k.box(0, 492, 900, 48, k.wash); k.text(still ? "One energy: it stands still" : "Repeats every " + period(s).toFixed(2) + " fs", 24, 523, { bold: true });
     } });
 

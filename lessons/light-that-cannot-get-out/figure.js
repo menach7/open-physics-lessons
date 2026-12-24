@@ -21,7 +21,7 @@
       ray(x, y, th, 1, 1, true); ray(x, y, th, 1, 1 - T);
       if (s.two) ray(x + (past ? 0 : G * Math.tan(Math.asin(Math.min(1, sin)))), y - G, th, -1, T); else if (!past) ray(x, y, Math.asin(sin), -1, T);
       k.line([[x, y - 90], [x, y + 90]], k.soft, 1.5, [5, 5]); k.line([[0, y], [900, y]], k.soft, 2); if (s.two) k.line([[0, y - G], [900, y - G]], k.soft, 2); g.restore();
-      k.box(0, 468, 900, 50, k.wash); k.text("turned back: " + (100 * (1 - T)).toFixed(1) + "%", 24, 500); k.text((s.two ? "gets across: " : "gets out: ") + (100 * T).toFixed(1) + "%", 330, 500); k.text(past ? "past the limit of 41.8°" : "limit: 41.8°", 640, 500, { c: k.soft });
+      k.box(0, 468, 900, 50, k.wash); k.text("turned back: " + (100 * (1 - T)).toFixed(1) + "%", 24, 500, { bold: true }); k.text((s.two ? "gets across: " : "gets out: ") + (100 * T).toFixed(1) + "%", 330, 500); k.text(past ? "past the limit of 41.8°" : "limit: 41.8°", 640, 500, { c: k.soft });
     } });
 
   Lab("fig2", { h: 444, label: "Light crossing a gap between two pieces of glass",

@@ -102,7 +102,7 @@
     draw(k, s) {
       const R = r0(s) * Math.sin(s.a * D);
       zoom(k, s, tube(k, s));
-      k.box(0, 492, 900, 48, k.wash); k.text(s.a === 0 ? "no force, no turn" : "circle: " + (2 * R).toFixed(1) + " cm wide", 24, 523); k.text(s.a === 0 ? "" : "one turn: " + (35.72 / s.B).toFixed(0) + " ns", 330, 523); k.text("speed: " + (0.593 * Math.sqrt(s.V / 100)).toFixed(2) + " × 10⁷ m/s, constant", 876, 523, { align: "right" });
+      k.box(0, 492, 900, 48, k.wash); k.text(s.a === 0 ? "no force, no turn" : "circle: " + (2 * R).toFixed(1) + " cm wide", 24, 523, { bold: true }); k.text(s.a === 0 ? "" : "one turn: " + (35.72 / s.B).toFixed(0) + " ns", 330, 523); k.text("speed: " + (0.593 * Math.sqrt(s.V / 100)).toFixed(2) + " × 10⁷ m/s, constant", 876, 523, { align: "right" });
     } });
 
   Lab("fig2", { h: 430, animate: true, label: "A charge in a magnetic bottle",

@@ -82,7 +82,7 @@
       const down = (1 - s.v[2]) / 2;
       k.text("chance of each answer", cx + 10, 414, { c: k.soft, align: "center", size: 18 });
       [["up", 1 - down, k.violet], ["down", down, k.cyan]].forEach(([n, p, c], i) => { k.text(n, 588, 444 + 32 * i, { align: "right", size: 19 }); k.box(600, 428 + 32 * i, 190, 20, k.wash); k.box(600, 428 + 32 * i, 190 * p, 20, c); k.text((100 * p).toFixed(0) + "%", 800, 444 + 32 * i, { size: 19 }); });
-      k.box(0, 492, 900, 48, k.wash); k.text("goes round " + turns(s) + " times a second, " + way(s), 450, 523, { align: "center" });
+      k.box(0, 492, 900, 48, k.wash); k.text("goes round " + turns(s) + " times a second, " + way(s), 450, 523, { align: "center", bold: true });
     } });
 
   Lab("fig2", { h: 400, label: "Chance of turning over against the rhythm of the push",

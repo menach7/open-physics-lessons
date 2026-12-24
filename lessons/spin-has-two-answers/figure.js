@@ -37,7 +37,7 @@
       const x = s.k ? 800 : 760, y = s.k ? [40, 190] : [80, 260], n = s.n[0] + s.n[1], pc = (i) => (n ? (100 * s.n[i] / n).toFixed(0) : 0) + "%";
       if (s.k) { magnet(615, 100, 0, "upright"); k.box(540, 236, 10, 48, k.soft); k.text("stopped", 560, 266, { c: k.soft, size: 17 }); }
       ["up", "down"].forEach((w, i) => { k.box(x, y[i] - 26, 8, 52, i ? k.cyan : k.red); k.text(w, x + 18, y[i] - 2, { bold: true }); k.text(pc(i), x + 18, y[i] + 22); });
-      k.box(0, 412, 900, 58, k.wash); k.text(n + " atoms counted. Calculated: " + (100 * chance(s)).toFixed(0) + "% up, " + (100 - 100 * chance(s)).toFixed(0) + "% down.", 24, 448);
+      k.box(0, 412, 900, 58, k.wash); k.text("calculated: " + (100 * chance(s)).toFixed(0) + "% up, " + (100 - 100 * chance(s)).toFixed(0) + "% down", 24, 448, { bold: true }); k.text(n + (n === 1 ? " atom counted" : " atoms counted"), 876, 448, { align: "right" });
     } });
 
   Lab("fig2", { h: 420, label: "The chance of each answer against the angle",

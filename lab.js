@@ -196,7 +196,7 @@
     }
     function draw() {
       view.tabIndex = o.turn || view.scrollWidth > view.clientWidth + 1 ? 0 : -1;    // a stop for the Tab key only when it can slide sideways
-      const r = Math.min(3, (devicePixelRatio || 1)) * (cv.clientWidth || 700) / W, w = Math.round(W * r), h = Math.round(tall * r), k = kit(H, (cv.clientWidth || 700) / W);
+      const px = (Math.max(cv.clientWidth, cv.clientHeight * W / tall) || 700) / W, r = Math.min(3, (devicePixelRatio || 1)) * px, w = Math.round(W * r), h = Math.round(tall * r), k = kit(H, px);
       o.draw(k, s, t); shown.forEach((f) => f()); sliders.classList.toggle("one", [...sliders.children].filter((q) => !q.hidden).length === 1);      // one slider alone takes the width
       let list = k.list; if (from && p < 1) { if (alike(from, list)) list = blend(from, list, soft(p)); else if (pace < 0.5) { from = null; p = 1; } else if (!ghost) ghost = copy(cv); }
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }

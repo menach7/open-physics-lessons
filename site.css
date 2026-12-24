@@ -44,7 +44,8 @@ math.long { display: block math; overflow-x: auto; overflow-y: hidden; }     /* 
 @media print { math.long { overflow: visible; } }
 mi.violet { color: var(--violet); } mi.cyan { color: var(--cyan); } mi.red { color: var(--red); } mi.gold { color: var(--gold); }
 .card { border-left: 6px solid var(--red); padding: 6px 0 6px 22px; font-size: 23px; line-height: 1.45; max-width: 60ch; }
-.pick { margin: 0 18px 0 0; }
+.pick { margin: 0; }
+.row:has(> .pick + .pick) { column-gap: 40px; }
 /* The controls under a figure, in one panel joined to its lower edge: the sliders in two equal columns, with name, slider and value
    in line, then one row of buttons. */
 .view:has(+ .panel) { border-radius: 10px 10px 0 0; }
@@ -92,7 +93,10 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .hero #hero { margin: 0; }
 .hero #hero .view { box-sizing: border-box; height: 100%; margin: 0; display: flex; flex-direction: column; justify-content: center; }
 .hero .view { padding: 0; overflow: hidden; }
-.welcome { position: relative; z-index: 1; margin-left: 4%; width: 50%; padding: 14px 0; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+/* The picture fills the banner from edge to edge: where the words make the banner taller, the picture grows and loses a little at its left, under them. */
+@media (min-width: 901px) { .hero #hero canvas { flex: 1 0 auto; object-fit: cover; object-position: right bottom; } }
+.welcome { position: relative; z-index: 1; margin-left: 4%; width: 50%; padding: 30px 0; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.welcome > p:last-child { margin-bottom: 0; }
 .welcome h1 { font-size: clamp(38px, 4.6vw, 68px); margin: 0 0 14px; }
 .welcome .sub { font-size: clamp(20px, 2vw, 28px); font-weight: 600; margin: -8px 0 14px; }
 .go { pointer-events: auto; display: inline-block; padding: 10px 20px; border-radius: 6px; background: #ffd166; color: #14162b; font-weight: 600; text-decoration: none; }

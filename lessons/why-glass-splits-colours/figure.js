@@ -14,16 +14,17 @@
     draw(k, s) {
       const n = M[s.m][1], T = [400, 40], H = 290, h = H / Math.tan(60 * D), i = s.i * D, P = [400 - h / 2, 40 + H / 2], g = k.g;
       Lab.parts.glass(k, [T, [400 + h, 330], [400 - h, 330]]);
-      const a = -30 * D + i; g.save(); g.beginPath(); g.rect(0, 0, 900, 385); g.clip(); k.line([[P[0] - 420 * Math.cos(a), P[1] + 420 * Math.sin(a)], P], s.src ? k.soft : k.ink, 5); g.restore();      // a steep ray must not run over the screen below
-      const mid = through(i, n(550)), D0 = mid.i2 === null ? null : i + mid.i2 - 60 * D, mm = (d) => 1000 * Math.tan(d - D0); let lost = 0;
-      g.save(); g.beginPath(); g.rect(0, 0, 900, 385); g.clip();
-      if (D0 !== null) g.globalCompositeOperation = "lighter";
-      for (const l of s.src ? lamp : white) {
-        const { r1, i2 } = through(i, n(l)); if (i2 === null) { lost++; continue; }
-        const b = -30 * D + r1, ux = Math.cos(b), uy = -Math.sin(b), q = (Math.sqrt(3) * (P[0] - T[0]) - (P[1] - T[1])) / (uy - Math.sqrt(3) * ux), Q = [P[0] + q * ux, P[1] + q * uy], e = 30 * D - i2, c = colour(l);
-        k.line([P, Q], c, 1.2); k.line([Q, [Q[0] + 700 * Math.cos(e), Q[1] - 700 * Math.sin(e)]], c, s.src ? 2 : 1.4);
-      }
-      g.globalCompositeOperation = "source-over";
+      const a = -30 * D + i, mid = through(i, n(550)), D0 = mid.i2 === null ? null : i + mid.i2 - 60 * D, mm = (d) => 1000 * Math.tan(d - D0), seen = s.src ? lamp : white;
+      /* where one colour leaves the second face, and a point far along its way out; nothing if it cannot get out */
+      const way = (l, even) => { const { r1, i2 } = through(i, n(l)); if (i2 === null && !even) return null;
+        const b = -30 * D + r1, ux = Math.cos(b), uy = -Math.sin(b), q = (Math.sqrt(3) * (P[0] - T[0]) - (P[1] - T[1])) / (uy - Math.sqrt(3) * ux), Q = [P[0] + q * ux, P[1] + q * uy], e = 30 * D - i2; return [Q, [Q[0] + 700 * Math.cos(e), Q[1] - 700 * Math.sin(e)]]; };
+      const lost = seen.filter((l) => !way(l)).length, inside = (way(550) || seen.map((l) => way(l)).find(Boolean) || way(550, true))[0];
+      /* light that is still all together: white, with a thin grey edge so that it shows on a light page too */
+      const together = (from, to) => { for (const [c, w] of [["#8a8fa8", 8], [s.src ? "#e6efff" : "#ffffff", 5]]) { g.beginPath(); g.moveTo(...from); g.lineTo(...to); g.strokeStyle = c; g.lineWidth = w; g.stroke(); } };
+      g.save(); g.beginPath(); g.rect(0, 0, 900, 385); g.clip();      // a steep ray must not run over the screen below
+      together([P[0] - 420 * Math.cos(a), P[1] + 420 * Math.sin(a)], P); together(P, inside);
+      if (s.src) for (const l of lamp) { const w = way(l); if (w) k.line([P, ...w], colour(l), 2.5); }
+      else for (let l = 400; l < 700; l += 2.5) { const u = way(l), v = way(Math.min(700, l + 4)); if (u && v) k.area([u[0], u[1], v[1], v[0]], colour(l)); }
       g.restore();
       k.box(40, 420, 820, 50, "#000");
       const at = (l) => { const { i2 } = through(i, n(l)); return i2 === null ? null : 330 + 4.5 * mm(i + i2 - 60 * D); };

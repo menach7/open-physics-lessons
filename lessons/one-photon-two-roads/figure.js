@@ -13,7 +13,7 @@
     draw(k, s) {
       k.line(up, k.line_, 3); k.line(s.set === 2 ? [A, [420, 350]] : low.slice(1), k.line_, 3); k.line([C, [800, 130]], k.line_, 3); k.line([C, [620, 50]], k.line_, 3);
       Lab.parts.halfMirror(k, ...A, 86, -45); Lab.parts.mirror(k, ...B, 86, -45); Lab.parts.mirror(k, ...D, 86, -45, -1); if (s.set !== 1) Lab.parts.halfMirror(k, ...C, 86, -45);
-      k.text("half-mirror", 236, 396, { size: 17, c: k.soft }); k.text("mirror", 150, 100, { size: 17, c: k.soft }); k.text("mirror", 652, 396, { size: 17, c: k.soft }); if (s.set !== 1) k.text("half-mirror", 520, 178, { size: 17, c: k.soft }); k.text("one photon", 30, 400, { size: 17, c: k.soft }); k.text("at a time", 40, 416, { size: 17, c: k.soft });
+      k.text("half-mirror", 236, 396, { size: 17, c: k.soft }); k.text("mirror", 150, 100, { size: 17, c: k.soft }); k.text("mirror", 652, 396, { size: 17, c: k.soft }); if (s.set !== 1) k.text("half-mirror", 636, 180, { size: 17, c: k.soft }); k.text("one photon", 30, 400, { size: 17, c: k.soft }); k.text("at a time", 40, 416, { size: 17, c: k.soft });
       if (!s.set && s.d > 0) { const w = 10 + s.d / 9; k.box(420 - w / 2, 108, w, 44, k.cyan, 0.35); k.text("extra way", 420, 92, { size: 17, c: k.soft, align: "center" }); }
       if (s.set === 2) k.box(420, 322, 22, 56, k.red);
       const det = (x, y, i, from) => { const on = s.lit > 0 && s.hit === i; if (on) k.dot(x, y, 30 + 26 * s.lit, k.gold, 0.35 * s.lit); Lab.parts.detector(k, x, y, from, on); };
@@ -23,7 +23,7 @@
       if (q < 130) lump(up, q, 1, k.violet); else if (q < out) { lump(up, q, h, k.violet); if (s.set !== 2 || q < 330) lump(low, q, h, k.violet); }
       else { const u = q - out; lump([...up, [800, 130]], out + u, Math.sqrt(s.set === 2 ? 0.25 : p[0]), k.violet); lump([...up, [620, 50]], out + u * 0.5, Math.sqrt(s.set === 2 ? 0.25 : p[1]), k.violet); }
       const n = s.n[0] + s.n[1] + s.n[2], pc = (i) => (n ? Math.round(100 * s.n[i] / n) + "%" : "–"); k.box(0, 432, 900, 48, k.wash);
-      k.text("right: " + s.n[0] + " clicks, " + pc(0), 24, 463); k.text("top: " + s.n[1] + " clicks, " + pc(1), 300, 463); k.text(s.set === 2 ? "lost at the block: " + s.n[2] : n + " photons sent", 610, 463, { c: s.set === 2 ? k.ink : k.soft });
+      k.text("right: " + s.n[0] + (s.n[0] === 1 ? " click, " : " clicks, ") + pc(0), 24, 463, { bold: true }); k.text("top: " + s.n[1] + (s.n[1] === 1 ? " click, " : " clicks, ") + pc(1), 300, 463); k.text(s.set === 2 ? "lost at the block: " + s.n[2] : n + (n === 1 ? " photon sent" : " photons sent"), 610, 463, { c: s.set === 2 ? k.ink : k.soft });
       k.text("right", 856, 137, { size: 18 }); k.text("top", 662, 47, { size: 18 }); Lab.parts.laser(k, 62, 350, k.violet);
     } });
 

@@ -56,6 +56,7 @@
 - Excited state | how-atoms-make-light | Any state above the lowest one.
 - Exclusion principle | no-two-alike | No two electrons can be in the same state. Also called Pauli's rule.
 - Fabry-Perot cavity | light-between-two-mirrors | Two mirrors facing each other. Only the colours that fit between them get through.
+- Faraday rotation | a-one-way-street-for-light | A magnetic field turning the direction in which light swings. | find: Faraday rotation
 - Fermi energy | no-two-alike | The energy of the highest filled place in a metal at absolute zero. | find: -
 - Fermion | no-two-alike | A particle whose wave changes sign when two of them swap. Electrons are fermions.
 - Ferromagnet | why-iron-remembers | A material, such as iron, whose small magnets hold one another in line.
@@ -106,6 +107,7 @@
 - Node | the-shape-of-an-atom | A place where a standing wave is always zero.
 - Open-circuit voltage | a-current-from-light | The voltage of a cell with nothing connected, when no current leaves it.
 - Optic axis | three-speeds-in-one-crystal | A direction in a crystal in which light has one speed, however it swings. | find: optic axis, optic axes
+- Optical isolator | a-one-way-street-for-light | A device that lets light pass one way only. | find: optical isolator
 - Orbital | the-shape-of-an-atom | The shape of the cloud that one electron makes in an atom.
 - Overcoupled | getting-light-into-a-ring | A fibre so close that the ring leaks to it faster than it loses light by itself.
 - Overlap | why-atoms-hold-together | How much two waves cover the same place. Without overlap there is no bond.

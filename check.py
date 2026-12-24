@@ -653,6 +653,14 @@ say("two arms turned opposite ways, at 0.3 V_pi", abs((complex(math.cos(0.15 * m
 # the picture: each arm is V / 4 V_pi waves late or early, so the two are half a wave apart at V_pi
 say("figure: waves between the arms at V_pi", 2 * float("s.V / (4 * VP)" in (pathlib.Path(__file__).resolve().parent / "lessons/a-voltage-that-switches-light/figure.js").read_text(encoding="utf-8")) / 4, 0.5, 1e-9)
 
+# a-one-way-street-for-light: turn = V B L; forward cos^2(45 - turn), back cos^2(45 + turn); sugar turns back
+say("TGG: field for 45 degrees in 20 mm", math.pi / 4 / (134 * 0.02), 0.29, 0.02)
+say("1 degree of error leaks", math.sin(math.radians(1)) ** 2, 0.0003, 0.02)
+say("problem 1: 0.10 T, 50 mm, degrees", math.degrees(134 * 0.10 * 0.05), 38, 0.02)
+say("problem 2: field at V = 40", math.pi / 4 / (40 * 0.02), 0.98, 0.01)
+say("turn 45: passes going", math.cos(math.radians(45 - 45)) ** 2, 1, 1e-9)
+say("turn 45: stopped coming back", math.cos(math.radians(45 + 45)) ** 2 + 1, 1, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

@@ -652,3 +652,7 @@ def t():      # two arms of light with a metal strip between them
     s = stroke("M16 75H60L90 42H150L180 75H224", R, 7) + stroke("M60 75L90 108H150L180 75", R, 7)
     return s + stroke("M94 75H146", P, 16) + stroke("M120 75V136", P, 6)
 PICTURES["a-voltage-that-switches-light"] = t()
+def t():      # an arrow through a ring, and one stopped on the way back
+    s = stroke("M24 52H200M178 38l24 14-24 14", R, 8) + stroke("M108 20a14 32 0 1 0 .1 0z", P, 9)
+    return s + stroke("M216 106H136M156 94l-22 12 22 12", R, 8) + stroke("M108 84v44", I, 12)
+PICTURES["a-one-way-street-for-light"] = t()

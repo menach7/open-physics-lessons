@@ -38,7 +38,7 @@
   }
 
   Lab("fig1", { h: 500, foot: true, label: "The electrons of an element written out in full and in short, one part of the list chosen, with a flat slice of one of its clouds and its boxes filled with spins",
-    say: (s) => { const p = chosen(s); return NAME[s.z - 1] + ", element " + s.z + ": " + spoken(+s.z) + ". The chosen part is " + label(p) + ": shell " + p.n + ", shape " + "spdf"[p.l] + ", " + p.k + " of " + room(p.l) + " places taken."; },
+    say: (s) => { const p = chosen(s); return NAME[s.z - 1] + ", element " + s.z + ": " + spoken(+s.z) + ". The chosen part is " + label(p) + ": shell " + p.n + ", kind " + "spdf"[p.l] + ", " + p.k + " of " + room(p.l) + " places taken."; },
     find: [["Find the element whose short form ends in 4p³.", (s) => +s.z === 33],
       ["Find the first element with ten electrons in d.", (s) => +s.z === 29]],
     controls: [{ name: "z", label: "Element", min: 1, max: 54, step: 1, value: 11 },
@@ -65,7 +65,7 @@
       k.line([[24, 208], [286, 208], [286, 470], [24, 470], [24, 208]], k.line_, 1.2);
       k.text("one cloud of kind " + label(p), 155, 492, { align: "center", c: k.soft, size: 15 });
       const boxes = 2 * p.l + 1, bx = 360;
-      k.text("shell " + p.n + ", shape " + "spdf"[p.l], bx, 248, { size: 28, bold: true });
+      k.text("shell " + p.n + ", kind " + "spdf"[p.l], bx, 248, { size: 28, bold: true });
       k.text("room for " + room(p.l) + ", " + p.k + " here", bx, 286, { size: 22 });
       for (let i = 0; i < boxes; i++) {
         const x = bx + 66 * i;
@@ -74,9 +74,9 @@
         if (up) k.arrow(x + 20, 362, x + 20, 324, k.violet, 3.5);
         if (down) k.arrow(x + 38, 324, x + 38, 362, k.cyan, 3.5);
       }
-      k.text(boxes === 1 ? "one cloud, so one box" : boxes + " clouds of this shape, so " + boxes + " boxes", bx, 404, { c: k.soft, size: 17 });
+      k.text(boxes === 1 ? "one cloud, so one box" : boxes + " clouds of kind " + "spdf"[p.l] + ", so " + boxes + " boxes", bx, 404, { c: k.soft, size: 17 });
       k.text("a box holds two, one spin ↑ and one ↓", bx, 430, { c: k.soft, size: 17 });
-      k.foot("shell " + p.n + ", shape " + "spdf"[p.l], p.k + " of " + room(p.l) + " places taken", Z + (Z === 1 ? " electron" : " electrons") + " in all");
+      k.foot("shell " + p.n + ", kind " + "spdf"[p.l], p.k + " of " + room(p.l) + " places taken", Z + (Z === 1 ? " electron" : " electrons") + " in all");
     } });
 
   /* ---- fig2: the table as an address book ---- */

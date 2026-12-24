@@ -66,7 +66,7 @@
 - Electric field | what-waves-in-light | How hard, and which way, a charge would be pushed at each place.
 - Electro-optic effect | a-voltage-that-switches-light | A voltage changing the speed of light in a crystal. | find: electro-optic effect
 - Electromagnetic wave | what-waves-in-light | An electric and a magnetic field that keep each other going through space. Radio, light and X-rays are such waves. | find: two fields keep each other going
-- Electron configuration | an-address-for-every-electron | The list of an atom’s electrons by shell and shape, with a small raised number for how many are in each. | find: electron configuration
+- Electron configuration | an-address-for-every-electron | The list of an atom’s electrons by shell and kind of cloud, with a small raised number for how many are in each. | find: electron configuration
 - Electron pair (Cooper pair) | metal-without-resistance | Two electrons in a superconductor that act as one. All pairs share one wave. | find: a pair
 - Electronvolt (eV) | light-comes-in-lumps | A small amount of energy: what an electron gains from 1 volt. $1.6\times10^{-19}$ joules. | find: electronvolt, electron volt, eV
 - Electrostriction | light-that-makes-its-own-sound | The squeeze that light itself puts on glass where the light is strong. | find: electrostriction

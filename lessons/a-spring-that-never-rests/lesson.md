@@ -20,7 +20,7 @@ Hang a weight on a spring, wait, and it comes to rest. Atoms joined into a molec
 ::: fig
 <div id="fig1"></div>
 
-[Violet: the chance of finding the particle. Dashed: where an ordinary ball on the same spring spends its time. The curve that opens upwards is the energy stored in the spring.]{.soft}
+[Violet: the chance of finding the particle. Dashed: where an ordinary ball on the same spring spends its time. The curve that opens upwards is the energy stored in the spring. Above: hydrogen chloride, where the light hydrogen does nearly all the moving. Its violet blur and the distance between the atoms are to scale; the atoms and the spring are drawn. Real steps get a little closer higher up.]{.soft}
 :::
 
 ::: txt

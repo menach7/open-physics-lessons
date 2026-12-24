@@ -699,6 +699,10 @@ else: print("Node is not installed: figure code not checked.")
 # the figures of the box lessons
 say("bonds in a 1 nm chain, at 0.14 nm each", round(1 / 0.14), 7); say("ammonia figure slowed (billion times)", 24e9 * 2 / 1e9, 50, 0.05)
 
+# the figures of the spring, uncertainty and atom lessons
+say("hydrogen chloride: tremble on the lowest step (pm)", 1e12 * math.sqrt(1.054572e-34 / (2 * 0.980 * 1.66054e-27 * 2 * math.pi * 2.997925e10 * 2886)), 7.7)
+say("speed of the electron in hydrogen (km/s)", 2.997925e5 / 137.036, 2188)
+
 if "links" in sys.argv[1:]:
     where = {u: f.parent.name for f in lessons for u in re.findall(r"\]\((https?://(?:[^\s()]|\([^\s()]*\))+)\)", f.read_text(encoding="utf-8"))}
     def visit(u): return u, subprocess.run(["curl", "-sL", "-m", "20", "-A", "Mozilla/5.0", "-o", "/dev/null", "-w", "%{http_code}", u], capture_output=True, encoding="utf-8").stdout

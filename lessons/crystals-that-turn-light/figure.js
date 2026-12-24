@@ -84,7 +84,7 @@
       wave(40, 228, (p) => [Math.cos(p), 0]);
       /* the sheet, with its two own directions drawn on it */
       const c = [at(290, 1.3, -1), at(290, 1.3, 1), at(290, -1.3, 1), at(290, -1.3, -1)];
-      k.g.fillStyle = "rgba(0, 150, 200, 0.2)"; k.g.beginPath(); c.forEach((q, i) => (i ? k.g.lineTo(q[0], q[1]) : k.g.moveTo(q[0], q[1]))); k.g.closePath(); k.g.fill();
+      k.g.fillStyle = k.see(k.glass, 0.2); k.g.beginPath(); c.forEach((q, i) => (i ? k.g.lineTo(q[0], q[1]) : k.g.moveTo(q[0], q[1]))); k.g.closePath(); k.g.fill();
       k.line(c.concat([c[0]]), k.cyan, 2);
       for (const q of [th, th + Math.PI / 2]) k.line([at(290, -0.95 * Math.cos(q), -0.95 * Math.sin(q)), at(290, 0.95 * Math.cos(q), 0.95 * Math.sin(q))], k.cyan, 2, [5, 4]);
       wave(352, 560, (p) => out(th, -w, p));      // here p = kx - wt, so a delay has the other sign

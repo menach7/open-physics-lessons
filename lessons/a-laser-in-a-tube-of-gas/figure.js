@@ -1,12 +1,12 @@
 (function () {
   "use strict";
+  let HE, NE, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
   /* A simple rate model with chosen rates, not measured ones. x: share of helium; I: current (mA); w: tube width (mm).
      He atoms struck by electrons hand their energy to neon's upper level; electrons hitting neon mostly fill the lower one;
      used atoms wait in a last level until they reach the wall, and electrons can lift them back to the lower one. */
   const rates = (x, I, w) => { const passed = I * x * (1 - x) / (1 - x + 0.03), up = passed + 0.05 * I * (1 - x), direct = 2 * I * (1 - x);
     const waiting = (up + direct) * w / 10, low = 0.1 * (up + direct + 0.3 * I * waiting); return { passed, up, low, waiting, nUp: Math.round(2 * up), nLow: Math.round(2 * low) }; };   // nUp, nLow: the dots drawn and counted
   const hash = (i) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
-  const HE = "rgb(230, 160, 20)", NE = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)";
   const share = (s) => +s.x / 100;
 
   Lab("fig1", { h: 613, foot: true, animate: true, warm: 2, label: "A helium-neon laser tube with its mirrors and power supply; atoms and electrons inside; and the energy steps of helium and neon with the atoms on them",
@@ -17,6 +17,7 @@
       { name: "I", label: "Current", min: 3, max: 20, step: 1, value: 10, show: (v) => v + " mA" },
       { name: "w", label: "Width of the tube", min: 1, max: 10, step: 0.5, value: 2, show: (v) => (+v).toFixed(1) + " mm" }],
     draw(k, s, t) {
+      ({ gold: HE, cyan: NE, red: RED } = k);
       const x = share(s), r = rates(x, +s.I, +s.w), more = r.nUp > r.nLow, Y = 108, half = 9 + 2.2 * +s.w;
       /* ---- the set-up ---- */
       k.box(52, Y - half, 280, 2 * half, "rgba(240, 90, 60, " + (0.12 + +s.I / 60) + ")"); k.line([[52, Y - half], [332, Y - half], [332, Y + half], [52, Y + half], [52, Y - half]], k.ink, 1.5);
@@ -63,6 +64,7 @@
     controls: [{ name: "w", label: "Width of the tube", min: 1, max: 10, step: 0.1, value: 2, show: (v) => (+v).toFixed(1) + " mm" },
       { name: "loss", label: "What the mirrors lose", min: 0.2, max: 1, step: 0.05, value: 0.5, show: (v) => (+v).toFixed(2) }],
     draw(k, s) {
+      ({ gold: HE, cyan: NE, red: RED } = k);
       const w = +s.w, on = gain(w) >= +s.loss;
       const g = k.plot({ x: 80, y: 46, w: 780, h: 250, xr: [1, 10], yr: [0, 2], xt: [1, 2, 4, 6, 8, 10], yt: [0, 0.5, 1, 1.5, 2], xl: "width of the tube (mm)", yl: "gain (1 = a 2 mm tube)" });
       g.curve(gain, RED, 3.5, null, 300);

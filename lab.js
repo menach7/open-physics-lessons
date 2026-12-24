@@ -5,7 +5,8 @@
    warm: seconds to run before the first picture. turn: true lets the reader turn a 3D picture by dragging or with the arrow keys (s.yaw, s.pitch).
    Every figure is 900 units wide. s holds the control values.
    The stage follows the page: light on a light page, dark on a dark page, white on paper. So take colours from k (k.ink, k.soft,
-   k.paper, k.violet, ...), never fixed ones. For a picture painted pixel by pixel, Lab.tone(d, j, a, b) writes one pixel at d[j]:
+   k.paper, k.violet, ...), never fixed ones. A thing made of copper, aluminium, steel, glass, plastic or water takes that
+   colour (k.copper) and its edge (k.copperEdge); a fixed colour is only for real light and for a stuff that has its own. For a picture painted pixel by pixel, Lab.tone(d, j, a, b) writes one pixel at d[j]:
    the stage colour tinted by a (violet) and b (cyan), each 0 to 1. A picture of real light on a screen in a dark room may stay
    dark, as a small window in the stage, never as the whole stage.
    paint(s): remakes pictures kept outside draw() (a canvas of the figure's own) when the colours change. It must not reset
@@ -19,17 +20,21 @@
   const W = 900, FONT = '"Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif', MATH = '"STIX Two Text", "Latin Modern Roman", "Cambria Math", Cambria, Georgia, serif', labs = window.Labs = [];
   const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const ask = document.createElement("canvas").getContext("2d");      // only to measure words
-  const STAGE = { paper: "#161a33", ink: "#f4f5ff", soft: "#bcc2de", line: "#3d4570", wash: "#242a4e", red: "#ff6177", cyan: "#39c5e3", violet: "#a093ff", gold: "#ffd166", green: "#5fd99a" };
-  const PRINT = { paper: "#ffffff", ink: "#14162b", soft: "#565b73", line: "#d5d9e6", wash: "#f2f4fa", red: "#c4122f", cyan: "#007a9e", violet: "#4b3cc9", gold: "#8a6100", green: "#1d7a46" };
+  const STAGE = { paper: "#161a33", ink: "#f4f5ff", soft: "#bcc2de", line: "#3d4570", wash: "#242a4e", red: "#ff6177", cyan: "#39c5e3", violet: "#a093ff", gold: "#ffd166", green: "#5fd99a",
+    orange: "#f08a30", copper: "#c4763a", copperEdge: "#8a4f22", copperLit: "#ecaa72", aluminium: "#9aa3b5", aluminiumEdge: "#dce1ee", steel: "#8a8f9e", steelEdge: "#c3c7d6",
+    glass: "#39c5e3", glassEdge: "#bcc2de", plastic: "#e3b44c", plasticEdge: "#ffe0a0", water: "#3f93bd", waterEdge: "#9bd6f2" };
+  const PRINT = { paper: "#ffffff", ink: "#14162b", soft: "#565b73", line: "#d5d9e6", wash: "#f2f4fa", red: "#c4122f", cyan: "#007a9e", violet: "#4b3cc9", gold: "#8a6100", green: "#1d7a46",
+    orange: "#a94f00", copper: "#c4763a", copperEdge: "#8a4f22", copperLit: "#ecaa72", aluminium: "#9aa3b5", aluminiumEdge: "#5d6579", steel: "#8a8f9e", steelEdge: "#4d5263",
+    glass: "#007a9e", glassEdge: "#565b73", plastic: "#e3b44c", plasticEdge: "#8a6100", water: "#4aa3c9", waterEdge: "#1f6a8a" };
   const still = matchMedia("(prefers-reduced-motion: reduce)"), clamp = (v) => Math.max(0, Math.min(1, v)), flow = (p) => p * p * p * (p * (6 * p - 15) + 10), out = (p) => 1 - (1 - p) ** 3;
   const LIGHT = { ...PRINT, paper: "#f4f6fc", wash: "#e6eaf6", line: "#ccd3e6" }, page = () => (document.documentElement.dataset.theme === "dark" ? STAGE : LIGHT);
   let colours = page();
   /* A pixel for painted pictures: the page's own stage colour, tinted by a (violet) and b (cyan), each 0 to 1. */
   const tone = Lab_tone;
 
-  /* A list of shapes, filled by draw(). k.g is a stand-in for the canvas: whatever a figure does with it is written down in order too. */
+  /* A list of shapes, filled by draw(). k.see(colour, a) is that colour, see-through: a from 0 to 1. k.g is a stand-in for the canvas: whatever a figure does with it is written down in order too. */
   function kit(H, px = 1) {
-    const list = [], k = { W, H, px, list, ...colours, line_: colours.line }; let ga = 1; const ask = document.createElement("canvas").getContext("2d");
+    const list = [], k = { W, H, px, list, ...colours, line_: colours.line, see: (c, a) => `rgba(${rgb(c)},${a})` }; let ga = 1; const ask = document.createElement("canvas").getContext("2d");
     k.g = new Proxy({}, { get: (_, n) => (n === "globalAlpha" ? ga : typeof ask[n] !== "function" ? ask[n] : /^(measure|create|is|get)/.test(n) ? ask[n].bind(ask) : (...v) => { list.push({ t: n, v }); }),
       set: (_, n, v) => { if (n === "globalAlpha") ga = v; else if (typeof v === "string" || typeof v === "number") ask[n] = v; list.push({ t: "set", n, v }); return true; } });
     k.line = (p, c = k.ink, w = 2, dash = []) => { list.push({ t: "line", p, c, w, dash, a: ga }); };
@@ -273,7 +278,7 @@
     lab.show = () => { seen = 1; draw(); };
     return lab;
   };
-  Lab.colour = colour; Lab.tone = Lab_tone;
+  Lab.colour = colour; Lab.tone = Lab_tone; Lab.now = () => colours;      // the stage's colours as they are now, the materials among them
 
   /* Water-like waves in a w by h picture. set(f): f(x, y) gives the wave there as [real, imaginary] or null for a wall. paint(phase) returns the picture. */
   Lab.ripples = (w, h) => {

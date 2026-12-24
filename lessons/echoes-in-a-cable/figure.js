@@ -1,6 +1,7 @@
 (function () {
   "use strict";
-  const GOLD = "rgb(230, 160, 20)", CYAN = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)", V = 200;      // metres each microsecond
+  let GOLD, CYAN, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
+  const V = 200;      // metres each microsecond
   const ends = [{ name: "cut", g: 1 }, { name: "crushed", g: -1 }, { name: "50 Ω", g: 0 }, { name: "75 Ω", g: 0.2 }];
   const pulse = (u) => Math.exp(-((u / 0.022) ** 2));                              // u in microseconds
   const hidden = (s) => s.secret > 0;
@@ -18,6 +19,7 @@
       { label: "Check my distance", press: (s) => { s.checked = hidden(s); } }],
     change: (s, name) => { if (name === "e" || name === "") s.secret = 0; if (name === "d") s.checked = false; },
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const { d, g } = fault(s), t = s.t, secret = hidden(s), far = V * t, back = 2 * d / V;
       /* ---- the set-up ---- */
       const X = (m) => 116 + 230 * m / 120, Y = 150;
@@ -70,6 +72,7 @@
     find: [["Make the far end reach its last value in one step.", (s) => s.R === 50 || s.Rs === 50], ["Make it climb to its last value in several steps, never going past.", (s) => { const q = steps(s); return q.gl * q.gs > 0.05; }]],
     controls: [{ name: "Rs", label: "Source", min: 5, max: 200, step: 5, value: 10, show: (v) => v + " Ω" }, { name: "R", label: "Far end", min: 10, max: 400, step: 10, value: 200, show: (v) => v + " Ω" }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const q = steps(s), Y = 54;
       k.line([[90, Y], [180, Y]], k.ink, 2.5); k.box(120, Y - 10, 44, 20, k.paper); k.line([[120, Y - 10], [164, Y - 10], [164, Y + 10], [120, Y + 10], [120, Y - 10]], k.ink, 2);
       Lab.parts.coax(k, 180, 700, Y, 9);

@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  let GOLD, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
   /* The laser with its shutter just opened. n: lifted atoms, in units of what an open laser can hold; q: light between the
      mirrors, in the same units; time in units of the photon's stay. dn/dt = -nq, dq/dt = (n-1)q. */
   const STAY = 2.9, cache = {};                                    // STAY: the photon's stay in ns, 30 cm laser with one 50% mirror
@@ -14,7 +15,6 @@
     const used = 1 - n / r, peak = r - 1 - Math.log(r);
     return (cache[key] = { path: cut.filter((_, i) => i % 4 === 0 || i === cut.length - 1), t0: cut[0][0], used, peak, length: r * used / peak, top });
   }
-  const GOLD = "rgb(230, 160, 20)", RED = "rgb(230, 50, 50)";
   const rods = [{ name: "Nd:YAG", hold: 0.23, c: "#b9a7e8", beam: "rgb(150, 30, 60)", light: "infrared, 1064 nm" }, { name: "ruby", hold: 3, c: "#e2597a", beam: "rgb(230, 30, 40)", light: "red, 694 nm" }];
   const hash = (i) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
   const order = Array.from({ length: 50 }, (_, i) => i).sort((a, b) => hash(a) - hash(b));
@@ -34,6 +34,7 @@
       { name: "r", label: "Store filled to", min: 1.2, max: 5, step: 0.1, value: 2, show: (v) => Math.round(10 * v) + " atoms" },
       { name: "sh", label: "Shutter", options: ["Closed: filling", "Opens", "Always open"], value: 1 }],
     draw(k, s, t) {
+      ({ gold: GOLD, red: RED } = k);
       const rod = rods[+s.m], sh = +s.sh, u = Math.min(1, (t % 6) / 4.5), now = at(s, u), Y = 130;
       /* ---- the set-up ---- */
       k.box(90, 82, 140, 14, GOLD, sh === 1 ? 0.35 : 1); k.box(90, 164, 140, 14, GOLD, sh === 1 ? 0.35 : 1);
@@ -71,6 +72,7 @@
     find: [["Make a flash shorter than three times the photon's stay.", (s) => flash(+s.r).length < 3]],
     controls: [{ name: "r", label: "Store filled to", min: 1.2, max: 5, step: 0.1, value: 2, show: (v) => (+v).toFixed(1) + " × the limit" }],
     draw(k, s) {
+      ({ gold: GOLD, red: RED } = k);
       const f = flash(+s.r);
       const panel = (x, title, yr, yt, fn, val) => {
         const g = k.plot({ x, y: 66, w: 220, h: 200, xr: [1, 5], yr, xt: [1, 2, 3, 4, 5], yt, xl: "× the limit" });

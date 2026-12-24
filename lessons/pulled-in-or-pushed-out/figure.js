@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const mu0 = 4e-7 * Math.PI, M = [["Water", -9.0e-6, 1000, "#4aa3c9"], ["Graphite", -4.5e-4, 2200, "#55596b"], ["Copper", -9.6e-6, 8960, "#c4763a"], ["Aluminium", 2.1e-5, 2700, "#9aa3b5"], ["Liquid oxygen", 3.5e-3, 1141, "#7fb2e8"]];
+  const mu0 = 4e-7 * Math.PI, M = [["Water", -9.0e-6, 1000, "water"], ["Graphite", -4.5e-4, 2200, "#55596b"], ["Copper", -9.6e-6, 8960, "copper"], ["Aluminium", 2.1e-5, 2700, "aluminium"], ["Liquid oxygen", 3.5e-3, 1141, "#7fb2e8"]];
   const ratio = (s) => -M[s.m][1] * s.G / (mu0 * M[s.m][2] * 9.81);                 // magnetic push upwards, in units of the weight
   Lab("fig1", { h: 546, animate: true, label: "A small piece of material above a strong coil",
     say: (s) => { const r = ratio(s); return M[s.m][0] + ", field times change " + s.G + " tesla squared per metre. The coil " + (!s.G ? "does nothing yet. " : (r > 0 ? "pushes it up with " : "pulls it down with ") + Math.abs(r).toFixed(2) + " times its weight. ") + (r >= 1 ? "It floats." : "It rests on the shelf."); },
@@ -11,7 +11,7 @@
       const x = 300, r = ratio(s), y = 268 - 78 * s.y + (s.y > 0.5 ? 4 * Math.sin(1.7 * t) : 0), a = Math.min(1, 0.15 + s.G / 1500);
       for (const q of [-3, -2, -1, 0, 1, 2, 3]) { k.g.globalAlpha = a; k.line(Array.from({ length: 31 }, (_, i) => { const u = i / 30; return [x + q * (24 + 46 * u * u), 400 - 350 * u]; }), k.violet, 3.5 - 0.3 * Math.abs(q)); k.g.globalAlpha = 1; }
       Lab.parts.winding(k, x, 404, 220, 4, 22); k.text("strong coil", x + 126, 452, { c: k.soft, size: 18 }); k.line([[x - 120, 300], [x + 120, 300]], k.soft, 3);
-      k.dot(x, y, 32, M[s.m][3]); const L = 95, fr = Math.max(-1.6, Math.min(1.6, r)); k.arrow(x + 56, y, x + 56, y + L, k.ink, 5); k.text("weight", x + 70, y + 60, { size: 18 }); if (Math.abs(fr) > 0.03) { k.arrow(x - 56, y, x - 56, y - L * fr, k.red, 5); k.text("magnet", x - 70, y - L * fr / 2 + 6, { size: 18, align: "right" }); }
+      k.dot(x, y, 32, k[M[s.m][3]] || M[s.m][3]); k.ring(x, y, 32, k[M[s.m][3] + "Edge"] || k.soft, 2); const L = 95, fr = Math.max(-1.6, Math.min(1.6, r)); k.arrow(x + 56, y, x + 56, y + L, k.ink, 5); k.text("weight", x + 70, y + 60, { size: 18 }); if (Math.abs(fr) > 0.03) { k.arrow(x - 56, y, x - 56, y - L * fr, k.red, 5); k.text("magnet", x - 70, y - L * fr / 2 + 6, { size: 18, align: "right" }); }
       k.text(M[s.m][0], 560, 110, { bold: true, size: 26 }); k.text(M[s.m][1] < 0 ? "pushed out of strong fields" : "pulled into strong fields", 560, 142, { c: k.soft }); k.box(0, 498, 900, 48, k.wash); k.text("push of the coil: " + (r < 0 ? "−" : "") + (Math.abs(r) < 10 ? Math.abs(r).toFixed(2) : Math.abs(r).toFixed(0)) + " × its weight", 24, 529, { bold: true });
       k.text(r >= 1 ? "It floats" : M[s.m][1] > 0 ? "It cannot float here" : "Not enough yet", 876, 529, { bold: true, align: "right", c: r >= 1 ? k.violet : k.ink }); if (M[s.m][1] < 0) k.text("floats from " + (mu0 * M[s.m][2] * 9.81 / -M[s.m][1]).toPrecision(2).replace(/e\+?(\d+)/, (_, e) => "×10^" + e).replace("1.4×10^3", "1400").replace("1.2×10^4", "12 000") + " T²/m", 560, 190, { c: k.soft });
     } });

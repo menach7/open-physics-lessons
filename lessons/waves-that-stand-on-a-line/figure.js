@@ -1,6 +1,7 @@
 (function () {
   "use strict";
-  const GOLD = "rgb(230, 160, 20)", CYAN = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)", LEN = 4;      // metres of line; at 100 MHz a wave in it is 2 m long
+  let GOLD, CYAN, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
+  const LEN = 4;      // metres of line; at 100 MHz a wave in it is 2 m long
   const ends = [{ name: "short", g: -1, back: ["all of it,", "turned over"] }, { name: "open", g: 1, back: ["all of it,", "the same way up"] },
     { name: "50 Ω", g: 0, back: ["nothing"] }, { name: "150 Ω", g: 0.5, back: ["half of it,", "the same way up"] }];
   /* the two waves at x metres from the source, at the moment w; a wave that runs right is cos(kx - wt), and k is pi for each metre */
@@ -15,6 +16,7 @@
       { name: "x", label: "Probe at", min: 0, max: LEN, step: 0.05, value: 2.3, show: (v) => (+v).toFixed(2) + " m" }],
     change: (s, name) => { if (name === "e" || name === "") { s.found = []; s.from = +s.x; } if (swing(ends[+s.e].g, +s.x) < 0.08) s.found.push(+s.x); },
     draw(k, s, t) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const e = +s.e, g = ends[e].g, x = +s.x, w = 2.4 * t, A = swing(g, x), Y = 130, X = (m) => 110 + 120 * m, P = X(x);
       /* ---- the set-up ---- */
       k.box(20, Y - 24, 70, 48, k.paper); k.line([[20, Y - 24], [90, Y - 24], [90, Y + 24], [20, Y + 24], [20, Y - 24]], k.ink, 2);
@@ -59,6 +61,7 @@
     controls: [{ name: "R", label: "Resistance", min: 0, max: 500, step: 5, value: 150, show: (v) => v + " Ω" },
       { name: "X", label: "Coil or capacitor", min: -100, max: 100, step: 5, value: 0, show: (v) => (+v === 0 ? "none" : +v > 0 ? "coil, " + v + " Ω" : "capacitor, " + -v + " Ω") }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const q = bounce(s), R = +s.R, X = +s.X, Y = 50;
       for (const d of [-10, 10]) k.line([[80, Y + d], [560, Y + d]], d < 0 ? GOLD : k.soft, 3);
       k.text("50 Ω line", 320, Y - 24, { align: "center", c: k.soft, size: 16 });

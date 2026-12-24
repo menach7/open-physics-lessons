@@ -7,7 +7,7 @@
   /* the colours that fit: a mirror moved outwards makes the way longer, so every tooth slides to a lower frequency */
   const teeth = (L, move, span) => { const sp = spacing(L), out = []; for (let m = -60; m <= 60; m++) { const f = m * sp - move / 316 * sp; if (Math.abs(f) <= span) out.push(f); } return out; };
   const lasing = (s, L) => teeth(L, +s.move, 3).filter((f) => +s.r * bell(f) > 1.001);
-  const colour = (f) => (f > 0.02 ? "rgb(110, 90, 230)" : f < -0.02 ? "rgb(225, 60, 80)" : "rgb(140, 140, 170)");
+  const colour = (k, f) => (f > 0.02 ? k.violet : f < -0.02 ? k.red : k.soft);
   const words = (n) => (n === 0 ? "no colour: the laser is dark" : n === 1 ? "1 colour" : n + " colours");
 
   Lab("fig1", { h: 555, foot: true, animate: true, label: "A gas tube between two mirrors and a colour meter; the waves that fit between the mirrors; and the gain, the loss and the colours that fit",
@@ -27,7 +27,7 @@
       k.text("mirror on a fine screw", Math.max(240, Math.min(mx + 6, 610)), Y - 70, { align: "center", c: k.soft, size: 16 });
       if (on) { k.line([[x0, Y], [x1, Y]], k.red, 4); k.line([[mx + 14, Y - 9], [720, Y - 9]], k.red, 2.5); }
       k.box(720, Y - 60, 156, 100, "#12131a");
-      for (const f of run) { const h = 8 + 80 * Math.min(1, (+s.r * bell(f) - 1) / 2); k.box(798 + 34 * f - 2, Y + 36 - h, 4, h, colour(f)); }
+      for (const f of run) { const h = 8 + 80 * Math.min(1, (+s.r * bell(f) - 1) / 2); k.box(798 + 34 * f - 2, Y + 36 - h, 4, h, colour(k, f)); }
       k.text("colour meter", 798, Y + 62, { align: "center", c: k.soft, size: 16 });
       const fl = x0 - 16, fr = mx + 14;      // the panel shows the whole way from mirror to mirror, so the frame holds both mirrors
       k.line([[fl, Y - 38], [fr, Y - 38], [fr, Y + 38], [fl, Y + 38], [fl, Y - 38]], k.ink, 2); k.line([[fl, Y + 38], [20, 236]], k.soft, 1.5); k.line([[fr, Y + 38], [330, 236]], k.soft, 1.5);
@@ -37,17 +37,17 @@
       k.box(38, 278, 6, 210, k.ink); k.box(306, 278, 6, 210, k.ink);
       const show = run.slice().sort((a, b) => Math.abs(a) - Math.abs(b)).slice(0, 4).sort((a, b) => a - b);
       show.forEach((f, i) => { const y = 304 + 52 * i, n = 6 + Math.round((f - show[0]) / sp), pts = [], beat = Math.cos(t * 5 + i);
-        for (let q = 0; q <= 262; q += 3) pts.push([44 + q, y - 19 * beat * Math.sin(Math.PI * n * q / 262)]); k.line(pts, colour(f), 2.5); });
+        for (let q = 0; q <= 262; q += 3) pts.push([44 + q, y - 19 * beat * Math.sin(Math.PI * n * q / 262)]); k.line(pts, colour(k, f), 2.5); });
       if (!on) k.text("none grows", 175, 386, { align: "center", c: k.soft, size: 17 });
       if (run.length > 4) k.text("(four of them are drawn)", 175, 508, { align: "center", c: k.soft, size: 15 });
       k.text("really " + (Math.round(2 * L / 100 / LAM / 1000) * 1000).toLocaleString("en-US").replace(/,/g, " ") + " loops, not a handful", 175, 532, { align: "center", c: k.soft, size: 14 });
       /* ---- gain, loss and the comb ---- */
       const g = k.plot({ x: 410, y: 268, w: 460, h: 196, xr: [-2.5, 2.5], yr: [0, 3.2], xt: [-2, -1, 0, 1, 2], yt: [0, 1, 2, 3], xl: "frequency, GHz from the middle of the line", yl: "gain ÷ loss" });
       for (const f of teeth(L, +s.move, 2.5)) k.line([[g.X(f), g.Y(0)], [g.X(f), g.Y(0.35)]], k.soft, 2);
-      g.curve((f) => +s.r * bell(f), "rgb(235, 130, 40)", 3, null, 300);
+      g.curve((f) => +s.r * bell(f), k.orange, 3, null, 300);
       k.line([[g.X(-2.5), g.Y(1)], [g.X(2.5), g.Y(1)]], k.ink, 2, [7, 5]); k.text("loss", g.X(2.45), g.Y(1) - 8, { align: "right", size: 16 });
       k.text("gas gain", g.X(-2.4), g.Y(2.85), { size: 16, c: k.soft });
-      for (const f of run) { k.line([[g.X(f), g.Y(0)], [g.X(f), g.Y(+s.r * bell(f))]], colour(f), 4); k.dot(g.X(f), g.Y(+s.r * bell(f)), 5, colour(f)); }
+      for (const f of run) { k.line([[g.X(f), g.Y(0)], [g.X(f), g.Y(+s.r * bell(f))]], colour(k, f), 4); k.dot(g.X(f), g.Y(+s.r * bell(f)), 5, colour(k, f)); }
       k.foot(words(run.length));
     } });
 
@@ -71,9 +71,9 @@
       const g = k.plot({ x: 80, y: 44, w: 780, h: 248, xr: [-2, 2], yr: [0, 3.2], xt: [-2, -1, 0, 1, 2], yt: [0, 1, 2, 3], xl: "frequency, GHz from the middle of the line", yl: "gain ÷ loss" });
       for (const f of teeth(L2, +s.move, 2)) k.line([[g.X(f), g.Y(0)], [g.X(f), g.Y(0.25)]], k.soft, 2);
       g.curve((f) => r * bell(f), k.soft, 2, [6, 5], 400);
-      g.curve(st.gain, "rgb(235, 130, 40)", 3.5, null, 800);
+      g.curve(st.gain, k.orange, 3.5, null, 800);
       k.line([[g.X(-2), g.Y(1)], [g.X(2), g.Y(1)]], k.ink, 2, [7, 5]); k.text("loss", g.X(1.96), g.Y(1) - 8, { align: "right", size: 16 });
-      for (const f of st.run) { k.line([[g.X(f), g.Y(0)], [g.X(f), g.Y(1)]], colour(f), 4); k.dot(g.X(f), g.Y(1), 6, colour(f)); }
+      for (const f of st.run) { k.line([[g.X(f), g.Y(0)], [g.X(f), g.Y(1)]], colour(k, f), 4); k.dot(g.X(f), g.Y(1), 6, colour(k, f)); }
       k.foot(words(st.run.length));
       k.text("grey dashes: the gain with no laser light. orange: what is left while it shines", 450, 382, { align: "center", c: k.soft, size: 16 });
     } });

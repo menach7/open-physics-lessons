@@ -1,6 +1,7 @@
 (function () {
   "use strict";
-  const RED = "rgb(230, 50, 50)", L = 1.5, C = 299792458;
+  let RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
+  const L = 1.5, C = 299792458;
   const hash = (i) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
   const phase = (s, j) => (+s.p === 1 ? 0 : 2 * Math.PI * hash(j + 3));
   /* The light's strength at time x (radians of one round trip), in units of its average: N equal colours, evenly spaced. */
@@ -13,6 +14,7 @@
     find: [["Make a peak at least 20 times the average.", (s) => peak(s) >= 20], ["With 20 colours or more, have no clear peak: nothing over 8 times the average.", (s) => +s.N >= 20 && peak(s) <= 8]],
     controls: [{ name: "N", label: "Number of colours", min: 1, max: 50, step: 1, value: 5 }, { name: "p", label: "Their crests", options: ["At random", "In step (locked)"], value: 1 }],
     draw(k, s, t) {
+      ({ red: RED } = k);
       const N = +s.N, locked = +s.p === 1, Y = 128, m = peak(s);
       /* ---- the set-up ---- */
       k.box(36, Y - 34, 10, 68, k.ink); k.box(350, Y - 34, 10, 68, k.ink);
@@ -57,6 +59,7 @@
     find: [["Make a flash of only three swings.", (s) => short(10 ** +s.b) / PERIOD <= 3.05]],
     controls: [{ name: "b", label: "Width of the band", min: 0, max: 2.48, step: 0.01, value: 1.7, show: (v) => Math.round(10 ** v) + " nm" }],
     draw(k, s) {
+      ({ red: RED } = k);
       const nm = 10 ** +s.b, dt = short(nm), W = Math.max(30, 1.5 * dt), many = W / PERIOD > 45;
       const step = W > 800 ? 500 : W > 300 ? 200 : W > 120 ? 100 : W > 45 ? 20 : 10;
       const ticks = []; for (let v = -Math.floor(W / step) * step; v <= W; v += step) ticks.push(v);

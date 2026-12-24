@@ -1,6 +1,7 @@
 (function () {
   "use strict";
-  const GOLD = "rgb(230, 160, 20)", CYAN = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)", PI = Math.PI, RAD = PI / 180;
+  let GOLD, CYAN, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
+  const PI = Math.PI, RAD = PI / 180;
   const STUFF = [{ name: "water", n: 1.333 }, { name: "window glass", n: 1.5 }, { name: "diamond", n: 2.42 }];
   /* light in air meeting a surface of index n at i degrees from straight on. s: the field swings out of the page; p: in it.
      r and t are the heights of the returning and the passing field, for a height of 1 going in. */
@@ -19,6 +20,7 @@
       { name: "w", label: "Field swings", options: ["in the page", "out of the page"], value: 0 },
       { name: "a", label: "Angle", min: 0, max: 89, step: 1, value: 30, show: (v) => v + "° from straight on" }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const q = meet(STUFF[+s.m].n, +s.a), out = +s.w === 1, R = out ? q.Rs : q.Rp;
       /* ---- the set-up ---- */
       const ox = 190, oy = 250, L = 165;
@@ -51,7 +53,7 @@
         if (out) { k.ring(x, y, 8, CYAN, 2); k.dot(x, y, 3, CYAN); }
         else { const [ex, ey] = rays[2].e; k.line([[x - 16 * ex, y - 16 * ey], [x + 16 * ex, y + 16 * ey]], CYAN, 2.5); k.dot(x, y, 5, CYAN); } }
       k.text("blue: electrons swinging", 434, Y + 26, { c: k.soft, size: 15 });
-      k.text("yellow: going in · red: coming back", 652, 68, { align: "center", c: k.soft, size: 15 });
+      k.text("gold: going in · red: coming back", 652, 68, { align: "center", c: k.soft, size: 15 });
       /* what joins at the surface: the parts of the field that lie along it */
       const inn = out ? 1 : q.ci, back = out ? q.rs : -q.rp * q.ci, on = out ? q.ts : q.tp * q.ct;
       k.text("the field along the surface must join:", 652, 374, { align: "center", bold: true, size: 16 });
@@ -68,6 +70,7 @@
     controls: [{ name: "m", label: "Surface", options: STUFF.map((q) => q.name), value: 1 },
       { name: "a", label: "Angle", min: 0, max: 90, step: 0.5, value: 45, show: (v) => v + "°" }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const n = STUFF[+s.m].n, a = +s.a, q = meet(n, a);
       const p = k.plot({ x: 80, y: 56, w: 780, h: 270, xr: [0, 90], yr: [0, 1], xt: [0, 30, 60, 90], yt: [0, 0.25, 0.5, 0.75, 1], xl: "angle from straight on (degrees)", yl: "share that comes back" });
       p.curve((v) => meet(n, v).Rs, CYAN, 3); p.curve((v) => meet(n, v).Rp, GOLD, 3); p.curve((v) => avg(n, v), k.ink, 2, [7, 6]);

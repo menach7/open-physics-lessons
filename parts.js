@@ -16,9 +16,9 @@
     },
     halfMirror(k, x, y, len, deg, face = 1) {
       const p = plate(x, y, len, 10, deg), n = [-Math.sin(deg * Math.PI / 180), Math.cos(deg * Math.PI / 180)];
-      k.area(p, k.cyan, 0.25); k.line(closed(p), k.cyan, 1.2); k.line(plate(x + 5 * face * n[0], y + 5 * face * n[1], len, 0, deg).slice(0, 2), k.cyan, 4);
+      k.area(p, k.glass, 0.25); k.line(closed(p), k.glass, 1.2); k.line(plate(x + 5 * face * n[0], y + 5 * face * n[1], len, 0, deg).slice(0, 2), k.glass, 4);
     },
-    glass(k, p) { k.area(p, k.cyan, 0.18); k.line(closed(p), k.soft, 1.5); },
+    glass(k, p) { k.area(p, k.glass, 0.18); k.line(closed(p), k.glassEdge, 1.5); },
     /* A bar magnet: N red, S blue, in every lesson. Middle at (x, y), len long and t thick; deg points from S to N. */
     magnet(k, x, y, len, t, deg = -90, letters = false) {
       const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180);
@@ -38,21 +38,21 @@
     },
     /* A coil of copper wire seen edge on: n turns, the first with its top at y, w wide, `gap` apart. */
     winding(k, x, y, w, n, gap) {
-      for (let i = 0; i < n; i++) { const top = y + gap * i; k.box(x - w / 2, top, w, 14, "#c4763a"); k.box(x - w / 2, top + 1, w, 3, "#ecaa72"); k.line([[x - w / 2, top + 14], [x + w / 2, top + 14]], "#8a4f22", 2); }
+      for (let i = 0; i < n; i++) { const top = y + gap * i; k.box(x - w / 2, top, w, 14, k.copper); k.box(x - w / 2, top + 1, w, 3, k.copperLit); k.line([[x - w / 2, top + 14], [x + w / 2, top + 14]], k.copperEdge, 2); }
     },
     /* Half of one turn of copper wire, or of a metal ring, seen a little from above: rx wide, ry deep, w thick. front: the half nearer to us. */
     turn(k, x, y, rx, ry, front, w = 8) {
       const g = k.g, [from, to] = front ? [0, Math.PI] : [Math.PI, 2 * Math.PI], arc = (dy, width, c) => { g.beginPath(); g.ellipse(x, y + dy, rx, ry, 0, from, to); g.strokeStyle = c; g.lineWidth = width; g.stroke(); };
-      g.globalAlpha = front ? 1 : 0.5; arc(0, w, "#c4763a"); if (front) arc(-w / 4, w / 4, "#ecaa72"); g.globalAlpha = 1;      // set back by hand: a figure's list does not undo it
+      g.globalAlpha = front ? 1 : 0.5; arc(0, w, k.copper); if (front) arc(-w / 4, w / 4, k.copperLit); g.globalAlpha = 1;      // set back by hand: a figure's list does not undo it
     },
     /* A pipe cut along its length, from y0 to y1: its middle at x, r to the inner side of each wall, walls w thick, of the colour c. */
-    pipe(k, x, y0, y1, r, w, c) {
-      for (const l of [x - r - w, x + r]) { k.box(l, y0, w, y1 - y0, c); k.line([[l, y0], [l + w, y0], [l + w, y1], [l, y1], [l, y0]], k.soft, 1); }
+    pipe(k, x, y0, y1, r, w, c, edge = k.soft) {
+      for (const l of [x - r - w, x + r]) { k.box(l, y0, w, y1 - y0, c); k.line([[l, y0], [l + w, y0], [l + w, y1], [l, y1], [l, y0]], edge, 1); }
     },
     /* A lens that gathers light, h tall, its middle at (x, y), bulging b to each side. */
     lens(k, x, y, h, b = 17) {
       const arc = (sg) => Array.from({ length: 41 }, (_, i) => { const u = i / 20 - 1; return [x + sg * b * (1 - u * u), y + u * h / 2]; });
-      k.area([...arc(1), ...arc(-1).reverse()], k.cyan, 0.25); k.line(arc(1), k.cyan, 2); k.line(arc(-1), k.cyan, 2);
+      k.area([...arc(1), ...arc(-1).reverse()], k.glass, 0.25); k.line(arc(1), k.glass, 2); k.line(arc(-1), k.glass, 2);
     },
     /* A screen seen edge on, from y0 to y1; the light falls on its darker side, `face` -1 left or 1 right. */
     screen(k, x, y0, y1, face = -1) { k.box(x - 4, y0, 8, y1 - y0, k.line_); k.line([[x + 4 * face, y0], [x + 4 * face, y1]], k.ink, 2.5); },
@@ -66,7 +66,7 @@
     /* Copper, cut along a face of its cube: face-centred cubic, a = 3.615 Å, surface (100), cut (001). In ångström: row, between
        atoms in a column; layer, between columns; shift, how far every second column is moved; r, an atom's radius. free: free
        electrons for each atom. */
-    copper: { row: 3.615, layer: 1.808, shift: 1.808, r: 1.28, free: 1, c: "#d07a45" },
+    copper: { row: 3.615, layer: 1.808, shift: 1.808, r: 1.28, free: 1, get c() { return Lab.now().copper; } },
     /* One atom: a ball of radius r, in the colour c. */
     atom(k, x, y, r, c) {
       const ball = Array.from({ length: 21 }, (_, i) => [x + r * Math.cos(2 * Math.PI * i / 20), y + r * Math.sin(2 * Math.PI * i / 20)]);

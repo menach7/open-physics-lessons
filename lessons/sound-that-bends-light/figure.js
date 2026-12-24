@@ -44,7 +44,7 @@
       k.box(sx, 40, 10, 270, k.soft, 0.6); k.text("screen", sx + 5, 30, { align: "center", c: k.soft, size: 18 });
       k.dot(sx - 2, yS, 9, RED(0.15 + 0.85 * (1 - e))); k.dot(sx - 2, yB, 9, RED(0.15 + 0.85 * e));
       k.text("new spot", sx + 17, yB + 6, { size: 16 }); if (yS - yB > 20) k.text("straight", sx + 17, yS + 6, { size: 16 });
-      k.ring(cx, cy, 9, "#8a8fa8", 3);
+      k.ring(cx, cy, 9, k.soft, 3);
       Lab.parts.frame(k, [cx - 14, cy - 14, cx + 14, cy + 14], [466, 56], [466, 444]);
       /* ---- inside: a small piece of the crystal ---- */
       const L0 = 466, R0 = 890, zx = 678, zy = 232;

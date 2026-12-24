@@ -31,7 +31,7 @@
       k.line([[cx, cy], [352, cy + 21]], RED(0.12 + 0.88 * (1 - e)), 4); k.line([[cx, cy], [352, cy - 62]], RED(0.08 + 0.92 * e), 4);
       k.box(352, cy - 80, 26, 36, k.ink, 0.25 + 0.6 * e); k.line([[352, cy - 80], [378, cy - 80], [378, cy - 44], [352, cy - 44], [352, cy - 80]], k.ink, 2);
       k.text("detector", 365, cy - 20, { align: "center", c: k.soft, size: 17 });
-      k.ring(cx, cy, 9, "#8a8fa8", 3);
+      k.ring(cx, cy, 9, k.soft, 3);
       /* the source and its switch */
       const yw = up ? y2 + 16 : y1 - 16;
       k.box(108, 370, 164, 50, k.paper); k.line([[108, 370], [272, 370], [272, 420], [108, 420], [108, 370]], k.ink, 2);

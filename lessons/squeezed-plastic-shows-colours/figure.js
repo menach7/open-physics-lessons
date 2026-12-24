@@ -35,7 +35,7 @@
     k.text(s.m ? "glass ruler" : "polycarbonate ruler", 210, 366, { align: "center", c: k.soft, size: 18 });
     k.text("30 mm high, 3 mm thick", 210, 390, { align: "center", c: k.soft, size: 18 });
     const px = 215, py = BY - s.y * BH / 30 + sag(s, px);
-    k.ring(px, py, 7, "#8a8fa8", 3);
+    k.ring(px, py, 7, k.soft, 3);
     Lab.parts.frame(k, [px - 12, py - 12, px + 12, py + 12], [470, 56], [470, 416]);
   }
 

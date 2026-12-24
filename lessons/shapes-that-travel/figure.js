@@ -1,6 +1,7 @@
 (function () {
   "use strict";
-  const GOLD = "rgb(230, 160, 20)", CYAN = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)", PI = Math.PI;
+  let GOLD, CYAN, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
+  const PI = Math.PI;
   const NA = 0.12, NGLASS = 1.46, LAMS = [633, 850, 1310, 1550];
   const Vof = (a, l) => 2 * PI * a * NA / (l / 1000);
 
@@ -64,6 +65,7 @@
       { name: "a", label: "Core radius", min: 2, max: 10, step: 0.1, value: 4.1, show: (v) => (+v).toFixed(1) + " µm" },
       { name: "m", label: "Pattern", min: 1, max: 6, step: 1, value: 1, show: (v, s) => Math.min(+v, count(s)) + " of " + count(s), when: (s) => count(s) > 1 }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const p = state(s), lam = LAMS[+s.w], light = lam < 700 ? RED : "#c4586a", Y = 96;
       const at = (x, y) => { const r = Math.hypot(x, y) / p.a, c = r > 0 ? Math.cos(p.q.l * Math.atan2(y, x)) : 1; return (p.t.at(r) * c) ** 2; };
       /* ---- the set-up ---- */
@@ -95,7 +97,7 @@
     } });
 
   /* the first four patterns' shares for V from 1 to 6, worked out once */
-  const CURVES = [[0, 1, GOLD], [1, 1, CYAN], [2, 1, "#888"], [0, 2, RED]].map(([l, m, c]) => {
+  const CURVES = [[0, 1, "gold"], [1, 1, "cyan"], [2, 1, "soft"], [0, 2, "red"]].map(([l, m, c]) => {
     const pts = [];
     for (const V of [2.41, 2.43, 2.46, 3.84, 3.86, ...Array.from({ length: 51 }, (_, i) => 1 + i / 10)].sort((a, b) => a - b)) { const q = modes(V).find((p) => p.l === l && p.m === m); if (q) pts.push([V, share(q)]); }
     return [pts, c];
@@ -119,6 +121,7 @@
     find: [["Find a length, past the first, at which the end of the fibre looks as it did at the start.", (s) => +s.z > 0.25 && off(+s.z) < 0.2]],
     controls: [{ name: "z", label: "Length", min: 0, max: FAR, step: 0.01, value: 0.13, show: (v) => (+v).toFixed(2) + " mm" }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const q = setUp(), z = +s.z, X = (v) => 60 + 400 * v, Yc = 100, U = 6, HALFW = 10;
       k.text("red light in the 4.1 µm core, seen from the side", 60, 26, { bold: true, size: 17 });
       picture(k, strip, (x, y) => q.I((0.5 - y) * 2 * HALFW, 0, x * FAR), 60, Yc - HALFW * U, 800, 2 * HALFW * U);
@@ -131,9 +134,9 @@
       k.text("cut at the line", 160, 424, { align: "center", c: k.soft, size: 16 });
       /* ---- the shares against V ---- */
       const P = k.plot({ x: 360, y: 232, w: 500, h: 160, xr: [1, 6], yr: [0, 1], xt: [1, 2, 3, 4, 5, 6], yt: [0, 0.5, 1], xl: "V (grows with a thicker core or bluer light)", yl: "share of a pattern's light in the core" });
-      CURVES.forEach(([pts, c]) => k.line(pts.map(([v, y]) => [P.X(v), P.Y(y)]), c, 2.5));
+      CURVES.forEach(([pts, c]) => k.line(pts.map(([v, y]) => [P.X(v), P.Y(y)]), k[c], 2.5));
       const V = Vof(AC, 633); k.line([[P.X(V), P.Y(0)], [P.X(V), P.Y(1)]], k.soft, 1.5, [5, 5]);
-      for (const [v, y, str, c] of [[1.55, 0.34, "1st", GOLD], [3.0, 0.24, "2nd", CYAN], [4.45, 0.33, "3rd", "#888"], [5.45, 0.22, "4th", RED]]) k.text(str, P.X(v), P.Y(y), { align: "center", c, size: 16, bold: true });
+      for (const [v, y, str, c] of [[1.55, 0.34, "1st", GOLD], [3.0, 0.24, "2nd", CYAN], [4.45, 0.33, "3rd", k.soft], [5.45, 0.22, "4th", RED]]) k.text(str, P.X(v), P.Y(y), { align: "center", c, size: 16, bold: true });
       k.foot("repeats every " + q.beat.toFixed(2) + " mm", "here: " + (Math.cos(2 * PI * z / q.beat) > 0.3 ? "leaning right" : Math.cos(2 * PI * z / q.beat) < -0.3 ? "leaning left" : "even"), "");
     } });
 })();

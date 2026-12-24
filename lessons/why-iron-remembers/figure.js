@@ -25,7 +25,7 @@
     draw(k, s) {
       /* the set-up: the bar in its coil, the supply and the meter, the flame. Field up: the current climbs the coil and runs to the
          right across its front, so anticlockwise seen from above, which puts the field up (the right-hand rule). */
-      const BX = 175, h = field(s), K = s.T / 100 * CURIE, way = h > 0.005 ? 1 : h < -0.005 ? -1 : 0, steel = "#8a8f9e";
+      const BX = 175, h = field(s), K = s.T / 100 * CURIE, way = h > 0.005 ? 1 : h < -0.005 ? -1 : 0, steel = k.steel;
       const name = (str, x, y, o) => k.text(str, x, y, { c: k.soft, size: 18, align: "center", ...o });
       const front = (y0) => Array.from({ length: 17 }, (_, i) => { const u = i / 16; return [BX - 40 * Math.cos(Math.PI * u), y0 - 13 * u + 10 * Math.sin(Math.PI * u)]; });
       const rear = (y0) => Array.from({ length: 17 }, (_, i) => { const u = i / 16; return [BX + 40 * Math.cos(Math.PI * u), y0 - 13 - 13 * u - 10 * Math.sin(Math.PI * u)]; });

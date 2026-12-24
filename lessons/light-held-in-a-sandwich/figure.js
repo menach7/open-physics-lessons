@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const GOLD = "rgb(230, 160, 20)", CYAN = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)";
+  let GOLD, CYAN, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
   const hash = (i) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
   const LAM = 0.85, N1 = 3.6, n2 = (al) => N1 - (0.2 / 30) * al;                 // index of the outer layers; al: aluminium in percent
   const span = (d, al) => (2 * Math.PI * d / LAM) * Math.sqrt(N1 * N1 - n2(al) ** 2);
@@ -25,6 +25,7 @@
     controls: [{ name: "d", label: "Thickness of the layer", min: 0.02, max: 0.5, step: 0.01, value: 0.1, show: (v) => (+v).toFixed(2) + " µm" },
       { name: "al", label: "Aluminium outside", min: 0, max: 40, step: 5, value: 30, show: (v) => v + "%" }],
     draw(k, s, t) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const d = +s.d, al = +s.al, x = al / 100, held = al > 0, G = share(d, al);
       /* ---- the chip cut open, thicknesses to scale: 40 units for one micrometre ---- */
       const U = 40, mid = 150, h = d * U, top = mid - h / 2, bot = mid + h / 2;
@@ -65,6 +66,7 @@
     find: [["Find the thickness that needs the least current.", (s) => Math.abs(+s.d - 0.055) <= 0.008]],
     controls: [{ name: "d", label: "Thickness of the layer", min: 0.02, max: 0.5, step: 0.005, value: 0.2, show: (v) => (+v).toFixed(3) + " µm" }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const g = k.plot({ x: 80, y: 46, w: 780, h: 290, xr: [0, 0.5], yr: [0, 8], xt: [0, 0.1, 0.2, 0.3, 0.4, 0.5], yt: [0, 2, 4, 6, 8], xl: "thickness of the layer (µm)", yl: "current needed (kA on each cm²)" });
       const curve = (fn, c, w, dash) => k.line(Array.from({ length: 193 }, (_, i) => { const d = 0.02 + 0.48 * i / 192; return [g.X(d), g.Y(Math.min(8, fn(parts(d, 30))))]; }), c, w, dash);
       curve((p) => p.fill, CYAN, 2.5, [7, 5]); curve((p) => p.gain, GOLD, 2.5, [2, 4]); curve((p) => p.fill + p.gain, RED, 3.5);

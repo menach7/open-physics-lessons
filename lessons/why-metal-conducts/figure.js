@@ -84,9 +84,9 @@
 
   /* The set-up: a battery, a lamp, a current meter, and the rod clamped into a gap. */
   function circuit(k, s) {
-    const g = glow(s), rod = [Lab.parts.copper.c, "#9fd3e6", "#6f7687"][s.m];
+    const g = glow(s), rod = [k.copper, k.glass, "#6f7687"][s.m];
     k.line(way.slice(0, 4).concat([[304, 186]]), k.soft, 3); k.line([[304, 330], [304, 420], [217, 420]], k.soft, 3);
-    const body = [[292, 200], [316, 200], [316, 316], [292, 316]]; k.area(body, rod, s.m === 1 ? 0.55 : 1); k.line([...body, body[0]], k.ink, 2);
+    const body = [[292, 200], [316, 200], [316, 316], [292, 316]]; k.area(body, rod, s.m === 1 ? 0.35 : 1); k.line([...body, body[0]], k.ink, 2);
     for (const y of [186, 314]) k.area([[286, y], [322, y], [322, y + 16], [286, y + 16]], k.ink, 1);                         // the clamps
     if (current(s) > 0.001) { const len = way.slice(1).map((q, i) => Math.hypot(q[0] - way[i][0], q[1] - way[i][1])), all = len.reduce((a, b) => a + b, 0);      // below 1 mA nothing would be seen to move
       for (let i = 0; i < 18; i++) { let d = ((s.q * 0.06 + i / 18) % 1) * all, j = 0; while (d > len[j]) d -= len[j++]; const x = way[j][0] + (way[j + 1][0] - way[j][0]) * d / len[j], y = way[j][1] + (way[j + 1][1] - way[j][1]) * d / len[j]; if (!(x > 290 && y > 184 && y < 332)) k.dot(x, y, 5, k.violet); } }

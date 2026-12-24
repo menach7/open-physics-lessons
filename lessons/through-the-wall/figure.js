@@ -50,7 +50,7 @@
     controls: [{ name: "d", label: "Gap", min: 0.3, max: 1.2, step: 0.01, value: 0.5, show: (v) => v.toFixed(2) + " nm" },
       { name: "phi", label: "Work function", min: 3, max: 6, step: 0.1, value: 4.5, show: (v) => v.toFixed(1) + " eV" }],
     draw(k, s) {
-      const kap = Q * Math.sqrt(s.phi), lg = (d) => -2 * kap * (d - 0.3) / Math.LN10, metal = Lab.parts.copper.c, W = "#8a8f9e";
+      const kap = Q * Math.sqrt(s.phi), lg = (d) => -2 * kap * (d - 0.3) / Math.LN10, metal = Lab.parts.copper.c, W = k.steel;
       const name = (str, x, y, o) => k.text(str, x, y, { c: k.soft, size: 18, align: "center", ...o });
       /* the set-up: the tip over the surface, a battery and a current meter. The tip's gap is drawn far too wide. */
       const X0 = 150, floor = 268, end = floor - 6 - 20 * s.d;

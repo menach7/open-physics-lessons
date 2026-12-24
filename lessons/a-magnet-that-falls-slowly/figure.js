@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const mu = 4e-7 * Math.PI, m = 0.8125, Mg = 5.89e-3 * 9.81, a = 0.007, kinds = [["Copper", 1.68e-8, "#c4763a"], ["Aluminium", 2.65e-8, "#9aa3b5"], ["Copper at −196 °C", 0.2e-8, "#c4763a"]];
+  const mu = 4e-7 * Math.PI, m = 0.8125, Mg = 5.89e-3 * 9.81, a = 0.007, kinds = [["Copper", 1.68e-8, "copper"], ["Aluminium", 2.65e-8, "aluminium"], ["Copper at −196 °C", 0.2e-8, "copper"]];
   const drag = (s) => 45 / 1024 * (mu * m) ** 2 * s.w * 1e-3 / (kinds[s.m][1] * a ** 4), speed = (s) => Mg / drag(s);
   Lab("fig1", { h: 610, animate: true, label: "Two magnets falling through two pipes",
     say: (s) => kinds[s.m][0].replace(/^(\w+)/, "$1 pipe") + " with a wall of " + s.w.toFixed(1) + " millimetres. The magnet falls at " + (100 * speed(s)).toFixed(1) + " centimetres per second and needs " + (1 / speed(s)).toFixed(0) + " seconds for one metre. In plastic it needs less than half a second.",
@@ -10,7 +10,7 @@
     step(s, dt) { s.T += dt; s.ph += dt; s.z = Math.min(1.08, s.z + speed(s) * dt); },
     draw(k, s) {
       const Y = (z) => 60 + 420 * z, magnet = (x, y) => Lab.parts.magnet(k, x, y, 32, 30, 90), free = Math.min(1.08, 4.905 * s.T * s.T), w = 6 + 4 * s.w;
-      for (const [x, c, ww] of [[200, k.line_, 9], [470, kinds[s.m][2], w]]) Lab.parts.pipe(k, x, 50, 480, 22, ww, c);
+      for (const [x, c, ww, edge] of [[200, k.line_, 9, k.soft], [470, k[kinds[s.m][2]], w, k[kinds[s.m][2] + "Edge"]]]) Lab.parts.pipe(k, x, 50, 480, 22, ww, c, edge);
       if (free < 1) magnet(200, Y(free) + 4); const y = Y(s.z) + 4; if (s.z < 1) magnet(470, y);
       if (s.z < 1) for (const [d, dir] of [[-34, -1], [34, 1]]) for (const j of [0, 1]) { const yy = y + d + j * Math.sign(d) * 16; if (yy < 54 || yy > 476) continue; const g = k.g; g.globalAlpha = j ? 0.45 : 1; g.strokeStyle = k.violet; g.lineWidth = 4; g.beginPath(); g.ellipse(470, yy, 24 + w / 2, 8, 0, 0, Math.PI); g.stroke(); const u = ((s.ph * 0.8 * dir) % 1 + 1) % 1, q = Math.PI * (0.15 + 0.7 * u), X = 470 - (24 + w / 2) * Math.cos(q), V = yy + 8 * Math.sin(q); k.arrow(X - 9 * dir, V, X + 9 * dir, V, k.violet, 4); g.globalAlpha = 1; }
       k.text("plastic", 200, 516, { align: "center" }); k.text(kinds[s.m][0].toLowerCase(), 470, 516, { align: "center" }); k.text(free < 1.08 ? "falling" : "through in 0.45 s", 200, 544, { align: "center", c: k.soft, size: 18 }); k.text(s.z < 1 ? s.T.toFixed(1) + " s so far" : "through in " + (1 / speed(s)).toFixed(1) + " s", 470, 544, { align: "center", c: k.soft, size: 18 });

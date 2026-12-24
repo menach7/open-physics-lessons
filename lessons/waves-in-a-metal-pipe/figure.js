@@ -1,6 +1,7 @@
 (function () {
   "use strict";
-  const GOLD = "rgb(230, 160, 20)", CYAN = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)", PI = Math.PI, C = 2.998e8;
+  let GOLD, CYAN, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
+  const PI = Math.PI, C = 2.998e8;
   const freq = (u) => 1e6 * Math.pow(10, (u - 6) / 20), words = (f) => (f < 1e8 ? +(f / 1e6).toPrecision(2) : Math.round(f / 1e6)) + " MHz";
   const long = (f) => { const l = C / f; return l >= 10 ? Math.round(l) + " m" : l.toFixed(1) + " m"; };
   const uOf = (f) => Math.round(6 + 20 * Math.log10(f / 1e6));      // 1 MHz, 100 MHz and 1 GHz are steps of the slider
@@ -16,6 +17,7 @@
       { name: "d", label: "Mark at", min: 0, max: 20, step: 0.2, value: 10, show: (v) => (+v).toFixed(1) + " m" },
       { press: (s) => { s.u = uOf(1e6); }, label: "AM radio" }, { press: (s) => { s.u = uOf(1e8); }, label: "FM radio" }, { press: (s) => { s.u = uOf(1e9); }, label: "a phone" }],
     draw(k, s, t) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const q = tunnel(s), d = +s.d;
       /* ---- the set-up ---- */
       k.area(Array.from({ length: 41 }, (_, i) => [430 + 11 * i, 130 - 112 * Math.sin(PI * i / 80)]).concat([[870, 130]]), k.wash);
@@ -56,6 +58,7 @@
       ["Make the pulse almost stand still.", (s) => pipe(+s.f * 1e9).cos < 0.06]],
     controls: [{ name: "f", label: "Frequency", min: 6.56, max: 13, step: 0.01, value: 10, show: (v) => (+v).toFixed(2) + " GHz" }],
     draw(k, s, t) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const f = +s.f * 1e9, q = pipe(f), U = 6, top = 60, H = U * 22.86, X = (mm) => 40 + U * mm, long = 136;      // 6 units for one millimetre
       k.box(40, top - 9, 816, 9, k.ink, 0.5); k.box(40, top + H, 816, 9, k.ink, 0.5);
       k.text("metal pipe, 22.86 mm wide, seen from above", 448, 36, { align: "center", bold: true, size: 17 });

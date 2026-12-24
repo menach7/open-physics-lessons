@@ -1,6 +1,7 @@
 (function () {
   "use strict";
-  const GOLD = "rgb(230, 160, 20)", CYAN = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)", PI = Math.PI, RAD = PI / 180;
+  let GOLD, CYAN, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
+  const PI = Math.PI, RAD = PI / 180;
   /* the wave at the phone: it travels to the right and down, at the height of the satellite h. e1 is across it in the upright
      plane, e2 is level. E swings at the angle q from e1; B is k x E. */
   function axes(h, q) {
@@ -18,6 +19,7 @@
       { name: "q", label: "Swing direction", min: 0, max: 180, step: 15, value: 0, show: (v) => v + "°" }],
     init(s) { s.yaw = 0.55; s.pitch = 0.3; },
     draw(k, s, t) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const h = +s.h * RAD, px = 325, py = 396, R = 270, sx = px - R * Math.cos(h), sy = py - R * Math.sin(h);
       /* ---- the set-up, not to scale ---- */
       k.area(Array.from({ length: 61 }, (_, i) => { const u = 20 + 430 * i / 60; return [u, 410 + (u - px) * (u - px) / 1900]; }).concat([[450, 480], [20, 480]]), k.wash);
@@ -61,6 +63,7 @@
     controls: [{ name: "a", label: "Angle from above", min: 0, max: 80, step: 5, value: 55, show: (v) => v + "°" },
       { name: "l", label: "Wavelength", min: 10, max: 30, step: 1, value: 19, show: (v) => v + " cm" }],
     draw(k, s, t) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const a = +s.a * RAD, l = +s.l, U = 5, Y = 262, n = [Math.sin(a), Math.cos(a)];      // 5 units for one centimetre; n: the way the wave goes (down and right)
       const step = l * U, ph = (t * 40) % step;
       k.g.save(); k.g.beginPath(); k.g.rect(20, 30, 860, Y - 30); k.g.clip();      // the crests end at the line, clear of the words below it

@@ -4,7 +4,7 @@
      Water: Pope and Fry, per metre. Blood: Prahl's table for haemoglobin full of oxygen, 150 g in a litre, per mm.
      Grey glass: chosen so that 2 mm lets half through, per mm. deep: the most the depth slider reaches. */
   const M = [
-    { name: "water", a: [0.29, 0.0092], deep: 20, unit: "m", slab: "one metre of water", tint: "rgba(0, 150, 200, 0.14)" },
+    { name: "water", a: [0.29, 0.0092], deep: 20, unit: "m", slab: "one metre of water", tint: "water" },
     { name: "blood", a: [0.327, 33.6], deep: 8, unit: "mm", slab: "one millimetre of blood", tint: "rgba(200, 40, 50, 0.16)" },
     { name: "grey glass", a: [Math.LN2 / 2, Math.LN2 / 2], deep: 8, unit: "mm", slab: "one millimetre of the glass", tint: "rgba(120, 125, 140, 0.25)" }];
   const COL = [[230, 40, 50], [40, 90, 230]], NAME = ["red", "blue"];
@@ -28,7 +28,7 @@
       /* ---- the set-up ---- */
       const x0 = 110, x1 = 330, top = 84, bot = top + 30 + 2.9 * +s.d;
       k.box(x0 + 80, 26, 60, 34, k.gold, 0.95); k.text("lamp", x0 + 152, 49, { c: k.soft, size: 17 });
-      k.box(x0, top, x1 - x0, bot - top, m.tint);
+      k.box(x0, top, x1 - x0, bot - top, m.tint === "water" ? k.see(k.water, 0.14) : m.tint);
       for (let y = top; y < bot; y += 4) { const here = z * (y - top) / (bot - top); k.box(x0 + 86, y, 48, Math.min(4.6, bot - y), rgba(0, 0.55 * left(s.m, 0, here))); k.box(x0 + 134, y, 48, Math.min(4.6, bot - y), rgba(1, 0.55 * left(s.m, 1, here))); }
       k.line([[x0, top], [x0, bot + 56], [x1, bot + 56], [x1, top]], k.ink, 2);
       k.text(m.name, x0, top - 10, { c: k.soft, size: 17 });
@@ -46,7 +46,7 @@
       Lab.parts.frame(k, [x0 + 154, bot - 26, x0 + 182, bot + 2], [466, 56], [466, Math.min(320, bot + 2)]);     // the lower line stays above the plates
       /* ---- one slice, enlarged ---- */
       const L0 = 466, R0 = 890, a = 100 * q, p = 1 - left(s.m, s.c, 1), taken = a * p, y0 = 122, y1 = 254;
-      k.box(L0, 56, R0 - L0, 264, k.paper); k.box(L0 + 2, y0, R0 - L0 - 4, y1 - y0, m.tint);
+      k.box(L0, 56, R0 - L0, 264, k.paper); k.box(L0 + 2, y0, R0 - L0 - 4, y1 - y0, m.tint === "water" ? k.see(k.water, 0.14) : m.tint);
       for (const [u, v] of MOTES) k.dot(L0 + 14 + u * (R0 - L0 - 28), y0 + 8 + v * (y1 - y0 - 16), s.m === 1 ? 7 : 4, s.m === 1 ? "rgba(190, 50, 60, 0.35)" : "rgba(110, 115, 135, 0.35)");
       const count = Math.round(a);
       for (let i = 0; i < count; i++) {

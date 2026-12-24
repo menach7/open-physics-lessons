@@ -46,7 +46,7 @@
     /* what the detector reads */
     k.text("detector reads " + Math.round(100 * a.share) + "% of the light", 214, 428, { align: "center", bold: true, size: 20 });
     k.box(84, 442, 260, 16, k.soft, 0.25); if (a.share > 0.002) k.box(84, 442, 260 * a.share, 16, k.red, 0.9);
-    k.ring(cx, cy, 8, "#8a8fa8", 3);
+    k.ring(cx, cy, 8, k.soft, 3);
     Lab.parts.frame(k, [cx - 13, cy - 13, cx + 13, cy + 13], [466, 56], [466, 470]);
   }
 

@@ -1,7 +1,8 @@
 (function () {
   "use strict";
-  const GOLD = "rgb(230, 160, 20)", CYAN = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)", C = 2.998e8, LEN = 20;
-  const insulation = [{ name: "air", e: 1, c: null }, { name: "foam", e: 1.5, c: "rgba(230, 190, 90, 0.28)" }, { name: "solid plastic", e: 2.25, c: "rgba(230, 190, 90, 0.55)" }];
+  let GOLD, CYAN, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
+  const C = 2.998e8, LEN = 20;
+  const insulation = [{ name: "air", e: 1, c: null }, { name: "foam", e: 1.5, c: 0.28 }, { name: "solid plastic", e: 2.25, c: 0.55 }];
   const speed = (m) => C / Math.sqrt(insulation[m].e);                             // metres each second
   const arrive = (m) => LEN / speed(m) * 1e9;                                      // nanoseconds
 
@@ -11,12 +12,13 @@
     controls: [{ name: "m", label: "Insulation", options: insulation.map((x) => x.name), value: 2 },
       { name: "t", label: "Time", min: 0, max: 120, step: 1, value: 40, show: (v) => v + " ns" }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const m = +s.m, there = s.t >= Math.round(arrive(m)), x = there ? LEN : Math.min(LEN, speed(m) * s.t * 1e-9), e = insulation[m].e;      // to the whole nanosecond the slider shows
       /* ---- the set-up ---- */
       const X0 = 110, X1 = 330, Y = 120, at = X0 + (X1 - X0) * x / LEN;
       Lab.parts.battery(k, 50, 180, "9 V");
       k.line([[50, 158], [50, Y], [72, Y]], k.ink, 2.5); k.line([[72, Y], [96, +s.t > 0 ? Y : Y - 20]], k.ink, 2.5); k.line([[96, Y], [X0, Y]], k.ink, 2.5);
-      Lab.parts.coax(k, X0, X1, Y, 9, insulation[m].c);
+      Lab.parts.coax(k, X0, X1, Y, 9, insulation[m].c && k.see(k.plastic, insulation[m].c));
       if (x > 0 && !there) k.line([[at, Y - 24], [at, Y + 24]], RED, 2.5);
       k.line([[X0, Y], [at, Y]], RED, 3);
       k.line([[X1, Y], [X1 + 28, Y], [X1 + 28, Y + 10]], k.ink, 2.5); k.line([[X1 + 28, Y + 36], [X1 + 28, Y + 46], [X1 - 8, Y + 46], [X1 - 8, Y + 9]], k.ink, 2.5);      // the lamp, between core and shield
@@ -31,7 +33,7 @@
       k.box(420, 40, 460, 260, k.paper); k.line([[420, 40], [880, 40], [880, 300], [420, 300], [420, 40]], k.ink, 2);
       k.text("the cable cut open, at the front", 650, 30, { align: "center", bold: true, size: 18 });
       const mid = 170, F = x <= 0 ? 432 : there ? 868 : 660;
-      if (insulation[m].c) k.box(436, mid - 74, 428, 148, insulation[m].c);
+      if (insulation[m].c) k.box(436, mid - 74, 428, 148, k.see(k.plastic, insulation[m].c));
       k.box(436, mid - 92, 428, 18, k.soft); k.box(436, mid + 74, 428, 18, k.soft); k.box(436, mid - 13, 390, 26, GOLD);
       if (insulation[m].c) for (let i = 0; i < 24; i++) {                              // bound charges: pulled apart behind the front, together ahead of it
         const col = i % 12, up = i < 12 ? -1 : 1, px = 454 + 36 * col, py = mid + up * 44;
@@ -57,6 +59,7 @@
     find: [["Keep the speed and double the ohms the battery sees.", (s) => +s.L === 500 && +s.C === 50]],
     controls: [{ name: "L", label: "Coil (per metre)", min: 250, max: 500, step: 25, value: 250, show: (v) => v + " nH" }, { name: "C", label: "Capacitor (per metre)", min: 50, max: 200, step: 10, value: 100, show: (v) => v + " pF" }],
     draw(k, s, t) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const v = 1 / Math.sqrt(s.L * 1e-9 * s.C * 1e-12), Z = Math.sqrt(s.L * 1e-9 / (s.C * 1e-12)), at = (t * v / 2e8 * 2.6) % 12 - 1;
       const g = k.plot({ x: 80, y: 46, w: 780, h: 180, xr: [0, 10], yr: [0, 2.4], xt: [0, 2, 4, 6, 8, 10], yt: [0, 1, 2], xl: "distance (m)", yl: "strength (at 50 Ω the two match)" });
       const bump = (x) => Math.exp(-(((x - at) / 0.7) ** 2));

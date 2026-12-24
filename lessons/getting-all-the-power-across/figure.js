@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const GOLD = "rgb(230, 160, 20)", CYAN = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)";
+  let GOLD, CYAN, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
   /* a 50 Ω cable, a piece of Z ohms and a 200 Ω end. th is the length of the piece as an angle: 2π for each wavelength.
      r1 and r2 are what the two joints send back; the echo from the far joint is late by 2·th. All echoes together: exactly. */
   function joint(Z, th) {
@@ -24,6 +24,7 @@
     controls: [{ name: "Z", label: "Piece impedance", min: 50, max: 200, step: 5, value: 100, show: (v) => v + " Ω" },
       { name: "L", label: "Piece length", min: 0, max: 1, step: 0.05, value: 0, show: (v) => (+v === 0 ? "none" : (+v).toFixed(2) + " m") }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const Z = +s.Z, L = +s.L, q = joint(Z, Math.PI * L), Y = 108, A = 330, B = A + 240 * L, M = B + 70;
       const cable = (x0, x1, w) => { k.line([[x0, Y - 14], [x1, Y - 14]], k.soft, 3); k.line([[x0, Y + 14], [x1, Y + 14]], k.soft, 3); k.line([[x0, Y], [x1, Y]], GOLD, w); };
       k.box(20, Y - 26, 92, 52, k.paper); k.line([[20, Y - 26], [112, Y - 26], [112, Y + 26], [20, Y + 26], [20, Y - 26]], k.ink, 2);
@@ -56,6 +57,7 @@
       ["Find the lowest frequency at which less than 10 percent comes back.", (s) => +s.f === 71]],
     controls: [{ name: "f", label: "Frequency", min: 30, max: 200, step: 1, value: 100, show: (v) => v + " MHz" }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const f = +s.f, p = k.plot({ x: 80, y: 56, w: 780, h: 260, xr: [30, 200], yr: [0, 45], xt: [50, 100, 150, 200], yt: [0, 10, 20, 30, 40], xl: "frequency (MHz)", yl: "power that comes back (%)" });
       k.line([[p.X(30), p.Y(36)], [p.X(200), p.Y(36)]], k.soft, 2, [8, 6]); k.text("with no piece: 36%", p.X(115), p.Y(36) - 10, { align: "center", c: k.soft, size: 17 });
       k.line([[p.X(30), p.Y(10)], [p.X(200), p.Y(10)]], CYAN, 1.5, [3, 5]);

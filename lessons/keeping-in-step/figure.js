@@ -36,7 +36,7 @@
       const g = k.g, tilt = s.m ? 0 : +s.a * rad, W = 26 + 0.6 * +s.z, H = 70;
       const corner = (u, v) => [320 + u * Math.cos(tilt) - v * Math.sin(tilt), Y + u * Math.sin(tilt) + v * Math.cos(tilt)];
       const quad = (u0, u1, col, a) => { g.fillStyle = col; const c = [corner(u0, -H / 2), corner(u1, -H / 2), corner(u1, H / 2), corner(u0, H / 2)]; g.beginPath(); c.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.fill(); return c; };
-      const outline = quad(-W / 2, W / 2, "rgba(0, 150, 200, 0.25)"); if (s.m && +s.w > 0.05) for (let z = +s.w; z < +s.z; z += 2 * +s.w) quad(-W / 2 + W * z / Math.max(1, +s.z), -W / 2 + W * Math.min(+s.z, z + +s.w) / Math.max(1, +s.z), "rgba(0, 90, 130, 0.55)");
+      const outline = quad(-W / 2, W / 2, k.see(k.glass, 0.25)); if (s.m && +s.w > 0.05) for (let z = +s.w; z < +s.z; z += 2 * +s.w) quad(-W / 2 + W * z / Math.max(1, +s.z), -W / 2 + W * Math.min(+s.z, z + +s.w) / Math.max(1, +s.z), k.see(k.glass, 0.55));
       k.line(outline.concat([outline[0]]), k.cyan, 2);
       if (!s.m) { k.line([corner(-W / 2 - 24, 0), corner(W / 2 + 24, 0)], k.ink, 1.5, [4, 4]); const e = corner(-W / 2 - 28, -10); k.text("axis", e[0], e[1], { align: "right", size: 15 }); }      // the crystal's own axis; the tilt is its angle to the beam
       k.text("crystal on a turning table", 320, Y + 90, { align: "center", c: k.soft, size: 16 });

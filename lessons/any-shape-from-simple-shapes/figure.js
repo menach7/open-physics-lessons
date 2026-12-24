@@ -1,6 +1,7 @@
 (function () {
   "use strict";
-  const GOLD = "rgb(230, 160, 20)", CYAN = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)", PI = Math.PI;
+  let GOLD, CYAN, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
+  const PI = Math.PI;
   /* ---- fig1: a string pulled aside at p (a share of its length), height 1, taken apart into sin(n pi x) ---- */
   const size = (n, p) => 2 * Math.sin(n * PI * p) / (n * n * PI * PI * p * (1 - p));
   const pulled = (x, p) => (x < p ? x / p : (1 - x) / (1 - p));
@@ -15,6 +16,7 @@
     controls: [{ name: "p", label: "Pull here", min: 0.05, max: 0.95, step: 0.05, value: 0.2, show: (v) => Math.round(100 * v) + "% along" },
       { name: "N", label: "Waves added", min: 1, max: 30, step: 1, value: 4, show: (v) => "1 to " + v }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const p = +s.p, N = +s.N, Y = 110, X = (u) => 120 + 500 * u;
       /* ---- the guitar ---- */
       const oval = (cx, rx, ry) => Array.from({ length: 49 }, (_, i) => [cx + rx * Math.cos(PI * i / 24), Y + ry * Math.sin(PI * i / 24)]);
@@ -43,7 +45,7 @@
       k.line([[bx(0), by(0)], [bx(p), by(1)], [bx(1), by(0)]], GOLD, 7);
       k.line(Array.from({ length: 191 }, (_, i) => [bx(i / 190), by(sum(i / 190, p, N))]), k.ink, 2.5);
       k.text(N === 1 ? "wave 1 alone" : "waves 1 to " + N + " added", 670, 532, { align: "center", size: 16 });
-      k.text("yellow: the pulled string", 670, 312, { align: "center", c: k.soft, size: 15 });
+      k.text("gold: the pulled string", 670, 312, { align: "center", c: k.soft, size: 15 });
       const off = 100 * worst(p, N); k.foot("the sum is within " + off.toFixed(off > 1.9 && off < 2.1 ? 2 : 1) + "% of the shape", "wave 2: " + (near0(size(2, p)) ? "none" : size(2, p).toFixed(2)));
     } });
 
@@ -58,6 +60,7 @@
     find: [["Wait until only one wave is left: all the others under 1 percent of it.", (s) => rest(+s.t) < 0.01]],
     controls: [{ name: "t", label: "Time", min: 0, max: 20, step: 0.1, value: 0, show: (v) => (+v).toFixed(1) + " s" }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const t = +s.t;
       k.box(80, 24, 500, 22, k.wash); for (let i = 0; i < 50; i++) k.box(80 + 10 * i, 24, 10, 22, RED, Math.max(0, Math.min(1, temp((i + 0.5) / 50, t)))); k.line([[80, 24], [580, 24], [580, 46], [80, 46], [80, 24]], k.ink, 2);
       for (const x of [56, 580]) { k.box(x, 18, 24, 34, CYAN, 0.6); k.text("ice", x + 12, 72, { align: "center", c: k.soft, size: 15 }); }

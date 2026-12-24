@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const GOLD = "rgb(230, 160, 20)", CYAN = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)";
+  let GOLD, CYAN, RED;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
   /* ---- fig1: the line with its resistance, solved step by step ----
      Lengths in cable lengths (3000 km), times in the wave's time along it (15 ms). V is the voltage (the battery: 1), I the current
      times Z = 25 Ω. V_t = -I_x, I_t = -V_x - a I, with a = total resistance / Z. The far end has an instrument of 25 Ω, so that a
@@ -30,6 +30,7 @@
     controls: [{ name: "r", label: "Core resistance", min: 0, max: OHMS.length - 1, step: 1, value: 7, show: (v) => (OHMS[v] === 0 ? "none" : OHMS[v] + " Ω/km") },
       { name: "u", label: "Time", min: 0, max: 100, step: 1, value: 55, show: (v) => words(time(v)) }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const V = run(+s.r)[+s.u], Y = 84;
       /* ---- the set-up: a key, a battery, the cable on the sea bed, the instrument ---- */
       Lab.parts.battery(k, 66, Y, "battery"); k.line([[113, Y], [132, Y]], k.ink, 2); k.line([[132, Y], [166, Y]], k.ink, 3); k.dot(132, Y, 4, k.ink); k.dot(166, Y, 4, k.ink);
@@ -77,6 +78,7 @@
     controls: [{ name: "m", label: "The stuff", options: KINDS.map((q) => q.name), value: 0 },
       { name: "t", label: "Time", min: 0, max: 100, step: 1, value: 0, show: (v, s) => +(v * KINDS[+s.m].top / 100).toFixed(2) + " " + KINDS[+s.m].unit }],
     draw(k, s) {
+      ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const m = +s.m, t = value(s);
       const p = k.plot({ x: 80, y: 40, w: 780, h: 216, xr: [-0.5, 0.5], yr: [0, 1.15], xt: [-0.5, -0.25, 0, 0.25, 0.5], yt: [0, 0.5, 1], xl: "along (m)", yl: ["height of the string", "temperature above the rest", "height of the band"][m] });
       if (m < 2) k.line(Array.from({ length: 201 }, (_, i) => { const x = -0.5 + i / 200; return [p.X(x), p.Y(bell(x, S0))]; }), k.soft, 1.5, [5, 5]);

@@ -60,7 +60,7 @@ mi.violet { color: var(--violet); } mi.cyan { color: var(--cyan); } mi.red { col
 .buttons:first-child { margin-top: 2px; }
 .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* A value that can be typed looks like plain text until it is pointed at or tabbed to. */
-.val input.num { font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 0 0 0 4px; box-sizing: border-box; height: 24px; line-height: 22px; margin: -2px 0 -2px -7px; text-align: right; }      /* it hangs into the gap, so the column is as wide as for plain text */      /* little room on the right: "90%" stays one thing */
+.val input.num { font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 0 0 0 4px; box-sizing: border-box; min-width: 24px; height: 24px; line-height: 22px; margin: -2px 0 -2px -7px; text-align: right; }      /* it hangs into the gap, so the column is as wide as for plain text */      /* little room on the right: "90%" stays one thing */
 .val input.num:hover { border-color: var(--soft); }
 .val input.num:focus { border-color: var(--violet); background: var(--paper); outline: 1px solid var(--violet); outline-offset: 0; }
 input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 28px; margin: 0; background: none; cursor: pointer; }

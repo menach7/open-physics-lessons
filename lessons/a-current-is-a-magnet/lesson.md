@@ -20,7 +20,7 @@ A bar magnet looks like it is doing nothing. Inside, charge is going round and r
 ::: fig
 <div id="fig1"></div>
 
-[Field lines worked out from the current. Red is the wire, and the gold dots show which way the current runs. Small dots move along the lines to show their direction. In the cut, a dot in a circle comes towards you and a cross goes away.]{.soft}
+[Field lines worked out from the current. The wire is copper, and the red dots show which way the current runs. The thick red arrow stands for the magnet the loops make, from south to north; it grows with the number of loops. Small dots move along the lines to show their direction. In the cut, a dot in a circle comes towards you and a cross goes away.]{.soft}
 :::
 
 ::: txt

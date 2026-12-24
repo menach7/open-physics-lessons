@@ -20,7 +20,7 @@ You can make the wave of an electron as small as you like. But there is a price.
 ::: fig
 <div id="fig1"></div>
 
-[Top: the wave, and the chance of finding the electron (shaded). Below: how likely each speed is, to the left or to the right. Both are worked out from the same wave. The small cloud is a hydrogen atom on the same scale; dashed, the typical speed of its electron.]{.soft}
+[Top: the wave, and the chance of finding the electron (shaded). Below: how likely each speed is, to the left or to the right. Both are worked out from the same wave, and each thick bar reaches one uncertainty to either side of the middle. The small cloud is a hydrogen atom on the same scale; dashed, the typical speed of its electron.]{.soft}
 :::
 
 ::: txt

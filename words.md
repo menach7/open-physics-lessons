@@ -6,6 +6,7 @@
 - Amplitude | two-ways-at-once | The height of a wave. In quantum physics it can also turn, like a clock hand. Its square gives the chance.
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
 - Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel. | find: coated lens, coating
+- Average, written ⟨x⟩ | how-still-waves-move | The sum of what many tries give, divided by their number. | find: average
 - Back voltage | one-machine-two-jobs | The voltage that a turning motor makes against its battery.
 - Band | why-metal-conducts | A range of energies that electrons in a crystal can have, made of very many steps close together.
 - Band gap | why-metal-conducts | A range of energies in which a crystal has no places for electrons.
@@ -21,6 +22,7 @@
 - Bohr radius | the-shape-of-an-atom | The natural size of a hydrogen atom, 0.053 nm.
 - Bond | why-atoms-hold-together | Two atoms that have less energy together than apart, usually because they share electrons.
 - Boson | no-two-alike | A particle whose wave stays the same when two of them swap. Photons are bosons, and like to be together.
+- Bra | two-ways-at-once | The other half of a ket. A bra and a ket together make a number. | find: bra
 - Bragg angle | sound-that-bends-light | The slant at which the weak reflections from a row of even stripes all arrive in step. | find: Bragg angle
 - Brewster's angle | a-filter-that-lets-more-through | The angle at which one kind of polarised light is not reflected at all. | find: one angle
 - Brillouin scattering | light-that-bounces-off-sound | Light sent back by sound in a material, with its pitch moved by the pitch of the sound. | find: Brillouin scattering
@@ -95,6 +97,7 @@
 - Isotropic | how-few-numbers-a-crystal-needs | The same in every direction: turning it changes nothing. | find: glass
 - Junction | light-from-a-junction | The place where a crystal with extra electrons meets one with holes.
 - Kerr effect | a-ring-that-warms-itself | Bright light raises the refractive index of the material it is in, at once.
+- Ket | two-ways-at-once | The sign for a state, written with a bar and a pointed bracket round its name. It is only a name. | find: ket
 - Laplace's equation | settle-spread-or-travel | The rule for a settled state: every place equals the average around it. | find: Laplace
 - Larmor frequency | why-a-spin-goes-round | How often a spin goes round in a magnetic field each second. | find: rate set by the field alone
 - Laser | light-that-copies-itself | A source in which light makes copies of itself between two mirrors.
@@ -119,16 +122,13 @@
 - Modulator | a-voltage-that-switches-light | A device that writes a signal onto a steady beam of light. | find: modulator
 - Momentum | you-cannot-pin-it-down | Mass times speed. For light it is Planck's constant divided by the wavelength.
 - Nanometre (nm) | why-a-small-box-has-steps | A millionth of a millimetre. An atom is a few tenths of that wide.
+- Noble-gas shorthand | no-two-alike | A short list of an atom's electrons: the filled ones are named by the noble gas that has just those. | find: noble-gas shorthand
 - Node | the-shape-of-an-atom | A place where a standing wave is always zero.
 - Open-circuit voltage | a-current-from-light | The voltage of a cell with nothing connected, when no current leaves it.
 - Optic axis | three-speeds-in-one-crystal | A direction in a crystal in which light has one speed, however it swings. | find: optic axis, optic axes
 - Optical isolator | a-one-way-street-for-light | A device that lets light pass one way only. | find: optical isolator
-- Average, written ⟨x⟩ | how-still-waves-move | The sum of what many tries give, divided by their number. | find: average
-- Bra | two-ways-at-once | The other half of a ket. A bra and a ket together make a number. | find: bra
-- Ket | two-ways-at-once | The sign for a state, written with a bar and a pointed bracket round its name. It is only a name. | find: ket
-- Noble-gas shorthand | no-two-alike | A short list of an atom's electrons: the filled ones are named by the noble gas that has just those. | find: noble-gas shorthand
-- Orbital letters | the-shape-of-an-atom | s, p, d, f, g: the names for ℓ = 0, 1, 2, 3, 4. | find: as a letter
 - Orbital | the-shape-of-an-atom | The shape of the cloud that one electron makes in an atom.
+- Orbital letters | the-shape-of-an-atom | s, p, d, f, g: the names for ℓ = 0, 1, 2, 3, 4. | find: as a letter
 - Overcoupled | getting-light-into-a-ring | A fibre so close that the ring leaks to it faster than it loses light by itself.
 - Overlap | why-atoms-hold-together | How much two waves cover the same place. Without overlap there is no bond.
 - Paramagnetism | pulled-in-or-pushed-out | The pull towards a magnet of materials with unpaired electrons.
@@ -141,6 +141,7 @@
 - Photon | light-comes-in-lumps | The smallest amount of light of one colour. It carries the energy $hf$.
 - Planck's constant | light-comes-in-lumps | The number that joins frequency and energy, $h=6.63\times10^{-34}$ joule seconds. $\hbar$ is $h/2\pi$.
 - Planck's curve | why-hot-things-glow | How the light of a hot dark thing is shared out among the colours. | find: curve
+- Plane wave | waves-in-every-direction | A wave whose crests are flat sheets, all facing the same way. | find: plane wave
 - Polarisation | a-filter-that-lets-more-through | The direction in which light vibrates. | find: polarisation, polarised, polarising
 - Polarising beam splitter | crystals-that-turn-light | A cube that lets one direction of swing of light through and sends the crosswise one sideways. | find: polarising beam splitter
 - Population inversion | light-that-copies-itself | More atoms high than low. A laser needs it.
@@ -200,6 +201,7 @@
 - Wave function | two-ways-at-once | The wave that describes a quantum particle. Its square gives the chance of finding it.
 - Wave packet | how-still-waves-move | A short lump of waves that moves along like a particle.
 - Wave plate | one-crystal-two-speeds | A slice of crystal that delays one part of the light and so changes its polarisation. | find: such sheets
+- Wave vector | waves-in-every-direction | An arrow along a wave's path, longer when the crests are closer. | find: wave vector
 - Wavelength | why-glass-splits-colours | The distance from one crest of a wave to the next. For light it sets the colour.
 - Whispering gallery | light-in-circles | Light, or sound, that runs round the inside of a curved wall.
 - Work function | light-comes-in-lumps | The least energy needed to pull an electron out of a metal.

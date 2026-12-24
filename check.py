@@ -1006,6 +1006,18 @@ say("E6: rod, third wave, s", _tau / 9, 1.0, 0.02)
 say("E6: problem 1", 4 / math.pi * (1 - 1 / 3 + 1 / 5), 1.10, 0.005)
 say("E6: problem 2, percent left", 100 * math.exp(-9), 0.012, 0.05)
 
+# waves-in-every-direction: flat-wave numbers, the navigation signal and the problems
+say("E7: field of 0.10 W at 1 m, mW on each square metre", 0.10 / (4 * math.pi) * 1000, 8.0, 0.01)
+say("E7: its electric field, V/m", math.sqrt(2 * 376.73 * 0.10 / (4 * math.pi)), 2.4, 0.03)
+say("E7: navigation wavelength, cm", 2.998e8 / 1575.42e6 * 100, 19, 0.01)
+say("E7: 20 200 km at the speed of light, ms", 20200e3 / 2.998e8 * 1000, 67, 0.01)
+say("E7: one thousand-millionth of a second, cm", 2.998e8 * 1e-9 * 100, 30, 0.01)
+say("E7: problem 1, field V/m", math.sqrt(2 * 376.73 * 1e4 / (4 * math.pi * 1e8)), 0.077, 0.01)
+say("E7: problem 2, wavelength m", 2 * math.pi / 5, 1.26, 0.01)
+say("E7: problem 2, MHz", 2.998e8 / (2 * math.pi / 5) / 1e6, 239, 0.005)
+say("E7: problem 2, degrees", math.degrees(math.atan2(4, 3)), 53, 0.01)
+say("E7: at 30 degrees the spacing doubles", 1 / math.sin(math.radians(30)), 2, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

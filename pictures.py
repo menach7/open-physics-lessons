@@ -735,3 +735,9 @@ def t():      # a plucked corner and the round waves that build it
     s = stroke("M20 70L60 14L220 70", I, 6) + stroke(line([(20 + 4 * i, 70 - sum(2 * math.sin(n * math.pi * .2) / (n * n * math.pi ** 2 * .16) * math.sin(n * math.pi * i / 50) for n in (1, 2, 3)) * 56) for i in range(51)]), R, 4)
     return s + stroke(wave(1, 26, 122), P, 4) + stroke(wave(2, 14, 122), C, 4)
 PICTURES["any-shape-from-simple-shapes"] = t()
+def t():      # round waves leave a source and arrive nearly straight
+    s = dot(26, 75, 8, I)
+    for r in (30, 56, 84, 116):
+        s += stroke(line([(26 + r * math.cos(a / 20), 75 + r * math.sin(a / 20)) for a in range(-14, 15)]), R, 4)
+    return s + stroke("M178 20Q186 75 178 130", R, 4) + stroke("M208 20V130", R, 5) + stroke("M224 20V130", C, 3, .6)
+PICTURES["waves-in-every-direction"] = t()

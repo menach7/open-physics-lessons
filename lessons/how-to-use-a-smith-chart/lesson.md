@@ -43,7 +43,7 @@ Set the end, then slide the probe.
 
 **Circles and arcs.** Each circle holds one resistance, marked on the level line. Each arc holds one *reactance*, the ohms of a coil or a capacitor, marked round the edge. Coils are in the upper half, capacitors in the lower.
 
-**Going along the cable turns the dot.** Towards the source it goes clockwise, towards the end the other way. Once round is half a wave, not a whole one.
+**Going along the cable turns the dot.** Towards the source it goes clockwise, towards the end the other way. Once round is half a wave, not a whole one. The echo makes the way there and back, so half a wave of cable changes its journey by a whole one.
 
 **A part in series moves the dot along its circle.** The resistance stays. A coil takes the dot clockwise along the circle, a capacitor the other way.
 
@@ -68,6 +68,8 @@ Phillip Smith of Bell Telephone Laboratories published the chart in 1939, and ot
 <details><summary>Check your guess</summary>
 
 Yes: another coil of 50 Ω. At 0.25 m the line looks like 50 Ω and a capacitor of 50 Ω. The coil cancels the capacitor, and 50 Ω is left.
+
+So for this end: 25 cm back, a coil of 80 nH.
 
 </details>
 

@@ -54,8 +54,8 @@
     k.line([[50, Y - 9], [318, Y - 9]], k.gold, 3); k.line([[50, Y + 14], [318, Y + 14]], k.soft, 3);
     k.line([[318, Y - 9], [354, Y - 9], [354, Y - 1], [318, Y - 1], [318, Y - 17], [354, Y - 17], [354, Y - 9]], k.ink, 2);
     k.line([[354, Y - 9], [366, Y - 9]], k.ink, 2.5); part(k, 366, Y - 9, X); k.line([[402, Y - 9], [414, Y - 9], [414, Y + 14], [318, Y + 14]], k.ink, 2.5);
-    k.text(R + " Ω", 336, Y - 25, { align: "center", size: 15 });
-    if (X) k.text(Math.abs(X) + " Ω", 384, Y + 36, { align: "center", size: 15 });
+    k.text(R + " Ω", 330, Y + 36, { align: "center", size: 15 });
+    if (X) k.text(Math.abs(X) + " Ω", 390, Y + 36, { align: "center", size: 15 });
   }
 
   /* ---- fig1: read it ---- */
@@ -74,7 +74,7 @@
       k.line(Array.from({ length: 201 }, (_, i) => [p.X(i / 200), p.Y(swing(end, i / 200))]), k.ink, 3);
       k.line([[p.X(d), p.Y(0)], [p.X(d), p.Y(2.15)]], k.soft, 1.5); k.dot(p.X(d), p.Y(swing(end, d)), 6, k.red);
       const cx = 668, cy = 236, r = 168, P = smith(k, cx, cy, r);
-      k.text("black dot: the end", 470, 26, { size: 15, bold: true }); k.text("red dot: here", 882, 26, { align: "right", c: k.red, size: 15, bold: true });
+      k.text("large dot: the end", 470, 26, { size: 15, bold: true }); k.text("small red dot: here", 882, 26, { align: "right", c: k.red, size: 15, bold: true });
       k.text("clockwise: towards the source", cx, cy + r + 46, { align: "center", c: k.soft, size: 15 });
       if (size(end) > 0.02) k.line(Array.from({ length: 121 }, (_, i) => { const a = 2 * PI * i / 120; return P([size(end) * Math.cos(a), size(end) * Math.sin(a)]); }), k.soft, 1.5, [5, 5]);
       if (z && Math.hypot(z[0], z[1]) <= 40) { k.ring(cx + r * z[0] / (1 + z[0]), cy, r / (1 + z[0]), k.cyan, 2.5); if (Math.abs(z[1]) > 0.005) k.line(arc(P, z[1]), k.gold, 2.5); }
@@ -111,7 +111,7 @@
       k.line(Array.from({ length: 151 }, (_, i) => { const m = d + (span - d) * i / 150; return [p.X(m), p.Y(swing(f.g, m - d))]; }), k.violet, 3.5);
       k.line([[p.X(d), p.Y(0)], [p.X(d), p.Y(2.15)]], k.violet, 1.5, [5, 5]);
       const cx = 668, cy = 236, r = 168, P = smith(k, cx, cy, r);
-      k.text("black: the end", 470, 26, { size: 15, bold: true }); k.text("red: step 1", 668, 26, { align: "center", c: k.red, size: 15, bold: true }); k.text("violet: step 2", 882, 26, { align: "right", c: k.violet, size: 15, bold: true });
+      k.text("large dot: the end", 470, 26, { size: 15, bold: true }); k.text("red: step 1", 712, 26, { align: "center", c: k.red, size: 15, bold: true }); k.text("violet: step 2", 882, 26, { align: "right", c: k.violet, size: 15, bold: true });
       k.text("clockwise: towards the source", cx, cy + r + 46, { align: "center", c: k.soft, size: 15 });
       k.line(Array.from({ length: 121 }, (_, i) => { const a = 2 * PI * i / 120; return P([size(END) * Math.cos(a), size(END) * Math.sin(a)]); }), k.soft, 1.5, [5, 5]);
       k.ring(cx + r * f.z[0] / (1 + f.z[0]), cy, r / (1 + f.z[0]), k.cyan, 2.5);
@@ -151,7 +151,8 @@
       k.line(trace.map(P), k.violet, 3.5);
       for (const m of [80, 90, 100, 110, 120]) {      // each mark's number stands on the inner side of the curve, clear of it
         const q = P(dot3(m)), o = P([0.5, 0]), away = Math.hypot(o[0] - q[0], o[1] - q[1]);
-        k.dot(q[0], q[1], 4, k.violet); k.text(String(m), q[0] + 19 * (o[0] - q[0]) / away - (m === 110 ? 7 : 0), q[1] + 19 * (o[1] - q[1]) / away + (m === 120 ? 13 : 5), { align: "center", c: k.violet, size: 14, bold: true });
+        const at = m === 100 ? [q[0] - 12, q[1] - 12] : [q[0] + 19 * (o[0] - q[0]) / away - (m === 110 ? 7 : 0), q[1] + 19 * (o[1] - q[1]) / away + (m === 120 ? 13 : 5)];      // 100 sits above the level line, off the chart's numbers
+        k.dot(q[0], q[1], 4, k.violet); k.text(String(m), at[0], at[1], { align: "center", c: k.violet, size: 14, bold: true });
       }
       middle(k, cx, cy);
       const q = P(g); k.dot(q[0], q[1], 8, k.red);

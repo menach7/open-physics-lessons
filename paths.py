@@ -87,6 +87,7 @@ PATHS = [
   ("two-reds-make-a-green", "A lopsided swing holds a rhythm twice as fast."),
   ("keeping-in-step", "Green adds up only while it stays in step."),
   ("why-a-line-is-never-sharp", "Short lives, knocks and motion each widen a colour."),
+  ("which-colours-a-laser-picks", "Those that fit the mirrors and get enough gain."),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),

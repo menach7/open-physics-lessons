@@ -673,3 +673,8 @@ def t():      # many thin lines under one wide bell
     s += stroke(line([(x, 128 - 112 * math.exp(-((x - 120) / 48) ** 2)) for x in range(16, 226, 4)]), P, 8)
     return s + stroke("M16 132H224", I, 5)
 PICTURES["why-a-line-is-never-sharp"] = t()
+def t():      # a bell of gain, a line of loss, and the comb teeth that rise above it
+    g = lambda x: 132 - 116 * math.exp(-((x - 120) / 62) ** 2)
+    s = "".join(stroke(f"M{x} 132V{f(g(x))}", P, 9) for x in (80, 120, 160)) + "".join(stroke(f"M{x} 132V118", I, 6) for x in (40, 200))
+    return s + stroke(line([(x, g(x)) for x in range(16, 226, 4)]), R, 6) + stroke("M16 86H224", I, 5, 1, ' stroke-dasharray="14 10"') + stroke("M16 134H224", I, 4)
+PICTURES["which-colours-a-laser-picks"] = t()

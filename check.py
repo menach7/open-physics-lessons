@@ -745,6 +745,22 @@ say("heavier moves slower: mercury against helium", float(_dop(546.1, 200.59, 30
 _f8 = (pathlib.Path(__file__).resolve().parent / "lessons/why-a-line-is-never-sharp/figure.js").read_text(encoding="utf-8")
 say("figure: atoms coming towards the slit are violet, and violet lines are at higher frequency", float("dir < -2 ? k.violet" in _f8 and "i > 4 ? k.violet" in _f8), 1, 1e-9)
 
+# which-colours-a-laser-picks: comb spacing c/2L; bell of width 1.51 GHz; lasing where r * bell > 1
+_c, _W = 299792458, 1.51e9
+_bell = lambda f: math.exp(-4 * math.log(2) * (f / _W) ** 2)
+_n = lambda L, r, move: sum(r * _bell((m - move) * _c / (2 * L)) > 1.001 for m in range(-60, 61))
+say("spacing at 30 cm, MHz", _c / 0.6 / 1e6, 500, 0.002)
+say("width above the loss at r = 2, GHz", _W * math.sqrt(math.log2(2)) / 1e9, 1.5, 0.01)
+say("colours at 30 cm, r = 2: fewest", min(_n(0.30, 2, i / 200) for i in range(200)), 3, 1e-9)
+say("colours at 30 cm, r = 2: most", max(_n(0.30, 2, i / 200) for i in range(200)), 4, 1e-9)
+say("most colours under 10 cm, up to r = 3", max(_n(L / 100, 3, i / 200) for L in range(5, 11) for i in range(200)), 2, 1e-9)
+say("spread of the colours, nm", (633e-9) ** 2 * 1.5e9 / _c * 1e9, 0.002, 0.03)
+say("problem 1: spacing at 15 cm, GHz", _c / 0.30 / 1e9, 1.0, 0.002)
+say("problem 2: chip spacing, GHz", _c / (2 * 3.6 * 0.30e-3) / 1e9, 139, 0.005)
+say("problem 2: chip spacing, nm", (850e-9) ** 2 / (2 * 3.6 * 0.30e-3) * 1e9, 0.33, 0.02)
+_f9 = (pathlib.Path(__file__).resolve().parent / "lessons/which-colours-a-laser-picks/figure.js").read_text(encoding="utf-8")
+say("figure: a mirror moved outwards lowers each colour", float("m * sp - move / 316 * sp" in _f9), 1, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

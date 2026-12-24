@@ -68,6 +68,7 @@
 - Fourier transform | how-long-light-remembers | A sum that says which steady waves a signal is made of. | find: Fourier transform
 - Frequency | light-comes-in-lumps | How many times something repeats in one second. Measured in hertz (Hz).
 - Frequency comb | a-ruler-made-of-light | Light made of many colours at exactly even steps in frequency, like the marks on a ruler. | find: comb
+- Gain | which-colours-a-laser-picks | How strongly a material makes passing light stronger. | find: Gain
 - Gate | the-quantum-bit | One step that turns a quantum bit in a fixed way.
 - Gauge length | how-well-a-fibre-hears | The length of fibre between the two marks whose echoes are compared. | find: gauge length
 - Generator | one-machine-two-jobs | A machine that turns motion into electricity.
@@ -94,6 +95,7 @@
 - Line width | why-a-line-is-never-sharp | How far one colour of a glowing gas is spread out. | find: width
 - Load | a-current-from-light | Whatever takes the power from a cell or a battery, such as a resistor or a lamp.
 - Longitudinal wave | what-waves-in-sound | A wave in which each bit moves to and fro along the way the wave goes. | find: longitudinal wave, along wave
+- Loss | which-colours-a-laser-picks | The light that does not come round again, such as what leaks out through a mirror. | find: loss
 - Magnetic bottle | a-force-that-only-turns | A field that is weak in the middle and strong at both ends, and so holds charged particles.
 - Magnetic field | a-current-is-a-magnet | What fills the space round a magnet or current. It turns compass needles. Measured in tesla (T). | find: field
 - Magnetic force (Lorentz force) | a-force-that-only-turns | The push of a magnetic field on a moving charge. It points sideways and never changes the speed.

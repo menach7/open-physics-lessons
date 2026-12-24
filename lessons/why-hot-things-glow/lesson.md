@@ -42,7 +42,7 @@ Because the curve is wide. When the peak is in the green, there is almost as muc
 
 </details>
 
-Now press **Old theory**. That was the best sum of 1900 without lumps. It fits on the right, and goes to infinity on the left.
+Now set about 5800 K and press **Old theory**. That was the best sum of 1900 without lumps. The longer the wave, the better it fits; towards short waves it goes to infinity.
 :::
 :::::
 
@@ -204,4 +204,4 @@ What comes in: $\sigma T_s^4(R_s/d)^2\,\pi r^2$. What goes out: $\sigma T^4\,4\p
 
 - **Try:** [Blackbody spectrum](https://phet.colorado.edu/en/simulations/blackbody-spectrum), PhET. The curve at its true height.
 - **Read:** [Light that copies itself](../light-that-copies-itself/index.html) next. Einstein found the laser in Planck's curve.
-- **Do:** look at an old light bulb on a dimmer, or a toaster in a dark room, through a CD held at a slant. As it warms, first only the red end of the rainbow appears, then green, then blue.
+- **Do:** look at the reflection of an old light bulb on a dimmer, or of a toaster in a dark room, in the shiny side of a CD. Tilt the CD until you see a rainbow. As it warms, first only the red end of the rainbow appears, then green, then blue.

@@ -120,13 +120,13 @@ In step, the lowest point is at $R=2.49$ (0.132 nm), 1.76 eV below a lone atom. 
 
 ### 5. Let the cloud shrink
 
-Use $e^{-\zeta r}$ instead. Squeezing lengths by $\zeta$ multiplies the energy of motion $T$ by $\zeta^2$ and the attraction $V$ by $\zeta$:
+Use $e^{-\zeta r}$ instead. Squeezing lengths by $\zeta$ multiplies the energy of motion $T$ by $\zeta^2$ and the energy of position $V$ (the attraction together with the push between the nuclei) by $\zeta$:
 $$E=\zeta^2\,T(\zeta R)+\zeta\,V(\zeta R).$$
 The best is $\zeta=1.24$, $R=2.00$ (0.106 nm), with a depth of 2.35 eV. Measured: 0.106 nm and 2.79 eV. A trial wave can never go below the true energy, so we know we are still too high.
 
 ### 6. Why the motion goes up
 
-**Look at the bars** under the second figure. At tightness 1.00 the energy of motion goes *down*: the wave has more room. This saving lets the cloud shrink. At the best tightness the motion has gone *up* after all, and the attraction more than pays for it. In a real bond, that is always the final balance.
+**Look at the bars** at the right of the second figure. At tightness 1.00 the energy of motion goes *down*: the wave has more room. This saving lets the cloud shrink. At the best tightness the motion has gone *up* after all, and the rest more than pays for it. In a real bond, that is always the final balance.
 
 At the best $\zeta$ and $R$ the energy does not change to first order when all lengths are scaled together. That gives $2T+V=0$, so $E=-T$. If the bond lowers $E$ by 2.35 eV, then $T$ must *rise* by 2.35 eV and $V$ must fall by twice as much.
 :::

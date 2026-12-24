@@ -58,11 +58,11 @@ Now choose n = 2, ℓ = 1, m = 1 and look at the small circle. The cloud stands 
 :::
 
 ::: txt
-The grey curve is the pull of the nucleus plus the cost of turning. The dashed line is the energy of the electron. A classical planet would move only between the two places where they cross.
+The grey curve is the pull of the nucleus plus the cost of turning. The dashed line is the energy of the electron. A classical planet would move only between the two places where they cross. (For ℓ = 0 there is only one crossing, and it could fall right in to the nucleus.) Distances are in Bohr radii; one is 0.053 nm.
 
 The electron does not stop there. The red parts of its cloud lie **outside** the crossing points, where its wave fades just as it does inside a wall. For n = 1 that is 24% of the time.
 
-**Try this.** Set n = 4 and raise ℓ from 0 to 3. The valley floor rises, the two crossings move together, and at ℓ = 3 the cloud becomes one clean ring. That is the closest an electron comes to an orbit.
+**Try this.** Set n = 4 and raise ℓ from 0 to 3. The valley gets shallower (the picture is stretched each time to fill the frame; the energy stays at −0.85 eV), the two crossings move together, and at ℓ = 3 the cloud becomes one clean hump. With m = 3 as well, it is a flat ring, the closest an electron comes to an orbit.
 :::
 :::::
 
@@ -96,7 +96,7 @@ For $\ell=0$ try $u=re^{-r/a}$. Then $u''=\left(\frac r{a^2}-\frac2a\right)e^{-r
 $$-\frac{\hbar^2}{2m_e}\left(\frac r{a^2}-\frac2a\right)-\frac{e^2}{4\pi\varepsilon_0}=Er .$$
 The parts without $r$ and with $r$ must agree separately:
 $$a=\frac{4\pi\varepsilon_0\hbar^2}{m_ee^2}=0.0529\ \text{nm},\qquad E=-\frac{\hbar^2}{2m_ea^2}=-13.6\ \text{eV}.$$
-Both the size and the energy of hydrogen come out of one line.
+Both the size and the energy of hydrogen come out of one line. The length $a$ is called the *Bohr radius*, and is also written $a_0$.
 
 ### 5. All the others
 

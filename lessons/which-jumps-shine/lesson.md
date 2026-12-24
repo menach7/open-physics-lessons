@@ -67,7 +67,7 @@ It is like a small boat: shift your weight from side to side and it makes ripple
 :::
 
 ::: txt
-The empty squares are the dark pairs. An atom can still leave such a state, but slowly. In hydrogen, 2p lasts 1.6 billionths of a second. 2s has no lower p state to go to, and lasts about a tenth of a second.
+The empty squares are the dark pairs. Such a jump can still happen, but slowly. In hydrogen, 2p lasts 1.6 billionths of a second. 2s has no lower p state to go to, and lasts about a tenth of a second.
 
 ### Three traps
 
@@ -172,7 +172,7 @@ Mix *s* with *p, m = 1*. What does the centre of the charge do?
 :::
 
 ::: quiz
-What does "forbidden" mean for a jump?
+Physicists call a dark jump "forbidden". What does that mean?
 
 - It can never happen. -> It can, in other ways: a weaker kind of light, two photons, or a bump from another atom.
 - It would break the conservation of energy. -> Energy is fine. The light simply has no swinging centre to come from.

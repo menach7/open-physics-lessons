@@ -73,7 +73,7 @@
 
   Lab("fig1", { h: 500, animate: true, warm: 3, label: "An LED on a battery, and the energy bands inside its chip",
     say: (s) => M[s.m][0] + " crystal, " + CRYSTAL[s.m] + ", with a gap of " + M[s.m][1].toFixed(2) + " electronvolts, at " + s.V.toFixed(2) + " volts. " + (rate(s) < 0.05 ? "The slope keeps electrons and holes apart. No light." : rate(s) < 3 ? "A few electrons cross and fall into holes. Faint light." : "The slope is almost gone. Electrons pour across, fall into holes and give light of " + nm(s).toFixed(0) + " nanometres.") + " " + lamp(s),
-    find: [["Make bright blue light.", (s) => s.m === 3 && rate(s) > 4], ["Find a voltage that lights red but not blue.", (s) => s.V > 1.6 && s.V < 2.15 && s.m === 1 && rate(s) > 3]],
+    find: [["Make bright blue light.", (s) => s.m === 3 && rate(s) > 4], ["Find a voltage that lights red but not blue.", (s) => s.V > 1.6 && s.V < 2.03 && s.m === 1 && rate(s) > 3]],
     controls: [{ name: "m", label: "Crystal", options: M.map((q) => q[0]), value: 1 }, { name: "V", label: "Voltage", min: -1, max: 2.7, step: 0.05, value: 0, show: (v) => v.toFixed(2).replace("-", "−") + " V" }],
     init(s) { s.e = []; s.ph = []; s.due = 0; s.wob = Array.from({ length: 24 }, () => [Math.random(), Math.random()]); },
     change(s) {

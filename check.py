@@ -141,7 +141,7 @@ up = lambda d: math.cos(d / 2 * deg) ** 2; say("60 degrees twice", up(60) ** 2, 
 bell = lambda f: abs(-3 * math.cos(f * deg) + math.cos(3 * f * deg)); say("same at 45 degrees", 1 - up(45), 0.15, 0.03); say("same at 60 degrees", 1 - up(60), 0.25); say("S at 45", bell(45), 2.83); say("S at 30", bell(30), 2.60); say("game won", up(45), 0.85)
 # a-magnet-that-falls-slowly
 mm, Mm = 1.3 / mu0 * pi * 0.005**2 * 0.01, 7500 * pi * 0.005**2 * 0.01; b = 45 / 1024 * (mu0 * mm) ** 2 * 1e-3 / 1.68e-8 / 0.007**4
-say("falling magnet, moment", mm, 0.81); say("its mass (g)", Mm * 1e3, 5.9); say("drag", b, 1.14); say("speed (m/s)", Mm * 9.81 / b, 0.051); say("coil (V)", 200 * 0.5 * 4e-4 / 0.1, 0.40); say("pipe warms by", Mm * 9.81 / (2 * pi * 0.007 * 0.001 * 8960 * 385), 0.0004, 0.05)
+say("falling magnet, moment", mm, 0.81); say("its mass (g)", Mm * 1e3, 5.9); say("drag", b, 1.13); say("speed (m/s)", Mm * 9.81 / b, 0.051); say("coil (V)", 200 * 0.5 * 4e-4 / 0.1, 0.40); say("pipe warms by", Mm * 9.81 / (2 * pi * 0.007 * 0.001 * 8960 * 385), 0.0004, 0.05)
 # pulled-in-or-pushed-out, why-iron-remembers, flip-the-spins
 say("lined up at 1 T, 300 K", math.tanh(muB / kB / 300), 0.0022, 0.03); say("float water (T^2/m)", mu0 * 1000 * 9.81 / 9e-6, 1370); say("water molecule (nm)", math.sqrt(6 * me * 9e-6 / (mu0 * 3.34e29 * e * e)) * 1e9, 0.07, 0.04); say("full iron (T)", mu0 * mi * 8.49e28, 2.2); say("left at 0.97", 0.97 * 0.09**0.5, 0.29); say("handed over (J s)", 2 * 1.7e6 / g * pi * 1e-6 * 0.1, 6.3e-12)
 # the other light lessons

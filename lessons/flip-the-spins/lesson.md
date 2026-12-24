@@ -51,7 +51,7 @@ More. It has fewer spins, but it is much easier to turn. Half the radius gives f
 
 **A satellite turns the same way.** A motor inside speeds up an ordinary wheel one way, and the satellite turns the other way, with no fuel burned. Electron spins play no part.
 
-**Magnetism and turning are tied together.** An electron is a small magnet *because* it carries angular momentum. You cannot turn one over without the other. This is the promise made in [A current is a magnet](../a-current-is-a-magnet/index.html).
+**Magnetism and turning are tied together.** An electron is a small magnet *because* it carries angular momentum. You cannot turn one over without the other. You met this link in [A current is a magnet](../a-current-is-a-magnet/index.html).
 
 **It was a real experiment.** Albert Einstein and Wander de Haas did it in Berlin in 1915. A single kick was too small to trust. So they reversed the current in step with the swinging rod and let the kicks add up.
 

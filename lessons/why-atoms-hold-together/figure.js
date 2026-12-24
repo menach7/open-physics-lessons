@@ -15,7 +15,7 @@
   const slope = (s) => (E(s.R + 0.02, s.k ? -1 : 1, 1) - E(s.R - 0.02, s.k ? -1 : 1, 1)) / 0.04, verdict = (s) => (!s.k && Math.abs(s.R - 2.49) < 0.06 ? "balance" : Math.abs(slope(s)) < 0.1 ? "hardly any force" : slope(s) > 0 ? "pulled together" : "pushed apart");
   Lab("fig1", { h: 560, label: "One electron shared by two hydrogen nuclei",
     say: (s) => { const sg = s.k ? -1 : 1, e = E(s.R, sg, 1); return (s.k ? "Out of step" : "In step") + ", nuclei " + (s.R * A0).toFixed(3) + " nanometres apart. The energy is " + Math.abs(e).toFixed(2) + " electronvolts " + (e < 0 ? "below" : "above") + " that of separate atoms. " + { balance: "The pushes and pulls balance.", "hardly any force": "There is hardly any force.", "pulled together": "The nuclei are pulled together.", "pushed apart": "The nuclei are pushed apart." }[verdict(s)]; },
-    find: [["Find the distance at which the arrows vanish.", (s) => !s.k && Math.abs(s.R - 2.5) < 0.06], ["Make the electron vanish from the middle.", (s) => s.k === 1]],
+    find: [["Bring the nuclei closer until the arrows vanish.", (s) => !s.k && Math.abs(s.R - 2.5) < 0.06], ["Make the electron vanish from the middle.", (s) => s.k === 1]],
     controls: [{ name: "k", options: ["In step", "Out of step"], value: 0 }, { name: "R", label: "Distance", min: 1, max: 9, step: 0.05, value: 6, show: (v) => (v * A0).toFixed(3) + " nm" }],
     draw(k, s) {
       const sg = s.k ? -1 : 1, N = cloud(s.R, sg), X = (x) => 450 + 45 * x, y = 186; k.g.drawImage(pic, 0, 0, 900, 372);
@@ -30,7 +30,7 @@
 
   const deepest = (z) => { let b = [1e9, 0]; for (let R = 0.8; R < 6; R += 0.01) { const e = E(R, 1, z); if (e < b[0]) b = [e, R]; } return b; };
   Lab("fig2", { h: 480, label: "Energy of the bond against distance",
-    say: (s) => { const [e, R] = deepest(s.z), p = parts(R, 1, s.z); return "Cloud " + s.z.toFixed(2) + " times as tight as in a lone atom. Deepest point " + (-e).toFixed(2) + " electronvolts below, at " + (R * A0).toFixed(3) + " nanometres. Compared with a lone atom, the energy of motion changes by " + ((p.T - 0.5) * HA).toFixed(1) + " and the attraction by " + ((p.V + 1) * HA).toFixed(1) + " electronvolts."; },
+    say: (s) => { const [e, R] = deepest(s.z), p = parts(R, 1, s.z); return "Cloud " + s.z.toFixed(2) + " times as tight as in a lone atom. Deepest point " + (-e).toFixed(2) + " electronvolts below, at " + (R * A0).toFixed(3) + " nanometres. Compared with a lone atom, the energy of motion changes by " + ((p.T - 0.5) * HA).toFixed(1) + " and the attraction with the push by " + ((p.V + 1) * HA).toFixed(1) + " electronvolts."; },
     find: [["Find the tightness with the deepest valley.", (s) => Math.abs(s.z - 1.24) < 0.021]],
     controls: [{ name: "z", label: "Tightness of the cloud", min: 0.8, max: 1.6, step: 0.01, value: 1, show: (v) => v.toFixed(2) + " ×" }],
     draw(k, s) {
@@ -39,6 +39,6 @@
       k.ring(p.X(0.106), p.Y(-2.79), 10, k.gold, 3); k.dot(p.X(R * A0), p.Y(e), 7, k.violet); k.text("out of step", 420, p.Y(3.2), { size: 18 }); k.dot(406, p.Y(3.2) - 6, 6, k.cyan); k.text("in step", 420, p.Y(-1.9), { size: 18 }); k.dot(406, p.Y(-1.9) - 6, 6, k.violet);
       k.text("deepest: " + (-e).toFixed(2) + " eV", 640, 74, { bold: true }); k.text("at " + (R * A0).toFixed(3) + " nm", 640, 100); k.ring(650, 128, 7, k.gold, 3); k.text("measured", 666, 134, { size: 18, c: k.soft });
       const bar = (x, v, c, n) => { const h = v * 7; k.box(x, 290 - Math.max(0, h), 60, Math.abs(h), c, 0.85); k.text((v > 0 ? "+" : "−") + Math.abs(v).toFixed(1), x + 30, h > 0 ? 282 - h : 308 - h, { align: "center", size: 18 }); n.forEach((l, i) => k.text(l, x + 30, 430 + 20 * i, { align: "center", size: 17, c: k.soft })); };
-      k.line([[640, 290], [860, 290]], k.soft, 2); k.text("change (eV)", 750, 455, { align: "center", size: 17, c: k.soft }); bar(660, (q.T - 0.5) * HA, k.red, ["motion"]); bar(780, (q.V + 1) * HA, k.green, ["attraction"]);
+      k.line([[640, 290], [860, 290]], k.soft, 2); k.text("change (eV)", 750, 455, { align: "center", size: 17, c: k.soft }); bar(660, (q.T - 0.5) * HA, k.red, ["motion"]); bar(780, (q.V + 1) * HA, k.green, ["attraction and push"]);
     } });
 })();

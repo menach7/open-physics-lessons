@@ -26,7 +26,9 @@ Stroke a needle with a magnet and it stays magnetic for years. Heat it red hot a
 ::: txt
 It starts cold and mixed up. Patches form and grow, though no outside field is telling them which way to go.
 
-**Guess first.** Heat it slowly past 100%. Does the order fade evenly, or does it break?
+First make the patches agree: set the field to 1, then back to 0. The average stays near 98%.
+
+**Guess first.** Now heat it slowly past 100%. Does the order fade evenly, or does it break?
 
 <details><summary>Check your guess</summary>
 
@@ -71,7 +73,7 @@ The violet curve is the exact result for a flat sheet, found by Lars Onsager and
 | Nickel | 627 K |
 | Gadolinium | 293 K |
 
-**What if** you hold a piece of gadolinium in your warm hand? It stops being a strong magnet. Put it in the fridge and it is one again.
+**What if** you hold a piece of gadolinium in your warm hand? A magnet then hardly holds it. Put it in the fridge and it sticks like iron again.
 :::
 :::::
 

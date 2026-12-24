@@ -66,7 +66,7 @@ Three ideas are enough.
 :::
 
 ::: txt
-**Round instead of up and down.** Choose *1s + 2p, m = 1*. You are now looking down on the atom from above. When $m$ changes by 1, the centre of the cloud goes round in a circle. Seen from above, the light is circularly polarised.
+**Round instead of up and down.** Choose *1s + 2p, m = 1*. You are now looking down on the atom from above. When $m$ changes by 1, the centre of the cloud goes round in a circle. Seen from above, the light is *circularly polarised*: its direction of vibration goes round, like the centre of the cloud.
 
 **Red instead of ultraviolet.** Choose *2p + 3d*. The two energies are closer, 1.89 eV apart instead of 10.20 eV, so the real beat is slower: 2.2 femtoseconds. The wave is longer, 656 nm. This is the red line in the *spectrum* of a hydrogen lamp, its light sorted by colour.
 
@@ -155,7 +155,7 @@ An atom sits in the 2p state. What changes with time?
 
 - The electron goes round the nucleus. -> The cloud has a shape, and the shape stands still, even in states where the wave goes round.
 - Nothing that you could see. => Only a phase turns, and it drops out of the chance.
-- The cloud shrinks slowly towards the nucleus. -> A state of definite energy keeps its shape for as long as it is left alone.
+- The cloud shrinks slowly towards the nucleus. -> In this picture a state of definite energy keeps its shape. (In the end the atom gives out light and drops to 1s, but the cloud does not creep inwards.)
 :::
 
 ::: quiz

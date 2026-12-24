@@ -68,7 +68,7 @@ The field through the ring is strongest when the magnet is right in the middle. 
 
 **What if** you cut the pipe open along its length? Then no current can go all the way round, and the magnet falls much faster. Most of the drag is gone.
 
-The same effect stops roller coasters, heats pans on an induction cooker, and makes most of our electricity. [One machine, two jobs](../one-machine-two-jobs/index.html) shows how.
+The same effect slows roller coasters at the end of the ride, heats pans on an induction cooker, and makes most of our electricity. [One machine, two jobs](../one-machine-two-jobs/index.html) shows how.
 :::
 :::::
 
@@ -109,7 +109,7 @@ The speed settles where $bv=Mg$, with $M$ the mass of the magnet.
 
 ### 6. Numbers
 
-$m=0.81$ A m², $M=5.9$ g, $a=7$ mm, $w=1$ mm, and for copper $\rho=1.68\times10^{-8}$ ohm metres. Then $b=1.14$ N s/m and $v=0.051$ m/s. The one metre of pipe takes about 20 seconds. Free fall takes 0.45.
+$m=0.81$ A m², $M=5.9$ g, $a=7$ mm, $w=1$ mm, and for copper $\rho=1.68\times10^{-8}$ ohm metres. Then $b=1.13$ N s/m and $v=0.051$ m/s. The one metre of pipe takes about 20 seconds. Free fall takes 0.45.
 
 It gets to this speed in a time $M/b=5$ ms, so you never see it speed up.
 :::

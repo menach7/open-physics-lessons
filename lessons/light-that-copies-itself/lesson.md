@@ -150,7 +150,7 @@ A photon passes a lifted atom and the atom drops. What comes out?
 
 - The photon splits into two weaker ones. -> Each of the two has the full energy. The second one's energy comes from the atom.
 - Two photons, exactly alike. => Same colour, same direction, in step.
-- Two photons in random directions. -> That is what happens when an atom drops *by itself*.
+- Two photons in random directions. -> An atom that drops *by itself* sends its one photon in a random direction. Here the passing photon sets the direction.
 :::
 
 ::: quiz

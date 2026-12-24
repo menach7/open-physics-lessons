@@ -24,13 +24,13 @@ Pour water into a glass and it all goes to the bottom. Pour electrons into an at
 :::
 
 ::: txt
-Add one electron at a time. Each takes the lowest free place.
+Add one electron at a time. Each takes the lowest free arrow slot. Two fit in each box.
 
-**Guess first.** Helium has two electrons in the lowest place. Where will the third one go, in lithium?
+**Guess first.** Helium has two electrons in the lowest box. Where will the third one go, in lithium?
 
 <details><summary>Check your guess</summary>
 
-To the next shell, much further out. The lowest place is full with two. So lithium holds its last electron loosely and gives it away easily.
+To the next *shell*, much further out. (A shell here means all the clouds with the same n, not one of the empty shells of [The shape of an atom](../the-shape-of-an-atom/index.html).) The lowest box is full with two. So lithium holds its last electron loosely and gives it away easily.
 
 </details>
 
@@ -97,7 +97,7 @@ $$2\sum_{\ell=0}^{n-1}(2\ell+1)=2n^2:\qquad2,\ 8,\ 18,\ 32 .$$
 
 ### 4. Why 4s comes before 3d
 
-In hydrogen both ℓ have the same energy. With many electrons, the inner ones hide the nucleus. A cloud with small $\ell$ reaches further in, sees more of the charge and is held more tightly. So 4s fills before 3d, and the fourth row starts early.
+In hydrogen the energy depends only on $n$, so 3d lies below 4s. With many electrons, the inner ones hide the nucleus. A cloud with small $\ell$ reaches further in, sees more of the charge and is held more tightly. This lowers 4s so much that it fills before 3d, and the fourth row starts early.
 :::
 
 ::: txt
@@ -150,7 +150,7 @@ What keeps two electrons with the same spin apart, even if you ignore their char
 ::: quiz
 Why does lithium give up an electron so easily?
 
-- Its third electron had to start a new shell, far from the nucleus. => The lowest place was full with two.
+- Its third electron had to start a new shell, far from the nucleus. => The lowest box was full with two.
 - It has more electrons than protons. -> A neutral atom has the same number of both.
 - Its nucleus is weak. -> It has three charges, more than helium, which holds on very tightly.
 :::

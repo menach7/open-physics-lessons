@@ -1199,6 +1199,14 @@ for page in [*root.glob("*.html"), *root.glob("lessons/*/index.html")]:
     for link in re.findall(r'(?:href|src)="([^"#:]+)"', text):
         if not (page.parent / link).exists(): wrong(page.relative_to(root), "dead link " + link)
 
+# The Words page holds each word once: two that differ only by spaces, capitals, hyphens or what is in brackets are one.
+seen = {}
+for line in (root / "words.md").read_text(encoding="utf-8").splitlines():
+    if not line.startswith("- "): continue
+    word = line[2:].split("|")[0].strip(); key = re.sub(r"\(.*?\)|[\s-]", "", word).lower()
+    if key in seen: wrong("words.md", f'"{seen[key]}" and "{word}" are the same word: keep one')
+    seen[key] = word
+
 # A number and its unit stay on one line (units.py puts a no-break space between them in every built page).
 from units import glue
 want = "<p>10\u00a0Ω, 3\u00a0m/s, 2\u00a0A, 200\u00a0000, 7 million. 1. A speck</p><h3>2. A wave</h3><code>10 m</code>"

@@ -19,7 +19,7 @@
     draw(k, s, t) {
       const L = +s.L, S = share(L), fB = F0 + moved(s.o, s.w) / 1000, v = V0 * fB / F0, found = S > 0.99;                 // only 0.528 µm: there the two pitches on the panel agree
       /* ---- the set-up: a dam wall seen from the dry side ---- */
-      k.box(14, 108, 426, 26, k.cyan, 0.3); k.text("water behind", 436, 126, { align: "right", c: k.soft, size: 15 });
+      k.box(14, 108, 426, 26, k.cyan, 0.3); k.text("water behind", 66, 126, { c: k.soft, size: 15 });
       k.box(14, 134, 426, 124, k.gold, 0.22); k.line([[14, 134], [440, 134]], k.ink, 2); k.line([[14, 258], [440, 258]], k.ink, 2);
       k.text("dam wall", 26, 246, { c: k.soft, size: 16 });
       k.box(22, 44, 64, 46, k.ink, 0.85); k.text("laser and detector", 98, 62, { c: k.soft, size: 16 }); k.text("fibre in the wall", 98, 84, { c: k.soft, size: 16 });

@@ -34,9 +34,9 @@
       /* ---- the set-up ---- */
       k.box(16, 24, 410, 482, k.cyan, 0.1); k.line([[16, 24], [426, 24], [426, 506], [16, 506], [16, 24]], k.ink, 2);
       k.dot(cx, cy, 34 * S, "rgba(214, 150, 120, 0.45)"); k.line(circle(cx, cy, 34 * S), k.ink, 1.5);
-      k.dot(X(5), Y(14), 6 * S, "rgba(110, 100, 110, 0.4)");
-      for (const u of [-34, 0, 34]) k.arrow(cx + u, 56, cx + u, 118, q < 0.18 ? RED(1) : DARK(0.55), 3);
-      k.text("light", cx + 50, 72, { size: 17, c: k.soft });
+      k.dot(X(5), Y(14), 6 * S, "rgba(110, 100, 110, 0.4)"); k.line(circle(X(5), Y(14), 6 * S), k.ink, 1.5, [4, 3]);      // ringed, so it shows on the dark page
+      for (const u of [-34, 0, 34]) k.arrow(cx + u, 106, cx + u, 142, q < 0.18 ? RED(1) : DARK(0.55), 3);
+      k.text("light", cx + 50, 134, { size: 17, c: k.soft });
       const det = ring(s.n), sz = s.n > 32 ? 7 : 10;
       if (s.n <= 8) for (const d of det) V.forEach((v) => { const R = Math.hypot(d[0] - v.x, d[1] - v.y), a = Math.atan2(v.y - d[1], v.x - d[0]); k.line(Array.from({ length: 21 }, (_, i) => { const b = a - 0.28 + i * 0.028; return [X(d[0] + R * Math.cos(b)), Y(d[1] + R * Math.sin(b))]; }), k.violet, 1.3); });
       V.forEach((v) => k.dot(X(v.x), Y(v.y), v.r * S, v.oxy > 0.9 ? RED(1) : DARK(1)));

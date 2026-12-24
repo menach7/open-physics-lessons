@@ -11,6 +11,7 @@ MARKS = {
  "Follow the magnet": ("#b23a0e", "#ff9166", "#fcebe4", "#431b1c", '<path d="M8 20v-5.5a8 8 0 0 1 16 0V20" stroke-width="6.5" stroke-linecap="butt"/><path d="M8 23v5.5M24 23v5.5" stroke-width="6.5" stroke-linecap="butt"/>'),
  "Follow the light": ("#7d5a00", "#ffd166", "#faf1d8", "#352a0c", '<path d="M16 5 28 26H4Z"/><path d="M1 19.5 10 15.5M22 15.5l9 2M22.5 17l8 5.5"/>'),
  "Follow the ring": ("#0063ad", "#66b8ff", "#e4f0fa", "#0c2a4d", '<circle cx="16" cy="13.5" r="10"/><path d="M2 28h28"/><circle cx="23.5" cy="7" r="4" fill="currentColor" stroke="none"/>'),
+ "Follow the laser": ("#2a7519", "#8bdc6c", "#e8f4e3", "#14320f", '<path d="M10 16H31" stroke-width="4"/><path d="M10 3v5M10 24v5M1 16h2.5M3.6 9.6l3 3M3.6 22.4l3-3M16.4 9.6l-3 3M16.4 22.4l-3-3"/><circle cx="10" cy="16" r="3.6" fill="currentColor" stroke="none"/>'),
  "Follow the sound": ("#8a2bb0", "#d79bff", "#f5e9fb", "#321245", '<circle cx="6" cy="16" r="4" fill="currentColor" stroke="none"/><path d="M13 9.5a9 9 0 0 1 0 13M18.5 5.5a15 15 0 0 1 0 21M24 1.5a21 21 0 0 1 0 29"/>'),
 }
 
@@ -76,6 +77,9 @@ PATHS = [
   ("a-ring-that-feels-a-speck", "One speck on the rim splits one colour into two."),
   ("a-ring-that-warms-itself", "Strong light warms the ring, and the line leans over."),
   ("a-ruler-made-of-light", "One colour goes into a ring and many come out, evenly spaced."),
+ ]),
+ ("Follow the laser", "From a material that swallows light to a laser on a chip.", [
+  ("how-a-material-swallows-light", "Each slice takes the same share of the light."),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),

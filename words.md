@@ -1,4 +1,5 @@
 # One line for each word: - word | lesson folder | meaning. Add "| find: a, b" if the lesson says it another way, "| find: -" if it never does.
+- Absorbance | how-a-material-swallows-light | Minus the logarithm of the share of light that gets through; layers add. | find: absorbance
 - Absorption | how-atoms-make-light | An atom or crystal takes in light and goes up in energy. | find: -
 - Air mass | why-the-sky-is-blue | How much air light crosses, compared with coming straight down.
 - Airy function | the-belt-of-light | The shape of a wave pressed against a wall by an even push. It wiggles near the wall and fades away farther off.
@@ -9,6 +10,7 @@
 - Band | why-metal-conducts | A range of energies that electrons in a crystal can have, made of very many steps close together.
 - Band gap | why-metal-conducts | A range of energies in which a crystal has no places for electrons.
 - Beam splitter | one-photon-two-roads | A half-mirror. It lets through half of the light and reflects the other half.
+- Beer-Lambert law | how-a-material-swallows-light | Each equal slice of a material takes the same share of the light that reaches it. | find: Beer-Lambert law
 - Bell's limit | two-spins-one-answer | The best match that any plan made in advance could give. Entangled pairs go past it. | find: certain limits
 - Biaxial | three-speeds-in-one-crystal | Having two directions in which light is not split into two speeds. | find: biaxial
 - Birefringence | one-crystal-two-speeds | A crystal in which light has two speeds, depending on the direction in which it vibrates.

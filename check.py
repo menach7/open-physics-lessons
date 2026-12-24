@@ -605,6 +605,19 @@ say("2 mW into 20 km: share back is tiny (1 = yes)", float(back(G(2, 20)) < 1e-5
 say("share of the energy kept by the sound, 1 part in", 193.4e12 / 10.85e9, 18000)
 say("half comes back at this power in 20 km, mW (inside the slider)", float(back(G(10, 20)) > 0.5), 1)
 
+# how-a-material-swallows-light: Pope and Fry (per cm x 100), Prahl (cm-1/M, 150 g/L, 64500 g/mol)
+say("water at 630 nm, per metre", 0.002916 * 100, 0.29)
+say("water at 450 nm, per metre", 0.0000922 * 100, 0.0092)
+say("blood at 630 nm, per mm", 2.303 * 610 * 150 / 64500 / 10, 0.327)
+say("blood at 450 nm, per mm", 2.303 * 62816 * 150 / 64500 / 10, 33.6)
+say("half depth in water, red, m", math.log(2) / 0.29, 2.4)
+say("left at 10 m of water, red", math.exp(-2.9), 0.05, 0.11)
+say("four metres of a quarter taken each, left of 100", 100 * 0.75 ** 4, 32, 0.03)
+say("thin layer: half width in steps", math.sqrt(0.1 / -math.log((1 + math.exp(-0.1)) / 2) - 1), 1, 0.03)
+say("amount for three times as wide, black in the middle", math.exp(-10 * math.log(2)) , 0.001, 0.03)
+say("problem 1: three sheets of 40 per cent", 0.4 ** 3, 0.064)
+say("problem 2: half the dye", math.sqrt(0.1), 0.32)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

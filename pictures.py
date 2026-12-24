@@ -631,3 +631,9 @@ def t():      # a loop with stripes of sound in it
     s = stroke("M120 46a74 74 0 1 1 -.1 0", P, 8) + "".join(stroke(f"M{x} 98v44", C, 10) for x in (94, 120, 146))
     return s + stroke("M120 46l-16 -12M120 46l-16 12", R, 8) + stroke("M120 194l16 -12M120 194l16 12", I, 8)
 PICTURES["light-that-makes-its-own-sound"] = t()
+def t():      # dots thinning out on their way through a block
+    s = stroke("M60 40h120v160h-120Z", I, 8)
+    for y, xs in ((62, (78, 100, 122, 144, 166)), (100, (84, 118, 140, 162)), (138, (96, 134)), (176, (118,))):
+        s += "".join(stroke(f"M{x} {y}h.1", R, 18) for x in xs)
+    return s
+PICTURES["how-a-material-swallows-light"] = t()

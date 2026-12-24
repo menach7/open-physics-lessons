@@ -2,7 +2,7 @@
    uses Lab.parts. Everything is in the figure's own 900-wide units. */
 (function () {
   "use strict";
-  let eyes = null;
+  let eyes = null, heap = null;
   /* A flat plate, len long and t thick, its middle at (x, y), turned by deg: 0 lies flat, 90 stands up. */
   const plate = (x, y, len, t, deg) => { const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + u * len / 2 * c - v * t / 2 * s, y + u * len / 2 * s + v * t / 2 * c]); };
   const closed = (p) => [...p, p[0]];
@@ -27,6 +27,17 @@
   };
   const box62 = (k, x, y, fill) => { const p = plate(x, y, 62, 44, 0); k.area(p, fill || k.paper); sheen(k, x - 31, y - 22, 62, 44); k.line(closed(p), k.ink, 2.5); };      // the case of a bench instrument
   Lab.parts = {
+    /* A nucleus as a heap of balls, a picture only, drawn the same way all along "Follow the nucleus": protons filled, in that
+       path's dark red; neutrons open. Z protons, N neutrons, each ball of radius r, the middle at (x, y). The balls sit on a close
+       packing, the nearest to the middle first. Returns the radius of the heap. */
+    nucleus(k, x, y, Z, N, r) {
+      if (!heap) { heap = []; const c = [0.13, 0.21, 0.07]; for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) for (let h = -8; h <= 8; h++) if (!((i + j + h) % 2)) heap.push([i - c[0], j - c[1], h - c[2]]); heap.sort((a, b) => Math.hypot(...a) - Math.hypot(...b)); }
+      const A = Z + N, red = parseInt(k.paper.slice(1, 3), 16) < 128 ? "#ff8a9c" : "#7f1230", d = 1.75 * r / Math.SQRT2, c = Math.cos(0.5), s = Math.sin(0.5), C = Math.cos(0.35), S = Math.sin(0.35);
+      let far = 0;
+      heap.slice(0, A).map(([u, v, w], i) => { const a = u * c + w * s, b = w * c - u * s; far = Math.max(far, Math.hypot(u, v, w)); return { x: x + d * a, y: y + d * (v * C - b * S), z: v * S + b * C, p: Math.floor((i + 1) * Z / A) > Math.floor(i * Z / A) }; })
+        .sort((a, b) => a.z - b.z).forEach((q) => { k.dot(q.x, q.y, r, q.p ? red : k.paper); k.ring(q.x, q.y, r, q.p ? k.paper : k.ink, Math.max(0.5, r * (q.p ? 0.12 : 0.18))); });
+      return d * far + r;
+    },
     /* The things on a bench. Each has one look in every lesson: flat colour, at most one lighter side and one darker edge.
        A mirror is a grey plate, a half-mirror thin glass; `face` (1 or -1) is the side its coating is on. */
     mirror(k, x, y, len, deg, face = 1) {

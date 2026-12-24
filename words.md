@@ -3,6 +3,7 @@
 - Absorption | how-atoms-make-light | An atom or crystal takes in light and goes up in energy. | find: -
 - Air mass | why-the-sky-is-blue | How much air light crosses, compared with coming straight down.
 - Airy function | the-belt-of-light | The shape of a wave pressed against a wall by an even push. It wiggles near the wall and fades away farther off.
+- Alpha particle | something-hard-in-the-middle | A small, fast, positively charged piece thrown out by some radioactive atoms. | find: alpha particle
 - Amplitude | two-ways-at-once | The height of a wave. In quantum physics it can also turn, like a clock hand. The square of its size gives the chance.
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
 - Anti-Stokes line | light-that-bounces-off-sound | Light sent back with a higher pitch than the light sent in.
@@ -78,6 +79,7 @@
 - Eye pattern | how-many-bits-fit | All the bits of a signal laid on top of each other; an open middle means 1 and 0 can be told apart. | find: eye pattern
 - Fabry-Perot cavity | light-between-two-mirrors | Two mirrors facing each other. Only the colours that fit between them get through.
 - Faraday rotation | a-one-way-street-for-light | A magnetic field turning the direction in which light swings. | find: Faraday rotation
+- Femtometre | something-hard-in-the-middle | A millionth of a millionth of a millimetre, written fm. | find: femtometre
 - Femtosecond | the-shortest-flash | A millionth of a billionth of a second. | find: femtosecond
 - Fermi energy | no-two-alike | The energy of the highest filled place in a metal at absolute zero. | find: -
 - Fermion | no-two-alike | A particle whose wave changes sign when two of them swap. Electrons are fermions.
@@ -141,6 +143,7 @@
 - Network analyser | how-to-use-a-smith-chart | An instrument that sends a signal in, measures what comes back at each frequency, and can draw it on a Smith chart. | find: network analyser
 - Noble-gas shorthand | no-two-alike | A short list of an atom's electrons: the filled ones are named by the noble gas that has just those. | find: noble-gas shorthand
 - Node | the-shape-of-an-atom | A place where a standing wave is always zero.
+- Nucleus | something-hard-in-the-middle | The tiny, heavy, positively charged middle of an atom, made of protons and neutrons. | find: nucleus
 - Numerical aperture | shapes-that-travel | How steeply a fibre can take light in; a larger one holds light more tightly. | find: numerical aperture
 - Open-circuit voltage | a-current-from-light | The voltage of a cell with nothing connected, when no current leaves it.
 - Optic axis | three-speeds-in-one-crystal | A direction in a crystal in which light has one speed, however it swings. | find: optic axis, optic axes

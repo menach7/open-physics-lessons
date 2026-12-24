@@ -823,3 +823,7 @@ def t():      # four boxes, lettered s, p, d, f
     f = stroke("M206 59C196 52 194 62 194 70V94M184 72H206", R, 5)
     return box + s + p + d + f
 PICTURES["an-address-for-every-electron"] = t()
+def t():      # a particle turned back by a nucleus, and one that only bends
+    return (stroke("M12 66H104Q132 66 126 60Q116 50 12 34", C, 4) + stroke("M12 120C110 120 150 112 228 70", C, 4) +
+            dot(162, 62, 17, P) + dot(12, 66, 6, C))
+PICTURES["something-hard-in-the-middle"] = t()

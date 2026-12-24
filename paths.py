@@ -7,6 +7,7 @@ The pictures are in pictures.py."""
 MARKS = {
  "Follow the electron": ("#4b3cc9", "#a093ff", "#efedfb", "#1d1a48", '<path d="M2 17q3-13 6 0t6 0"/><circle cx="23.5" cy="16" r="6" fill="currentColor" stroke="none"/>'),
  "Follow the atom": ("#00756a", "#35c9b4", "#e4f3f1", "#0b3034", '<ellipse cx="16" cy="16" rx="14" ry="5.6" transform="rotate(35 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.6" transform="rotate(-35 16 16)"/><circle cx="16" cy="16" r="3.2" fill="currentColor" stroke="none"/>'),
+ "Follow the nucleus": ("#7f1230", "#ff8a9c", "#f6e4e7", "#421520", '<circle cx="11" cy="11.5" r="6" fill="currentColor" stroke="none"/><circle cx="21.5" cy="12" r="5"/><circle cx="10.5" cy="21.5" r="5"/><circle cx="20.5" cy="22" r="6" fill="currentColor" stroke="none"/>'),
  "Follow the spin": ("#ad1f78", "#f583c4", "#f9e9f3", "#3a1538", '<path d="M16 30V4M9.5 10.5 16 3.5l6.5 7"/><path d="M12.5 16.6C7 17.2 3 18.8 3 20.8c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5c0-2-4-3.6-9.5-4.2"/>'),
  "Follow the magnet": ("#b23a0e", "#ff9166", "#fcebe4", "#431b1c", '<path d="M8 20v-5.5a8 8 0 0 1 16 0V20" stroke-width="6.5" stroke-linecap="butt"/><path d="M8 23v5.5M24 23v5.5" stroke-width="6.5" stroke-linecap="butt"/>'),
  "Follow the light": ("#7d5a00", "#ffd166", "#faf1d8", "#352a0c", '<path d="M16 5 28 26H4Z"/><path d="M1 19.5 10 15.5M22 15.5l9 2M22.5 17l8 5.5"/>'),
@@ -40,6 +41,9 @@ PATHS = [
   ("a-current-from-light", "A slope sorts what light lifts, and a current flows."),
   ("why-hot-things-glow", "Red, orange, white, but never green. The glow is a thermometer."),
   ("light-that-copies-itself", "One photon goes in, two the same come out. Repeat between mirrors."),
+ ]),
+ ("Follow the nucleus", "From a hard speck in the atom to the fire of the Sun.", [
+  ("something-hard-in-the-middle", 'Why does one particle in thousands come straight back from a gold leaf?'),
  ]),
  ("Follow the spin", "From a loop of wire to the quantum bit.", [
   ("a-current-is-a-magnet", "Bend a current into a loop and it has a north and a south."),

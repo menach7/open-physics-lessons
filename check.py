@@ -1369,6 +1369,30 @@ say("L2: first with ten d electrons", next(z for z in range(1, 55) if any(k[1] =
 say("L2: problem 1, bromine", float(_adRule(35) == _adParts("[Ar]3d10 4s2 4p5")), 1, 1e-9)
 say("L2: problem 2, tin", 36 + 2 + 10 + 2, 50, 1e-9)
 
+# something-hard-in-the-middle: closest approach, the turn, and the share of a gold leaf that sends particles back
+_hK = 1.44                                       # ke², MeV fm
+_hD = lambda E: 2 * 79 * _hK / E                 # head on, fm
+_hNt = 19283 / 0.19696657 * 6.02214076e23 * 0.4e-6      # gold nuclei under each square metre of a 0.4 um leaf
+_hOver = lambda th: _hNt * math.pi * (_hD(5) / 2 * 1e-15 / math.tan(math.radians(th) / 2)) ** 2
+def _hTurn(b, E):      # the turn from a step-by-step run of the push, to test the formula the figure uses
+    a, x, y, vx, vy = _hD(E) / 2, -40000.0, b, 1.0, 0.0
+    while x * x + y * y < 1.7e9 and x > -40001:
+        r = math.hypot(x, y); h = 0.004 * r
+        ax, ay = a * x / r ** 3, a * y / r ** 3
+        vx += ax * h / 2; vy += ay * h / 2; x += vx * h; y += vy * h; r = math.hypot(x, y); vx += a * x / r ** 3 * h / 2; vy += a * y / r ** 3 * h / 2
+    return math.degrees(math.atan2(vy, vx))
+say("N1: head on at 5 MeV (fm)", _hD(5), 45.5, 2e-3)
+say("N1: head on at 8 MeV (fm)", _hD(8), 28, 0.02)
+say("N1: aim for 90 degrees (fm)", _hD(5) / 2, 22.8, 4e-3)
+say("N1: turn when aimed 100 fm off (deg)", math.degrees(2 * math.atan(_hD(5) / 2 / 100)), 26, 0.02)
+say("N1: turn of a step-by-step path, aim 60 fm (deg)", _hTurn(60, 5), math.degrees(2 * math.atan(_hD(5) / 2 / 60)), 5e-3)
+say("N1: share past 90 degrees", _hOver(90), 3.8e-5, 0.02)
+say("N1: one in (0.4 um)", 1 / _hOver(90), 26000, 0.01)
+say("N1: one in (0.8 um)", 1 / _hOver(90) / 2, 13000, 0.01)
+say("N1: a patch at 30 against 150 degrees", (math.sin(math.radians(75)) / math.sin(math.radians(15))) ** 4, 194, 3e-3)
+say("N1: gold nucleus radius (fm)", 1.2 * 197 ** (1 / 3), 7, 0.01)
+say("N1: gold atom over nucleus", 144e3 / 7, 20000, 0.05)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

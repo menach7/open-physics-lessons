@@ -4,10 +4,11 @@
 
 Short lessons on quantum physics, magnetism, light and sound, with pictures you can move. Free, with nothing to install and nothing collected about you.
 
-There are 96 lessons on nine paths:
+There are 97 lessons on ten paths:
 
 - **Follow the electron:** from a flash of light on metal to a wave that leaks through a wall.
 - **Follow the atom:** from one electron cloud to lamps, chips and lasers.
+- **Follow the nucleus:** from a hard speck in the atom to the fire of the Sun.
 - **Follow the spin:** from a loop of wire to the quantum bit.
 - **Follow the magnet:** from a copper pipe to floating magnets and the hidden turning inside iron.
 - **Follow the light:** from what light is to tweezers made of it.

@@ -107,6 +107,7 @@ PATHS = [
   ("waves-in-a-metal-pipe", 'Why a tunnel refuses long waves.'),
   ("shapes-that-travel", 'Why a thin fibre gives one clean spot.'),
   ("why-pulses-spread", 'Why a flash in a fibre grows longer.'),
+  ("putting-a-pulse-back-together", 'How a spread flash is made short again.'),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),

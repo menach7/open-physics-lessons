@@ -1124,6 +1124,17 @@ say("E11: shortest at the far end, arrives ps", min(_out(T, 100) for T in range(
 say("E11: problem 1, ps", _out(100, 80), 111, 0.005)
 say("E11: problem 2, ps", 17 * 60 * 0.10, 102, 1e-9)
 
+# putting-a-pulse-back-together: the drum that undoes the line, peak powers and the problems
+say("E12: the line sorts, ps/nm", 17 * 100, 1700, 1e-9)
+say("E12: special fibre at -100, km", 17 * 100 / 100, 17, 1e-9)
+say("E12: shortest drum within 30 ps/nm, km", min(l / 2 for l in range(61) for d in range(-150, -55, 5) if abs(1700 + d * l / 2) <= 30), 11.5, 1e-9)
+say("E12: 1 mJ in 100 fs, GW", 1e-3 / 100e-15 / 1e9, 10, 1e-9)
+say("E12: stretched to 100 ps, MW", 1e-3 / 100e-12 / 1e6, 10, 1e-9)
+say("E12: stretch 10**2.7 keeps the amplifier safe", float(1e-3 / (100e-15 * 10 ** 2.7) <= 2e7 < 1e-3 / (100e-15 * 10 ** 2.6)), 1, 1e-9)
+say("E12: problem 1, km", 17 * 80 / 85, 16, 1e-9)
+say("E12: problem 2, GW", 2e-3 / 50e-15 / 1e9, 40, 1e-9)
+say("E12: problem 2, MW", 2e-3 / 200e-12 / 1e6, 10, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

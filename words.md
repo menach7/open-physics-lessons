@@ -28,6 +28,8 @@
 - Brillouin scattering | light-that-bounces-off-sound | Light sent back by sound in a material, with its pitch moved by the pitch of the sound. | find: Brillouin scattering
 - Bulk modulus | what-waves-in-sound | How hard a stuff resists a change of size.
 - Characteristic impedance | a-wave-on-a-wire | The volts for each ampere of a wave running along a cable. | find: characteristic impedance
+- Chirp | putting-a-pulse-back-together | A change of colour from the start of a flash to its end. | find: chirped
+- Chirped pulse amplification | putting-a-pulse-back-together | Stretching a flash, making it stronger, then pressing it short again. | find: chirped pulse amplification
 - Circular polarisation | one-crystal-two-speeds | Light whose direction of vibration turns round like a screw. | find: light that goes round
 - Coaxial | a-wave-on-a-wire | A cable made of a wire inside a metal tube, with insulation between. | find: coaxial
 - Coherence length | how-long-light-remembers | How far light goes while keeping a steady beat; stripes need two ways closer in length than this. | find: coherence length

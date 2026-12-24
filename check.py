@@ -1267,6 +1267,26 @@ say("E16: problem 2, share that goes out", 20 * math.pi ** 2 * 0.05 ** 2 / (20 *
 say("E16: quarter wave at 100 MHz, cm", 100 * 299.792 / 100 / 4, 75, 0.002)
 say("E16: and at 2.4 GHz, cm", 100 * 299.792 / 2400 / 4, 3, 0.05)
 
+# many-antennas-one-beam: width, aim, second beams and the problems
+_af2 = lambda N, d, th, th0: (lambda x: 1.0 if abs(math.sin(x / 2)) < 1e-9 else (math.sin(N * x / 2) / (N * math.sin(x / 2))) ** 2)(2 * math.pi * d * (math.sin(th) - math.sin(th0)))
+def _width(N, d, a):
+    th0 = math.radians(a); hi = lo = th0; step = math.radians(0.002)
+    while _af2(N, d, hi, th0) >= 0.5: hi += step
+    while _af2(N, d, lo, th0) >= 0.5: lo -= step
+    return math.degrees(hi - lo)
+say("E17: 16 aerials, degrees", _width(16, 0.5, 0), 6.3, 0.012)
+say("E17: 32 aerials", _width(32, 0.5, 0), 3.2, 0.012)
+say("E17: 16 aimed at 30", _width(16, 0.5, 30), 7.3, 0.012)
+say("E17: the rule 0.886/(N d)", math.degrees(0.886 / 8), 6.3, 0.012)
+say("E17: narrower than 5 degrees from this many", next(N for N in range(2, 33) if _width(N, 0.5, 0) < 5), 21, 1e-9)
+say("E17: aim at 30 needs this delay", 180 * math.sin(math.radians(30)), 90, 1e-9)
+say("E17: a second beam at 45 degrees from this spacing", 1 / (1 + math.sin(math.radians(45))), 0.59, 0.008)
+say("E17: at a whole wave the beam at 90 is full", _af2(16, 1.0, math.pi / 2, 0), 1, 1e-9)
+say("E17: N squared in the middle for N arrows", abs(sum(1 for _ in range(16))) ** 2, 256, 1e-9)
+say("E17: problem 1, degrees of delay", 180 * math.sin(math.radians(45)), 127, 0.003)
+say("E17: problem 2, beam", math.degrees(0.886 * 2.5 / 50), 2.5, 0.02)
+say("E17: problem 2, aerials", (50 / 1.25) ** 2, 1600, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

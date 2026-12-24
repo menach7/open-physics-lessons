@@ -150,6 +150,7 @@
 - Periodically poled crystal | keeping-in-step | A crystal turned over in thin stripes so that the new light stays helpful. | find: periodically poled
 - Phase | two-ways-at-once | Where a wave is in its cycle, like the direction of a clock hand.
 - Phase matching | keeping-in-step | Keeping new light in step with the light already made, all through a crystal. | find: phase matching
+- Phased array | many-antennas-one-beam | Many small aerials with chosen delays, so that their beam can be turned without moving them. | find: phased array
 - Photoacoustic effect | light-you-can-hear | Sound made when light that changes suddenly warms something. | find: photoacoustic effect
 - Photoacoustic imaging | seeing-blood-with-sound | A picture drawn from the sounds that a flash of light makes inside the body. | find: photoacoustic imaging
 - Photoelectric effect | light-comes-in-lumps | Light knocks electrons out of a metal.

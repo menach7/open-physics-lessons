@@ -799,3 +799,10 @@ def t():      # a straight aerial and the waves leaving it
             s += stroke(f"M{121 + side * dx:.0f} {75 - dy:.0f}A{r} {r} 0 0 {1 if side > 0 else 0} {121 + side * dx:.0f} {75 + dy:.0f}", c, 4)
     return s
 PICTURES["how-a-wire-sends-radio"] = t()
+def t():      # a row of aerials and a slanted front
+    s = ""
+    for i in range(5):
+        x = 44 + i * 38
+        s += dot(x, 120, 7, I) + stroke(f"M{x} 120V{112 - 14 * i}", C, 4)
+    return s + stroke("M28 116L216 46", R, 5) + stroke("M28 80L216 10", R, 3)
+PICTURES["many-antennas-one-beam"] = t()

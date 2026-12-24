@@ -25,7 +25,7 @@
       const src = SRC[s.src], tau = film(t), sp = src.speed(s), X = (z) => 90 + z * 0.33, xs = X(s.x), gy = 150;
       /* ---- the set-up ---- */
       k.line([[14, gy], [440, gy]], k.ink, 2);
-      k.box(14, 168, 426, 34, k.gold, 0.16); k.text("fibre in a trench", 440, 224, { align: "right", c: k.soft, size: 16 });
+      k.box(14, 168, 426, 34, k.gold, 0.16); k.text("fibre in", 14, 224, { c: k.soft, size: 16 }); k.text("a trench", 14, 244, { c: k.soft, size: 16 });
       k.box(14, 96, 62, 48, k.ink, 0.85); k.text("laser and", 45, 62, { align: "center", c: k.soft, size: 16 }); k.text("detector", 45, 82, { align: "center", c: k.soft, size: 16 });
       k.line([[45, 144], [45, 185], [X(1000), 185]], k.cyan, 3);
       /* the flash, and the echo from the source's place, shown far slower than real */

@@ -53,9 +53,7 @@
       k.text("sum between the marks, now", 220, 272, { align: "center", c: k.soft, size: 17 });
       k.line([[bx, 284], [bx, 316]], k.soft, 2);
       k.box(Math.min(bx, bx + now * bw), 288, Math.abs(now) * bw, 24, now > 0 ? RED(0.8) : BLUE(0.8));
-      k.text("the signal swings by " + peak.toFixed(1) + " m", 220, 352, { align: "center", bold: true, size: 22 });
-      k.text("as much as " + peak.toFixed(1) + " m of glass", 220, 384, { align: "center", c: k.soft, size: 17 });
-      k.text("stretched evenly", 220, 406, { align: "center", c: k.soft, size: 17 });
+      k.text("signal: like " + peak.toFixed(1) + " m of glass stretched evenly", 220, 366, { align: "center", bold: true, size: 19 });
       k.text("the wave is drawn far slower than real", 220, 458, { align: "center", c: k.soft, size: 16 });
       /* ---- the signal against the distance between the marks ---- */
       const top = [4, 8, 16, 32].find((v) => v >= 1.1 * felt(Math.min(30, L / 2), L)) || 32;   // the scale follows the wave, so the shape shows

@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Hold a clear plastic fork between polarised sunglasses and a white screen, and it lights up in colours. Two crossed filters let no light through. What does the plastic add?
+Hold a clear plastic fork between polarised sunglasses and a white computer or phone screen (LCD), and it lights up in colours. Two crossed filters let no light through. What does the plastic add?
 :::
 
 ## See it
@@ -106,7 +106,7 @@ For 550 nm and $t=3$ mm, $C\sigma t=\lambda$ gives $\sigma=2.35$ MPa in polycarb
 
 Bending stretches one edge and squeezes the other, with
 $$\sigma=\sigma_{max}\,\frac{y}{h/2},\qquad\sigma_{max}=\frac{6M}{th^2},$$
-where $y$ is the height above the middle and $M$ the twist at each end. With $h=30$ mm, $t=3$ mm and $M=4.23$ N m, $\sigma_{max}=9.40$ MPa: four whole waves at each edge. The middle line, with no stress, stays dark.
+where $y$ is the height above the middle and $M$ the bending moment, the turning push at each end. With $h=30$ mm, $t=3$ mm and $M=4.23$ N m, $\sigma_{max}=9.40$ MPa: four whole waves at each edge. The middle line, with no stress, stays dark.
 :::
 :::::
 
@@ -188,5 +188,5 @@ One whole wave: $\sigma=\lambda/(Ct)=550\times10^{-9}/(78\times10^{-12}\times0.0
 
 ## Go further
 
-- **Do:** show a white area on a flat screen. Hold clear plastic cutlery in front of it and look through polarised sunglasses, tilting your head. Press the two ends of a fork together and watch.
+- **Do:** show a white area on a computer or phone screen (LCD). Hold clear plastic cutlery in front of it and look through polarised sunglasses, tilting your head. Press the two ends of a fork together and watch.
 - **Read:** [Introduction to photoelasticity](https://www.doitpoms.ac.uk/tlplib/photoelasticity/index.php), by DoITPoMS.

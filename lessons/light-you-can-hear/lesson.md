@@ -19,7 +19,7 @@ Lightning heats the air so fast that it booms. A short flash of light can do the
 ::: fig
 <div id="fig1"></div>
 
-[Left: a flash lamp over a dish of water, with a drop in it and a microphone for water 20 mm away. Right: the drop, enlarged. Below: the screen, with the pressure the microphone feels. The sound is shown far slower than real.]{.soft}
+[Left: a flash lamp over a dish of water, with a drop in it and a microphone for water 20 mm away. Right: the drop, enlarged. Below: the screen, with the pressure the microphone feels. The sound is shown far slower than real, and the drop's swelling is drawn far too large.]{.soft}
 :::
 
 ::: txt

@@ -18,7 +18,7 @@
     say: (s) => { const c = STUFF[s.m]; return "In " + c.name + " with sound of " + s.f + " megahertz, the stripes are " + (1e6 * pitch(c, s.f)).toFixed(0) + " micrometres apart and " + Math.round(100 * share(c, s.f, s.p, s.o / 1000)) + " percent of the light goes into the new beam."; },
     find: [["Send at least 99% of the light into the new beam.", (s) => share(STUFF[s.m], s.f, s.p, s.o / 1000) >= 0.99],
       ["Keep the sound on, and lose the new beam by tilting only: under 5%.", (s) => s.p >= 0.3 && s.o !== 0 && share(STUFF[s.m], s.f, s.p, s.o / 1000) < 0.05]],
-    controls: [{ name: "m", label: "Crystal", options: ["Tellurium dioxide", "Glass"], value: 0 },
+    controls: [{ name: "m", label: "Material", options: ["Tellurium dioxide", "Glass"], value: 0 },
       { name: "f", label: "Sound pitch", min: 40, max: 120, step: 1, value: 80, show: (v) => v + " MHz" },
       { name: "p", label: "Sound power", min: 0, max: 1, step: 0.01, value: 0.3, show: (v) => (+v).toFixed(2) + " W" },
       { name: "o", label: "Tilt", min: -10, max: 10, step: 0.1, value: 0, show: (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + " mrad" }],

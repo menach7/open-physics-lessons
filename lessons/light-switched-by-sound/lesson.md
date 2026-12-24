@@ -95,7 +95,7 @@ On red light of 633 nm, 80 MHz changes the wavelength by 0.11 pm, a millionth of
 
 Take a round beam, brightest in the middle, of width $d$ where its brightness has fallen to $1/e^2$, about a seventh. A sharp front of sound crossing it takes
 $$t_{10\to90}=0.64\,\frac dv$$
-to take the new beam from a tenth to nine tenths of its full light. The 0.64 is computed for this round beam in the site's `check.py`; the maker's note in the sources gives 0.65. In tellurium dioxide, $v=4200$ m/s: 15 ns for a 0.1 mm beam, 153 ns for 1 mm.
+to take the new beam from a tenth to nine tenths of its full light. The 0.64 is computed for this round beam in the site's `check.py`; the maker's note in the sources gives 0.65. In tellurium dioxide, $v=4200$ m/s: 15 ns for a 0.1 mm beam, about 150 ns for 1 mm.
 :::
 :::::
 

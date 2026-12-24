@@ -151,7 +151,7 @@ While the fibre rests, the pattern of echoes along it
 
 <details><summary>Worked answer</summary>
 
-$z=ct/2n=3.0\times10^{8}\times30\times10^{-6}/(2\times1.468)=3.06$ km.
+$z=ct/2n=3.0\times10^{8}\times30\times10^{-6}/(2\times1.468)=3.07$ km.
 
 </details>
 :::

@@ -29,9 +29,9 @@
     k.box(190, 42, 48, 40, k.violet, 0.45); k.line([[190, 42], [238, 42], [238, 82], [190, 82], [190, 42]], k.ink, 2);
     k.box(184, 28, 60, 12, k.ink, 0.85); k.box(184, 84, 60, 12, k.ink, 0.85);
     k.box(382, 40, 30, 44, k.ink, 0.25 + 0.6 * a.share); k.line([[382, 40], [412, 40], [412, 84], [382, 84], [382, 40]], k.ink, 2);
-    [["laser", 46], ["filter", 128], ["block", 214], ["filter", 300], ["detector", 392]].forEach(([t, x]) => k.text(t, x, 118, { align: "center", c: k.soft, size: 18 }));
+    [["laser", 46], ["filter", 128], ["block", 214], ["filter", 300]].forEach(([t, x]) => k.text(t, x, 118, { align: "center", c: k.soft, size: 18 })); k.text("detector", 414, 26, { align: "right", c: k.soft, size: 18 });
     /* along the beam: the block in its press */
-    k.text("the block, seen along the beam", 214, 158, { align: "center", bold: true, size: 20 });
+    k.text("the block, seen along the beam", 24, 158, { bold: true, size: 20 });
     const cx = 214, cy = 274, h = 62, e = s.e * 1e-4, sq = e * 1000 * h;
     const sq1 = [[cx - h, cy - h + sq], [cx + h, cy - h + sq], [cx + h, cy + h - sq], [cx - h, cy + h - sq]];
     k.area(sq1, k.violet, 0.25); k.line([...sq1, sq1[0]], k.ink, 2);
@@ -82,13 +82,14 @@
     k.line([[L0, 312], [R0, 312]], k.ink, 1.5);
     /* the two main directions of the change, and how strong it is */
     k.text("what the light meets", cx, 336, { align: "center", bold: true, size: 19 });
-    const ox = 540, oy = 402, r = 40, q = 0.42 * Math.min(1, a.lag / 600), u = [-Math.sin(a.tilt), -Math.cos(a.tilt)], v = [-u[1], u[0]];
+    /* tilt: where the change of 1/n^2 is largest, so the index smallest; the long side of the cut, the slower swing, is at right angles to it */
+    const ox = 540, oy = 402, r = 40, q = 0.42 * Math.min(1, a.lag / 600), long = a.tilt + Math.PI / 2, u = [-Math.sin(long), -Math.cos(long)], v = [-u[1], u[0]];
     const oval = (ra, rb) => Array.from({ length: 49 }, (_, i) => { const w = 2 * Math.PI * i / 48; return [ox + ra * Math.cos(w) * u[0] + rb * Math.sin(w) * v[0], oy + ra * Math.cos(w) * u[1] + rb * Math.sin(w) * v[1]]; });
     k.line(oval(r, r), k.soft, 1.5, [5, 5]); k.line(oval(r * (1 + q), r * (1 - q)), k.red, 3.5);
     if (a.lag > 0.5) k.line([[ox - 58 * u[0], oy - 58 * u[1]], [ox + 58 * u[0], oy + 58 * u[1]]], k.red, 2);
-    k.text("one swing falls behind", 625, 374, { size: 19 });
-    k.text("by " + a.lag.toFixed(0) + " nm", 625, 403, { size: 24, bold: true });
-    k.text("direction: " + Math.abs(a.tilt / RAD).toFixed(0) + "° from the press", 625, 432, { size: 17, c: k.soft });
+    k.text("one swing falls behind", 625, 362, { size: 19 });
+    k.text("by " + a.lag.toFixed(0) + " nm", 625, 391, { size: 24, bold: true });
+    if (a.lag > 0.5) { k.text("long side: the slower swing,", 625, 424, { size: 17, c: k.soft }); k.text((90 - Math.abs(a.tilt / RAD)).toFixed(0) + "° from the press", 625, 448, { size: 17, c: k.soft }); }
     k.text("squeeze drawn 1000 times too large", cx, 494, { align: "center", c: k.soft, size: 17 });
   }
 

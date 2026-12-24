@@ -22,7 +22,7 @@
     for (const x of [118, 282]) { k.box(x - 6, 34, 12, 56, k.cyan, 0.6); k.line([[x - 6, 34], [x + 6, 34], [x + 6, 90], [x - 6, 90], [x - 6, 34]], k.ink, 1.5); }
     k.box(192, 38, 16, 48, k.violet, 0.4); k.line([[192, 38], [208, 38], [208, 86], [192, 86], [192, 38]], k.ink, 2);
     const eye = [[366, 62], [380, 50], [398, 46], [412, 52]]; k.line(eye, k.ink, 2.5); k.line(eye.map(([x, y]) => [x, 124 - y]), k.ink, 2.5); k.dot(388, 62, 8, k.ink);
-    [["lamp", 36], ["filter", 118], ["ruler", 200], ["filter", 282], ["eye", 388]].forEach(([t, x]) => k.text(t, x, 114, { align: "center", c: k.soft, size: 18 }));
+    [["lamp", 36], ["filter", 118], ["ruler", 200], ["filter", 282]].forEach(([t, x]) => k.text(t, x, 114, { align: "center", c: k.soft, size: 18 })); k.text("eye", 388, 30, { align: "center", c: k.soft, size: 18 });
     k.text("what the eye sees", 210, 168, { align: "center", bold: true, size: 20 });
     /* the ruler, face on, in the colours the eye would see; each thin strip has its own stress */
     const N = 90;
@@ -64,8 +64,8 @@
     k.text("swinging along", 484, 270, { c: k.red, size: 17, bold: true }); k.text("swinging across", 876, 270, { align: "right", c: k.cyan, size: 17, bold: true });
     k.box(590, 280, 180, 112, k.violet, 0.14); k.text("block", 680, 408, { align: "center", c: k.soft, size: 16 });
     const wave = (lag) => Array.from({ length: 201 }, (_, i) => { const x = 482 + 396 * i / 200, through = Math.max(0, Math.min(1, (x - 590) / 180)); return [x, 336 - 40 * Math.sin(2 * Math.PI * ((x - 482) / 66 - lag * through))]; });
-    const waves = R / GREEN, lag = sigma >= 0 ? waves : -waves;                       // which one is behind changes with the sign
-    k.line(wave(lag / 2), k.red, 6); k.line(wave(-lag / 2), k.cyan, 2.5);
+    const waves = R / GREEN, lag = sigma >= 0 ? waves : -waves;                       // stretched: the swing along the stretch is the slower, with more waves in the block; squeezed: the other way
+    k.line(wave(-lag / 2), k.red, 6); k.line(wave(lag / 2), k.cyan, 2.5);
     k.text("stress here: " + (Math.abs(sigma) / 1e6).toFixed(1) + " MPa", 680, 444, { align: "center", bold: true, size: 20 });
     k.text("green comes out " + waves.toFixed(2) + " of a wave apart", 680, 470, { align: "center", size: 19 });
   }

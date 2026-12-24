@@ -28,10 +28,10 @@
       k.text("flash lamp", 184, 60, { c: k.soft, size: 16 });
       if (flash) for (const u of [-10, 0, 10]) k.line([[dx + u, 70], [dx + u * 0.3, dy - rd]], RED(0.4 + 0.12 * +s.F), 2.5);
       k.dot(dx, dy, rd, col);
-      k.text("drop", dx, dy + rd + 22, { align: "center", c: k.soft, size: 16 });
+      k.text("drop", dx - rd - 10, dy + 5, { align: "right", c: k.soft, size: 16 });
       if (run > 0 && run < 1.25) { const rr = rd + run * (mx - dx - 14 - rd), lim = Math.min(Math.PI, rr > 62 ? Math.asin(62 / rr) : Math.PI); for (const side of [0, Math.PI]) if (side === 0 || rr < 62) k.line(Array.from({ length: 25 }, (_, i) => { const a = side - lim + i * lim / 12; return [dx + rr * Math.cos(a), dy + rr * Math.sin(a)]; }).filter(([x, y]) => x > 32 && x < 428 && y > 132 && y < 268), k.soft, 2); }
-      k.box(mx - 8, dy - 12, 16, 24, k.ink); k.line([[mx, dy - 12], [mx, 112], [446, 112], [446, 327]], k.ink, 2);
-      k.text("microphone", mx, dy + 40, { align: "center", c: k.soft, size: 16 }); k.text("for water", mx, dy + 58, { align: "center", c: k.soft, size: 16 });
+      k.box(mx - 8, dy - 12, 16, 24, k.ink); k.line([[mx + 8, dy], [446, dy], [446, 327]], k.ink, 2);
+      k.text("microphone", mx, dy - 40, { align: "center", c: k.soft, size: 16 }); k.text("for water", mx, dy - 22, { align: "center", c: k.soft, size: 16 });
       k.line([[dx, 252], [mx, 252]], k.soft, 1.5); for (const x of [dx, mx]) k.line([[x, 245], [x, 259]], k.soft, 1.5);
       k.text("20 mm of water", (dx + mx) / 2, 292, { align: "center", c: k.soft, size: 16 });
       Lab.parts.frame(k, [dx - rd - 4, dy - rd - 4, dx + rd + 4, dy + rd + 4], [466, 56], [466, 300]);
@@ -48,8 +48,8 @@
       if (run > 0 && run < 1.1) { const r1 = base + run * 150; k.g.save(); k.g.beginPath(); k.g.rect(468, 90, 420, 186); k.g.clip(); for (let i = 0; i < 10; i++) { const rr = r1 - (i / 10) * 2 * base; if (rr > big + 2 && rr < 250) k.line(circle(zx, zy, rr), i < 5 ? RED(loud * (1 - i / 6)) : BLUE(loud * ((i - 4) / 6)), 2); } k.g.restore(); }
       k.line([[466, 56], [890, 56], [890, 300], [466, 300], [466, 56]], k.ink, 2);
       k.text("the drop of " + MAT[s.m].name, zx, 38, { align: "center", bold: true, size: 20 });
-      k.text("warms " + sig(MAT[s.m].mu * 100 * s.F * 10 / RHOC * 1000) + " thousandths of a degree", 478, 80, { size: 16 });
-      k.text("push: red. pull: blue", 878, 290, { align: "right", c: k.soft, size: 15 });
+      k.text("warms " + sig(MAT[s.m].mu * 100 * s.F * 10 / RHOC * 1000) + " thousandths of a degree", 478, 290, { size: 16 });
+      k.text("push: red. pull: blue", 478, 80, { c: k.soft, size: 15 });
       /* ---- the screen ---- */
       const peak = atMic(s), top = nice(peak), w = s.a / 1000 / CS * 1e6, T0 = R / CS * 1e6;
       k.box(30, 327, 860, 190, k.paper, 1); k.line([[30, 327], [890, 327], [890, 517], [30, 517], [30, 327]], k.ink, 2);

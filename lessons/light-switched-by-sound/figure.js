@@ -13,7 +13,7 @@
   Lab("fig1", { h: 520, animate: true, warm: 3, label: "Sound switched on in a crystal: its front edge crosses the laser beam and the new beam lights up",
     say: (s) => "A beam " + (+s.d).toFixed(2) + " millimetres wide in " + STUFF[s.m].name + ": the new beam takes " + rise(s).toFixed(1) + " nanoseconds to rise.",
     find: [["Switch in less than 10 ns.", (s) => rise(s) < 10], ["Make the switching take more than 100 ns.", (s) => rise(s) > 100]],
-    controls: [{ name: "m", label: "Crystal", options: ["Tellurium dioxide", "Glass"], value: 0 },
+    controls: [{ name: "m", label: "Material", options: ["Tellurium dioxide", "Glass"], value: 0 },
       { name: "a", label: "Sound runs", options: ["Towards the light", "Away from it"], value: 0 },
       { name: "d", label: "Beam width", min: 0.02, max: 1, step: 0.01, value: 0.4, show: (v) => (+v).toFixed(2) + " mm" }],
     draw(k, s, t) {
@@ -23,7 +23,8 @@
       /* the front of the sound, as drawn: it passes the beam as the front does in the zoom */
       const yf = Math.max(y1, Math.min(y2, up ? cy - (z / d) * 60 : cy + (z / d) * 60));
       const lit = ns > 0 ? (up ? [yf, y2] : [y1, yf]) : null;
-      if (lit) for (let y = lit[0]; y < lit[1]; y += 3) k.box(150, y, 80, Math.min(3.6, lit[1] - y), k.violet, 0.1 + 0.5 * Math.sin(2 * Math.PI * (y + (up ? 24 : -24) * t) / 15) ** 2);
+      const apart = v / 80e6 * 160000;                                              // px between stripes in the zoom, to scale
+      if (lit) for (let y = lit[0]; y < lit[1]; y += 1.5) k.box(150, y, 80, Math.min(1.9, lit[1] - y), k.violet, 0.1 + 0.5 * (0.5 + 0.5 * Math.sin(2 * Math.PI * (y + (up ? 24 : -24) * t) / (apart * 0.9))) ** 2);
       k.line([[150, y1], [230, y1], [230, y2], [150, y2], [150, y1]], k.ink, 2);
       k.box(150, up ? y2 + 2 : y1 - 16, 80, 14, k.gold, 0.9);
       k.line([[66, 184], [cx, cy]], RED(1), 4); k.box(12, 168, 54, 32, k.ink, 0.85); k.text("laser", 39, 228, { align: "center", c: k.soft, size: 17 });
@@ -45,7 +46,7 @@
       const L0 = 466, R0 = 890, zy = 178, PX = 160 * 1000;                          // pixels per metre
       k.box(L0, 56, R0 - L0, 244, k.paper);
       const edgeY = up ? zy - z * PX : zy + z * PX, a0 = up ? Math.max(58, edgeY) : 58, a1 = up ? 298 : Math.min(298, edgeY);
-      for (let y = a0; y < a1; y += 3) k.box(L0 + 2, y, R0 - L0 - 4, Math.min(3.6, a1 - y), k.violet, 0.05 + 0.4 * Math.sin(2 * Math.PI * (y + (up ? 40 : -40) * t) / 8.4) ** 2);
+      for (let y = a0; y < a1; y += 1.5) k.box(L0 + 2, y, R0 - L0 - 4, Math.min(1.9, a1 - y), k.violet, 0.05 + 0.4 * (0.5 + 0.5 * Math.sin(2 * Math.PI * (y + (up ? 40 : -40) * t) / apart)) ** 2);
       /* the beam: brightest in the middle, d wide */
       const w = s.d * 160;
       for (let i = -12; i <= 12; i++) { const u = (i / 12) * w * 0.6, q = Math.exp(-8 * (u / w) ** 2); k.line([[L0 + 10, zy + u], [R0 - 10, zy + u]], RED(0.06 + 0.5 * q), Math.max(1.5, w * 0.06)); }

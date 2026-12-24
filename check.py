@@ -414,6 +414,13 @@ say("problem 1: delay, nm", late * 1e9, 139, 0.01)
 say("problem 1: share of 550 nm through", math.sin(math.pi * late / 550e-9)**2, 0.51)
 say("problem 2: first dark line, 6 mm, MPa", 550e-9 / (C_pc * 0.006) / 1e6, 1.18)
 
+# the picture in squeezed-plastic: under a pull the swing along it is the slower. Silica, free pull e, nu = 0.17:
+# change of 1/n^2 along and across the pull; the index falls by n^3/2 times it, so less fall along means slower along
+dB_along, dB_across = 0.121 - 2 * 0.17 * 0.270, 0.270 - 0.17 * (0.121 + 0.270)
+say("silica, change of 1/n^2 along the pull", dB_along, 0.029)
+say("silica, change of 1/n^2 across the pull", dB_across, 0.204)
+say("under a pull the swing along it is the slower (1 = yes)", float(dB_along < dB_across), 1)
+
 # how-few-numbers-a-crystal-needs: count the free entries of the 6 x 6 table from the turns themselves.
 # A turn acts on the six parts of a strain with character (tr(g)^2 + tr(g g)) / 2; the free entries are the mean of its square.
 def turns(*gens):
@@ -474,15 +481,22 @@ say("glass couples this many times less", 35 / 1.5, 23)
 say("problem 1: angle at 200 MHz, degrees", math.degrees(lam6 * 200e6 / ws), 1.73)
 say("problem 2: share at a tenth of the full power", math.sin(math.pi / 2 * math.sqrt(0.1))**2, 0.23)
 
+# the oval in how-few-numbers: under a squeeze along the press (strain -1) the change of 1/n^2 is larger along the press
+# than across it for both materials, so the index is larger ACROSS the press: the long side of the cut lies across
+for who, p11, p12 in (("gallium arsenide", -0.165, -0.140), ("glass", 0.121, 0.270)):
+    say(who + ": index larger across the press (1 = yes)", float((p11 - p12) * -1 > 0), 1)
+
 # light-switched-by-sound: rise time of a Gaussian beam of 1/e^2 width d crossed by a sharp front, and the colour change
 from statistics import NormalDist
 rf = 2 * NormalDist().inv_cdf(0.9) / 4          # 10% to 90% in units of d / v
 say("rise time over d/v", rf, 0.64)
 say("change of wavelength at 80 MHz, pm", 1e12 * (633e-9)**2 * 80e6 / 299792458, 0.11, 0.03)
 say("rise, 0.1 mm beam, ns", 1e9 * rf * 1e-4 / 4200, 15)
-say("rise, 1 mm beam, ns", 1e9 * rf * 1e-3 / 4200, 153)
+say("rise, 1 mm beam, ns (about 150)", 1e9 * rf * 1e-3 / 4200, 150)
 say("problem 1: beam width for 5.0 ns, um", 1e6 * 5.0e-9 * 4200 / rf, 33)
 say("problem 2: twice through, MHz", 2 * 80, 160)
+say("stripes at 80 MHz in tellurium dioxide, um", 4200 / 80e6 * 1e6, 52.5)
+say("stripes at 80 MHz in glass, wider apart, um", 5965 / 80e6 * 1e6, 74.6)
 
 # a-fibre-that-listens: echo time z = c t / 2n, flash rate, and the turn of the echo's phase with stretch, n = 1.468, 1550 nm
 c8, n8 = 299792458, 1.468
@@ -494,7 +508,7 @@ say("turn per um of stretch, rad", rad * 1e-6, 9.28)
 say("turn for 1 part in 1e9 over 10 m, rad", rad * 10e-9, 0.093)
 say("stretch for one full turn, nm", 1e9 * 2 * math.pi / rad, 677)
 say("quiz: distance for 20 us, km", c8 * 20e-6 / (2 * n8) / 1000, 2, 0.03)
-say("problem 1: place for 30 us, km", c8 * 30e-6 / (2 * n8) / 1000, 3.06)
+say("problem 1: place for 30 us, with c = 3.0e8 as written, km", 3.0e8 * 30e-6 / (2 * n8) / 1000, 3.07, 0.002)
 say("problem 2: stretch for 0.50 rad, nm", 1e9 * 0.50 / rad, 54)
 
 # how-well-a-fibre-hears: piece heard cT/2n, highest pitch c/4nL, the signal between two marks, n = 1.468

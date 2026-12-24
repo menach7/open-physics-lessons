@@ -43,7 +43,7 @@ Change the length of the fibre and watch the colours. Then change the flash.
 
 **In glass each colour has its own speed.** This is *dispersion*. In ordinary fibre at 1550 nm the shorter wavelengths run faster. So they lead, and the longer ones trail.
 
-**Nothing is lost.** No colour is made or taken away. They only change their order in time.
+**No colour is lost.** None is made or taken away. They only change their order in time.
 
 ### Long lines
 
@@ -99,11 +99,11 @@ with $\beta_2=-D\lambda^2/2\pi c=-21.7$ ps²/km. For 50 ps, $L_D=41.6$ km: 78 ps
 
 ### What this picture leaves out
 
-$D$ itself changes a little with colour, so at 1310 nm and in shifted fibre a little spreading is left. Many lasers give a wider band of colours than the flash needs, and then it spreads more. Widths are taken at half height. The stripes are only a picture: in a short flash no colour has a sharp time of arrival.
+$D$ itself changes a little with colour, so at 1310 nm and in shifted fibre a little spreading is left. Many lasers give a wider band of colours than the flash needs, and then it spreads more. Widths are taken at half height. The heights here leave out the light the glass takes: after 100 km about 1% is left. The stripes are only a picture: in a short flash no colour has a sharp time of arrival.
 
 ## Say it back
 
-Why does a shorter flash spread faster?
+Why does a shorter flash spread more?
 
 <details><summary>One possible answer</summary>
 
@@ -112,7 +112,7 @@ It holds a wider band of colours, so their arrival times differ more. And that d
 </details>
 
 ::: card
-A flash holds many colours, and glass makes them drift apart. The shorter the flash, the faster they drift.
+A flash holds many colours, and glass makes them drift apart. The shorter the flash, the more colours it holds and the more it spreads.
 :::
 
 ## Check yourself

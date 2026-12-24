@@ -1105,6 +1105,12 @@ say("E10: two patterns repeat every, mm", (lambda V, q: 0.633e-3 / (((q[1][1] / 
 say("E10: problem 1, um", 2.405 * 0.633 / (2 * math.pi * 0.12), 2.0, 0.011)
 say("E10: problem 2, V", _V(25, 1.31, 0.20), 24, 0.002)
 say("E10: problem 2, patterns", _V(25, 1.31, 0.20) ** 2 / 2, 290, 0.01)
+_spot = lambda V, q: next(r / 1000 for r in range(500, 3000) if (lambda w: (_k(0, w * r / 1000) / _k(0, w)) ** 2 * _j(0, q[0][1]) ** 2 <= math.exp(-2))(math.sqrt(V * V - q[0][1] ** 2)))
+say("E10: spot width at 1/e^2, um", 2 * 4.1 * _spot(_V(4.1, 1.55), _lp(_V(4.1, 1.55))), 9.7, 0.006)
+say("E10: shapes at 633 nm in a 10 um core", len(_lp(_V(10, 0.633))), 21, 1e-9)
+say("E10: V^2/2 there", _V(10, 0.633) ** 2 / 2, 71, 0.003)
+say("E10: patterns at twice the width", len(_lp(_V(8.2, 1.55))), 4, 1e-9)
+say("E10: the toy fibre holds more than 100 000", float(_V(125, 0.55, 0.5) ** 2 / 2 > 1e5), 1, 1e-9)
 
 # why-pulses-spread: the colour band, the spread and the problems (lengths in km, times in ps)
 _b2 = 17e-6 * 1.55e-6 ** 2 / (2 * math.pi * 2.998e8) * 1e27      # |beta2| in ps^2/km

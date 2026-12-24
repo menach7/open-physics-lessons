@@ -29,7 +29,7 @@ Runners have spread out along a track. At a whistle all turn and run back. They 
 
 <details><summary>Check your guess</summary>
 
-It can. Nothing was lost. The colours were only sorted, and glass that sorts the other way unsorts them.
+It can. No colour was lost. The colours were only sorted, and glass that sorts the other way unsorts them.
 
 </details>
 
@@ -51,7 +51,7 @@ Choose the drum, then look along the way.
 ::: fig
 <div id="fig2"></div>
 
-[One flash taken through three steps. Each level line marks ten times the peak power of the one below. Under each bar: how long the flash is, and its energy.]{.soft}
+[One flash taken through three steps. Each level line marks a thousand times the peak power of the one below. Under each bar: how long the flash is, and its energy. The limit of 20 MW is chosen for this example.]{.soft}
 :::
 
 ::: txt
@@ -67,7 +67,7 @@ Stretch it first. The same energy spread over a longer time has a lower peak pow
 
 Choose a stretch and a gain.
 
-This is *chirped pulse amplification*. Donna Strickland and Gérard Mourou shared the Nobel Prize in Physics in 2018 for it. Its short, strong flashes are used in eye surgery to correct sight.
+This is *chirped pulse amplification*. Donna Strickland and Gérard Mourou shared the Nobel Prize in Physics in 2018 for it. Its short, strong flashes are used in eye surgery to correct sight. Strong lasers stretch and press with pairs of gratings, not with fibre.
 :::
 :::::
 
@@ -170,5 +170,5 @@ $2.0\times10^{-3}/(50\times10^{-15})=40$ GW. Stretched: $2.0\times10^{-3}/(200\t
 
 ## Go further
 
-- **Do:** walk with a friend at your two usual speeds for ten steps, then swap speeds for ten more. See where you end up.
+- **Do:** walk beside a friend, one fast and one slow, for ten seconds. Then swap speeds for ten more. You end side by side.
 - **Read:** [Why pulses spread](../why-pulses-spread/index.html), where the sorting comes from.

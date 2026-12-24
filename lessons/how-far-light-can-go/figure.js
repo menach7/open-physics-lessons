@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const GOLD = "rgb(230, 160, 20)", CYAN = "rgb(30, 150, 190)", RED = "rgb(230, 50, 50)", PI = Math.PI;
+  const PI = Math.PI;
   /* loss of very clean silica glass in dB for each km: scattering and the shaking of its atoms; l in micrometres */
   const scat = (l) => 0.8 / (l * l * l * l), shake = (l) => 7.81e11 * Math.exp(-48.48 / l), loss = (l) => scat(l) + shake(l);
   const leftAfter = (l, L) => Math.pow(10, -loss(l) * L / 10);
@@ -59,7 +59,7 @@
     find: [["Find the colour at the bottom of the curve.", (s) => Math.abs(+s.c - 1540) <= 20]],
     controls: [{ name: "c", label: "Colour", min: 500, max: 1700, step: 10, value: 1000, show: (v) => v + " nm" }],
     draw(k, s) {
-      const nm = +s.c, lg = (v) => Math.log10(v);
+      const nm = +s.c, lg = (v) => Math.log10(v), { gold: GOLD, cyan: CYAN, red: RED } = k;
       const P = k.plot({ x: 90, y: 40, w: 770, h: 262, xr: [500, 1700], yr: [-1.3, 1.2], xt: [600, 850, 1100, 1310, 1550], yt: [], xl: "wavelength (nm)", yl: "loss (dB in each km; each line is ten times the one below)" });
       for (const [v, name] of [[0.1, "0.1"], [1, "1"], [10, "10"]]) { k.line([[P.X(500), P.Y(lg(v))], [P.X(1700), P.Y(lg(v))]], k.line_, 1); k.text(name, P.X(500) - 10, P.Y(lg(v)) + 5, { align: "right", c: k.soft, size: 15 }); }
       for (let x = 500; x < 700; x += 4) k.box(P.X(x), P.Y(-1.3) - 10, P.X(x + 4) - P.X(x) + 0.5, 10, Lab.colour(x + 2), 0.8);

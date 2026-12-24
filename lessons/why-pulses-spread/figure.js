@@ -44,7 +44,7 @@
       k.line([[690, y], [730, y]], k.ink, 2);
       k.line([[730, y - 44], [860, y - 44], [860, y + 44], [730, y + 44], [730, y - 44]], k.ink, 2);
       k.line(times.map((t) => [795 + t * 0.15, y + 30 - 62 * f(t).reduce((a, b) => a + b, 0)]), k.ink, 2);
-      k.text("what it records", 795, y + 66, { align: "center", c: k.soft, size: 16 });
+      k.text("what it records", 795, y - 54, { align: "center", c: k.soft, size: 16 });
       /* ---- the flash as it passes, with its colours ---- */
       k.line([[530, y - 16], [566, y - 16], [566, y + 16], [530, y + 16], [530, y - 16]], k.ink, 1.5);
       k.line([[530, y + 16], [40, 186]], k.soft, 1.5); k.line([[566, y + 16], [880, 186]], k.soft, 1.5);
@@ -55,7 +55,7 @@
       k.text("dashed: the flash as it started", 846, 212, { align: "right", c: k.soft, size: 15 });
       HUES.forEach((c, i) => k.box(640 + 18 * i, 240, 18, 12, c));
       k.text("shorter", 634, 251, { align: "right", c: k.soft, size: 15 }); k.text("longer waves", 772, 251, { c: k.soft, size: 15 });
-      k.foot("arrives " + ps(out) + " long", "started " + T + " ps long", "colours " + band(T).toFixed(2) + " nm apart");
+      k.foot("arrives " + ps(out) + " long", "started " + T + " ps long", "band of colours: " + band(T).toFixed(2) + " nm");
     } });
 
   /* ---- fig2: width after 100 km against width at the start ---- */

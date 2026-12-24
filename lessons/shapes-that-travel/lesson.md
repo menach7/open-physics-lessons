@@ -19,13 +19,13 @@ Send a laser through one glass fibre and one clean, round spot comes out. Throug
 ::: fig
 <div id="fig1"></div>
 
-[Not to scale. A laser feeds a fibre, and its end lights a screen. Right: the end of the fibre, enlarged. Left: the light's strength along a level line through its middle; the shaded band is the core.]{.soft}
+[Not to scale. A laser feeds a fibre, and its end lights a screen. Right: the end of the fibre, enlarged. Left: the light's strength along a level line through its middle; the shaded band is the core. The first six patterns can be shown.]{.soft}
 :::
 
 ::: txt
 A drum skin can swing only in certain patterns. So can the light in a fibre.
 
-**Guess first.** You make the core of a thin fibre three times as wide. Does the spot just get three times as wide?
+**Guess first.** You make the core of a thin fibre twice as wide. Does the spot just get twice as wide?
 
 <details><summary>Check your guess</summary>
 
@@ -81,7 +81,7 @@ Slide the length, and find where the start comes back.
 
 For a core of radius $a$ and vacuum wavelength $\lambda$,
 $$V=\frac{2\pi a}{\lambda}\,\text{NA},\qquad\text{NA}=\sqrt{n_1^2-n_2^2}.$$
-One pattern if $V<2.405$, the first zero of the Bessel function $J_0$. With $a=4.1$ µm and NA 0.12, $V=1.99$ at 1550 nm, and one pattern lasts down to 1285 nm. At 850 nm there are 2, at 633 nm 4. When $V$ is large there are about $V^2/2$, counting both directions of swing.
+One pattern if $V<2.405$, the first zero of the Bessel function $J_0$. With $a=4.1$ µm and NA 0.12, $V=1.99$ at 1550 nm, and one pattern lasts down to 1285 nm. At 850 nm there are 2, at 633 nm 4. When $V$ is large there are about $V^2/2$, counting both directions of swing and both turned versions. The figure counts each shape once: at 633 nm with a 10 µm radius it shows 21, where $V^2/2$ gives 71.
 :::
 
 ::: txt
@@ -89,13 +89,13 @@ One pattern if $V<2.405$, the first zero of the Bessel function $J_0$. With $a=4
 
 Inside the core a pattern is a Bessel function $J_\ell(ur/a)$, outside one that fades, $K_\ell(wr/a)$, each times $\cos\ell\varphi$, with $u^2+w^2=V^2$. They join smoothly only if
 $$\frac{u\,J_{\ell+1}(u)}{J_\ell(u)}=\frac{w\,K_{\ell+1}(w)}{K_\ell(w)}.$$
-The figure solves this. In the first pattern at 1550 nm, 74% of the light is in the core, and the spot is about 10 µm wide: wider than the core.
+The figure solves this. In the first pattern at 1550 nm, 74% of the light is in the core. Measured where the strength has fallen to 14% ($1/e^2$), the spot is 9.7 µm wide, a little wider than the core of 8.2 µm.
 :::
 :::::
 
 ### What this picture leaves out
 
-The fibre here has a sharp step and only a small difference of index; real profiles are shaped with care. Patterns that come in two turned versions, or two directions of swing, are counted once. A bend or a squeeze moves light from one pattern to another. The values, 4.1 µm and NA 0.12, are chosen to behave like ordinary long-line fibre.
+The fibre here has a sharp step and only a small difference of index; real profiles are shaped with care. Patterns that come in two turned versions, or two directions of swing, are counted once. A bend or a squeeze moves light from one pattern to another. On a screen far from the end the pattern changes somewhat from the one at the end face. The values, 4.1 µm and NA 0.12, are chosen to behave like ordinary long-line fibre.
 
 ## Say it back
 
@@ -114,7 +114,7 @@ A fibre carries only the patterns that fit its core. A thin enough core has room
 ## Check yourself
 
 ::: quiz
-A fibre carries one pattern at 1550 nm. With bluer light, such as red, it may carry
+A fibre carries one pattern at 1550 nm. With visible red light, 633 nm, it may carry
 
 - several. => A shorter wave fits more ripples into the same core.
 - none. -> The first pattern always fits.
@@ -130,11 +130,11 @@ Long lines use a thin core because
 :::
 
 ::: quiz
-The spot of the first pattern is
+The light of the first pattern is
 
-- a little wider than the core. => The wave reaches into the glass around.
-- exactly the core. -> The wave does not stop at the edge.
-- a ring with a dark middle. -> That is a higher pattern.
+- mostly in the core, and partly in the glass around. => At 1550 nm here, about three quarters is inside.
+- only in the core. -> The wave does not stop at the edge.
+- in a ring with a dark middle. -> That is a higher pattern.
 :::
 
 ## Try it on paper
@@ -169,5 +169,5 @@ $V=2\pi\times25\times0.20/1.31=24$, so about $V^2/2=290$.
 
 ## Go further
 
-- **Do:** look at an end of a plastic light fibre from a toy lamp while the other end faces a window. It is so thick that thousands of patterns fit, and you see an even disc.
+- **Do:** look at an end of a plastic light fibre from a toy lamp while the other end faces a window. It is so thick that a hundred thousand patterns and more fit, and you see an even disc.
 - **Read:** [Light that cannot get out](../light-that-cannot-get-out/index.html), the same turning back, seen as rays.

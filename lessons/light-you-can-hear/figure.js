@@ -69,7 +69,7 @@
   const ns = (v) => Math.pow(10, v), sdOf = (v) => ns(v) / 1000 / 2.3548;          // flash length (width at half height) to standard deviation, µs
   const kept = (v) => { const sd = sdOf(v); let m = 0; for (let i = 0; i <= 600; i++) m = Math.max(m, blurred(-H - 3 * sd + i * (H + 3 * sd) / 600, sd)); return Math.min(1, m); };
   const say = (v) => ns(v) < 10 ? ns(v).toFixed(1) + " ns" : ns(v) < 1000 ? ns(v).toFixed(0) + " ns" : (ns(v) / 1000).toFixed(1) + " µs";
-  Lab("fig2", { h: 440, label: "The pulse from the same drop for longer and longer flashes: it is smeared out and grows fainter",
+  Lab("fig2", { h: 440, foot: true, label: "The pulse from the same drop for longer and longer flashes: it is smeared out and grows fainter",
     say: (s) => "A flash " + say(s.v) + " long gives " + Math.round(100 * kept(s.v)) + " percent of the loudest peak.",
     find: [["Find the longest flash that still gives 90% of the peak.", (s) => kept(s.v) >= 0.9 && kept(+s.v + 0.05) < 0.9]],
     controls: [{ name: "v", label: "Length of the flash", min: 0, max: 4, step: 0.05, value: 1, show: (v) => say(v) }],
@@ -84,6 +84,6 @@
       const bar = (p.X(ns(s.v) / 1000) - p.X(0));
       k.box(p.X(0) - Math.min(760, bar) / 2, 52, Math.max(2, Math.min(760, bar)), 14, RED(0.8));
       k.text("the flash, on the same time scale: " + say(s.v), p.X(0), 36, { align: "center", bold: true, size: 20 });
-      k.text("peak: " + (f < 0.01 ? "under 1" : Math.round(100 * f)) + "%", p.X(2), 100, { align: "right", bold: true, size: 22 });
+      k.foot("peak: " + (f < 0.01 ? "under 1" : Math.round(100 * f)) + "%");
     } });
 })();

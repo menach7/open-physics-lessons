@@ -71,7 +71,7 @@
   /* A slightly stretched (e > 0) or squashed ball, the same volume. e: (polar radius - equator radius) / radius.
      Each belt's colour compared with the belt on the equator, in GHz. */
   const shift = (e, p) => e / 2 * (((L - p) / L) ** 2 - 1) * F0;
-  Lab("fig2", { h: 440, label: "The colours that fit, for a ball that is not quite round",
+  Lab("fig2", { h: 440, foot: true, label: "The colours that fit, for a ball that is not quite round",
     say: (s) => (Math.abs(s.e) < 0.03 ? "A round ball. All six belts have one colour." : "The ball is " + (s.e > 0 ? "stretched towards its poles" : "squashed") + " by " + Math.abs(s.e).toFixed(2) + " percent. Neighbouring lines are " + Math.abs(shift(s.e / 100, 1)).toFixed(1) + " gigahertz apart. The belt on the equator has the " + (s.e > 0 ? "highest" : "lowest") + " frequency."),
     find: [["Bring all the lines together.", (s) => Math.abs(s.e) < 0.03], ["Put neighbouring lines more than 10 GHz apart.", (s) => Math.abs(shift(s.e / 100, 1)) > 10]],
     controls: [{ name: "e", label: "How far from round", min: -2, max: 2, step: 0.05, value: 1, show: (v) => (Math.abs(v) < 0.03 ? "round" : Math.abs(v).toFixed(2) + "% " + (v > 0 ? "stretched" : "squashed")) }],
@@ -89,9 +89,9 @@
       if (apart > 3.6) for (let p = 0; p < 6; p++) k.text(String(p + 1), X(shift(e, p)), 158, { align: "center", bold: !p, size: 18 });
       else k.text("1 to 6", X(shift(e, 2.5)), 158, { align: "center", size: 18 });
       k.text("numbers: lumps up and down", x1, 126, { align: "right", c: k.soft, size: 18 });
-      k.text(apart < 0.1 ? "one colour for all" : "neighbours " + apart.toFixed(1) + " GHz apart", x0, 40, { bold: true });
       const all = e / 3 * F0;
-      k.text("all six together: " + (all > 0.5 ? "+" : all < -0.5 ? "−" : "") + Math.abs(all).toFixed(0) + " GHz from the round ball", x0, 70, { c: k.soft, size: 18 });
+      k.foot(apart < 0.1 ? "one colour for all" : "neighbours " + apart.toFixed(1) + " GHz apart", ["all six together: " + (all > 0.5 ? "+" : all < -0.5 ? "−" : "") + Math.abs(all).toFixed(0) + " GHz from the round ball", k.soft]);
+
       k.text("equator belt in red", x0, 126, { c: k.soft, size: 18 });
     } });
 })();

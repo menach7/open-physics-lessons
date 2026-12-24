@@ -14,7 +14,7 @@
   const angle = (c, f) => LAM / pitch(c, f);                                     // between the two beams, outside
   const RED = (a) => "rgba(230, 40, 60, " + a.toFixed(3) + ")";
 
-  Lab("fig1", { h: 504, animate: true, label: "A crystal with sound running up through it, bending part of a laser beam into a second spot",
+  Lab("fig1", { h: 504, foot: true, animate: true, label: "A crystal with sound running up through it, bending part of a laser beam into a second spot",
     say: (s) => { const c = STUFF[s.m]; return "In " + c.name + " with sound of " + s.f + " megahertz, the stripes are " + (1e6 * pitch(c, s.f)).toFixed(0) + " micrometres apart and " + Math.round(100 * share(c, s.f, s.p, s.o / 1000)) + " percent of the light goes into the new beam."; },
     find: [["Send at least 99% of the light into the new beam.", (s) => share(STUFF[s.m], s.f, s.p, s.o / 1000) >= 0.99],
       ["Keep the sound on, and lose the new beam by tilting only: under 5%.", (s) => s.p >= 0.3 && s.o !== 0 && share(STUFF[s.m], s.f, s.p, s.o / 1000) < 0.05]],
@@ -59,13 +59,13 @@
       k.line([[L0, 402], [R0, 402]], k.ink, 1.5);
       k.line([[L0, 56], [R0, 56], [R0, 444], [L0, 444], [L0, 56]], k.ink, 2);
       k.text("stripes " + lam.toFixed(0) + " µm apart, beams " + (two * 180 / Math.PI).toFixed(2) + "° apart", 678, 429, { align: "center", size: 18 });
-      k.text(Math.round(100 * e) + "% of the light goes into the new beam", 678, 468, { align: "center", bold: true, size: 20 });
-      k.text("angles drawn " + BIG + " times too large", 678, 492, { align: "center", c: k.soft, size: 17 });
+      k.foot(Math.round(100 * e) + "% of the light goes into the new beam", ["angles drawn " + BIG + " times too large", k.soft]);
+
     } });
 
   /* ---- fig2: why one angle. Tellurium dioxide at 80 MHz, a weak sound ---- */
   const C = STUFF[0], F = 80, WEAK = 0.1 * full(C), N = 24;
-  Lab("fig2", { h: 440, label: "The share of light bent against the tilt of the beam, and the little reflections added as arrows",
+  Lab("fig2", { h: 440, foot: true, label: "The share of light bent against the tilt of the beam, and the little reflections added as arrows",
     say: (s) => "At a tilt of " + (+s.o).toFixed(1) + " milliradians, " + (100 * share(C, F, WEAK, s.o / 1000)).toFixed(1) + " percent of the light is bent.",
     find: [["Find the first tilt where the arrows close up into a ring.", (s) => Math.abs(s.o) <= 8 && share(C, F, WEAK, s.o / 1000) < 0.0004]],
     controls: [{ name: "o", label: "Tilt", min: -12, max: 12, step: 0.1, value: 1.5, show: (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + " mrad" }],
@@ -87,6 +87,6 @@
       if (sum > 6) k.arrow(Q[0][0], Q[0][1] + 16, Q[N][0], Q[N][1] + 16, k.red, 5);
       k.dot(...Q[0], 5, k.ink);
       k.text("red: what they add up to", 690, 388, { align: "center", size: 19 });
-      k.text((100 * e).toFixed(1) + "% of the light is bent", 690, 416, { align: "center", bold: true, size: 20 });
+      k.foot((100 * e).toFixed(1) + "% of the light is bent");
     } });
 })();

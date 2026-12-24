@@ -47,7 +47,7 @@
       k.text("the wave, seen from above", 720, 530, { align: "center", c: k.soft, size: 18 });
     } });
 
-  Lab("fig2", { h: 460, label: "The valley an electron lives in, and its cloud",
+  Lab("fig2", { h: 460, foot: true, label: "The valley an electron lives in, and its cloud",
     say: (s) => "n = " + s.n + ", l = " + s.l + ". Energy " + (-13.6057 / s.n ** 2).toFixed(2) + " electronvolts. " + (s.l ? "The valley has a wall near the nucleus that keeps the electron away from it." : "The valley has no wall near the nucleus, so the electron can be found right at it."),
     find: [["Raise a wall that keeps the electron away from the nucleus.", (s) => s.l > 0]],
    
@@ -63,6 +63,6 @@
       for (let i = 0; i < M; i++) { const r = rmax * (i + 0.5) / M, far = r < a || r > b; all += P[i]; if (far) out += P[i]; k.area([[pt(i)[0], 430], pt(i), pt(i + 1), [pt(i + 1)[0], 430]], far ? k.red : k.violet, far ? 0.75 : 0.45); }
       k.line([[70, 430], [860, 430]], k.soft, 1.5);
       k.text("distance from the nucleus: 0 to " + rmax.toFixed(0) + " Bohr radii", 860, 452, { c: k.soft, size: 17, align: "right" });
-      k.text("Outside the crossings: " + (100 * out / all).toFixed(0) + "% of the time", 860, 330, { align: "right", bold: true });
+      k.foot("Outside the crossings: " + (100 * out / all).toFixed(0) + "% of the time");
     } });
 })();

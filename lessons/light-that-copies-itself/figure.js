@@ -2,7 +2,7 @@
   "use strict";
   const need = (s) => (100 - s.R) / 10, seed = 0.0004;                     // lifted atoms needed for growth, and the share of light that starts by itself
   const steady = (p, a) => { const b = p / a - 1 + seed * p, d = b * b + 4 * seed * p; return Math.max(0, (b + Math.sqrt(d)) / 2); };    // photons, for pump p and threshold a
-  Lab("fig1", { h: 560, animate: true, warm: 3, label: "A lamp pumps a rod of atoms between two mirrors, and the beam falls on a screen",
+  Lab("fig1", { h: 560, foot: true, animate: true, warm: 3, label: "A lamp pumps a rod of atoms between two mirrors, and the beam falls on a screen",
     say: (s) => "Pump " + s.p.toFixed(2) + ", right mirror sends back " + s.R + " percent. The threshold is " + need(s).toFixed(2) + ". " + (s.p < need(s) ? "Below it: only a faint glow." : "Above it: a beam comes out, and the number of lifted atoms no longer grows."),
     find: [["Find the smallest pump that gives a beam with a 90% mirror.", (s) => s.R === 90 && s.p >= 1.04 && s.p <= 1.2], ["Get a beam with half that pump.", (s) => s.p <= 0.55 && s.p > need(s) * 1.08]],
     controls: [{ name: "p", label: "Pump", min: 0, max: 3, step: 0.02, value: 0.6, show: (v) => v.toFixed(2) }, { name: "R", label: "Right mirror sends back", min: 75, max: 98, step: 1, value: 90, show: (v) => v + "%" }],
@@ -34,11 +34,11 @@
       const T = need(s), p = k.plot({ x: 60, y: 300, w: 470, h: 190, xr: [0, 3], yr: [0, 3], xl: "pump", yl: "light coming out", xt: [0, 1, 2, 3] }), f = (v) => steady(v, T) * T;
       p.curve(f, k.violet); k.dot(p.X(s.p), p.Y(Math.min(3, f(s.p))), 8, k.red); if (T <= 3) { k.line([[p.X(T), 300], [p.X(T), 490]], k.soft, 1.5, [6, 6]); k.text("threshold " + T.toFixed(2), p.X(T) + (T > 1.8 ? -8 : 8), 316, { size: 18, align: T > 1.8 ? "right" : "left" }); }
       k.text("lifted atoms", 600, 330, { c: k.soft }); k.box(600, 344, 260, 26, k.wash); k.box(600, 344, 260 * Math.min(1, s.n / 3), 26, k.violet); k.line([[600 + 260 * T / 3, 338], [600 + 260 * T / 3, 376]], k.ink, 3);
-      k.text("the mark: enough", 600, 402, { c: k.soft, size: 18 }); k.text("to beat the losses", 600, 426, { c: k.soft, size: 18 }); k.text(s.p < T ? "Only a faint glow" : "A laser beam", 600, 460, { bold: true, size: 24 });
+      k.text("the mark: enough", 600, 402, { c: k.soft, size: 18 }); k.text("to beat the losses", 600, 426, { c: k.soft, size: 18 }); k.foot(s.p < T ? "Only a faint glow" : "A laser beam");
     } });
 
   const G = 3, grow = (f, z) => Math.exp(G * (2 * f - 1) * z);
-  Lab("fig2", { h: 400, label: "Light passing through a row of atoms",
+  Lab("fig2", { h: 366, foot: true, label: "Light passing through a row of atoms",
     say: (s) => s.f + " percent of the atoms are high. " + (s.f === 50 ? "The light comes out as strong as it went in." : "The light comes out " + grow(s.f / 100, 1).toFixed(2) + " times as strong as it went in."),
     find: [["Let the light through unchanged.", (s) => s.f === 50], ["Make it ten times stronger.", (s) => Math.abs(grow(s.f / 100, 1) - 10) < 0.8]],
     controls: [{ name: "f", label: "Atoms that are high", min: 0, max: 100, step: 1, value: 10, show: (v) => v + "%" }],
@@ -46,7 +46,7 @@
       const f = s.f / 100, w = (z) => 3 + 9 * Math.sqrt(grow(f, z)), X = (z) => 150 + 600 * z; k.box(150, 60, 600, 180, k.wash);
       for (let i = 0; i < 72; i++) { const c = i % 18, r = Math.floor(i / 18), up = (i * 29) % 72 < 72 * f; k.dot(166 + 33.4 * c, 84 + 44 * r, 7, up ? k.violet : k.line_); }
       const e = (y) => [[20, 150 + y * w(0)], ...Array.from({ length: 61 }, (_, i) => [X(i / 60), 150 + y * w(i / 60)]), [880, 150 + y * w(1)]]; k.area([...e(-1), ...e(1).reverse()], k.red, 0.6);
-      k.text("light in: 1", 20, 280, { size: 20 }); k.text("light out: " + (grow(f, 1) < 0.1 ? grow(f, 1).toFixed(2) : grow(f, 1).toFixed(1)), 880, 280, { bold: true, size: 24, align: "right" });
+      k.text("light in: 1", 20, 280, { size: 20 }); k.foot("light out: " + (grow(f, 1) < 0.1 ? grow(f, 1).toFixed(2) : grow(f, 1).toFixed(1)));
       k.box(150, 320, 600, 18, k.wash); k.box(150, 320, 300, 18, k.cyan, 0.45); k.text("what heat alone can reach", 160, 364, { c: k.soft, size: 18 }); k.text("only a pump gets here", 740, 364, { c: k.soft, size: 18, align: "right" }); k.dot(150 + 6 * s.f, 329, 11, k.violet);
     } });
 })();

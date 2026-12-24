@@ -74,7 +74,7 @@
     } });
 
   /* ---- fig2: two colours on one vessel ---- */
-  Lab("fig2", { h: 440, label: "The loudness of a vessel in two colours of light, and their ratio against the oxygen in its blood",
+  Lab("fig2", { h: 440, foot: true, label: "The loudness of a vessel in two colours of light, and their ratio against the oxygen in its blood",
     say: (s) => "Blood with " + s.o + " percent of its oxygen sounds " + ratio(s.o / 100).toFixed(2) + " times as loud at 750 nanometres as at 850.",
     find: [["Set the blood of an artery: about 97%.", (s) => s.o >= 96 && s.o <= 98], ["Set the blood of a vein: 70 to 75%.", (s) => s.o >= 70 && s.o <= 75]],
     controls: [{ name: "o", label: "Oxygen in the blood", min: 0, max: 100, step: 1, value: 40, show: (v) => v + "%" }],
@@ -90,6 +90,6 @@
       p.curve((x) => ratio(x / 100), k.violet, 3.5);
       k.line([[p.X(0), p.Y(ratio(oxy))], [p.X(s.o), p.Y(ratio(oxy))], [p.X(s.o), p.Y(0)]], k.soft, 1.5, [5, 5]);
       k.dot(p.X(s.o), p.Y(ratio(oxy)), 8, k.red);
-      k.text("ratio " + ratio(oxy).toFixed(2), 650, 424, { align: "center", bold: true, size: 24 });
+      k.foot("ratio " + ratio(oxy).toFixed(2));
     } });
 })();

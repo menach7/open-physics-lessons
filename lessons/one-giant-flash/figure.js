@@ -26,7 +26,7 @@
     return { n: +s.sh === 2 ? Math.min(1, fill) : fill, q: 0 };
   };
 
-  Lab("fig1", { h: 620, animate: true, warm: 2.3, label: "A laser with a shutter between its mirrors; the atoms in its rod; and a graph in time of the lifted atoms and the light",
+  Lab("fig1", { h: 620, foot: true, animate: true, warm: 2.3, label: "A laser with a shutter between its mirrors; the atoms in its rod; and a graph in time of the lifted atoms and the light",
     say: (s) => { const f = flash(+s.r); return rods[+s.m].name + " rod, " + ["shutter closed: the lamp lifts atoms up to " + Math.round(10 * s.r), "shutter opening: the flash uses " + Math.round(100 * f.used) + " percent of the lifted atoms", "shutter always open: never more than 10 atoms stay lifted"][+s.sh] + "."; },
     find: [["Fill the store, open the shutter, and use at least 90% of it.", (s) => +s.sh === 1 && flash(+s.r).used >= 0.9],
       ["Fill to 30 or more with the shutter always open. How many stay lifted?", (s) => +s.sh === 2 && +s.r >= 3]],
@@ -63,10 +63,10 @@
       k.line(N, GOLD, 3.5); if (sh === 1) k.line(Q, RED, 3.5);
       if (u < 0.999) k.line([[g.X(T * u), g.Y(0)], [g.X(T * u), g.Y(50)]], k.ink, 1.5);
       k.line([[636, 322], [660, 322]], GOLD, 3.5); k.text("lifted atoms", 668, 328, { size: 16 }); k.line([[784, 322], [808, 322]], RED, 3.5); k.text("light", 816, 328, { size: 16 });
-      k.text([lifted + " of them lifted, and saved: about " + (hold === 3 ? "3 ms" : "0.23 ms") + " before they give up", "flash: " + Math.round(flash(+s.r).length * STAY) + " ns long, uses " + Math.round(100 * flash(+s.r).used) + "% of the store", "never more than 10 lifted: a weak, steady beam"][sh], 450, 606, { align: "center", bold: true, size: 20 });
+      k.foot([lifted + " of them lifted, and saved: about " + (hold === 3 ? "3 ms" : "0.23 ms") + " before they give up", "flash: " + Math.round(flash(+s.r).length * STAY) + " ns long, uses " + Math.round(100 * flash(+s.r).used) + "% of the store", "never more than 10 lifted: a weak, steady beam"][sh]);
     } });
 
-  Lab("fig2", { h: 370, label: "The share of the store used, the length of the flash and its height, against how full the store is",
+  Lab("fig2", { h: 370, foot: true, label: "The share of the store used, the length of the flash and its height, against how full the store is",
     say: (s) => { const f = flash(+s.r); return "Filled to " + (+s.r).toFixed(1) + " times the open limit: the flash uses " + Math.round(100 * f.used) + " percent and lasts " + f.length.toFixed(1) + " photon stays."; },
     find: [["Make a flash shorter than three times the photon's stay.", (s) => flash(+s.r).length < 3]],
     controls: [{ name: "r", label: "Store filled to", min: 1.2, max: 5, step: 0.1, value: 2, show: (v) => (+v).toFixed(1) + " × the limit" }],
@@ -81,6 +81,6 @@
       panel(56, "share used (%)", [0, 100], [0, 25, 50, 75, 100], (p) => 100 * p.used, 100 * f.used);
       panel(356, "length (photon stays)", [0, 20], [0, 5, 10, 15, 20], (p) => p.length, f.length);
       panel(656, "height of the flash", [0, 2.5], [0, 0.5, 1, 1.5, 2, 2.5], (p) => p.peak, f.peak);
-      k.text(Math.round(100 * f.used) + "% used, " + f.length.toFixed(1) + " stays long (about " + Math.round(f.length * STAY) + " ns), height " + f.peak.toFixed(2), 450, 354, { align: "center", bold: true, size: 20 });
+      k.foot(Math.round(100 * f.used) + "% used, " + f.length.toFixed(1) + " stays long (about " + Math.round(f.length * STAY) + " ns), height " + f.peak.toFixed(2));
     } });
 })();

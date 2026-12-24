@@ -8,7 +8,7 @@
   const peak = (s) => { let m = 0; for (let i = 0; i < 2400; i++) m = Math.max(m, power(s, 2 * Math.PI * i / 2400)); return m; };
   const hue = (u) => "hsl(" + Math.round(350 * u * 0.78) + ", 80%, 55%)";
 
-  Lab("fig1", { h: 620, animate: true, warm: 1.2, label: "A laser 1.5 metres long with many colours inside; some of the colours at one spot; and their sum over one round trip",
+  Lab("fig1", { h: 620, foot: true, animate: true, warm: 1.2, label: "A laser 1.5 metres long with many colours inside; some of the colours at one spot; and their sum over one round trip",
     say: (s) => s.N + " colours, " + (+s.p === 1 ? "in step" : "at random") + ": the strongest moment is " + peak(s).toFixed(1) + " times the average.",
     find: [["Make a peak at least 20 times the average.", (s) => peak(s) >= 20], ["With 20 colours or more, have no clear peak: nothing over 8 times the average.", (s) => +s.N >= 20 && peak(s) <= 8]],
     controls: [{ name: "N", label: "Number of colours", min: 1, max: 50, step: 1, value: 5 }, { name: "p", label: "Their crests", options: ["At random", "In step (locked)"], value: 1 }],
@@ -46,13 +46,13 @@
       /* ---- the sum ---- */
       const g = k.plot({ x: 80, y: 350, w: 780, h: 182, xr: [0, 10], yr: [0, 50], xt: [0, 2, 4, 6, 8, 10], yt: [0, 10, 20, 30, 40, 50], xl: "time (ns): one trip there and back", yl: "strength ÷ average" });
       k.line(Array.from({ length: 781 }, (_, i) => { const v = 10 * i / 780; return [g.X(v), g.Y(Math.min(50, power(s, 2 * Math.PI * (v - 5) / 10)))]; }), RED, 2.5);
-      k.text(N === 1 ? "one colour: the same all the time" : "strongest moment: " + (m < 9.95 ? m.toFixed(1) : Math.round(m)) + " times the average", 450, 606, { align: "center", bold: true, size: 20 });
+      k.foot(N === 1 ? "one colour: the same all the time" : "strongest moment: " + (m < 9.95 ? m.toFixed(1) : Math.round(m)) + " times the average");
     } });
 
   /* ---- fig2: a flash from a wide band ---- */
   const LAM = 800e-9, PERIOD = LAM / C * 1e15;                                       // one swing of 800 nm light, fs
   const short = (nm) => 0.441 * LAM * LAM / (C * nm * 1e-9) * 1e15;                  // shortest bell-shaped flash, fs
-  Lab("fig2", { h: 400, label: "The shortest flash that a band of colours around 800 nanometres can make, with its swings",
+  Lab("fig2", { h: 400, foot: true, label: "The shortest flash that a band of colours around 800 nanometres can make, with its swings",
     say: (s) => { const nm = 10 ** +s.b; return "A band " + Math.round(nm) + " nanometres wide: the flash lasts " + short(nm).toFixed(short(nm) < 20 ? 1 : 0) + " femtoseconds, " + (short(nm) / PERIOD).toFixed(1) + " swings."; },
     find: [["Make a flash of only three swings.", (s) => short(10 ** +s.b) / PERIOD <= 3.05]],
     controls: [{ name: "b", label: "Width of the band", min: 0, max: 2.48, step: 0.01, value: 1.7, show: (v) => Math.round(10 ** v) + " nm" }],
@@ -66,6 +66,6 @@
       for (const sign of [1, -1]) k.line(Array.from({ length: 261 }, (_, i) => { const v = -W + 2 * W * i / 260; return [g.X(v), g.Y(sign * env(v))]; }), many ? RED : k.soft, many ? 3 : 1.5, many ? null : [5, 5]);
       k.line([[g.X(-dt / 2), g.Y(-1.08)], [g.X(dt / 2), g.Y(-1.08)]], k.ink, 3);
       if (many) k.text("too many swings to draw: only the outline", 470, 186, { align: "center", c: k.soft, size: 16 });
-      k.text("flash: " + (dt < 20 ? dt.toFixed(1) : Math.round(dt)) + " fs long, " + (dt / PERIOD < 20 ? (dt / PERIOD).toFixed(1) : Math.round(dt / PERIOD)) + " swings of the light", 450, 386, { align: "center", bold: true, size: 20 });
+      k.foot("flash: " + (dt < 20 ? dt.toFixed(1) : Math.round(dt)) + " fs long, " + (dt / PERIOD < 20 ? (dt / PERIOD).toFixed(1) : Math.round(dt / PERIOD)) + " swings of the light");
     } });
 })();

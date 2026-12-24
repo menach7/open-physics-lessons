@@ -57,11 +57,12 @@
     };
     /* Axes in the box x, y, w, h (y is the top). Returns the two maps and a curve drawer. */
     k.plot = ({ x, y, w, h, xr, yr, xl = "", yl = "", xt = [], yt = [] }) => {
-      const X = (v) => x + (v - xr[0]) / (xr[1] - xr[0]) * w, Y = (v) => y + h - (v - yr[0]) / (yr[1] - yr[0]) * h;
+      const X = (v) => x + (v - xr[0]) / (xr[1] - xr[0]) * w, Y = (v) => y + h - (v - yr[0]) / (yr[1] - yr[0]) * h, from = list.length;
       for (const v of xt) if (X(v) > x + 2) k.line([[X(v), y], [X(v), y + h]], k.line_, 1); for (const v of yt) if (Y(v) < y + h - 2) k.line([[x, Y(v)], [x + w, Y(v)]], k.line_, 1);
       k.line([[x, y], [x, y + h], [x + w, y + h]], k.soft, 2);
       for (const v of xt) k.text(v, X(v), y + h + 24, { c: k.soft, size: 17, align: "center" }); for (const v of yt) k.text(v, x - 10, Y(v) + 6, { c: k.soft, size: 17, align: "right" });
       k.text(xl, x + w, y + h + (xt.length ? 48 : 26), { c: k.soft, size: 18, align: "right" }); k.text(yl, x, y - 12, { c: k.soft, size: 18 });
+      for (let i = from; i < list.length; i++) list[i].atOnce = true;      // the grid, the axes and their words are read before the curve: they do not draw themselves in
       return { X, Y, curve(f, c = k.violet, lw = 3.5, dash = [], n = 300) {
         k.g.save(); k.g.beginPath(); k.g.rect(x, y - 3, w, h + 6); k.g.clip();
         k.line(Array.from({ length: n + 1 }, (_, i) => { const v = xr[0] + (xr[1] - xr[0]) * i / n; return [X(v), Y(f(v))]; }), c, lw, dash); k.g.restore();
@@ -100,7 +101,7 @@
     const stage = light(colours.paper), faint = (c) => { const v = quiet.has(c) ? null : light(c); return v !== null && (Math.max(v, stage) + 0.05) / (Math.min(v, stage) + 0.05) < 1.8; };
     const halo = (q, go) => { if (!glow || q.w < 2.5 || quiet.has(q.c) || (q.dash && q.dash.length)) return; g.globalAlpha = q.a * near * 0.13; ink(q, q.w + 11); go(); ink(q, q.w + 5); go(); };
     list.forEach((q, i) => {
-      if (shown < 1) near = q.t === "text" ? 1 : flow(clamp((shown - 0.55 * i / N) / 0.45));      /* words are there at once; only the drawing draws itself in */
+      if (shown < 1) near = q.t === "text" || q.atOnce ? 1 : flow(clamp((shown - 0.55 * i / N) / 0.45));      /* words and axes are there at once; only curves and drawings draw themselves in */
       if (near <= 0 && q.p) return; const p = q.p; if (q.a !== undefined) g.globalAlpha = q.a * near;
       if (q.t === "line") { if (p.length < 2) return; trace(p, near); halo(q, () => g.stroke()); if (faint(q.c)) { g.globalAlpha = q.a * 0.45; ink(q, q.w + 2.5); g.strokeStyle = colours.ink; g.stroke(); } g.globalAlpha = q.a; ink(q); g.stroke(); }
       else if (q.t === "area") { if (!p.length) return; g.beginPath(); for (const [x, y] of p) g.lineTo(x, y);

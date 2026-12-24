@@ -39,7 +39,7 @@ Change the angle. Then turn the swing of the field.
 
 ## The physics
 
-**The fields must join.** Along the surface, the electric field just above must equal the field just below. A wave going in and a wave going through cannot do that by themselves. A third wave, coming back, makes up the difference.
+**The fields must join.** Along the surface, the electric field just above must equal the field just below, and the same holds for the magnetic field. In glass a wave has more magnetic field for the same electric field. So a wave going in and a wave going through cannot in general match both. A third wave, coming back, makes up the difference.
 
 **Who sends it back.** The passing wave shakes the electrons in the glass. Each shaking electron sends out waves. Together, the ones near the surface make the returning wave.
 
@@ -103,7 +103,7 @@ Why does any light come back from clear glass?
 
 <details><summary>One possible answer</summary>
 
-The field along the surface must be the same on both sides. The wave going in and the wave going on cannot both do that unless a third wave goes back.
+Along the surface, the electric and the magnetic field must each be the same on both sides. The wave going in and the wave going on cannot in general match both, so a third wave goes back.
 
 </details>
 

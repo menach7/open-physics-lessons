@@ -53,7 +53,7 @@
   Lab("fig2", { h: 390, foot: true, animate: true, label: "A metal pipe 22.86 millimetres wide, seen from above: a wave zigzagging between its walls, and how fast a pulse gets along",
     say: (s) => { const f = +s.f * 1e9, q = pipe(f); return (f <= FC * 1.001 ? "At the limit the wave goes straight across and gets nowhere." : "At " + (+s.f).toFixed(2) + " gigahertz a pulse goes at " + q.cos.toFixed(2) + " of the speed of light."); },
     find: [["Make a pulse go at half the speed of light.", (s) => Math.abs(pipe(+s.f * 1e9).cos - 0.5) < 0.0045],
-      ["Make the zigzag stand still.", (s) => pipe(+s.f * 1e9).cos < 0.06]],
+      ["Make the pulse almost stand still.", (s) => pipe(+s.f * 1e9).cos < 0.06]],
     controls: [{ name: "f", label: "Frequency", min: 6.56, max: 13, step: 0.01, value: 10, show: (v) => (+v).toFixed(2) + " GHz" }],
     draw(k, s, t) {
       const f = +s.f * 1e9, q = pipe(f), U = 6, top = 60, H = U * 22.86, X = (mm) => 40 + U * mm, long = 136;      // 6 units for one millimetre

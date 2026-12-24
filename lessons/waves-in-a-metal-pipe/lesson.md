@@ -19,7 +19,7 @@ Drive into a long tunnel. The old AM radio fades almost at once, while FM plays 
 ::: fig
 <div id="fig1"></div>
 
-[Top: a car at a tunnel under a hill, not to scale. Below: the tunnel seen from above, taken as a pipe with metal walls. Red: the electric field along the middle. The width is not to the same scale as the length.]{.soft}
+[Top: a car at a tunnel under a hill, not to scale. Below: the tunnel seen from above, taken as a pipe with metal walls. Red: a graph of the electric field along the middle line. The field itself points up and down, so from above you would see it end on. The width is not to the same scale as the length.]{.soft}
 :::
 
 ::: txt
@@ -39,7 +39,7 @@ Try AM, FM and a phone. Then slide the frequency.
 
 ## The physics
 
-**The walls hold the field at zero.** Along a metal wall there can be no electric field. So across the pipe the wave must start at zero and end at zero.
+**The walls hold the field at zero.** Along a metal wall there can be no electric field. Here the field points up and down, along the side walls. So across the pipe the wave must start at zero and end at zero.
 
 **Half a wave at least.** The simplest shape that does that is half a wave. A wave longer than twice the width cannot make it. This limit is the *cutoff*.
 
@@ -99,7 +99,7 @@ At 10 GHz in the 22.86 mm pipe the crests are 39.7 mm apart and a pulse goes at 
 
 ### What this picture leaves out
 
-This is the simplest of many patterns that fit in a pipe; shorter waves can use others too. The walls here are perfect metal and take nothing. In the oven door both the decay inside each hole and the small size of the holes help.
+This is the simplest of many patterns that fit in a pipe; shorter waves can use others too. The walls here are perfect metal and take nothing. The pipe here has flat sides. In a round pipe the longest wave is 1.7 times the width, not twice. In the oven door both the decay inside each hole and the small size of the holes help.
 
 ## Say it back
 
@@ -169,6 +169,7 @@ $\sqrt{1-(3.75/5.0)^2}=0.66$. The wave in open air is 6.0 cm long, so along the 
 
 - Wikipedia, [Waveguide](https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)). Pipes for microwaves and their uses.
 - S. Ellingson, *Electromagnetics II*, [section 6.10](https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_II_(Ellingson)/06:_Waveguides/6.10:_Rectangular_Waveguide-_Propagation_Characteristics). Cutoff, the two speeds, and the 22.86 mm pipe.
+- RF Essentials, [Circular waveguide cutoff](https://rfessentials.com/rf-knowledge-base/how-do-i-calculate-the-cutoff-frequency-of-the-dominant-mode-in-a-circular-waveg/). The longest wave in a round pipe.
 - P.T. de Boer, [How does a waveguide work?](https://www.pa3fwm.nl/technotes/tn21-how-does-a-waveguide-work.html). The two zigzag waves.
 - Wikipedia, [Microwave oven](https://en.wikipedia.org/wiki/Microwave_oven) and [Leaky feeder](https://en.wikipedia.org/wiki/Leaky_feeder). The door and the cable in the tunnel.
 - Indiana Public Media, [Driving through a tunnel](https://www.ipm.org/amomentofscience/driving-through-a-tunnel/). AM and FM in a tunnel.

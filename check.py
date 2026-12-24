@@ -1050,6 +1050,11 @@ say("E9: problem 1, GHz", _fc(0.04) / 1e9, 3.75, 0.002)
 say("E9: problem 2, root", math.sqrt(1 - (3.75 / 5) ** 2), 0.66, 0.005)
 say("E9: problem 2, cm", 6.0 / math.sqrt(1 - (3.75 / 5) ** 2), 9.1, 0.005)
 
+# waves-in-a-metal-pipe: a round pipe, whose longest wave is pi/1.8412 widths (1.8412: where the slope of J1 is zero)
+_j1 = lambda x: sum((-1) ** k * (x / 2) ** (2 * k + 1) / (math.factorial(k) * math.factorial(k + 1)) for k in range(20))
+say("E9: the slope of J1 at 1.8412", float(abs(_j1(1.84121) - _j1(1.84117)) / 4e-5 < 1e-4), 1, 1e-9)
+say("E9: round pipe, longest wave in widths", math.pi / 1.8412, 1.7, 0.005)
+
 # shapes-that-travel: V, the cutoff, the counts, the share in the core, the problems and the beat of two patterns
 def _j(n, x):
     t = (x / 2) ** n / math.factorial(n); s = t

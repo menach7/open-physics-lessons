@@ -9,7 +9,7 @@
     const rs = (ci - n * ct) / (ci + n * ct), rp = (n * ci - ct) / (n * ci + ct);
     return { ci, si: Math.sin(i * RAD), ct, st, rs, rp, ts: 1 + rs, tp: 2 * ci / (n * ci + ct), Rs: rs * rs, Rp: rp * rp };
   }
-  const pct = (v) => (v < 0.0005 ? "0" : v < 0.1 ? (100 * v).toFixed(1) : Math.round(100 * v)) + "%";
+  const pct = (v) => (v < 0.0001 ? "0" : v < 0.001 ? "under 0.1" : v < 0.1 ? (100 * v).toFixed(1) : Math.round(100 * v)) + "%";
 
   Lab("fig1", { h: 470, foot: true, label: "A lamp, a surface and an eye seen from the side; and at the surface the fields going in, coming back and going through, with the electrons that swing below",
     say: (s) => { const q = meet(STUFF[+s.m].n, +s.a), R = +s.w ? q.Rs : q.Rp; return STUFF[+s.m].name + " at " + s.a + " degrees from straight on: " + pct(R) + " of the light comes back."; },

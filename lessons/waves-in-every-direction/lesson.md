@@ -91,6 +91,7 @@ A level line meets crests at the spacing
 $$\lambda_\text{line}=\frac{\lambda}{\sin\theta},$$
 where $\theta$ is the angle from straight above. A source of power $P$, sending evenly, gives at distance $r$
 $$S=\frac{P}{4\pi r^2},\qquad E_0=\sqrt{2\times377\ \Omega\times S}.$$
+Here $S$ is the power for each square metre. In empty space the electric field is 377 Ω times the magnetic field $H$; this is the *impedance of free space*. The 2 is there because $\cos^2$ is a half on average.
 For 0.10 W at 1 m: 8.0 mW/m² and 2.4 V/m. At 10 m the field is 0.24 V/m.
 :::
 :::::
@@ -147,7 +148,7 @@ Crests come from straight above onto level ground. They reach the ground
 
 <details><summary>Worked answer</summary>
 
-$S=10^4/(4\pi\times10^8)=8.0$ µW/m². $E_0=\sqrt{754\times8.0\times10^{-6}}=0.077$ V/m.
+$S=10^4/(4\pi\times10^8)=7.96$ µW/m². $E_0=\sqrt{754\times7.96\times10^{-6}}=0.077$ V/m.
 
 </details>
 :::

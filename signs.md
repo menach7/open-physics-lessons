@@ -8,7 +8,7 @@ Text for a table on the Words page: sign, how to say it, meaning, lesson folder.
 | \|ψ\|² | psi squared | The chance of finding it there. | two-ways-at-once |
 | ħ | h bar | Planck's constant divided by 2π. | why-a-small-box-has-steps |
 | \|ψ⟩ | ket psi | A name for a state. | spin-has-two-answers |
-| ⟨φ\| | bra phi | The other half of a bracket: put before a ket, it makes a number. | two-ways-at-once |
+| ⟨φ\| | bra phi | The partner of a ket: the same state, turned round. A bra and a ket together make a number. | two-ways-at-once |
 | ⟨φ\|ψ⟩ | bra phi, ket psi | A number: how alike two states are. | a-filter-that-lets-more-through |
 | ⟨x⟩ | the average of x | What x comes to on average over many tries. | how-still-waves-move |
 | Δx | delta x | The spread in x, or a small change of x. | why-a-small-box-has-steps |
@@ -22,5 +22,5 @@ Text for a table on the Words page: sign, how to say it, meaning, lesson folder.
 | e^(iφ) | e to the i phi | An arrow of length 1, turned by the angle φ. | the-quantum-bit |
 | Γ | gamma | The share of a wave's voltage that a joint sends back. | echoes-in-a-cable |
 | χ | chi | How strongly a material answers a magnetic field. | pulled-in-or-pushed-out |
-| ε | epsilon | Often a small amount, such as a small angle or stretch. | a-one-way-street-for-light |
+| ε | epsilon | Often a small amount, such as a small angle or stretch. In cables and glass: how many times an insulator makes a capacitor larger. | a-one-way-street-for-light |
 | θ | theta | An angle. | a-filter-that-lets-more-through |

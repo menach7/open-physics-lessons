@@ -71,12 +71,13 @@
       k.box(28, 36, 120, 108, k.paper); k.arrow(56, 62, 56 + 62 * n[0], 62 + 62 * n[1], k.ink, 4); k.text("the wave goes", 88, 52, { align: "center", size: 15 });
       if (+s.a === 0) k.text("every point of the line at once", 450, Y + 52, { align: "center", bold: true, size: 17 });
       else {      // where the crests cross the line: n . (p - c) = d gives x
-        const xs = []; for (let i = -40; i <= 40; i++) { const x = 450 + (i * step + ph + 70 * n[1]) / n[0]; if (x > 30 && x < 870) xs.push(x); }
+        const xs = []; for (let i = -40; i <= 40; i++) { const x = 450 + (i * step + ph - 70 * n[1]) / n[0]; if (x > 30 && x < 870) xs.push(x); }
         for (const x of xs) k.dot(x, Y, 6, k.ink);
         const gap = step / n[0];
-        if (xs.length && gap < 800) { const x0 = xs.reduce((a, x) => (Math.abs(x - 450 + gap / 2) < Math.abs(a - 450 + gap / 2) ? x : a)), y = Y + 34; k.line([[x0, y], [x0 + gap, y]], k.ink, 2); for (const x of [x0, x0 + gap]) k.line([[x, y - 7], [x, y + 7]], k.ink, 2);
-          k.text("crest to crest along the line: " + along(+s.a, l).toFixed(0) + " cm", 450, Y + 62, { align: "center", size: 16 }); }
-        else k.text("crest to crest along the line: " + along(+s.a, l).toFixed(0) + " cm, wider than the picture", 450, Y + 62, { align: "center", size: 16 }); }
+        const fit = xs.filter((x) => x + gap < 870);      // a bracket only when both its ends are on the line
+        if (fit.length) { const x0 = fit.reduce((a, x) => (Math.abs(x - 450 + gap / 2) < Math.abs(a - 450 + gap / 2) ? x : a)), y = Y + 34; k.line([[x0, y], [x0 + gap, y]], k.ink, 2); for (const x of [x0, x0 + gap]) k.line([[x, y - 7], [x, y + 7]], k.ink, 2);
+          }
+        k.text("crest to crest along the line: " + along(+s.a, l).toFixed(0) + " cm" + (gap < 840 ? "" : ", wider than the picture"), 450, Y + 62, { align: "center", size: 16 }); }
       k.foot("wavelength " + l + " cm", +s.a === 0 ? "along the line: no crests to count" : "along the line: " + along(+s.a, l).toFixed(1) + " cm");
     } });
 })();

@@ -17,19 +17,19 @@
       /* 1 / (1 - r e^(i phi)) as a size and an angle */
       const phi = 2 * Math.PI * s.w, re = 1 - r * Math.cos(phi), im = -r * Math.sin(phi), D = Math.hypot(re, im), ang = -Math.atan2(im, re);
       const run = (from, to, yy, f, c, w = 3) => k.line(Array.from({ length: 401 }, (_, i) => { const x = from + (to - from) * i / 400; return [x, yy - A * f(x)]; }), c, w);
-      const mirror = (x, name) => { k.box(x - 4, 28, 8, 284, k.ink); k.text(name, x, 20, { align: "center", c: k.soft, size: 17 }); };
+      const mirror = (x, name, face) => { Lab.parts.halfMirror(k, x, 170, 284, 90, face); k.text(name, x, 20, { align: "center", c: k.soft, size: 18 }); };
       const back = Math.sqrt(Math.max(0, 1 - through(s))), on = Math.sqrt(through(s));
       run(20, x1, y - 75, (x) => Math.cos(q * (x - x1) - wt), k.red);
       run(20, x1, y + 85, (x) => back * Math.cos(-q * (x - x1) - wt), k.cyan);
       k.text("comes in →", 20, y - 100, { c: k.soft, size: 18 }); k.text("← sent back", 20, y + 118, { c: k.soft, size: 18 });
-      mirror(x1, "mirror 1");
+      mirror(x1, "mirror 1", -1);
       if (s.two) {
         /* all trips added: forward wave e^(iqx) and backward wave -rho e^(iq(2L-x)), both divided by 1 - r e^(i phi) */
         const amp = tau / D, part = (x) => { const u = q * (x - x1), v = 2 * q * L - u; return [amp * (Math.cos(u + ang) - rho * Math.cos(v + ang)), amp * (Math.sin(u + ang) - rho * Math.sin(v + ang))]; };
         const size = (x) => Math.hypot(...part(x));
         for (const sign of [1, -1]) run(x1, x2, y, (x) => sign * size(x), k.line_, 1.5);
         run(x1, x2, y, (x) => { const [a, b] = part(x); return a * Math.cos(wt) + b * Math.sin(wt); }, k.violet, 3.5);
-        mirror(x2, "mirror 2");
+        mirror(x2, "mirror 2", 1);
         run(x2, 880, y, (x) => on * Math.cos(q * (x - x1) - wt), k.gold);
       } else {
         run(x1, 880, y, (x) => on * Math.cos(q * (x - x1) - wt), k.gold);
@@ -44,7 +44,7 @@
   /* fig2: two mirrors 5 mm apart, light near 633 nm. Wavelengths in picometres measured from 633 nm. */
   const LAM = 633000, GAP = 5e9, SPAN = 60;                                          // picometres
   const finesse = (r) => Math.PI * Math.sqrt(r) / (1 - r);
-  Lab("fig2", { h: 470, label: "Light sent through, against colour",
+  Lab("fig2", { h: 500, label: "Light sent through, against colour",
     say: (s) => { const L = GAP + 1000 * s.d, f = finesse(s.r / 100); return "Each mirror reflects " + s.r.toFixed(1) + " percent and one mirror is moved " + s.d + " nanometres. The lines are " + (LAM * LAM / (2 * L)).toFixed(0) + " picometres apart, and " + f.toFixed(0) + " times narrower than that."; },
     find: [["Make the lines at least 300 times narrower than their spacing.", (s) => finesse(s.r / 100) >= 300], ["Move the mirror until the comb looks the same again.", (s) => Math.abs(s.d - 316.5) <= 2.6]],
     controls: [{ name: "r", label: "Each mirror reflects", min: 50, max: 99.9, step: 0.1, value: 90, show: (v) => v.toFixed(1) + "%" },
@@ -62,8 +62,8 @@
       for (const x of peaks(GAP)) k.line([[p.X(x), 66], [p.X(x), 86]], k.ink, 2);
       k.text("share sent through", 80, 28, { c: k.soft, size: 18 });
       k.text("marks: the lines before the move", 80, 54, { c: k.soft, size: 18 });
-      k.text("spacing / width = " + f.toFixed(0), 870, 30, { align: "right", bold: true });
       const w = LAM * LAM / (2 * L) / f;
-      k.text("each line " + w.toFixed(w < 0.1 ? 3 : w < 1 ? 2 : 1) + " pm wide", 870, 58, { align: "right", c: k.soft, size: 18 });
+      k.box(0, 452, 900, 48, k.wash); k.text("spacing / width = " + f.toFixed(0), 30, 483, { bold: true });
+      k.text("each line " + w.toFixed(w < 0.1 ? 3 : w < 1 ? 2 : 1) + " pm wide", 470, 483);
     } });
 })();

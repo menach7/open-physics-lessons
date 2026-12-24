@@ -3,7 +3,36 @@
 (function () {
   "use strict";
   let eyes = null;
+  /* A flat plate, len long and t thick, its middle at (x, y), turned by deg: 0 lies flat, 90 stands up. */
+  const plate = (x, y, len, t, deg) => { const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + u * len / 2 * c - v * t / 2 * s, y + u * len / 2 * s + v * t / 2 * c]); };
+  const closed = (p) => [...p, p[0]];
+  const box62 = (k, x, y, fill) => { const p = plate(x, y, 62, 44, 0); k.area(p, fill || k.paper); k.line(closed(p), k.ink, 2.5); };      // the case of a bench instrument
   Lab.parts = {
+    /* The things on a bench. Each has one look in every lesson: flat colour, at most one lighter side and one darker edge.
+       A mirror is a grey plate, a half-mirror thin glass; `face` (1 or -1) is the side its coating is on. */
+    mirror(k, x, y, len, deg, face = 1) {
+      const p = plate(x, y, len, 11, deg), n = [-Math.sin(deg * Math.PI / 180), Math.cos(deg * Math.PI / 180)];
+      k.area(p, k.soft); k.line(closed(p), k.ink, 1.5); k.line(plate(x + 5 * face * n[0], y + 5 * face * n[1], len, 0, deg).slice(0, 2), k.ink, 4);
+    },
+    halfMirror(k, x, y, len, deg, face = 1) {
+      const p = plate(x, y, len, 10, deg), n = [-Math.sin(deg * Math.PI / 180), Math.cos(deg * Math.PI / 180)];
+      k.area(p, k.cyan, 0.25); k.line(closed(p), k.cyan, 1.2); k.line(plate(x + 5 * face * n[0], y + 5 * face * n[1], len, 0, deg).slice(0, 2), k.cyan, 4);
+    },
+    glass(k, p) { k.area(p, k.cyan, 0.18); k.line(closed(p), k.soft, 1.5); },
+    /* A lens that gathers light, h tall, its middle at (x, y), bulging b to each side. */
+    lens(k, x, y, h, b = 17) {
+      const arc = (sg) => Array.from({ length: 41 }, (_, i) => { const u = i / 20 - 1; return [x + sg * b * (1 - u * u), y + u * h / 2]; });
+      k.area([...arc(1), ...arc(-1).reverse()], k.cyan, 0.25); k.line(arc(1), k.cyan, 2); k.line(arc(-1), k.cyan, 2);
+    },
+    /* A screen seen edge on, from y0 to y1; the light falls on its darker side, `face` -1 left or 1 right. */
+    screen(k, x, y0, y1, face = -1) { k.box(x - 4, y0, 8, y1 - y0, k.line_); k.line([[x + 4 * face, y0], [x + 4 * face, y1]], k.ink, 2.5); },
+    /* A laser whose light leaves to the right (dir 1) or the left (-1), in the colour c. */
+    laser(k, x, y, c = k.gold, dir = 1) { box62(k, x, y); k.box(x + (dir > 0 ? 31 : -38), y - 6, 7, 12, k.ink); k.dot(x, y, 9, c); },
+    /* A detector of light; `from` is the side the light comes from, in degrees: 180 from the left, 90 from below. */
+    detector(k, x, y, from = 180, lit = false) {
+      box62(k, x, y, lit ? k.gold : ""); const a = from * Math.PI / 180, cx = x - 2 * Math.cos(a), cy = y - 2 * Math.sin(a);
+      k.area(Array.from({ length: 17 }, (_, i) => { const u = a - Math.PI / 2 + Math.PI * i / 16; return [cx + 14 * Math.cos(u), cy + 14 * Math.sin(u)]; }), k.ink, 1);
+    },
     /* Copper, cut along a face of its cube: face-centred cubic, a = 3.615 Å, surface (100), cut (001). In ångström: row, between
        atoms in a column; layer, between columns; shift, how far every second column is moved; r, an atom's radius. free: free
        electrons for each atom. */

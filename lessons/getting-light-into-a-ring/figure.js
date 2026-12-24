@@ -34,27 +34,27 @@
       /* the fibre: light arrives from the left; past the ball it is what is left */
       k.box(20, top, 860, 24, k.cyan, 0.16); k.line([[20, top], [880, top]], k.line_, 1.5); k.line([[20, top + 24], [880, top + 24]], k.line_, 1.5);
       const run = (from, to, size, turn, c) => k.line(Array.from({ length: 201 }, (_, i) => { const x = from + (to - from) * i / 200; return [x, mid - 9 * size * Math.cos((x - cx) / 7 - wt + turn)]; }), c, 3);
-      run(20, cx, 1, 0, k.red); run(cx, 880, Math.sqrt(q.T), Math.atan2(q.ti, q.tr), k.gold);
-      k.text("light arrives →", 20, top - 12, { c: k.soft, size: 18 }); k.text("light left →", 880, top - 12, { align: "right", c: k.soft, size: 18 });
+      run(82, cx, 1, 0, k.red); run(cx, 818, Math.sqrt(q.T), Math.atan2(q.ti, q.tr), k.gold);
+      Lab.parts.laser(k, 51, mid, k.red); Lab.parts.detector(k, 849, mid);
+      k.text("laser", 20, mid - 32, { c: k.soft, size: 18 }); k.text("detector", 880, mid - 32, { align: "right", c: k.soft, size: 18 });
       k.text("gap " + s.g + " nm", cx + R + 40, cy + 70, { c: k.soft, size: 18 });
       /* where the arriving light ends up */
       k.text("leaves by the fibre: " + pct(q.T), 30, 462, { bold: true, size: 19 }); k.text("lost in the ring: " + pct(1 - q.T), 870, 462, { align: "right", bold: true, size: 19 });
       k.box(30, 472, 840, 22, k.violet); k.box(30, 472, 840 * Math.max(0, Math.min(1, q.T)), 22, k.gold);
     } });
 
-  Lab("fig2", { h: 440, label: "The dip in the light left in the fibre",
+  Lab("fig2", { h: 480, label: "The dip in the light left in the fibre",
     say: (s) => { const q = state(s.g, 0); return "Gap " + s.g + " nanometres. On the ring's own colour " + pct(q.T) + " of the light is left in the fibre. The dip is " + (q.k / MHZ).toFixed(1) + " megahertz wide, and the ring holds " + (100 * q.held / MOST).toFixed(0) + " percent of the most it can."; },
     find: [["Find a dip that touches zero.", (s) => state(s.g, 0).T < 0.001], ["Make a dip at least 5 times wider than the ring's own line.", (s) => state(s.g, 0).k / KI >= 5]],
     controls: [{ name: "g", label: "Gap", min: 0, max: 1200, step: 1, value: 800, show: (v) => v + " nm" }],
     draw(k, s) {
       const q = state(s.g, 0);
-      const a = k.plot({ x: 60, y: 110, w: 500, h: 270, xr: [-30, 30], yr: [0, 1.04], xl: "colour (MHz from the ring's own)", yl: "left in the fibre", xt: [-30, -15, 0, 15, 30], yt: [0, 0.5, 1] });
+      const a = k.plot({ x: 60, y: 60, w: 500, h: 310, xr: [-30, 30], yr: [0, 1.04], xl: "colour (MHz from the ring's own)", yl: "left in the fibre", xt: [-30, -15, 0, 15, 30], yt: [0, 0.5, 1] });
       a.curve((d) => state(s.g, d).T, k.gold, 3.5, [], 600);
-      const b = k.plot({ x: 640, y: 110, w: 230, h: 270, xr: [0, 1200], yr: [0, 1.04], xl: "gap (nm)", yl: "held in the ring", xt: [0, 541, 1200], yt: [0, 0.5, 1] });
+      const b = k.plot({ x: 640, y: 60, w: 230, h: 310, xr: [0, 1200], yr: [0, 1.04], xl: "gap (nm)", yl: "held in the ring", xt: [0, 541, 1200], yt: [0, 0.5, 1] });
       b.curve((g) => state(g, 0).held / MOST, k.violet);
       k.dot(b.X(s.g), b.Y(q.held / MOST), 9, k.violet);
-      k.text("dip " + (q.k / MHZ).toFixed(1) + " MHz wide", 60, 34, { bold: true });
-      k.text("the ring's own line: 1.9 MHz", 60, 60, { c: k.soft, size: 18 });
-      k.text(word(q.ke), 870, 34, { align: "right", bold: true });
+      k.box(0, 432, 900, 48, k.wash); k.text("dip " + (q.k / MHZ).toFixed(1) + " MHz wide", 30, 463, { bold: true });
+      k.text("the ring's own line: 1.9 MHz", 330, 463); k.text(word(q.ke), 870, 463, { align: "right" });
     } });
 })();

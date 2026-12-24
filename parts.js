@@ -75,6 +75,16 @@
       const hv = [[x + w / 2 - 66, y + drop - 18], [x + w / 2 + 66, y + drop - 18], [x + w / 2 + 66, y + drop + 18], [x + w / 2 - 66, y + drop + 18]];
       k.area(hv, k.paper); k.line([...hv, hv[0]], k.ink, 2.5); k.text("high voltage", x + w / 2, y + drop + 6, { align: "center", size: 18 });
     },
+    /* A chain molecule from x0 to x1: n bonds, every other one double, under a pale band where its outer electrons run. */
+    chain(k, x0, x1, y, n) {
+      const at = Array.from({ length: n + 1 }, (_, i) => [x0 + (x1 - x0) * i / n, y + (i % 2 ? -7 : 7)]);
+      k.box(x0 - 7, y - 17, x1 - x0 + 14, 34, k.violet, 0.16);
+      for (let i = 0; i < n; i++) {
+        const [a, b] = [at[i], at[i + 1]], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L * 5, ny = dx / L * 5;
+        k.line([a, b], k.ink, 2); if (i % 2 === 0) k.line([[a[0] + nx + dx * 0.14, a[1] + ny + dy * 0.14], [b[0] + nx - dx * 0.14, b[1] + ny - dy * 0.14]], k.ink, 2);
+      }
+      for (const [x, v] of at) k.dot(x, v, 5, k.ink);
+    },
     /* Where an enlarged view comes from: a frame from (l, t) to (r, b), and a line from its right corners to the points a and z. */
     frame(k, [l, t, r, b], a, z) {
       k.line([[r, t], a], k.soft, 1.5); k.line([[r, b], z], k.soft, 1.5);

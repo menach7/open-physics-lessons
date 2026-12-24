@@ -677,6 +677,9 @@ if shutil.which("node"):
         if subprocess.run(["node", "--check", str(f)], capture_output=True).returncode: wrong(f.relative_to(root), "does not run")
 else: print("Node is not installed: figure code not checked.")
 
+# the figures of the box lessons
+say("bonds in a 1 nm chain, at 0.14 nm each", round(1 / 0.14), 7); say("ammonia figure slowed (billion times)", 24e9 * 2 / 1e9, 50, 0.05)
+
 if "links" in sys.argv[1:]:
     where = {u: f.parent.name for f in lessons for u in re.findall(r"\]\((https?://(?:[^\s()]|\([^\s()]*\))+)\)", f.read_text(encoding="utf-8"))}
     def visit(u): return u, subprocess.run(["curl", "-sL", "-m", "20", "-A", "Mozilla/5.0", "-o", "/dev/null", "-w", "%{http_code}", u], capture_output=True, encoding="utf-8").stdout

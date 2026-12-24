@@ -20,7 +20,7 @@ Lock an electron in a box a billionth of a metre wide. It can no longer have any
 ::: fig
 <div id="fig1"></div>
 
-[The curve is the electron's wave, started at the left wall. The box has walls that nothing can pass. The ladder on the right shows the energies that fit.]{.soft}
+[The curve is the electron's wave, started at the left wall. The box has walls that nothing can pass. The ladder on the right shows the energies that fit. Above the box: a molecule whose outer electrons can run from one end to the other but not beyond, about 0.14 nm for each bond. It is only roughly such a box.]{.soft}
 :::
 
 ::: txt

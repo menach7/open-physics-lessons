@@ -52,22 +52,22 @@
       const X = 90, Y = 150, on = s.m === 1 || s.lamp;                                        // the lamp or battery, wired from the two brushes
       const wire = (b, x, y, end) => k.line([b, [x, b[1]], [x, y], ...end], k.ink, 2.5);
       if (s.m === 1) {
-        wire(b1, 215, Y - 48, [[X, Y - 48], [X, Y - 16]]); wire(b2, 195, Y + 48, [[X, Y + 48], [X, Y + 16]]);
-        k.line([[X - 26, Y - 16], [X + 26, Y - 16]], k.ink, 4); k.line([[X - 13, Y + 16], [X + 13, Y + 16]], k.ink, 8); k.text("+", X - 46, Y - 9, { bold: true, size: 24 }); k.text("battery", X, Y + 82, { align: "center" });
+        wire(b1, 215, Y - 48, [[X, Y - 48], [X, Y - 20]]); wire(b2, 195, Y + 48, [[X, Y + 48], [X, Y + 20]]);
+        Lab.parts.battery(k, X, Y, s.V.toFixed(1) + " V"); k.text("+", X - 26, Y - 28, { bold: true, size: 24 }); k.text("battery", X, Y + 82, { align: "center" });
         k.text("split ring →", 248, Math.max(b1[1], b2[1]) + 24, { align: "center", c: k.soft, size: 18 });      // under the wire, where the turning coil never reaches
       } else {
         wire(b1, 215, Y - 14, [[on ? X + 26 : X + 66, Y - 14]]); wire(b2, 195, Y + 14, [[on ? X + 26 : X + 66, Y + 14]]);
-        const glow = s.lamp ? (q.I * RL / 5.2) ** 2 : 0; k.dot(X, Y, 44, k.gold, 0.45 * Math.min(1, glow)); k.dot(X, Y, 26, k.gold, Math.min(1, glow)); k.ring(X, Y, 28, k.ink, 3); k.line([[X - 18, Y - 18], [X + 18, Y + 18]], k.ink, 2); k.line([[X - 18, Y + 18], [X + 18, Y - 18]], k.ink, 2); k.text("lamp", X, Y - 44, { align: "center" });
+        const glow = s.lamp ? (q.I * RL / 5.2) ** 2 : 0; Lab.parts.lamp(k, X, Y, 28, glow); k.text("lamp", X, Y - 44, { align: "center" });
       }
       k.text("gold: current.  red: force on the coil.", 880, 30, { align: "right", c: k.soft, size: 18 });
       if (s.m === 0) {
-        const p = k.plot({ x: 90, y: 460, w: 790, h: 130, xr: [-6, 0], yr: [-7, 7], xl: "time (s), slowed down", yl: "voltage of the coil (V)", xt: [-6, -4, -2, 0], yt: [-6, 0, 6] });
+        const p = k.plot({ x: 90, y: 422, w: 790, h: 124, xr: [-6, 0], yr: [-7, 7], xl: "time (s), slowed down", yl: "voltage of the coil (V)", xt: [-6, -4, -2, 0], yt: [-6, 0, 6] });
         p.curve((u) => peak(s) * Math.cos(s.th + u * TAU * s.n / SLOW), k.violet); k.dot(p.X(0), p.Y(peak(s) * q.emf), 8, k.violet);
-        k.text(s.lamp ? "you must push: up to " + (K * peak(s) / (R + RL) * 1000).toFixed(1) + " mN m" : "no current: the coil turns freely", 30, 415, { bold: true });
+        k.box(0, 602, 900, 48, k.wash); k.text(s.lamp ? "you must push: up to " + (K * peak(s) / (R + RL) * 1000).toFixed(1) + " mN m" : "no current: the coil turns freely", 24, 633, { bold: true });
       } else {
-        const p = k.plot({ x: 90, y: 460, w: 790, h: 130, xr: [-6, 0], yr: [0, 7], xl: "time (s), slowed down", yl: "volts (dashed: battery)", xt: [-6, -4, -2, 0], yt: [0, 2, 4, 6] }), I = (s.V - K * s.w) / R;
+        const p = k.plot({ x: 90, y: 422, w: 790, h: 124, xr: [-6, 0], yr: [0, 7], xl: "time (s), slowed down", yl: "volts (dashed: battery)", xt: [-6, -4, -2, 0], yt: [0, 2, 4, 6] }), I = (s.V - K * s.w) / R;
         k.line([[p.X(-6), p.Y(s.V)], [p.X(0), p.Y(s.V)]], k.ink, 2, [9, 7]); if (s.h.length > 1) k.line(s.h.map(([t, v]) => [p.X(t - s.t), p.Y(v)]), k.violet, 3.5); k.dot(p.X(0), p.Y(K * s.w), 8, k.violet);
-        k.text("back voltage " + (K * s.w).toFixed(1) + " V,  current " + I.toFixed(2).replace("-", "−") + " A", 30, 415, { bold: true });
+        k.box(0, 602, 900, 48, k.wash); k.text("back voltage " + (K * s.w).toFixed(1) + " V,  current " + I.toFixed(2).replace("-", "−") + " A", 24, 633, { bold: true });
       }
     } });
 
@@ -80,7 +80,7 @@
     draw(k, s) {
       const w = speed(s), I = amps(s), flows = Math.abs(I) > 0.01;
       k.line([[100, 105], [100, 60], [340, 60], [340, 95]], k.ink, 3); k.line([[100, 137], [100, 185], [340, 185], [340, 148]], k.ink, 3);
-      k.line([[72, 105], [128, 105]], k.ink, 4); k.line([[86, 137], [114, 137]], k.ink, 9); k.text("+", 56, 112, { bold: true, size: 24 }); k.text("6 V", 24, 148);
+      Lab.parts.battery(k, 100, 121, "6 V"); k.text("+", 112, 92, { bold: true, size: 24 });
       if (flows) { const d = Math.sign(I), L = 26 + 34 * Math.min(1, Math.abs(I) / 3); k.arrow(220 - d * L, 40, 220 + d * L, 40, k.gold, 6); k.arrow(220 + d * L, 205, 220 - d * L, 205, k.gold, 6); }
       k.text(flows ? Math.abs(I).toFixed(2) + " A" + (I > 0 ? ", out of the battery" : ", into the battery") : "no current", 220, 240, { align: "center", bold: true, size: 19 });
       k.ring(340, 122, 36, k.ink, 3); k.text("M", 340, 132, { align: "center", bold: true, size: 30 });

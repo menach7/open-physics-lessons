@@ -30,7 +30,7 @@
     },
     draw(k, s) {
       const magnet = (x, y, deg, name) => { const g = k.g; k.box(x, y - 44, 70, 88, k.wash); g.strokeStyle = k.soft; g.lineWidth = 2; g.strokeRect(x, y - 44, 70, 88);
-        const a = deg * Math.PI / 180; k.arrow(x + 35 - 26 * Math.sin(a), y + 26 * Math.cos(a), x + 35 + 26 * Math.sin(a), y - 26 * Math.cos(a), k.violet, 4); k.text(name, x + 35, y + 68, { align: "center", c: k.soft, size: 17 }); };
+        Lab.parts.magnet(k, x + 35, y, 60, 24, deg - 90, true); k.text(name, x + 35, y + 68, { align: "center", c: k.soft, size: 17 }); };
       s.at.forEach((a) => a.xy && k.dot(a.xy[0], a.xy[1], 5, k.ink));
       k.box(330, 326, 10, 48, k.soft); k.text("stopped", 350, 356, { c: k.soft, size: 17 });
       magnet(155, 260, 0, "upright"); magnet(405, 170, s.th, s.th + "°");

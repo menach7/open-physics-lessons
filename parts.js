@@ -28,6 +28,14 @@
       }
       k.line(closed(plate(x, y, len, t, deg)), k.ink, 1.2);
     },
+    /* A lamp; glow from 0 (dark) to 1. */
+    lamp(k, x, y, r, glow = 0) {
+      const g = Math.max(0, Math.min(1, glow)); if (g) { k.dot(x, y, r * 1.6, k.gold, 0.35 * g); }
+      k.dot(x, y - 3, r, k.paper); if (g) k.dot(x, y - 3, r, k.gold, g); k.ring(x, y - 3, r, k.ink, 2.5);
+      for (const d of [-1, 1]) k.line([[x + d * r * 0.3, y + r - 6], [x + d * r * 0.3, y - 3]], k.ink, 1.5);
+      for (const d of [-1, 0, 1]) k.ring(x + d * r * 0.2, y - 3, r * 0.13, k.ink, 1.5);      // the filament, wound small
+      k.box(x - r * 0.45, y + r - 4, r * 0.9, r * 0.55, k.soft); for (const d of [3, 8]) k.line([[x - r * 0.45, y + r - 4 + d], [x + r * 0.45, y + r - 4 + d]], k.ink, 1);
+    },
     /* A coil of copper wire seen edge on: n turns, the first with its top at y, w wide, `gap` apart. */
     winding(k, x, y, w, n, gap) {
       for (let i = 0; i < n; i++) { const top = y + gap * i; k.box(x - w / 2, top, w, 14, "#c4763a"); k.box(x - w / 2, top + 1, w, 3, "#ecaa72"); k.line([[x - w / 2, top + 14], [x + w / 2, top + 14]], "#8a4f22", 2); }

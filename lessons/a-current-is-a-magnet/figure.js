@@ -46,7 +46,7 @@
       k.text("north", 30, 40, { c: k.soft }); k.text("south", 30, 520, { c: k.soft });
     } });
 
-  Lab("fig2", { h: 430, label: "Field on the axis against distance",
+  Lab("fig2", { h: 466, label: "Field on the axis against distance",
     say: (s) => "At " + s.z.toFixed(1) + " radii the field is " + (100 * (1 + s.z * s.z) ** -1.5).toFixed(1) + " percent of the field at the centre.",
     find: [["Find where the field is one eighth of the field at the centre.", (s) => s.z > 1.65 && s.z < 1.85], ["Find where the far rule is less than 5% off.", (s) => s.z ** -3 * (1 + s.z * s.z) ** 1.5 < 1.05]],
    
@@ -56,6 +56,6 @@
       const exact = (z) => (1 + z * z) ** -1.5, far = (z) => z ** -3;
       p.curve(far, k.red, 2, [8, 6]); p.curve(exact); k.dot(p.X(s.z), p.Y(exact(s.z)), 8, k.violet);
       k.line([[440, 90], [490, 90]], k.violet, 3); k.text("the loop", 502, 97); k.line([[440, 124], [490, 124]], k.red, 2, [8, 6]); k.text("far-away rule, 1 over the cube", 502, 131);
-      k.text("Here the field is " + (100 * exact(s.z)).toFixed(exact(s.z) < 0.01 ? 2 : 1) + "% of the centre.", 440, 190, { bold: true }); k.text("The rule is " + (100 * (far(s.z) / exact(s.z) - 1)).toFixed(0) + "% too high.", 440, 220);
+      k.box(0, 418, 900, 48, k.wash); k.text("here the field is " + (100 * exact(s.z)).toFixed(exact(s.z) < 0.01 ? 2 : 1) + "% of the centre", 24, 449, { bold: true }); k.text("the rule is " + (100 * (far(s.z) / exact(s.z) - 1)).toFixed(0) + "% too high", 876, 449, { align: "right" });
     } });
 })();

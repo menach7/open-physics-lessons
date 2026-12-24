@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Stick a few layers of clear tape on a piece of clear plastic. Hold it in front of a white screen and look through sunglasses that are polarising. The clear tape shows colours.
+Stick a few layers of clear packing tape on a piece of clear plastic. Hold it in front of an LCD computer screen that shows plain white (its light already swings one way only) and look through sunglasses that are polarising. The clear tape shows colours.
 :::
 
 ## See it
@@ -172,5 +172,5 @@ A circle swings equally in all directions, so any filter passes 50%.
 
 ## Go further
 
-- **Do:** put clear tape, in layers at different angles, on clear plastic between a white screen and polarising sunglasses. Tilt your head and watch the colours change.
+- **Do:** put clear packing tape, in layers at different angles, on clear plastic between a white LCD computer screen and polarising sunglasses. Tilt your head and watch the colours change.
 - **Read:** [Polarizer](https://en.wikipedia.org/wiki/Polarizer), on Wikipedia.

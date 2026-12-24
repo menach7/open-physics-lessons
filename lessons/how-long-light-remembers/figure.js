@@ -45,17 +45,17 @@
       }
       k.text("screen", X0 + 90, Y0 + 148, { align: "center", c: k.soft, size: 17 });
       k.text(V > 0.5 ? "clear stripes" : V > 0.1 ? "faint stripes" : "no stripes: even light", X0 + 90, Y0 + 182, { align: "center", bold: true, size: 21 });
-      Lab.parts.frame(k, [bx - 14, Y0 + 46, bx + 14, Y0 + 74], [466, 56], [466, 330]);
+      Lab.parts.frame(k, [bx - 14, Y0 + 46, bx + 14, Y0 + 74], [466, 260], [466, 330]);
       /* ---- the two waves where they meet ---- */
       const L0 = 466, R0 = 890, M = (s.src === 2 ? 0.067 : S.len) / S.lam, D = x / S.lam, run = t * 1.2;
       k.box(L0, 56, R0 - L0, 274, k.paper);
       const trace = (y, f, c, w) => { const q = []; for (let px = 0; px <= 400; px += 2.5) q.push([L0 + 12 + px, y - f(px / 400 * 12 - run)]); k.line(q, c, w); };
       trace(112, (p) => 24 * wave(p, M), col(1), 3);
-      /* later than the memory, the step between the two never holds still */
+      /* the waves run to the right, so the one that arrives D later is the first one at p + D. Later than the memory, the step between the two never holds still */
       const kept = S.own ? Math.exp(-x / S.own) : V, slip = (1 - kept) * phase(t, 1);
-      const later = (p) => Math.cos(2 * Math.PI * (p - D) + phase(p - D, M) + slip);
+      const later = (p) => Math.cos(2 * Math.PI * (p + D) + phase(p + D, M) + slip);
       trace(184, (p) => 24 * later(p), col(1), 3);
-      trace(278, (p) => 22 * (wave(p, M) + later(p)), k.ink, 3);
+      trace(284, (p) => 22 * (wave(p, M) + later(p)), k.ink, 3);
       k.text("by one mirror", L0 + 10, 76, { size: 16, c: k.soft }); k.text("by the other, later", L0 + 10, 154, { size: 16, c: k.soft }); k.text("together", L0 + 10, 232, { size: 16, c: k.soft });
       k.line([[L0, 220], [R0, 220]], k.ink, 1);
       k.line([[L0, 56], [R0, 56], [R0, 330], [L0, 330], [L0, 56]], k.ink, 2);

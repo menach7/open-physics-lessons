@@ -666,7 +666,7 @@ _sh = lambda P: math.tanh(math.sqrt(0.02 * P)) ** 2
 say("1 W turned green", _sh(1), 0.020, 0.02)
 say("10 W turned green", _sh(10), 0.18, 0.03)
 say("100 W turned green", _sh(100), 0.79, 0.01)
-say("problem 1: three times the weak light", (1.5 / 0.5) ** 2, 9, 1e-9)
+say("problem 1: four times the weak light", (1.2 / 0.3) ** 2, 16, 1e-9)
 say("problem 2: 1550 nm doubled", 1550 / 2, 775, 1e-9)
 _x = [0.4 * math.cos(2 * math.pi * i / 64) for i in range(64)]
 _y = [v + 0.25 * v * v for v in _x]
@@ -688,6 +688,48 @@ say("lithium niobate index, 532", _ln(0.532), 2.234, 0.001)
 say("poling period, um", 1.064 / (2 * (_ln(0.532) - _ln(1.064))), 6.8, 0.01)
 say("poled against perfect", (2 / math.pi) ** 2, 0.41, 0.02)
 say("problem 1: difference 0.012", 1.064 / (4 * 0.012), 22, 0.01)
+
+# which way a delay goes in the laser figures, read from their code: a wave that runs right and is late has its crests further back
+_js = lambda n: (pathlib.Path(__file__).resolve().parent / "lessons" / n / "figure.js").read_text(encoding="utf-8")
+_sign = lambda n, pat: {"+": 1, "-": -1}[re.search(pat, _js(n)).group(1)]
+say("how-long-light-remembers: later crest, waves (minus is behind)", -0.25 * _sign("how-long-light-remembers", r"phase\(p ([+-]) D, M\) \+ slip"), -0.25, 1e-9)
+_a3 = _sign("crystals-that-turn-light", r"\(3 \* z - t \* 0\.6 ([+-]) lag \* z\)")
+say("crystals-that-turn-light: the slower swing reaches the far side later", float(0.6 ** -1 * (3 + _a3 * 0.25) > 0.6 ** -1 * 3), 1, 1e-9)
+say("crystals-that-turn-light: fig2 delays the swing too", float("(p) => out(th, -w, p)" in _js("crystals-that-turn-light")), 1, 1e-9)
+say("a-voltage-that-switches-light: upper crest, waves (minus is behind)", -0.25 * _sign("a-voltage-that-switches-light", r"t \* 0\.7 ([+-]) lag\)"), -0.25, 1e-9)
+say("keeping-in-step: with no tilt the green is slower than the infrared", float(_no > _n1), 1, 1e-9)
+
+# every home tile stays inside its box, 240 by 150
+def _outside(svg):
+    worst, size = 0.0, {"m": 2, "l": 2, "h": 1, "v": 1, "c": 6, "s": 4, "q": 4, "t": 2, "a": 7, "z": 0}
+    over = lambda x, y: max(-x, x - 240, -y, y - 150, 0)
+    for d in re.findall(r'\sd="([^"]+)"', svg):
+        x = y = x0 = y0 = 0.0
+        for cmd, rest in re.findall(r"([MmLlHhVvCcSsQqTtAaZz])([^MmLlHhVvCcSsQqTtAaZz]*)", d):
+            n = [float(v) for v in re.findall(r"-?(?:\d*\.\d+|\d+)(?:e-?\d+)?", rest)]
+            k, rel = cmd.lower(), cmd.islower()
+            if k == "z": x, y = x0, y0; continue
+            for i in range(0, len(n), size[k]):
+                g = n[i:i + size[k]]; bx, by = (x, y) if rel else (0.0, 0.0)
+                if k == "h": x = bx + g[0]
+                elif k == "v": y = by + g[0]
+                else:
+                    pairs = [g[5:7]] if k == "a" else [g[j:j + 2] for j in range(0, len(g), 2)]
+                    for px, py in pairs[:-1]: worst = max(worst, over(bx + px, by + py))
+                    x, y = bx + pairs[-1][0], by + pairs[-1][1]
+                if k == "m" and i == 0: x0, y0 = x, y
+                worst = max(worst, over(x, y))
+    for attrs in re.findall(r"<circle([^>]*)>", svg):
+        a = {k: float(v) for k, v in re.findall(r'\b(cx|cy|r)="(-?[\d.]+)"', attrs)}
+        cx, cy, r = a.get("cx", 0), a.get("cy", 0), a.get("r", 0)
+        worst = max(worst, over(cx - r, cy - r), over(cx + r, cy + r))
+    return worst
+_pics = {}; exec((pathlib.Path(__file__).resolve().parent / "pictures.py").read_text(encoding="utf-8"), _pics)
+# older tiles that run off the edge on purpose (beams, field lines, backgrounds); looked at on 24 December 2026
+_clipped = set("""light-comes-in-lumps two-ways-at-once one-photon-two-roads you-cannot-pin-it-down why-a-small-box-has-steps the-shape-of-an-atom metal-without-resistance why-glass-splits-colours light-in-circles how-still-waves-move a-spring-that-never-rests through-the-wall which-jumps-shine why-atoms-hold-together light-from-a-junction a-current-from-light why-hot-things-glow a-current-is-a-magnet turned-or-pulled spin-has-two-answers the-quantum-bit one-machine-two-jobs pulled-in-or-pushed-out why-iron-remembers flip-the-spins what-waves-in-light why-the-sky-is-blue light-that-cannot-get-out how-a-lens-makes-a-picture squeeze-light-and-it-spreads colours-of-a-soap-film a-filter-that-lets-more-through holding-a-bead light-between-two-mirrors getting-light-into-a-ring a-ring-that-warms-itself a-ruler-made-of-light""".split())
+_out = {n: round(_outside(v), 1) for n, v in _pics["PICTURES"].items() if n not in _clipped and _outside(v) > 1}
+if _out: print("tiles outside 240 by 150:", _out)
+say("home tiles that leave 240 by 150", len(_out), 0, 1e-9)
 
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):

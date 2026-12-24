@@ -46,7 +46,7 @@
       k.text("meter: green", 785, Y + 76, { align: "center", c: k.soft, size: 16 });
       Lab.parts.frame(k, [306, Y - 14, 334, Y + 14], [20, 236], [880, 236]);
       /* ---- the arrows ---- */
-      k.box(20, 236, 860, 318, k.paper);
+      k.box(20, 236, 860, 318, k.paper); k.line([[20, 236], [880, 236], [880, 554], [20, 554], [20, 236]], k.ink, 2);
       const span = r.c.reduce((v, p) => Math.max(v, Math.abs(p[0]), Math.abs(p[1])), 1);
       const xs = r.c.map((p) => p[0]), ys = r.c.map((p) => p[1]), mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
       const q = 200 / Math.max(2 * Math.max(Math.max(...xs) - mx, Math.max(...ys) - my), 4), P = (p) => [190 + (p[0] - mx) * q, 408 - (p[1] - my) * q];

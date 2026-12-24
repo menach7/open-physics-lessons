@@ -23,7 +23,7 @@
       k.line([[408, 250], [472, 250], [472, 282], [408, 282], [408, 250]], k.ink, 2); k.text((+s.V).toFixed(1) + " V", 440, 272, { align: "center", size: 17, bold: true });
       k.text("voltage source", 482, 272, { c: k.soft, size: 16 }); k.text("metal strips", 500, Y - 62, { c: k.soft, size: 16 });
       k.line([[620, Y], [760, Y]], k.red, 1 + 5 * P); if (P < 0.99) for (const q of [-1, 1]) k.arrow(566, Y + q * 4, 606, Y + q * 44, k.soft, 1 + 3 * (1 - P));
-      if (P < 0.99) k.text("the rest leaves", 648, Y + 62, { c: k.soft, size: 16 }), k.text("sideways", 648, Y + 82, { c: k.soft, size: 16 });
+      if (P < 0.99) k.text("the rest leaves", 736, Y + 70, { align: "right", c: k.soft, size: 16 }), k.text("sideways", 736, Y + 90, { align: "right", c: k.soft, size: 16 });
       k.text("fibre", 690, Y - 14, { align: "center", c: k.soft, size: 16 });
       k.box(760, Y - 28, 50, 56, "rgba(230, 40, 60, " + (0.08 + 0.92 * P) + ")"); k.line([[760, Y - 28], [810, Y - 28], [810, Y + 28], [760, Y + 28], [760, Y - 28]], k.ink, 2);
       k.text("detector", 785, Y + 50, { align: "center", c: k.soft, size: 17 });
@@ -33,27 +33,27 @@
       k.box(20, 316, 280, 210, k.paper);
       let sum = 0;
       for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
-        const x = 58 + 68 * i, y = 350 + 62 * j, a = s.m ? 2 * Math.PI * hash(i * 3 + j + 2) : 0, ox = Math.cos(a), oy = Math.sin(a), dv = s.V * ox;
+        const x = 58 + 68 * i, y = 356 + 62 * j, a = s.m ? 2 * Math.PI * hash(i * 3 + j + 2) : 0, ux = Math.sin(a), uy = -Math.cos(a), dv = s.V * Math.cos(a);     // up the page is from strip to strip
         sum += dv;
         if (Math.abs(dv) > 0.05) k.box(x - 30, y - 28, 60, 56, dv > 0 ? k.red : k.cyan, Math.min(0.4, Math.abs(dv) / 14));
-        k.ring(x - 8 * ox, y - 8 * oy, 20, k.soft, 1.5);
-        k.dot(x + 4 * ox + 1.6 * s.V, y + 4 * oy, 7, k.ink);
+        k.ring(x - 8 * ux, y - 8 * uy, 20, k.soft, 1.5);
+        k.dot(x + 4 * ux, y + 4 * uy - 1.6 * s.V, 7, k.ink);
       }
       k.line([[20, 316], [300, 316], [300, 526], [20, 526], [20, 316]], k.ink, 2);
-      if (Math.abs(s.V) > 0.1) k.arrow(80 - 9 * s.V, 540, 80 + 9 * s.V, 540, k.gold, 3); else k.text("no field", 80, 546, { align: "center", c: k.soft, size: 16 });
-      k.text("inside one arm", 160, 306, { align: "center", bold: true, size: 18 });
-      k.text(s.m ? "changes cancel" : Math.abs(s.V) < 0.1 ? "no change" : s.V > 0 ? "all slow the light" : "all speed it up", 304, 546, { align: "right", size: 16 });
+      if (Math.abs(s.V) > 0.1) { k.arrow(318, 421 + 9 * s.V, 318, 421 - 9 * s.V, k.gold, 3); k.text("field", 320, 500, { align: "center", c: k.soft, size: 16 }); }
+      k.text("inside the upper arm", 160, 306, { align: "center", bold: true, size: 18 });
+      k.text(Math.abs(s.V) < 0.1 ? "no field: no change" : s.m ? "changes cancel" : s.V > 0 ? "all slow the light" : "all speed it up", 160, 546, { align: "center", size: 16 });
       /* ---- the two waves at the join ---- */
-      const wave = (yc, amp, lag, c, lw) => { const q = []; for (let px = 0; px <= 270; px += 3) q.push([340 + px, yc - amp * Math.cos(2 * Math.PI * (px / 90 - t * 0.7 - lag))]); k.line(q, c, lw); };
-      wave(356, 20, turn, k.red, 3); wave(422, 20, -turn, k.violet, 3);
-      k.line([[340, 458], [610, 458]], k.ink, 1);
-      const two = []; for (let px = 0; px <= 270; px += 3) { const p = 2 * Math.PI * (px / 90 - t * 0.7); two.push([340 + px, 500 - 17 * (Math.cos(p - 2 * Math.PI * turn) + Math.cos(p + 2 * Math.PI * turn))]); }
+      const wave = (yc, amp, lag, c, lw) => { const q = []; for (let px = 0; px <= 270; px += 3) q.push([340 + px, yc - amp * Math.cos(2 * Math.PI * (px / 90 - t * 0.7 + lag))]); k.line(q, c, lw); };
+      wave(356, 20, turn, k.red, 3); wave(420, 20, -turn, k.violet, 3);
+      k.line([[340, 448], [610, 448]], k.ink, 1);
+      const two = []; for (let px = 0; px <= 270; px += 3) { const p = 2 * Math.PI * (px / 90 - t * 0.7); two.push([340 + px, 507 - 17 * (Math.cos(p - 2 * Math.PI * turn) + Math.cos(p + 2 * Math.PI * turn))]); }
       k.line(two, k.ink, 3);
-      k.text("upper arm", 340, 328, { c: k.soft, size: 16 }); k.text("lower arm", 340, 394, { c: k.soft, size: 16 }); k.text("joined", 340, 474, { c: k.soft, size: 16 });
+      k.text("upper arm", 340, 328, { c: k.soft, size: 16 }); k.text("lower arm", 340, 394, { c: k.soft, size: 16 }); k.text("joined", 340, 466, { c: k.soft, size: 16 });
       k.text("the two waves", 475, 306, { align: "center", bold: true, size: 18 });
       k.text(Math.abs(2 * turn).toFixed(2) + " of a wave apart", 475, 552, { align: "center", size: 17 });
       /* ---- what comes out, against the voltage ---- */
-      const g = k.plot({ x: 670, y: 340, w: 200, h: 170, xr: [-6, 6], yr: [0, 1], xt: [-6, -3, 0, 3, 6], yt: [0, 0.5, 1], xl: "voltage (V)", yl: "light out" });
+      const g = k.plot({ x: 670, y: 340, w: 200, h: 156, xr: [-6, 6], yr: [0, 1], xt: [-6, -3, 0, 3, 6], yt: [0, 0.5, 1], xl: "voltage (V)", yl: "light out" });
       g.curve((V) => out({ m: s.m, V }), k.red, 3, null, 200); k.dot(g.X(+s.V), g.Y(P), 7, k.ink);
     } });
 

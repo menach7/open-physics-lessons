@@ -22,9 +22,9 @@
       k.line([[20, Y - 62], [700, Y - 62], [700, Y + 62], [20, Y + 62], [20, Y - 62]], k.line_, 3);
       k.box(36, Y - 26, 80, 52, k.ink, 0.5); k.text("battery", 76, Y - 40, { align: "center", c: k.soft, size: 16 });
       k.box(150, Y - 18, 34, 36, k.ink, 0.85); k.line([[116, Y], [150, Y]], k.gold, 3); k.text("chip laser", 167, Y - 40, { align: "center", c: k.soft, size: 16 });
-      k.line([[184, Y], [262, Y]], IR, 4 + 4 * A, [10, 6]); k.text("808 nm", 223, Y + 26, { align: "center", c: k.soft, size: 15 });
+      k.line([[184, Y], [262, Y]], IR, 4 + 4 * A, [10, 6]); k.text("808 nm", 223, Y - 14, { align: "center", c: k.soft, size: 15 });
       k.box(262, Y - 30, 56, 60, k.violet, 0.35); k.text("laser crystal", 290, Y - 40, { align: "center", c: k.soft, size: 16 });
-      k.line([[318, Y], [420, Y]], IR, 4 + 4 * A, [10, 6]); k.text("1064 nm", 369, Y + 26, { align: "center", c: k.soft, size: 15 });
+      k.line([[318, Y], [420, Y]], IR, 4 + 4 * A, [10, 6]); k.text("1064 nm", 369, Y - 14, { align: "center", c: k.soft, size: 15 });
       k.box(420, Y - 30, 84, 60, s.m ? k.soft : k.cyan, 0.4); k.text("doubling crystal", 462, Y - 40, { align: "center", c: k.soft, size: 16 });
       k.line([[504, Y], [620, Y]], IR, 3 + 3 * A, [10, 6]); if (green > 0.01) k.line([[504, Y - 7], [620, Y - 7]], GREEN, 1 + 7 * green);
       k.box(620, Y - 34, 12, 68, s.f ? "rgba(128,128,128,0.15)" : k.gold, s.f ? 1 : 0.7); k.text(s.f ? "no filter" : "filter", 626, Y - 40, { align: "center", c: k.soft, size: 16 });
@@ -32,9 +32,9 @@
       if (s.f) { k.line([[632, Y], [800, Y]], IR, 3 + 3 * A, [10, 6]); k.text("infrared gets out:", 800, Y + 26, { align: "center", c: k.soft, size: 16 }); k.text("unseen, and harmful", 800, Y + 46, { align: "center", bold: true, size: 17 }); }
       k.text(green > 0.01 ? "green, 532 nm" : "no green", 800, Y - 28, { align: "center", bold: true, size: 19 });
       k.text("dashed: infrared, which you cannot see", 20, 30, { c: k.soft, size: 16 });
-      Lab.parts.frame(k, [448, Y - 14, 476, Y + 14], [20, 236], [880, 236]);
+      k.line([[448, Y + 14], [20, 236]], k.soft, 1.5); k.line([[476, Y + 14], [880, 236]], k.soft, 1.5); k.line([[448, Y - 14], [476, Y - 14], [476, Y + 14], [448, Y + 14], [448, Y - 14]], k.ink, 2);
       /* ---- an electron in its bowl ---- */
-      k.box(20, 236, 860, 318, k.paper);
+      k.box(20, 236, 860, 318, k.paper); k.line([[20, 236], [880, 236], [880, 554], [20, 554], [20, 236]], k.ink, 2);
       const w = t * 3, E = A * Math.cos(w), x = E + c * E * E;
       const U = (u) => u * u / 2 - c * u * u * u / 3, BX = (u) => 150 + 78 * u, BY = (u) => 470 - 118 * U(u);
       const q = []; for (let u = -1.4; u <= 1.41; u += 0.05) q.push([BX(u), BY(u)]); k.line(q, k.ink, 3);
@@ -69,12 +69,13 @@
       /* photons: pairs of 1064 nm in; a pair either joins into one 532 nm or goes on */
       k.box(150, 40, 130, 92, k.cyan, 0.35); k.text("crystal", 215, 150, { align: "center", c: k.soft, size: 17 });
       const n = Math.max(2, Math.round(3 + 4 * (+s.u + 1)));
-      for (let i = 0; i < n; i++) { const ph = (t * 0.25 + i / n) % 1, x = 30 + 440 * ph, joins = (Math.sin(i * 78.233 + 1.3) * 43758.5453 % 1 + 1) % 1 < f, y = 58 + (i % 3) * 28;
+      for (let i = 0; i < n; i++) { const run = t * 0.25 + i / n, ph = run % 1, x = 30 + 440 * ph, y = 58 + (i % 3) * 28;
+        const nth = Math.floor(run) * n - i, joins = (((nth * 0.618034 + 0.3) % 1) + 1) % 1 < f;      // a new draw for each pair that enters, so the share comes right
         if (x < 215 || !joins) { k.dot(x, y - 6, 5, IR); k.dot(x, y + 6, 5, IR); } else k.dot(x, y, 9, GREEN); }
       k.text("two photons of 1064 nm in", 30, 28, { size: 17, c: k.soft }); k.text("one of 532 nm out", 478, 28, { align: "right", size: 17, c: k.soft });
       k.text((100 * f).toFixed(f < 0.01 ? 1 : 0) + "% turned green", 240, 196, { align: "center", bold: true, size: 26 });
       k.text("twice the power: " + gain(s).toFixed(1) + " times the green", 240, 232, { align: "center", size: 20 });
-      const a = k.plot({ x: 70, y: 268, w: 350, h: 110, xr: [-1, 2.3], yr: [0, 1], xt: [], yt: [0, 0.5, 1], xl: "", yl: "share turned green" });
+      const a = k.plot({ x: 70, y: 282, w: 350, h: 96, xr: [-1, 2.3], yr: [0, 1], xt: [], yt: [0, 0.5, 1], xl: "", yl: "share turned green" });
       a.curve((u) => share(10 ** u), GREEN, 3, null, 200); k.dot(a.X(+s.u), a.Y(f), 7, k.ink);
       const b = k.plot({ x: 560, y: 60, w: 310, h: 318, xr: [-1, 2.61], yr: [-4, 2.6], xt: [], yt: [], xl: "", yl: "green out" });
       k.text("infrared in →", 420, a.Y(0) + 48, { align: "right", c: k.soft, size: 16 }); k.text("infrared in →", 870, b.Y(-4) + 48, { align: "right", c: k.soft, size: 16 });

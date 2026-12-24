@@ -23,7 +23,7 @@ Turn a small loudspeaker up too far and you hear tones that were never in the mu
 :::
 
 ::: txt
-A chip laser makes infrared light, 808 nm. It feeds a small crystal that lases at 1064 nm, also infrared. A second crystal turns some of that into green, 532 nm: half the wavelength, twice the *frequency*.
+A chip laser makes infrared light, 808 nm. It feeds a small crystal that lases at 1064 nm, also infrared. A second crystal, called KTP, turns some of that into green, 532 nm: half the wavelength, twice the *frequency*.
 
 **Guess first.** The push on the electron goes to and fro at one rhythm. Can the electron's swing contain a second rhythm, twice as fast?
 
@@ -147,11 +147,11 @@ Weak infrared light is made three times stronger. The green becomes about
 
 ::::: two
 ::: txt
-**1.** Weak infrared goes from 0.5 W to 1.5 W. By what factor does the green grow?
+**1.** Weak infrared goes from 0.3 W to 1.2 W. By what factor does the green grow?
 
 <details><summary>Worked answer</summary>
 
-$(1.5/0.5)^2=9$.
+$(1.2/0.3)^2=16$.
 
 </details>
 :::

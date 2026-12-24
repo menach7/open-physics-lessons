@@ -23,7 +23,7 @@ At a railway junction, shifting a short piece of rail sends a whole train anothe
 :::
 
 ::: txt
-The two arms are equal. With no voltage, their waves arrive in step and the light comes out bright.
+The chip is made of a clear crystal called lithium niobate. Its two arms are equal. With no voltage, their waves arrive in step and the light comes out bright.
 
 **Guess first.** With a voltage the output goes dark. Where has the light gone?
 
@@ -63,7 +63,7 @@ The long fibre links that carry the internet write many of their bits this way. 
 ::: txt
 The signal swings the voltage up for a 1 and down for a 0, round a *resting voltage*.
 
-**Guess first.** You move the resting voltage to the other side of the bright top. What happens to the message?
+**Guess first.** Set the resting voltage to −1.75 V: a 1 comes out brighter than a 0. Now move it to +1.75 V, on the other side of the bright top. What happens to the message?
 
 <details><summary>Check your guess</summary>
 
@@ -93,7 +93,7 @@ With $d=10$ µm and $L=2.0$ cm, one arm needs 2.6 V. Pushing both arms opposite 
 ::: txt
 ### 3. The output
 
-Add two equal waves, one turned by $+\pi V/2V_\pi$ and the other by $-\pi V/2V_\pi$:
+Now let $V_\pi$ be the voltage that puts the two arms half a wave apart. Add two equal waves, one turned by $+\pi V/2V_\pi$ and the other by $-\pi V/2V_\pi$:
 $$\frac{I}{I_0}=\cos^2\frac{\pi V}{2V_\pi}.$$
 Bright at 0, dark at $V_\pi$, half at $V_\pi/2$.
 

@@ -29,7 +29,7 @@ Light comes in lumps, called *photons*. In each metre of water some red photons 
 
 <details><summary>Check your guess</summary>
 
-No. Each metre takes a quarter of what reaches it. After four metres about 32 of each 100 are still there.
+No. Each metre takes a quarter of what reaches it. After four metres about 31 of each 100 are still there.
 
 </details>
 
@@ -47,7 +47,7 @@ Now look for the same rule in blood and in glass.
 
 ### The clip on your finger
 
-In hospital a clip on a finger shines two colours through it: red, and infrared, which is just beyond red. Blood full of oxygen and blood that has given it up [swallow them differently](../seeing-blood-with-sound/index.html). From the share of each that gets through, the clip works out how much oxygen the blood carries.
+In hospital a clip on a finger shines two colours through it: red, and infrared, which is just beyond red. Blood full of oxygen and blood that has given it up [swallow them differently](../seeing-blood-with-sound/index.html). With each heartbeat a little more fresh blood enters the finger, and a little less light gets through. From how much each colour dips, the clip works out how much oxygen that blood carries.
 
 ## One dark line
 
@@ -89,7 +89,7 @@ With $n$ takers in each cubic metre, each presenting an area $\sigma$ to the lig
 ::: txt
 ### 3. Water
 
-For red light of 630 nm, $\alpha=0.29$ per metre. Half is gone after 2.4 m, and at 10 m only about 5% is left.
+For red light of 630 nm, $\alpha=0.29$ per metre. Half is gone after 2.4 m, and at 10 m only about 5.5% is left.
 
 ### 4. Layers multiply
 
@@ -101,7 +101,7 @@ The energy taken is not lost: it becomes heat, or comes out again as light in ev
 
 ### What this picture leaves out
 
-A piece of glass may also look dim because it scatters or reflects light, which is something else. Very strong light can use up the atoms that are ready to take it, and then more passes: see [Light that copies itself](../light-that-copies-itself/index.html). Grey glasses come in many strengths; this one lets half through every 2 mm. The colours of the plates are only drawn, and water in the sea takes more than clear water does.
+A piece of glass may also look dim because it scatters or reflects light, which is something else. Real blood also scatters light strongly. Very strong light can use up the atoms that are ready to take it, and then more passes: see [Light that copies itself](../light-that-copies-itself/index.html). Grey glasses come in many strengths; this one lets half through every 2 mm. The colours of the plates are only drawn, and water in the sea takes more than clear water does.
 
 ## Say it back
 
@@ -170,7 +170,7 @@ Two such halves must give 0.10, so one lets through $\sqrt{0.10}=0.32$: 32%.
 ## Sources
 
 - R. M. Pope and E. S. Fry, [Absorption of pure water](https://omlc.org/spectra/water/data/pope97.txt), table at OMLC. How strongly water takes each colour.
-- S. Prahl, [Optical absorption of haemoglobin](https://omlc.org/spectra/hemoglobin/summary.html), OMLC. Blood at 450 and 630 nm.
+- S. Prahl, [Tabulated molar extinction coefficient for hemoglobin in water](https://omlc.org/spectra/hemoglobin/summary.html), OMLC. Blood at 450 and 630 nm.
 - Wikipedia, [Pulse oximetry](https://en.wikipedia.org/wiki/Pulse_oximetry). The clip on the finger.
 
 ## Go further

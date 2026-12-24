@@ -599,9 +599,10 @@ def t():      # stripes of sound, a beam in, a straight beam and a bent one out
     s = "".join(stroke(f"M84 {y}H156", P, 7) for y in (26, 50, 74, 98, 122))
     return s + stroke("M14 44L120 74L226 104", R, 6) + stroke("M120 74L226 40", R, 6)
 PICTURES["sound-that-bends-light"] = t()
-def t():      # a front of sound half way across a beam
-    s = "".join(stroke(f"M70 {y}H170", P, 7) for y in (84, 104, 124))
-    return s + stroke("M70 70H170", I, 4) + stroke("M14 62H226", R, 26)
+def t():      # stripes of sound split a beam: the bent part comes on and off
+    s = "".join(stroke(f"M84 {y}H156", P, 7) for y in (18, 40, 62, 84))
+    s += stroke("M14 34L120 56L226 80", R, 6) + stroke("M120 56L226 14", R, 9, 1, ' stroke-dasharray="14 16"')
+    return s + stroke("M20 136H58V110H96V136H134V110H172V136H220", C, 7)
 PICTURES["light-switched-by-sound"] = t()
 def t():      # a fibre with uneven spots, a flash coming back, and a walker above
     s = stroke("M16 94H224", I, 5) + stroke("M16 126H224", I, 5)
@@ -659,7 +660,7 @@ PICTURES["a-one-way-street-for-light"] = t()
 def t():      # two slow waves in, one fast wave out
     w = lambda x0, y, n, a: line([(x0 + i, y - a * math.sin(n * i / 80 * 2 * math.pi)) for i in range(0, 81, 2)])
     s = stroke(w(16, 48, 2, 16), R, 7) + stroke(w(16, 102, 2, 16), R, 7)
-    return s + stroke("M106 34h28v82h-28Z", I, 7) + stroke(w(144, 75, 4, 22), C, 7)
+    return s + stroke("M106 34h28v82h-28Z", I, 7) + stroke(w(144, 75, 4, 22), "#2fae4e", 7)      # green light
 PICTURES["two-reds-make-a-green"] = t()
 def t():      # arrows that curl round, and arrows that line up
     pts, x, y = [(46, 120)], 46, 120

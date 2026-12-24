@@ -18,7 +18,7 @@
   Lab("fig1", { h: 540, animate: true, label: "The reading head of a disc player: laser, sorting cube, crystal sheet, lens, disc and detector; and the two swings inside the sheet",
     say: (s) => "A " + MAT[s.m].name + " sheet " + (+s.d).toFixed(1) + " micrometres thick at " + s.a + " degrees: " + Math.round(100 * toDet(s)) + " percent of the returning light goes to the detector.",
     find: [["With the quartz sheet, send all the returning light to the detector.", (s) => s.m === 0 && toDet(s) > 0.98],
-      ["Keep the angle at 45° and send it all back to the laser instead, with a sheet over 1 µm thick.", (s) => +s.a === 45 && +s.d > 1 && toDet(s) < 0.02]],
+      ["Keep the angle at 45° and send it all back to the laser instead, with a sheet over 5 µm thick.", (s) => +s.a === 45 && +s.d > 5 && toDet(s) < 0.02]],
     controls: [{ name: "m", label: "Sheet of", options: ["Quartz", "Calcite", "Packing tape"], value: 0 },
       { name: "d", label: "Thickness", min: 0, max: 40, step: 0.1, value: 6, show: (v) => (+v).toFixed(1) + " µm" },
       { name: "a", label: "Turned by", min: 0, max: 90, step: 1, value: 45, show: (v) => v + "°" }],
@@ -43,7 +43,7 @@
       Lab.parts.frame(k, [x + 14, 228, x + 40, 252], [420, 54], [420, 440]);
       /* ---- inside the sheet ---- */
       k.box(420, 54, 470, 386, k.paper); k.box(436, 70, 280, 290, k.cyan, 0.12);
-      const wave = (yc, amp, lag, c, lw, dash) => { const q = []; for (let px = 0; px <= 270; px += 3) { const z = px / 270; q.push([441 + px, yc - amp * Math.cos(2 * Math.PI * (3 * z - t * 0.6 - lag * z))]); } k.line(q, c, lw, dash); };
+      const wave = (yc, amp, lag, c, lw, dash) => { const q = []; for (let px = 0; px <= 270; px += 3) { const z = px / 270; q.push([441 + px, yc - amp * Math.cos(2 * Math.PI * (3 * z - t * 0.6 + lag * z))]); } k.line(q, c, lw, dash); };
       wave(146, 34 * Math.abs(Math.cos(th)), 0, k.red, 3);
       wave(276, 34 * Math.abs(Math.sin(th)), 0, k.soft, 1.5, [5, 5]);
       wave(276, 34 * Math.abs(Math.sin(th)), w, k.violet, 3);
@@ -87,15 +87,15 @@
       k.g.fillStyle = "rgba(0, 150, 200, 0.2)"; k.g.beginPath(); c.forEach((q, i) => (i ? k.g.lineTo(q[0], q[1]) : k.g.moveTo(q[0], q[1]))); k.g.closePath(); k.g.fill();
       k.line(c.concat([c[0]]), k.cyan, 2);
       for (const q of [th, th + Math.PI / 2]) k.line([at(290, -0.95 * Math.cos(q), -0.95 * Math.sin(q)), at(290, 0.95 * Math.cos(q), 0.95 * Math.sin(q))], k.cyan, 2, [5, 4]);
-      wave(352, 560, (p) => out(th, w, p));
+      wave(352, 560, (p) => out(th, -w, p));      // here p = kx - wt, so a delay has the other sign
       k.text("before", 130, 60, { align: "center", bold: true, size: 20 }); k.text("sheet", 290, 60, { align: "center", bold: true, size: 20 }); k.text("after", 470, 60, { align: "center", bold: true, size: 20 });
       k.text("light goes this way →", 130, 392, { align: "center", c: k.soft, size: 17 }); k.text("dashed: the sheet's own two directions", 420, 392, { align: "center", c: k.soft, size: 17 });
       /* head on */
       const cx = 750, cy = y0, r = 84, head = (e) => [cx + r * e[1], cy - r * e[0]];
       k.line([head([-1, 0]), head([1, 0])], k.soft, 3);
-      const path = []; for (let i = 0; i <= 90; i++) path.push(head(out(th, w, i / 90 * 2 * Math.PI)));
+      const path = []; for (let i = 0; i <= 90; i++) path.push(head(out(th, -w, i / 90 * 2 * Math.PI)));
       k.line(path, k.red, 4);
-      const tip = head(out(th, w, -t * Math.PI)); k.line([[cx, cy], tip], k.ink, 2); k.dot(tip[0], tip[1], 7, k.ink);
+      const tip = head(out(th, -w, -t * Math.PI)); k.line([[cx, cy], tip], k.ink, 2); k.dot(tip[0], tip[1], 7, k.ink);
       k.text("seen head on", cx, 60, { align: "center", bold: true, size: 20 });
       k.text(kind(+s.a, w), cx, 352, { align: "center", bold: true, size: 20 });
     } });

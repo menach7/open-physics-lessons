@@ -19,7 +19,7 @@
 
   Lab("fig1", { h: 540, animate: true, warm: 2, label: "A lamp, a depth of material and two plates under it, one red and one blue, and one slice of the material enlarged, taking in photons",
     say: (s) => { const q = left(s.m, s.c, depth(s)); return M[s.m].name + ", " + NAME[s.c] + " light, " + where(s) + " down: " + few(100 * q) + " of each 100 photons are left."; },
-    find: [["In water, go down until only 5 of 100 red photons are left.", (s) => s.m === 0 && s.c === 0 && Math.abs(100 * left(0, 0, depth(s)) - 5) < 0.6], ["Find the depth of blood that lets half of the red light through.", (s) => s.m === 1 && s.c === 0 && Math.abs(left(1, 0, depth(s)) - 0.5) < 0.04]],
+    find: [["In water, go down until only 5 of 100 red photons are left.", (s) => s.m === 0 && s.c === 0 && Math.abs(100 * left(0, 0, depth(s)) - 5) < 0.35], ["Find the depth of blood that lets half of the red light through.", (s) => s.m === 1 && s.c === 0 && Math.abs(left(1, 0, depth(s)) - 0.5) < 0.04]],
     controls: [{ name: "m", label: "Material", options: ["Water", "Blood", "Grey glass"], value: 0 },
       { name: "c", label: "Light followed", options: ["Red", "Blue"], value: 0 },
       { name: "d", label: "Depth", min: 0, max: 100, step: 1, value: 15, show: (v, s) => (v / 100 * M[s.m].deep).toFixed(1) + " " + M[s.m].unit }],
@@ -38,12 +38,12 @@
         k.line([[x, y], [x + 60, y], [x + 60, y + 30], [x, y + 30], [x, y]], k.ink, 1.5); k.text(NAME[c] + " plate", x + 30, bot + 82, { align: "center", c: k.soft, size: 16 });
         k.text((100 * share < 0.05 ? "0" : few(100 * share)) + " of 100", x + 30, bot + 104, { align: "center", size: 16 }); });
       if (s.m === 0) {                                             // the diver beside the plates
-        const dx = x1 + 46, dy = bot + 16;
+        const dx = x1 + 46, dy = bot + 22;
         k.dot(dx, dy - 2, 11, k.ink); k.line([[dx + 8, dy + 6], [dx + 46, dy + 22]], k.ink, 7); k.line([[dx + 46, dy + 22], [dx + 74, dy + 12]], k.ink, 4); k.line([[dx + 46, dy + 22], [dx + 70, dy + 36]], k.ink, 4);
         k.line([[dx + 16, dy + 10], [x1 - 34, dy + 14]], k.ink, 4);
-        k.text("diver", dx + 30, dy - 16, { c: k.soft, size: 16 });
+        k.text("diver", dx + 40, dy + 60, { align: "center", c: k.soft, size: 16 });
       }
-      Lab.parts.frame(k, [x0 + 66, bot - 26, x0 + 94, bot + 2], [466, 56], [466, 320]);
+      Lab.parts.frame(k, [x0 + 154, bot - 26, x0 + 182, bot + 2], [466, 56], [466, Math.min(320, bot + 2)]);     // the lower line stays above the plates
       /* ---- one slice, enlarged ---- */
       const L0 = 466, R0 = 890, a = 100 * q, p = 1 - left(s.m, s.c, 1), taken = a * p, y0 = 122, y1 = 254;
       k.box(L0, 56, R0 - L0, 264, k.paper); k.box(L0 + 2, y0, R0 - L0 - 4, y1 - y0, m.tint);

@@ -19,11 +19,11 @@ A turnstile lets you in but not out. With mirrors and glass, if you can see me, 
 ::: fig
 <div id="fig1"></div>
 
-[Top: a laser, a filter, a crystal inside a ring magnet, a filter turned by 45°, and a mirror that sends the light back. Not to scale. The circles show the direction of swing as seen from the laser's end. Below: inside the crystal.]{.soft}
+[Top: a laser, a filter, a crystal inside a ring magnet, a filter turned by 45°, and a mirror that sends the light back. Not to scale. The circles show the direction of swing as seen by someone facing the laser. Below: inside the crystal.]{.soft}
 :::
 
 ::: txt
-The first filter passes a swing that stands upright. In the magnet, the swing turns, a little more at every step. The second filter passes a swing at 45°.
+In the magnet sits a clear crystal called TGG, made for this job. The first filter passes a swing that stands upright. In the crystal, the swing turns, a little more at every step. The second filter passes a swing at 45°.
 
 **Guess first.** The mirror sends the light back through the same crystal. Does the swing turn back to upright, or turn on?
 

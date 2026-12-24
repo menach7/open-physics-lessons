@@ -19,7 +19,7 @@ Clap in step with a friend, then close your eyes: soon you drift apart. The beat
 ::: fig
 <div id="fig1"></div>
 
-[Left: a half mirror splits the light into two ways, and two mirrors send it back to a screen. Right: the two waves as they arrive, drawn with far fewer waves than real. 1 µm is a thousandth of a millimetre.]{.soft}
+[Left: a half mirror splits the light into two ways, and two mirrors send it back to a screen. Right: the two waves as they arrive, drawn with far fewer waves than real. For the sodium lamp the waves of only one of its two colours are drawn. 1 µm is a thousandth of a millimetre.]{.soft}
 :::
 
 ::: txt
@@ -47,7 +47,7 @@ Try each source and move the mirror.
 
 ### Looking into an eye
 
-Use light that forgets very quickly, and aim one of the two ways into an eye. Stripes appear only when the other mirror is just as far away as one layer at the back of the eye. Move the mirror, and the layers show one by one, a few thousandths of a millimetre at a time. Eye doctors use it. It is called *optical coherence tomography*.
+Use light that forgets very quickly, and aim one of the two ways into an eye. Stripes appear only when the other mirror is just as far away as one layer at the back of the eye. Move the mirror, and the layers show one by one, a few thousandths of a millimetre at a time. The first instruments worked this way; today's keep the mirror still and read all the layers at once from the colours of the returning light. Eye doctors use it. It is called *optical coherence tomography*.
 
 ## A wide lamp
 
@@ -91,13 +91,13 @@ The stripes are as clear as the *Fourier transform* of the colours: add one wave
 
 A lamp of width $w$ at distance $D$ lights slits a distance $d$ apart. Its two edges shift the stripes by one whole stripe when
 $$d=\frac{\lambda D}{w}.$$
-Then the stripes are gone. A lamp 1 mm wide at 1 m, with 550 nm light: slits 0.55 mm apart.
+Then the stripes are gone. With a still wider lamp they come back faintly, with bright and dark swapped. A lamp 1 mm wide at 1 m, with 550 nm light: slits 0.55 mm apart.
 :::
 :::::
 
 ### What this picture leaves out
 
-Two separate lamps do make stripes, but they jump far too fast to see. The stripes fade gradually, so the length is only a measure: other definitions differ by up to about two times. A real laser may hold several sharp colours, and its stripes come back at some lengths, which the picture leaves out. The waves drawn hold far fewer beats than real ones.
+Two separate lamps do make stripes, but they jump far too fast to see. The stripes fade gradually, so the length is only a measure: other definitions differ by up to about three times. A real laser may hold several sharp colours, and its stripes come back at some lengths, which the picture leaves out. The waves drawn hold far fewer beats than real ones.
 
 ## Say it back
 

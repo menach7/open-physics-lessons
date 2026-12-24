@@ -17,7 +17,7 @@
       { name: "dir", label: "Light", options: ["Going", "Coming back"], value: 0 }],
     draw(k, s, t) {
       const home = s.dir === 1, a = th(s), Y = 160;
-      /* the swing, seen from the laser's end: phi clockwise from straight up */
+      /* the swing, seen by someone facing the laser: phi clockwise from straight up */
       const swing = (x, y, r, phi, share) => { const p = phi * Math.PI / 180, u = Math.sin(p) * (r - 4), v = -Math.cos(p) * (r - 4);
         k.ring(x, y, r, k.line_, 1.5); if (share < 0.02) { k.text("none", x, y + 6, { align: "center", size: 16, c: k.soft }); return; }
         k.arrow(x, y, x + u, y + v, k.red, 1.5 + 3 * share); k.arrow(x, y, x - u, y - v, k.red, 1.5 + 3 * share); };
@@ -34,7 +34,7 @@
       k.box(300, Y - 46, 200, 28, s.B > 0.004 ? k.red : s.B < -0.004 ? k.cyan : k.soft, 0.75); k.box(300, Y + 18, 200, 28, s.B > 0.004 ? k.red : s.B < -0.004 ? k.cyan : k.soft, 0.75);
       k.box(316, Y - 16, 168, 32, k.gold, 0.25);
       k.text("ring magnet, cut open", 400, Y + 68, { align: "center", c: k.soft, size: 17 });
-      if (Math.abs(s.B) > 0.004) k.arrow(400 - 70 * Math.sign(s.B), Y - 32, 400 + 70 * Math.sign(s.B), Y - 32, k.paper, 3);
+      if (Math.abs(s.B) > 0.004) { k.arrow(400 - 70 * Math.sign(s.B), Y + 11, 400 + 70 * Math.sign(s.B), Y + 11, k.ink, 3); k.text("arrow: the field in the crystal", 400, Y + 90, { align: "center", c: k.soft, size: 17 }); }     // in the hole of the magnet
       k.box(800, Y - 40, 14, 80, k.ink); k.text("mirror", 807, Y + 58, { align: "center", c: k.soft, size: 17 });
       /* ---- the swing at each place ---- */
       const after = home ? (s.m === 2 ? 45 - a : 45 + a) : a;

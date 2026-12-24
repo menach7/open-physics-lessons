@@ -30,7 +30,7 @@
       k.dot(...lamp, 13, GOLD); k.ring(...lamp, 17, k.ink, 2);
       k.ring(...eye, 14, k.ink, 2.5); k.dot(...eye, 5, k.ink);
       if (+s.a < 10) k.text("lamp and eye", ox + 30, lamp[1] + 6, { size: 16 }); else { k.text("lamp", Math.max(60, lamp[0]), lamp[1] - 26, { align: "center", size: 16 }); k.text("eye", Math.min(330, eye[0]), eye[1] - 24, { align: "center", size: 16 }); }
-      k.text("air", 80, oy - 14, { c: k.soft, size: 16 }); k.text(STUFF[+s.m].name, 40, oy + 140, { c: k.soft, size: 16 });
+      k.text("air", 34, 64, { c: k.soft, size: 16 }); k.text(STUFF[+s.m].name, 40, oy + 140, { c: k.soft, size: 16 });
       Lab.parts.frame(k, [ox - 18, oy - 18, ox + 18, oy + 18], [420, 20], [420, 456]);
       /* ---- at the surface ---- */
       k.box(420, 20, 465, 436, k.paper); k.line([[420, 20], [885, 20], [885, 456], [420, 456], [420, 20]], k.ink, 2);

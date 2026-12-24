@@ -19,7 +19,7 @@ Drive into a long tunnel. The old AM radio fades almost at once, while FM plays 
 ::: fig
 <div id="fig1"></div>
 
-[Top: a car at a tunnel under a hill, not to scale. Below: the tunnel seen from above, taken as a pipe with metal walls. Red: the electric field along the middle.]{.soft}
+[Top: a car at a tunnel under a hill, not to scale. Below: the tunnel seen from above, taken as a pipe with metal walls. Red: the electric field along the middle. The width is not to the same scale as the length.]{.soft}
 :::
 
 ::: txt
@@ -83,7 +83,7 @@ Lower the frequency and watch the path steepen.
 
 Half a wavelength must fit across the width $a$, so the limit is
 $$f_c=\frac{c}{2a}.$$
-For 10 m that is 15 MHz, and for 22.86 mm it is 6.56 GHz. Along the pipe the wave goes as $\cos(k_zz-\omega t)$ with
+For 10 m that is 15 MHz, and for 22.86 mm it is 6.56 GHz. Put $\sin(\pi x/a)\cos(k_zz-\omega t)$ into the wave equation: $(\pi/a)^2+k_z^2=(\omega/c)^2$. So
 $$k_z=\sqrt{\left(\frac{\omega}{c}\right)^2-\left(\frac{\pi}{a}\right)^2}.$$
 Below the limit the number under the root is negative, and the field falls as $e^{-\kappa z}$, with $\kappa=\sqrt{(\pi/a)^2-(\omega/c)^2}$.
 :::
@@ -91,7 +91,7 @@ Below the limit the number under the root is negative, and the field falls as $e
 ::: txt
 ### 2. Two speeds
 
-A pulse travels at $c\sqrt{1-(f_c/f)^2}$. The crests travel at $c/\sqrt{1-(f_c/f)^2}$, faster than $c$. No message rides on a crest: it is only the place where the two zigzag waves happen to add.
+The zigzag makes the angle $\theta$ with the pipe, with $\sin\theta=f_c/f$. It runs at $c$, so along the pipe it gets $c\cos\theta$. A pulse therefore travels at $c\sqrt{1-(f_c/f)^2}$. The crests travel at $c/\sqrt{1-(f_c/f)^2}$, faster than $c$. No message rides on a crest: it is only the place where the two zigzag waves happen to add.
 
 At 10 GHz in the 22.86 mm pipe the crests are 39.7 mm apart and a pulse goes at $0.755\,c$. A square hole 1.5 mm wide acts on a far longer wave as a very short pipe in which the field falls to $1/e$ in $a/\pi=0.48$ mm.
 :::

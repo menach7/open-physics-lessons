@@ -35,7 +35,9 @@
       k.text("at the phone: a flat wave", 678, 44, { align: "center", bold: true, size: 17 });
       const at = k.camera(678, 262, 108, s.yaw, s.pitch, 12), P = (v) => at(...v).slice(0, 2), ax = axes(+s.h, +s.q);
       const add = (a, b, m) => [a[0] + m * b[0], a[1] + m * b[1], a[2] + m * b[2]];
+      k.g.save(); k.g.beginPath(); k.g.rect(470, 20, 415, 460); k.g.clip();
       for (let i = -5; i <= 5; i++) { k.line([P([i / 3.5, -1.43, -1.5]), P([i / 3.5, 1.43, -1.5])], k.line_, 1); k.line([P([-1.43, i / 3.5, -1.5]), P([1.43, i / 3.5, -1.5])], k.line_, 1); }
+      k.g.restore();
       /* crests: sheets at right angles to k, one wavelength (1.1) apart, moving along k */
       const shift = (t * 0.35) % 1.1, u = [Math.sin(h), 0, Math.cos(h)], v = [0, 1, 0];
       for (const d of [-1.1, 0, 1.1]) { const c = add([0, 0, 0], ax.k, d + shift); if (d + shift > 1.45) continue;

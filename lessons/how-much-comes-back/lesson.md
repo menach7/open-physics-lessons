@@ -89,13 +89,13 @@ With $\sin\theta=n\sin\theta_t$, for light in air,
 $$r_s=\frac{\cos\theta-n\cos\theta_t}{\cos\theta+n\cos\theta_t},\qquad r_p=\frac{n\cos\theta-\cos\theta_t}{n\cos\theta+\cos\theta_t}.$$
 Here $s$ swings level with the surface and $p$ in the page. These are the *Fresnel equations*. The top of $r_p$ is zero when
 $$\tan\theta=n,$$
-at 56.3° for glass and 53.1° for water. For glass the average is 8.9% at 60°, 39% at 80° and 90% at 89°.
+at 56.3° for glass and 53.1° for water. With $\sin\theta=n\sin\theta_t$ this happens when $\theta+\theta_t=90^\circ$, so the returning ray would stand at right angles to the passing one. For glass the average is 8.9% at 60°, 39% at 80° and 90% at 89°.
 :::
 :::::
 
 ### What this picture leaves out
 
-Metals take up light and follow other numbers. A pane has two faces, and light bounces between them: straight on, 7.7% comes back. The index changes a little with colour. A rough surface sends the light back in many directions.
+Metals take up light and follow other numbers. A pane has two faces, and light bounces between them: straight on, 7.7% comes back. The index changes a little with colour. A rough surface sends the light back in many directions. From glass into air more can come back, even all of it: see [Light that cannot get out](../light-that-cannot-get-out/index.html).
 
 ## Say it back
 

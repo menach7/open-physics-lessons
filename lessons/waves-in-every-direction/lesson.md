@@ -97,7 +97,7 @@ For 0.10 W at 1 m: 8.0 mW/m² and 2.4 V/m. At 10 m the field is 0.24 V/m.
 
 ### What this picture leaves out
 
-Real antennas do not send evenly: they favour some directions. The crests along a line can run faster than light, but no message runs with them: each point of the line only repeats what arrives from the source. The field falls as $1/r$ and the power as $1/r^2$. The waves drawn here have one frequency; a real signal is changed all the time to carry its message.
+Real antennas do not send evenly: they favour some directions. The field of a navigation satellite does not swing along one line: it turns round and round as the wave comes in. The crests along a line can run faster than light, but no message runs with them: each point of the line only repeats what arrives from the source. The field falls as $1/r$ and the power as $1/r^2$. The waves drawn here have one frequency; a real signal is changed all the time to carry its message.
 
 ## Say it back
 
@@ -169,6 +169,7 @@ $|\mathbf k|=5$, so $\lambda=2\pi/5=1.26$ m and $f=c/\lambda=239$ MHz. It goes a
 - OpenStax, *University Physics*, volume 2, [section 16.2](https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves). The fields of a plane wave.
 - Wikipedia, [Electromagnetic radiation](https://en.wikipedia.org/wiki/Electromagnetic_radiation). The two fields at right angles.
 - Wikipedia, [Global Positioning System](https://en.wikipedia.org/wiki/Global_Positioning_System) and [GPS signals](https://en.wikipedia.org/wiki/GPS_signals). Height, four satellites and the frequency.
+- Navipedia, [Antennas](https://gssc.esa.int/navipedia/index.php/Antennas). Satellite navigation signals are circularly polarised.
 - Wikipedia, [Inverse-square law](https://en.wikipedia.org/wiki/Inverse-square_law) and [Impedance of free space](https://en.wikipedia.org/wiki/Impedance_of_free_space).
 
 ## Go further

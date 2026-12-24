@@ -45,7 +45,7 @@
       for (const z of [0, 5, 10, 15, 20]) k.text(z + " m", X(z), 446, { align: "center", c: k.soft, size: 15 });
       k.text("red: field on the middle line", 872, 232, { align: "right", c: k.soft, size: 15 });
       if (q.runs) k.text("blue: the zigzag path", 40, 232, { c: k.soft, size: 15 });
-      k.foot(q.runs ? "the wave runs on" : "at the mark: " + Math.round(100 * amp(d)) + "% of the field", "wave " + long(q.f) + " long", "shortest that runs: " + words(q.fc));
+      k.foot(q.runs ? "the wave runs on" : "at the mark: " + Math.round(100 * amp(d)) + "% of the field", "wave " + long(q.f) + " long", "lowest that runs: " + words(q.fc));
     } });
 
   /* ---- fig2: a metal pipe 22.86 mm wide ---- */
@@ -59,8 +59,8 @@
       const f = +s.f * 1e9, q = pipe(f), U = 6, top = 60, H = U * 22.86, X = (mm) => 40 + U * mm, long = 136;      // 6 units for one millimetre
       k.box(40, top - 9, 816, 9, k.ink, 0.5); k.box(40, top + H, 816, 9, k.ink, 0.5);
       k.text("metal pipe, 22.86 mm wide, seen from above", 448, 36, { align: "center", bold: true, size: 17 });
-      /* crests of the whole wave: they run along the pipe at c / cos */
-      if (Number.isFinite(q.lg)) { const step = q.lg * 1000, sh = (t * 14 / Math.max(0.15, q.cos)) % step; for (let z = sh - step; z < long + step; z += step) { if (z < 0 || z > long) continue; k.box(X(z) - 5, top + H * 0.14, 10, H * 0.72, RED, 0.25); k.line([[X(z), top + 6], [X(z), top + H - 6]], RED, 2.5); } }
+      /* one clock: light 40 mm a second, a pulse 40 cos, the crests 40 / cos. Below cos = 0.2 the crests' speed is capped, or they would flash past */
+      if (Number.isFinite(q.lg)) { const step = q.lg * 1000, sh = (t * 40 / Math.max(0.2, q.cos)) % step; for (let z = sh - step; z < long + step; z += step) { if (z < 0 || z > long) continue; k.box(X(z) - 5, top + H * 0.14, 10, H * 0.72, RED, 0.25); k.line([[X(z), top + 6], [X(z), top + H - 6]], RED, 2.5); } }
       /* the path of one flat wave, bouncing, and a dot that rides it at the speed of light */
       const run = q.cos > 1e-3 ? 22.86 * q.cos / q.sin : 0, path = (z) => { const n = z / run, m = Math.floor(n), u = n - m; return top + H * (m % 2 ? u : 1 - u); };
       if (run > 2) k.line(Array.from({ length: 401 }, (_, i) => [X(long * i / 400), path(long * i / 400)]), CYAN, 2.5, [8, 5]);
@@ -71,7 +71,7 @@
       const y1 = top + H + 52, y2 = y1 + 40;
       k.line([[40, y1], [856, y1]], k.line_, 2); k.line([[40, y2], [856, y2]], k.line_, 2);
       k.dot(X(gone), y1, 8, GOLD); k.dot(X((gone * q.cos) % long), y2, 8, CYAN);
-      k.text("light in open air", 856, y1 - 9, { align: "right", size: 15 }); k.text("a pulse in the pipe", 856, y2 - 9, { align: "right", size: 15 });
+      k.text("light in open air", 856, y1 - 17, { align: "right", size: 15 }); k.text("a pulse in the pipe", 856, y2 - 17, { align: "right", size: 15 });
       k.foot("pulse: " + q.cos.toFixed(3) + " × c", "crests " + (Number.isFinite(q.lg) && q.lg < 1 ? (1000 * q.lg).toFixed(1) + " mm apart" : "very far apart"), "path " + Math.round(q.angle) + "° from straight along");
     } });
 })();

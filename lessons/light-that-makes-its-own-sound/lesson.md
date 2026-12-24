@@ -39,7 +39,7 @@ Now turn the light up.
 
 ## The physics
 
-**Two lights beat.** The light coming back has a pitch 11 GHz below the light going in. Where the two meet they make a beat, a pattern of strong and weak light that runs along the fibre.
+**Two lights beat.** The light coming back has a pitch 11 GHz below the light going in. (The faint light that comes back 11 GHz higher uses its sound up instead of feeding it, so it stays faint.) Where the two meet they make a beat, a pattern of strong and weak light that runs along the fibre.
 
 **The beat drives the sound.** Light squeezes glass where it is strong. This is *electrostriction*: a push by the light itself, not by heating. The pattern runs exactly as fast as sound, so it pushes the sound along in step.
 
@@ -57,7 +57,7 @@ Now turn the light up.
 
 <details><summary>Check your guess</summary>
 
-Almost all of it comes back. What gets past levels off.
+Most of it comes back. What gets past levels off.
 
 </details>
 
@@ -75,9 +75,9 @@ This sets how much light of one pure colour a long cable or a strong fibre laser
 ::: txt
 ### 1. Two lights, running against each other
 
-With $I_p$ going in and $I_s$ coming back, along the fibre
+With $z$ counted from the laser, $I_p$ going in and $I_s$ coming back,
 $$\frac{dI_s}{dz}=-gI_pI_s,\qquad\frac{dI_p}{dz}=-gI_pI_s.$$
-So $I_p-I_s$ stays the same. While $I_s$ is small it grows by $e^{G}$, with $G=gPL/A$ for power $P$, length $L$ and area $A$ of the light.
+So $I_p-I_s$ stays the same. The light coming back runs towards the laser, so it grows that way, and the sound is strongest near the laser. While $I_s$ is small it grows by $e^{G}$ on its way back, with $G=gPL/A$ for power $P$, length $L$ and area $A$ of the light.
 
 ### 2. The loss along the way
 
@@ -105,7 +105,7 @@ The right side is a sketch: the real sound has stripes half a micrometre apart, 
 
 ## Say it back
 
-How does a little light coming back turn into almost all of it?
+How does a little light coming back turn into most of it?
 
 <details><summary>One possible answer</summary>
 
@@ -176,5 +176,5 @@ $L_{eff}=19.5$ km, so $P\approx3.4$ mW. More than twice the length lowers it by 
 
 ## Go further
 
-- **Do:** bring a phone on loudspeaker slowly towards a microphone that feeds it, and hear the whistle start at one distance.
+- **Do:** call one phone from another, put both on loudspeaker at low volume, and bring them slowly together, away from your ears. A whistle may start at one distance; some phones suppress it.
 - **Read:** [Brillouin scattering](https://en.wikipedia.org/wiki/Brillouin_scattering), on Wikipedia.

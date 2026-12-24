@@ -151,6 +151,24 @@
       k.text("fibre", x, mid + 34, { align: "center", c: k.soft, size: 18 }); k.text(name, x, y - R - 14, { align: "center", c: k.soft, size: 18 });
       return mid;
     },
+    /* A ball for a spin, of radius R round (cx, cy). see(v) gives the place on the stage of the point v of the unit ball, and its
+       depth (0 or more: the near half). A soft shade, and the equator, solid in front and dashed behind. */
+    ball(k, cx, cy, R, see) {
+      const g = k.g, night = parseInt(k.paper.slice(1, 3), 16) < 128, shade = g.createRadialGradient(cx - R * 0.35, cy - R * 0.4, 0, cx, cy, R);
+      shade.addColorStop(0, `rgba(255,255,255,${night ? 0.13 : 0.9})`); shade.addColorStop(0.55, "rgba(255,255,255,0)"); shade.addColorStop(1, `rgba(0,0,0,${night ? 0.25 : 0.1})`);
+      g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fillStyle = shade; g.fill(); k.ring(cx, cy, R, k.soft, 1.5);
+      const all = Array.from({ length: 96 }, (_, i) => see([Math.cos(2 * Math.PI * i / 96), Math.sin(2 * Math.PI * i / 96), 0])), at = Math.max(0, all.findIndex((q, i) => q[2] >= 0 && all[(i + 95) % 96][2] < 0));
+      const ring = [...all.slice(at), ...all.slice(0, at)], back = ring.findIndex((q) => q[2] < 0);
+      k.g.globalAlpha = 0.75; k.line(back < 0 ? [...ring, ring[0]] : ring.slice(0, back + 1), k.soft, 2);
+      if (back >= 0) { k.g.globalAlpha = 0.5; k.line([...ring.slice(back), ring[0]], k.soft, 1.5, [6, 8]); }
+      k.g.globalAlpha = 1;
+    },
+    /* The trail of a moving tip: the places it has been, oldest first; the longer ago, the fainter and thinner. */
+    trail(k, pts, c, w = 3) {
+      const n = pts.length - 1;
+      for (let j = 0; j < 5; j++) { const a = Math.floor(n * j / 5), b = Math.floor(n * (j + 1) / 5); if (b > a) { k.g.globalAlpha = 0.2 + 0.2 * j; k.line(pts.slice(a, b + 1), c, w * (0.6 + 0.1 * j)); } }
+      k.g.globalAlpha = 1;
+    },
     /* The colour of a black body at T kelvin, as bright as the screen allows. From fits of the eye's response (Wyman, Sloan
        and Shirley 2013). */
     blackbody(T) {

@@ -74,9 +74,9 @@
       k.ring(SX, SY, r1, k.ink, 1.5);
       k.text("the average spin, enlarged", cx, 34, { bold: true, size: 19, align: "center" });
       k.dot(cx, cy, big, k.wash); k.ring(cx, cy, big, k.ink, 2.5);
-      k.ring(cx, cy, R, k.line_, 2); k.line(Array.from({ length: 81 }, (_, i) => P([Math.cos(i * Math.PI / 40), Math.sin(i * Math.PI / 40), 0])), k.line_, 2);
+      Lab.parts.ball(k, cx, cy, R, (v) => [...P(v), 0.34 * v[2] - 0.94 * v[1]]);
       k.arrow(cx, cy + 150, cx, cy - 150, k.soft, 3); k.text("field", cx + 12, cy - 136, { c: k.soft, size: 18 });
-      k.line(s.path.map(P), k.cyan, 2);
+      Lab.parts.trail(k, s.path.map(P), k.cyan, 3);
       if (s.on) { const a = P([0.45 * Math.cos(s.ph), 0.45 * Math.sin(s.ph), 0]); k.arrow(cx, cy, a[0], a[1], k.red, 4); k.text("the turning", 892, 66, { size: 17, align: "right" }); k.text("push", 892, 88, { size: 17, align: "right" }); k.dot(778, 61, 7, k.red); }
       const tip = P(s.v); k.arrow(cx, cy, tip[0], tip[1], k.violet, 7);
       const down = (1 - s.v[2]) / 2;

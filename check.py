@@ -964,6 +964,31 @@ say("E4: problem 1, ohms", math.sqrt(50 * 112.5), 75, 1e-9)
 say("E4: problem 2, index", math.sqrt(1.70), 1.30, 0.005)
 say("E4: problem 2, thickness nm", 550 / (4 * math.sqrt(1.70)), 105, 0.01)
 
+# settle-spread-or-travel: the times on the old cable, heat and ink, the problems, and the figure's step-by-step solver
+_R, _C = 2e-3, 2e-10      # ohms and farads for each metre
+_at = lambda v, x: _R * _C * x * x / (4 * ([u for u in (i / 10000 for i in range(1, 30000)) if math.erfc(u) <= v][0]) ** 2)
+say("E5: 10 percent at 3000 km, s", _at(0.1, 3e6), 0.67, 0.02)
+say("E5: half at 3000 km, s", _at(0.5, 3e6), 4.0, 0.02)
+say("E5: 1500 km takes a quarter", _at(0.5, 1.5e6) / _at(0.5, 3e6), 0.25, 1e-9)
+say("E5: a wave over 3000 km, ms", 3e6 / 2e8 * 1000, 15, 1e-9)
+say("E5: heat 10 cm in copper, s", 0.1 ** 2 / (2 * 1.11e-4), 45, 0.02)
+say("E5: a small molecule 1 cm in water, hours", 0.01 ** 2 / (2 * 1.16e-9) / 3600, 12, 0.01)
+say("E5: problem 1, seconds", 9 * 45, 405, 1e-9)
+say("E5: problem 2, kHz", 0.04 / (2 * math.pi * 250e-9) / 1000, 25, 0.03)
+def _e5(a, seconds, N=100, length=1.0, load=True):      # the scheme of figure.js; times in units of the wave's time over 3000 km
+    M = int(N * length); dt = 1 / N; c = a * dt / 2; V = [0.0] * (M + 1); I = [0.0] * M; V[0] = 1.0
+    for _ in range(int(math.ceil(seconds / 0.015 / dt - 1e-9))):
+        for i in range(M): I[i] = ((1 - c) * I[i] - (V[i + 1] - V[i])) / (1 + c)
+        for i in range(1, M): V[i] -= I[i] - I[i - 1]
+        V[M] = I[M - 1]
+    return V
+_w = _e5(0, 0.0075)
+say("E5: with no resistance a sharp front, half way at 7.5 ms", float(min(_w[:50]) > 0.999 and max(abs(v) for v in _w[52:]) < 1e-9), 1)
+_long = _e5(2e-3 * 3e6 / 25, 0.6651, length=4.0)
+say("E5: the solver on a long line agrees with erfc at 3000 km", _long[100], 0.1, 0.05)
+_end = _e5(2e-3 * 3e6 / 25, 4.0)
+say("E5: the solver settles to the straight line", float(max(abs(_end[i] - (6000 * (1 - i / 100) + 25) / 6025) for i in range(101)) < 0.01), 1)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

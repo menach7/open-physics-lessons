@@ -38,6 +38,7 @@
 - Decay length | through-the-wall | The distance over which a wave in a wall falls to about a third. | find: -
 - Diamagnetism | pulled-in-or-pushed-out | The weak push away from a magnet that every material feels.
 - Diffraction | squeeze-light-and-it-spreads | The spreading of a wave behind a gap or an edge.
+- Diffusion | settle-spread-or-travel | Spreading in which each place moves toward the average of its neighbours. | find: diffusion
 - Diode | light-from-a-junction | A part that lets current through one way only.
 - Dipole | which-jumps-shine | Two opposite charges, or two opposite poles, a little apart. | find: -
 - Dispersion | why-glass-splits-colours | Different colours travel at different speeds in a material.
@@ -93,6 +94,7 @@
 - Isotropic | how-few-numbers-a-crystal-needs | The same in every direction: turning it changes nothing. | find: glass
 - Junction | light-from-a-junction | The place where a crystal with extra electrons meets one with holes.
 - Kerr effect | a-ring-that-warms-itself | Bright light raises the refractive index of the material it is in, at once.
+- Laplace's equation | settle-spread-or-travel | The rule for a settled state: every place equals the average around it. | find: Laplace
 - Larmor frequency | why-a-spin-goes-round | How often a spin goes round in a magnetic field each second. | find: rate set by the field alone
 - Laser | light-that-copies-itself | A source in which light makes copies of itself between two mirrors.
 - Lens | how-a-lens-makes-a-picture | Curved glass that brings all the light from one point together again in one point.

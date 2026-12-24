@@ -725,3 +725,8 @@ def t():      # two joints, two echoes half a wave apart
     wave = lambda y, sign: line([(30 + i, y + sign * 18 * math.sin(2 * math.pi * i / 72)) for i in range(0, 145, 3)])
     return s + stroke(wave(40, 1), R, 5) + stroke(wave(40, -1), P, 5)
 PICTURES["getting-all-the-power-across"] = t()
+def t():      # one step on three cables: sharp, spread, settled
+    s = stroke("M16 126H224", I, 4) + stroke("M16 30H96V126", P, 5)
+    s += stroke(line([(16 + 4 * i, 126 - 96 * math.erfc(4 * i / 110)) for i in range(53)]), R, 6)
+    return s + stroke("M16 30L224 126", C, 4)
+PICTURES["settle-spread-or-travel"] = t()

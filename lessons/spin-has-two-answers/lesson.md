@@ -76,7 +76,7 @@ So the arrow you know from compasses has not vanished. It is what is left when y
 ::: txt
 ### 1. Two numbers are enough
 
-Write the state with one amplitude for each answer:
+The sign $|\psi\rangle$, read *ket psi*, is only a name for a state, and $|{\uparrow}\rangle$ is the state that surely answers "up". Write the state with one amplitude for each answer:
 $$|\psi\rangle=c_\uparrow|{\uparrow}\rangle+c_\downarrow|{\downarrow}\rangle,\qquad|c_\uparrow|^2+|c_\downarrow|^2=1 .$$
 
 ### 2. The three questions

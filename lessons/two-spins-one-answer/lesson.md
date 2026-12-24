@@ -85,7 +85,7 @@ In 2015 a team in Delft did it with electrons 1.3 km apart, choosing the directi
 ### 1. The state
 
 $$|\Psi\rangle=\frac1{\sqrt2}\left(|{\uparrow}{\downarrow}\rangle-|{\downarrow}{\uparrow}\rangle\right).$$
-It cannot be written as (state of one) × (state of the other). It looks the same in every direction: its total spin is zero, so turning it changes nothing.
+A sign like $|{\uparrow}{\downarrow}\rangle$ names a state of both: the first up and the second down. It cannot be written as (state of one) × (state of the other). It looks the same in every direction: its total spin is zero, so turning it changes nothing.
 
 ### 2. The chance of equal answers
 

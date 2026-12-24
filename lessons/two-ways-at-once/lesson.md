@@ -133,7 +133,11 @@ The first empty place is at $\sin\theta=\lambda/a$. A narrower slit gives a *wid
 
 ### 5. What a record does
 
-Let something else in the world end in state $|D_1\rangle$ if the electron went through slit 1 and $|D_2\rangle$ if slit 2. The whole state is
+Let something else in the world end in state $|D_1\rangle$ if the electron went through slit 1 and $|D_2\rangle$ if slit 2.
+
+The sign $|D_1\rangle$, read *ket D one*, is only a name for a state: "the record says slit 1". Turned round, $\langle D_1|$ is called a *bra*. $\langle D_1|D_2\rangle$ is a number, the *overlap*: 1 if the two states are the same, 0 if they can be told apart for certain.
+
+The whole state is
 $$|\Psi\rangle=\tfrac1{\sqrt2}\left(\psi_1|D_1\rangle+\psi_2|D_2\rangle\right).$$
 The chance of finding the electron at $x$, whatever the record says, is
 $$P=\tfrac12|\psi_1|^2+\tfrac12|\psi_2|^2+\mathrm{Re}\left(\psi_1^*\psi_2\langle D_1|D_2\rangle\right).$$

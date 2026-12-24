@@ -103,7 +103,7 @@ This one line, with its two partners, fixes everything about angular momentum: t
 
 ### 4. What you cannot know together
 
-For any two quantities, $\Delta A\,\Delta B\ge\tfrac12|\langle[A,B]\rangle|$. Here
+For any two quantities, $\Delta A\,\Delta B\ge\tfrac12|\langle[A,B]\rangle|$, where $\langle\ \rangle$ means the average over many tries. Here
 $$\Delta J_x\,\Delta J_y\ge\tfrac\hbar2|\langle J_z\rangle| .$$
 A spin that surely says "up" along $z$ must be unsure along $x$ and $y$.
 

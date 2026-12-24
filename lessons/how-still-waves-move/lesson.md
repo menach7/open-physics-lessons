@@ -101,7 +101,7 @@ $$|\Psi|^2=a^2\psi_1^2+b^2\psi_2^2+2ab\,\psi_1\psi_2\cos\omega t .$$
 
 ### 3. The average place
 
-In a box of width $L$, $\psi_n=\sqrt{2/L}\,\sin(n\pi x/L)$. Then
+Here $\langle x\rangle$ is the average of $x$ over many tries. In a box of width $L$, $\psi_n=\sqrt{2/L}\,\sin(n\pi x/L)$. Then
 $$\langle x\rangle=\frac L2+2ab\,x_{12}\cos\omega t,\qquad x_{12}=\frac2L\int_0^Lx\sin\frac{\pi x}L\sin\frac{2\pi x}L\,dx .$$
 Use $2\sin A\sin B=\cos(A-B)-\cos(A+B)$ and $\int_0^L x\cos\frac{q\pi x}L\,dx=-\frac{2L^2}{q^2\pi^2}$ for odd $q$:
 $$x_{12}=\frac1L\left(-\frac{2L^2}{\pi^2}+\frac{2L^2}{9\pi^2}\right)=-\frac{16L}{9\pi^2}=-0.18\,L .$$

@@ -24,6 +24,8 @@ A neon sign glows orange-red, some street lamps yellow: each kind of atom has it
 :::
 
 ::: txt
+In the names 1s and 2p the number is $n$, which sets the energy. The letter gives $\ell$, which counts the flat cuts and cones: s is 0, p is 1.
+
 **Guess first.** Choose *1s*, then *2p*. Will either cloud move?
 
 <details><summary>Check your guess</summary>
@@ -98,7 +100,7 @@ Only the last term moves.
 
 ### 3. The centre of the cloud
 
-The mean height is $\langle z\rangle=\int z\,|\Psi|^2\,d^3r$. For 1s and 2p, $\psi_1^2$ and $\psi_2^2$ are the same above and below the nucleus, while $z$ changes sign, so the first two terms give zero. What is left is
+The signs $\langle\ \rangle$ mean the average over many tries. The mean height is $\langle z\rangle=\int z\,|\Psi|^2\,d^3r$. For 1s and 2p, $\psi_1^2$ and $\psi_2^2$ are the same above and below the nucleus, while $z$ changes sign, so the first two terms give zero. What is left is
 $$\langle z\rangle(t)=2ab\,z_{12}\cos(\omega t),\qquad z_{12}=\int\psi_1\,z\,\psi_2\,d^3r.$$
 The same argument gives the rule for $\ell$. A state has parity $(-1)^\ell$ and $z$ is odd, so $z_{12}=0$ unless one $\ell$ is even and the other odd. That rules out 1s + 2s. The angular integral narrows it further, to a change of exactly 1.
 :::

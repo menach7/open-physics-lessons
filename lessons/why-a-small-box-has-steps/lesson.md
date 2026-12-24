@@ -110,6 +110,7 @@ Each term is a sine that vanishes at both ends. This is why an electron on one s
 
 On step 1 the mean position is $L/2$ and
 $$\langle x^2\rangle=\frac2L\int_0^Lx^2\sin^2\frac{\pi x}{L}dx=L^2\left(\frac13-\frac1{2\pi^2}\right),$$
+where $\langle x^2\rangle$ means the average of $x^2$ over many tries,
 so $\Delta x=L\sqrt{\tfrac1{12}-\tfrac1{2\pi^2}}=0.181\,L$. The mean momentum is zero, and all the energy is motion, so $\langle p^2\rangle=2mE_1=(\pi\hbar/L)^2$. That gives $\Delta p=\pi\hbar/L$. Together,
 $$\Delta x\,\Delta p=0.568\,\hbar\;>\;\tfrac12\hbar .$$
 The lowest step is close to the limit that the uncertainty principle allows. Squeeze $\Delta x$ and $\Delta p$ has to grow, and energy with it.

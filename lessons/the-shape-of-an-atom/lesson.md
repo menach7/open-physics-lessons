@@ -30,6 +30,8 @@ They are waves, held by the pull of the nucleus. A drum skin can have lines that
 - **ℓ** counts the cuts through the middle, where the wave changes sign.
 - **m** says how many times the wave repeats on the way round the axis. That many of the cuts turn with the wave, so the still cloud does not show them.
 
+Chemists write ℓ as a letter: s, p, d, f, g for 0, 1, 2, 3, 4. So n = 2, ℓ = 1 is 2p.
+
 **Guess first.** Choose n = 3, ℓ = 0. How many empty shells will there be inside?
 
 <details><summary>Check your guess</summary>

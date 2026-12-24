@@ -88,7 +88,7 @@ For an electron $\gamma$ is negative, and "up" has the higher energy. With $\ome
 $$c_\uparrow=\cos\tfrac\theta2\,e^{-i\omega_0t/2},\qquad c_\downarrow=\sin\tfrac\theta2\,e^{+i\omega_0t/2}.$$
 The averages along $x$ and $y$ combine to
 $$\langle S_x\rangle+i\langle S_y\rangle=\hbar\,c_\uparrow^*c_\downarrow=\frac\hbar2\sin\theta\,e^{i\omega_0t}.$$
-A circle, at the rate $\omega_0$, with a fixed tilt. Schrödinger's equation and the spinning top agree exactly.
+Here $\langle S_x\rangle$ means the average of $S_x$ over many tries. A circle, at the rate $\omega_0$, with a fixed tilt. Schrödinger's equation and the spinning top agree exactly.
 :::
 
 ::: txt

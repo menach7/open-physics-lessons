@@ -101,7 +101,7 @@ The same shapes describe a molecule that tumbles end over end. If one end is sli
 
 Mix $\Psi=\tfrac1{\sqrt2}\left(\psi_1+\psi_2e^{-i\omega t}\right)$. The centre is
 $$\langle\mathbf r\rangle=\tfrac12\langle\mathbf r\rangle_1+\tfrac12\langle\mathbf r\rangle_2+\mathrm{Re}\left(e^{-i\omega t}\int\psi_1^*\,\mathbf r\,\psi_2\,d^3r\right).$$
-Everything depends on the last integral.
+Here $\langle\mathbf r\rangle$ is the average of $\mathbf r$ over many tries. Everything depends on the last integral.
 
 ### 2. Opposite sides
 
@@ -125,6 +125,7 @@ Multiplying by $\cos\theta$ gives only the neighbours $\ell\pm1$. All other over
 
 With normalised shapes, for any $m$,
 $$\langle\ell{+}1,m|\cos\theta|\ell,m\rangle=\sqrt{\frac{(\ell+1)^2-m^2}{(2\ell+1)(2\ell+3)}} .$$
+The sign with two states and $\cos\theta$ between them is the overlap of the first with $\cos\theta$ times the second.
 For s and p with $m=0$ this is $1/\sqrt3=0.577$, so
 $$\langle\cos\theta\rangle=0.577\cos\omega t .$$
 For s and p with $m=1$ the matrix element of $\sin\theta e^{i\varphi}$ has size $\sqrt{2/3}$, and

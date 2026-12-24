@@ -103,7 +103,7 @@ In hydrogen the energy depends only on $n$, so 3d lies below 4s. With many elect
 ::: txt
 ### 5. How far apart
 
-For two particles without forces, with the same spin (minus) or like photons (plus):
+The signs $\langle\ \rangle$ mean the average over many tries. For two particles without forces, with the same spin (minus) or like photons (plus):
 $$\langle(x_1-x_2)^2\rangle=\langle x^2\rangle_\alpha+\langle x^2\rangle_\beta-2\langle x\rangle_\alpha\langle x\rangle_\beta\pm2\,|x_{\alpha\beta}|^2 ,$$
 with the upper sign for the *minus* wave. For steps 1 and 2 in a box, $x_{12}=-0.18L$. The typical distance is $0.41L$ for equal spins, $0.32L$ for different particles, and $0.20L$ for the photon kind.
 
@@ -171,7 +171,7 @@ Electrons are swapped in an atom. What can you measure afterwards?
 
 <details><summary>Worked answer</summary>
 
-1s² 2s² 2p⁶ 3s² 3p². The two in 3p spread over two of the three shapes with the same spin, so two are unpaired. The outer shell has four electrons, like carbon.
+1s² 2s² 2p⁶ 3s² 3p², or in the *noble-gas shorthand* [Ne] 3s² 3p², where [Ne] stands for the ten electrons of neon. The two in 3p spread over two of the three shapes with the same spin, so two are unpaired. The outer shell has four electrons, like carbon.
 
 </details>
 :::

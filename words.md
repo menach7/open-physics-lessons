@@ -123,6 +123,11 @@
 - Open-circuit voltage | a-current-from-light | The voltage of a cell with nothing connected, when no current leaves it.
 - Optic axis | three-speeds-in-one-crystal | A direction in a crystal in which light has one speed, however it swings. | find: optic axis, optic axes
 - Optical isolator | a-one-way-street-for-light | A device that lets light pass one way only. | find: optical isolator
+- Average, written ⟨x⟩ | how-still-waves-move | The sum of what many tries give, divided by their number. | find: average
+- Bra | two-ways-at-once | The other half of a ket. A bra and a ket together make a number. | find: bra
+- Ket | two-ways-at-once | The sign for a state, written with a bar and a pointed bracket round its name. It is only a name. | find: ket
+- Noble-gas shorthand | no-two-alike | A short list of an atom's electrons: the filled ones are named by the noble gas that has just those. | find: noble-gas shorthand
+- Orbital letters | the-shape-of-an-atom | s, p, d, f, g: the names for ℓ = 0, 1, 2, 3, 4. | find: as a letter
 - Orbital | the-shape-of-an-atom | The shape of the cloud that one electron makes in an atom.
 - Overcoupled | getting-light-into-a-ring | A fibre so close that the ring leaks to it faster than it loses light by itself.
 - Overlap | why-atoms-hold-together | How much two waves cover the same place. Without overlap there is no bond.

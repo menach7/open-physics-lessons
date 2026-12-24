@@ -112,6 +112,7 @@ A glass bead of 1 µm weighs, in water, about 0.005 pN. Light wins by nearly a h
 
 Near the middle $F=-kx$. Each direction of motion has on average the energy $\tfrac12k_BT$:
 $$\tfrac12k\langle x^2\rangle=\tfrac12k_BT\quad\Rightarrow\quad x_{\text{rms}}=\sqrt{\frac{k_BT}k}.$$
+Here $\langle x^2\rangle$ is the average of $x^2$ over many tries.
 With $k=10$ pN/µm at room temperature, 20 nm.
 
 ### 5. How fast

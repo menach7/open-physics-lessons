@@ -78,7 +78,7 @@ Liquid oxygen is cold and its molecules have two unpaired electrons each. It sti
 ::: txt
 ### 1. Small magnets in a field
 
-A spin has two choices: along the field, energy $-\mu_BB$, or against it, $+\mu_BB$. Heat gives them the weights $e^{\pm\mu_BB/k_BT}$. The average along the field is
+A spin has two choices: along the field, energy $-\mu_BB$, or against it, $+\mu_BB$. Heat gives them the weights $e^{\pm\mu_BB/k_BT}$. The average along the field, written $\langle\mu\rangle$ for the average of $\mu$ over many tries, is
 $$\langle\mu\rangle=\mu_B\,\frac{e^{x}-e^{-x}}{e^{x}+e^{-x}}=\mu_B\tanh x,\qquad x=\frac{\mu_BB}{k_BT}.$$
 At 300 K and 1 T, $x=0.0022$.
 

@@ -87,7 +87,7 @@ No, it falls to 33%. The wave swings past the goal. You must know when to stop.
 ::: txt
 ### 1. The arrow and the numbers
 
-A quantum bit is $a|0\rangle+b|1\rangle$ with $|a|^2+|b|^2=1$. The common phase cannot be seen, so two angles are enough:
+A quantum bit is $a|0\rangle+b|1\rangle$ with $|a|^2+|b|^2=1$, where $|0\rangle$, read *ket zero*, is only a name for a state. The common phase cannot be seen, so two angles are enough:
 $$a=\cos\frac\theta2,\qquad b=e^{i\varphi}\sin\frac\theta2.$$
 They are the angles of an arrow on a ball. The chance of 0 is $\cos^2(\theta/2)=\tfrac12(1+z)$, where $z$ is the height of its tip.
 

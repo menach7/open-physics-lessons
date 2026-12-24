@@ -76,7 +76,7 @@
 
   Lab("fig1", { h: 500, animate: true, warm: 2.5, label: "The whole experiment, with the metal's surface enlarged",
     say: (s) => metals[s.m][0] + " under light of " + s.nm + " nanometres, brightness " + s.b + ", collector at " + volts(s.v) + ". " + verdict(s),
-    find: [["Find the longest wavelength that frees electrons from sodium.", (s) => s.m === 0 && s.nm >= 500 && s.nm <= 504], ["Free electrons, then stop the current with the voltage.", (s) => fastest(s) > 0.3 && share(s) === 0]],
+    find: [["Find the longest wavelength that frees electrons from sodium.", (s) => s.m === 0 && s.nm >= 500 && s.nm <= 503], ["Free electrons, then stop the current with the voltage.", (s) => fastest(s) > 0.3 && share(s) === 0]],
     controls: [{ name: "m", label: "Metal", options: metals.map((x) => x[0]), value: 0 },
       { name: "nm", label: "Wavelength", min: 200, max: 700, step: 1, value: 650, show: (v) => v + " nm" },
       { name: "b", label: "Brightness", min: 1, max: 10, step: 1, value: 4 },
@@ -100,7 +100,7 @@
 
   Lab("fig2", { h: 440, label: "Energy of the fastest electrons against frequency",
     say: (s) => "At " + s.f + " terahertz: " + metals.map(([n, phi]) => { const K = H * s.f / 1000 - phi; return n + (K > 0 ? " gives electrons up to " + K.toFixed(2) + " electronvolts" : " gives none"); }).join(", ") + ". The three lines have the same slope.",
-    find: [["Find the lowest frequency that works for zinc.", (s) => s.f >= 1040 && s.f <= 1050]],
+    find: [["Find the lowest frequency that works for zinc.", (s) => s.f >= 1045 && s.f <= 1050]],
    
     controls: [{ name: "f", label: "Frequency", min: 400, max: 1500, step: 5, value: 900, show: (v) => v + " THz" }],
     draw(k, s) {

@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-A bar magnet looks like it is doing nothing. Inside, charge is going round and round. Bend a current into a loop and you have made the smallest magnet there is.
+A bar magnet looks like it is doing nothing. Inside, charge is going round and round. Bend a current into a loop and you have made the simplest magnet there is.
 :::
 
 ## See it

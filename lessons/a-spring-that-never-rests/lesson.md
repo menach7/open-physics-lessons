@@ -58,7 +58,7 @@ Yes, if you squint. The chance still has bumps, but on average it follows the da
 ::: fig
 <div id="fig2"></div>
 
-[Dots: a hundred molecules, shared out among the steps by the heat. The lines are drawn equally far apart for every molecule.]{.soft}
+[Dots: a hundred molecules, shared out among the steps by the heat. The lines are drawn equally far apart for every molecule. Hydrogen and iodine are made of two equal atoms, so they take in almost no infrared.]{.soft}
 :::
 
 ::: txt

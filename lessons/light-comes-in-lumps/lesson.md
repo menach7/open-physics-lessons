@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-Shine light on clean metal and electrons can jump out. This is the *photoelectric effect*. You would expect bright light to throw them out harder. It does not. Only the colour matters.
+Shine light on clean metal and electrons can jump out. This is the *photoelectric effect*. You would expect bright light to throw them out harder. It does not. Only the colour decides how hard.
 :::
 
 ## See it

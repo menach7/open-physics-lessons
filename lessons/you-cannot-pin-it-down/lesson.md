@@ -152,7 +152,7 @@ A friend says: "With a better microscope we could know both the place and the sp
 ::: quiz
 You squeeze a bell-shaped wave to a third of its width. What happens to the spread of its speeds?
 
-- It grows three times. => For this shape the product of the two is always $\hbar/2$, the smallest there is.
+- It grows three times. => For this shape the width times the spread of momentum (mass times speed) is always $\hbar/2$, the smallest there is.
 - It shrinks three times. -> The two go opposite ways.
 - It grows nine times. -> That is what happens to the *energy* of its motion, which goes as the square.
 :::

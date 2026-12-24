@@ -38,7 +38,7 @@ No. The wave must rise from one wall and come back down at the other. The longes
 
 <details><summary>Check your guess</summary>
 
-They move up by four, and the gaps between them grow by four too. A tighter fit costs more.
+They become four times as high, and the gaps between them four times as wide. A tighter fit costs more.
 
 </details>
 :::

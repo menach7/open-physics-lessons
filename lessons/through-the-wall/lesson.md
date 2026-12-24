@@ -30,7 +30,7 @@ The electron comes from the left with less energy than the wall. Inside the wall
 
 <details><summary>Check your guess</summary>
 
-Far fewer. Each extra slice of wall cuts the wave by the same *factor*. Twice the thickness squares the chance, roughly: one in a hundred becomes one in ten thousand.
+Far fewer. Each extra slice of wall cuts the wave by the same *factor*. Twice the thickness squares the chance, or cuts it even more: one in a hundred becomes one in ten thousand or fewer.
 
 </details>
 

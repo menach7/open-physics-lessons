@@ -19,7 +19,7 @@ Ask a compass needle how far it leans to the north, and any answer is possible. 
 ::: fig
 <div id="fig1"></div>
 
-[Atoms with one free electron spin pass between magnets that pull "up" spins one way and "down" spins the other. Each magnet can be turned about the beam. A grey bar stops one of the two beams.]{.soft}
+[Atoms with one free electron spin pass between magnets that pull "up" spins one way and "down" spins the other. The second magnet can be turned about the beam. A grey bar stops one of the two beams.]{.soft}
 :::
 
 ::: txt
@@ -159,7 +159,7 @@ After that sideways magnet, the atoms meet an upright one again. Some now say "d
 ::: quiz
 What bends the path of a silver atom in the magnet?
 
-- Its electric charge. -> A silver atom has no net charge. That is why silver is used.
+- Its electric charge. -> A silver atom has no net charge. That is why atoms are used, and not bare electrons.
 - The strength of the field. -> A strong even field would only turn the little magnet inside it.
 - The unevenness of the field, pulling on a tiny magnet. => It is the pull from the lesson before, on a magnet the size of an electron's.
 :::

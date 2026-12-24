@@ -30,7 +30,7 @@ In a **steady field** the tip goes round in a circle. It never gets closer to th
 
 <details><summary>Check your guess</summary>
 
-Neither. The push is stronger, but the circle is larger by the same factor. The rate depends only on the field. This is what makes it a perfect clock.
+Neither. The push and the size of the circle change by the same factor. The rate depends only on the field. This is what makes it a perfect clock.
 
 </details>
 

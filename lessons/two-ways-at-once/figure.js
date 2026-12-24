@@ -61,7 +61,7 @@
   }
 
   Lab("fig1", { h: 540, animate: true, warm: 2.4, label: "Electrons land one by one behind two slits: the set-up seen from above, and the screen seen from the front",
-    say: (s) => ["Only slit 1 is open", "Only slit 2 is open", "Both slits are open"][s.m] + ". " + s.dots.length + " electrons have landed. " + (s.m < 2 ? "They make one broad patch without stripes." : s.D > 95 ? "The way is known, and there are no stripes." : s.D > 40 ? "The way is partly known, and the stripes are faint." : "They gather in full stripes with empty gaps between."),
+    say: (s) => ["Only slit 1 is open", "Only slit 2 is open", "Both slits are open"][s.m] + ". " + s.dots.length + " electrons have landed. " + (s.m < 2 ? "They make one broad patch without stripes." : s.D > 95 ? "The way is known, and there are no stripes." : s.D > 40 ? "The way is partly known, and the stripes are weaker." : "They gather in full stripes with empty gaps between."),
     find: [["Make an empty place where one slit alone would send electrons.", (s) => s.m === 2 && s.D < 30 && s.dots.length > 200], ["Open both slits and remove the stripes completely.", (s) => s.m === 2 && s.D === 100]],
 
     controls: [{ name: "m", options: ["Slit 1", "Slit 2", "Both"], value: 0 },

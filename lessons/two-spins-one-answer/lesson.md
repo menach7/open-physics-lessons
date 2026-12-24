@@ -20,7 +20,7 @@ Two particles are made together and fly far apart. Each gives a random answer to
 ::: fig
 <div id="fig1"></div>
 
-[Each pair is made with a total spin of zero. Two magnets, far apart, ask each particle "up or down?" along their own direction. The dashed line is a simple plan: every pair carries a hidden arrow, and each particle answers by the side of the arrow it is on.]{.soft}
+[Each pair is made with a total spin of zero. Two magnets, far apart, ask each particle "up or down?" along their own direction. The dashed line is a simple plan: every pair carries a hidden arrow. The first particle says “up” if the arrow points to the upper side of its magnet. The second does the opposite with its own magnet.]{.soft}
 :::
 
 ::: txt

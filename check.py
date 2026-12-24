@@ -580,7 +580,7 @@ if shutil.which("node"):
 else: print("Node is not installed: figure code not checked.")
 
 if "links" in sys.argv[1:]:
-    where = {u: f.parent.name for f in lessons for u in re.findall(r"\]\((https?://[^\s)]+)\)", f.read_text(encoding="utf-8"))}
+    where = {u: f.parent.name for f in lessons for u in re.findall(r"\]\((https?://(?:[^\s()]|\([^\s()]*\))+)\)", f.read_text(encoding="utf-8"))}
     def visit(u): return u, subprocess.run(["curl", "-sL", "-m", "20", "-A", "Mozilla/5.0", "-o", "/dev/null", "-w", "%{http_code}", u], capture_output=True, encoding="utf-8").stdout
     with ThreadPoolExecutor(12) as pool:
         for u, code in pool.map(visit, sorted(where)):

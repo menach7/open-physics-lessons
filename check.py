@@ -821,6 +821,22 @@ if shutil.which("node"):
         if subprocess.run(["node", "--check", str(f)], capture_output=True).returncode: wrong(f.relative_to(root), "does not run")
 else: print("Node is not installed: figure code not checked.")
 
+# The home banner draws field lines from where each point left the charge. Test them against the field of a moving charge
+# (Lienard-Wiechert): at every point the line must run along the field, for a straight and for a swerving motion.
+FIELD = r"""
+const {out,C}=require(process.argv[1]); let worst=0;
+const line=(t)=>[0,35*Math.sin(3*t)], swerve=(t)=>[40*Math.sin(2.1*t)+10*Math.cos(3.7*t),30*Math.sin(3*t)];
+for(const f of [line,swerve]){ const h=1e-5,V=(t)=>f(t+h).map((q,i)=>(q-f(t-h)[i])/(2*h)),A=(t)=>V(t+1e-4).map((q,i)=>(q-V(t-1e-4)[i])/2e-4);
+ const rate=(t)=>{const v=V(t).map(q=>q/C),a=A(t).map(q=>q/C),g=1/Math.sqrt(1-v[0]**2-v[1]**2);return g*g/(g+1)*(a[0]*v[1]-a[1]*v[0])}, phi=(t)=>{let s=0,N=400,d=(t-3)/N;for(let i=0;i<N;i++)s+=rate(3+(i+.5)*d)*d;return s};
+ for(let a=0.1;a<6.28;a+=0.7)for(let tr=3.2;tr<4.95;tr+=0.11){const P=(t)=>out(a+phi(t),...f(t),...V(t),5-t),p=P(tr),d=1e-4,x=P(tr+d),y=P(tr-d),T=[x[0]-y[0],x[1]-y[1]],r=[p[0]-f(tr)[0],p[1]-f(tr)[1]],R=Math.hypot(...r),N=r.map(q=>q/R),b=V(tr).map(q=>q/C),bd=A(tr).map(q=>q/C),k=1-N[0]*b[0]-N[1]*b[1],g2=1/(1-b[0]**2-b[1]**2),m=[N[0]-b[0],N[1]-b[1]],z=m[0]*bd[1]-m[1]*bd[0],E=[0,1].map(i=>m[i]/(g2*k**3*R*R)+[N[1]*z,-N[0]*z][i]/(C*k**3*R)),s=Math.abs(T[0]*E[1]-T[1]*E[0])/(Math.hypot(...T)*Math.hypot(...E));worst=Math.max(worst,Math.asin(Math.min(1,s))*180/Math.PI)}}
+console.log(worst)
+"""
+if shutil.which("node"):
+    r = subprocess.run(["node", "-e", FIELD, str(root / "hero.js")], capture_output=True, encoding="utf-8")
+    off = float(r.stdout) if not r.returncode else 90.0
+    if off > 0.001: wrong("hero.js", f"a field line is {off:.4f} degrees off the field of the moving charge {r.stderr[-300:]}")
+    else: print(f"ok  banner: field lines along the field to {off:.4f} degrees")
+
 # the figures of the box lessons
 say("bonds in a 1 nm chain, at 0.14 nm each", round(1 / 0.14), 7); say("ammonia figure slowed (billion times)", 24e9 * 2 / 1e9, 50, 0.05)
 

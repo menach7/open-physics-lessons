@@ -110,7 +110,7 @@ $$\lambda\approx\frac{hc}{E_g}=\frac{1240\ \text{eV nm}}{E_g}.$$
 
 ### 6. The best gap for sunlight
 
-A glowing body of temperature $T_s$ sends out photons of energy $E$ in proportion to $E^2/(e^{E/k_BT_s}-1)$. If each photon above the gap gives exactly $E_g$, the useful share, with $x=E/k_BT_s$ and $g=E_g/k_BT_s$, is
+A [glowing body](../why-hot-things-glow/index.html) of temperature $T_s$ sends out photons of energy $E$ in proportion to $E^2/(e^{E/k_BT_s}-1)$. If each photon above the gap gives exactly $E_g$, the useful share, with $x=E/k_BT_s$ and $g=E_g/k_BT_s$, is
 $$\eta(g)=\frac{g\int_g^\infty\frac{x^2\,dx}{e^x-1}}{\int_0^\infty\frac{x^3\,dx}{e^x-1}},\qquad\int_0^\infty\frac{x^3\,dx}{e^x-1}=\frac{\pi^4}{15}.$$
 The best is 44%, near 1.1 eV. A real cell must also glow a little itself and cannot use the full voltage. With that, the limit for one gap is about 34%.
 :::

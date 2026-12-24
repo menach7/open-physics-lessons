@@ -108,7 +108,7 @@ $$T\approx\frac{16E(V-E)}{V^2}\,e^{-2\kappa a}.$$
 
 ### 6. The microscope
 
-For a metal the missing energy is about $\phi=4.5$ eV, so $\kappa=5.12\sqrt{4.5}=10.9$ per nm. Moving away by 0.1 nm changes the current by $e^{-2\times10.9\times0.1}=0.114$, about nine times less.
+For an electron that is 1 eV short, $\kappa=\sqrt{2m\cdot1\ \text{eV}}/\hbar=5.12$ per nm, and it grows as the square root of the missing energy. For a metal the missing energy is about $\phi=4.5$ eV, so $\kappa=5.12\sqrt{4.5}=10.9$ per nm. Moving away by 0.1 nm changes the current by $e^{-2\times10.9\times0.1}=0.114$, about nine times less.
 
 ### 7. Even hydrogen does it
 

@@ -158,11 +158,11 @@ Why does air treat blue and red so differently?
 :::
 
 ::: quiz
-Why are clouds white?
+The Sun is low in the west. Where is the light of the blue sky most polarised?
 
-- They are made of white water. -> Water in a glass has no colour.
-- They are above the blue air, so no blue reaches them. -> Sunlight reaching a cloud still has its blue.
-- Their drops are larger than the wavelength and scatter all colours about alike. => All colours together give white.
+- Close to the Sun. -> There the light has hardly turned, so both swings still reach you.
+- Straight overhead. => That is a quarter turn from the Sun: one of the two swings points straight at you and sends nothing.
+- Everywhere the same. -> It depends on the angle from the Sun.
 :::
 
 ## Try it on paper

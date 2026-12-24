@@ -52,7 +52,7 @@ Lithium, sodium and potassium each have one lonely electron in a new shell. That
 
 **So no two can be in the same state.** If they were, swapping them would change nothing *and* turn the sign. Only zero does both. This is the Pauli principle, also called the *exclusion principle*.
 
-A place in an atom is a cloud shape together with a spin, "up" or "down". So each shape holds two electrons.
+A place in an atom is a cloud shape together with a spin, "up" or "down". So each shape holds two electrons. When several shapes cost the same energy, electrons first take one shape each, all with the same spin. This is *Hund's rule*.
 
 ### Keeping apart without a push
 
@@ -193,6 +193,7 @@ Two on step 1, two on step 2, one on step 3: $(2\times1+2\times4+9)\times0.376=1
 - NIST, [Ionization energies of neutral atoms](https://pml.nist.gov/PhysRefData/Handbook/Tables/hydrogentable1.htm) and the [Atomic Spectra Database](https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html).
 - *The Feynman Lectures on Physics*, volume III, [chapter 4](https://www.feynmanlectures.caltech.edu/III_04.html).
 - HyperPhysics, [Pauli exclusion principle](http://hyperphysics.phy-astr.gsu.edu/hbase/pauli.html).
+- Wikipedia, [Hund's rule of maximum multiplicity](https://en.wikipedia.org/wiki/Hund%27s_rule_of_maximum_multiplicity).
 - @BOOK Identical particles (from p. 79) and atoms (from p. 81).
 
 ## Go further

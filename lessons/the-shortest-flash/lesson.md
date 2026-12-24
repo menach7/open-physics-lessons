@@ -87,6 +87,7 @@ The peak is $N^2$ and the average $N$: the peak is $N$ times the average. It rep
 
 For a bell-shaped flash of length $\Delta t$ made of a band $W$ wide,
 $$\Delta t\ge\frac{0.441}{W}.$$
+In wavelength the band is $\Delta\lambda=\lambda^2W/c$ wide.
 Helium-neon, 1.5 GHz wide: about 300 ps at best. Titanium-sapphire, 128 THz wide: about 3.4 fs.
 
 ### 3. Numbers for one laser

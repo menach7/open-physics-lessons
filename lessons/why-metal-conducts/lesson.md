@@ -96,6 +96,8 @@ Heat can throw a few electrons across a gap between bands, the *band gap*. How m
 
 In silicon the gap is 1.12 eV and a few make it. That is a semiconductor: poor on its own, but easy to control. In diamond (5.5 eV) and in the silica of glass (about 9 eV) you would wait for ever.
 
+The gap also decides which light gets through. A photon with less energy than the gap cannot lift an electron across it, so it passes. Glass and pure diamond are clear to our eyes. Silicon lets none of the light we see through, but it does let infrared through.
+
 **Try this.** Warm silicon from 300 K to 400 K. The share grows more than two hundred times. A metal does the opposite: warm it and it conducts a little *worse*, because the shaking atoms get in the way.
 :::
 :::::
@@ -144,6 +146,8 @@ Same speed, different energy. In between lies a gap of $2|V_1|$ with no states a
 At temperature $T$ the share of electrons lifted across a gap $E_g$ goes as
 $$e^{-E_g/2k_BT}.$$
 At 300 K, $2k_BT=0.0517$ eV. Silicon: $e^{-21.7}\approx4\times10^{-10}$. Diamond: $e^{-106}\approx10^{-46}$.
+
+Light lifts an electron if its photon has at least the energy $E_g$, so for wavelengths up to $\lambda=hc/E_g$, with $hc=1239.8$ eV nm.
 :::
 :::::
 

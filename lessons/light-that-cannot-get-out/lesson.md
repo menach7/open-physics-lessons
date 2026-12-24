@@ -158,11 +158,11 @@ The light is totally reflected inside the glass. What is just outside?
 :::
 
 ::: quiz
-You lie at the bottom of a pool and look up. What do you see?
+Light is trapped in a piece of glass. You bring a second piece very close, without touching. What happens?
 
-- The whole sky, squeezed into a round window. => Beyond 48.6° from straight up the surface is a mirror and shows you the pool.
-- The sky everywhere, as from the shore. -> Only rays that come down steeper than 48.6° under water started outside.
-- Only a mirror. -> Straight up, most of the light gets through.
+- Nothing, until they touch. -> The field reaches a little way out of the glass, so a small gap is enough.
+- Some of the light crosses, and more as the gap shrinks. => The second piece catches the field before it has faded, and light runs on in it.
+- All of it crosses, at any distance. -> A wavelength or so away, hardly any does.
 :::
 
 ## Try it on paper

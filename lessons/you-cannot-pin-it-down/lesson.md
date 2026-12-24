@@ -180,7 +180,7 @@ The energy is $\frac12m\,\Delta v^2=3.8$ eV, the right size for chemistry.
 :::
 
 ::: txt
-**2.** A flash of green light (550 nm) lasts only 10 fs ($\Delta t$). For any wave, $\Delta f\,\Delta t\ge1/4\pi$. How sharp can its colour be?
+**2.** A flash of green light (550 nm) lasts only 10 fs ($\Delta t$). For any wave, $\Delta f\,\Delta t\ge1/4\pi$. A small spread in frequency is a spread $\Delta\lambda=(\lambda^2/c)\,\Delta f$ in wavelength. How sharp can its colour be?
 
 <details><summary>Worked answer</summary>
 

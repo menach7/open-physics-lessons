@@ -73,6 +73,10 @@ say("fibre limit", math.asin(1.445 / 1.45) / deg, 85.2)
 # light-in-circles
 L = 2 * pi * 50e-6; tau = 1e8 * 1.55e-6 / (2 * pi * c)
 say("85 percent of the wave height, as a share of the power", 0.85 ** 2, 0.72, 0.01)
+# education audit, batch E2
+say("decay in a wall 1 eV too high, per nm", math.sqrt(2 * 9.109e-31 * 1.602e-19) / 1.0546e-34 / 1e9, 5.12, 0.002)
+say("chance 4x^2 e^-2x added over all x", sum(4 * x * x * math.exp(-2 * x) * 0.001 for x in (i * 0.001 for i in range(40000))), 1, 0.001)
+say("longest wave silicon takes in, nm", 1239.8 / 1.12, 1107, 0.001)
 say("waves in a lap", L * 1.45 / 1.55e-6, 294); say("spacing (GHz)", c / 1.45 / L / 1e9, 658); say("spacing (nm)", 1.55e-6**2 / 1.45 / L * 1e9, 5.3)
 say("stays for (ns)", tau * 1e9, 82); say("path (m)", c / 1.45 * tau, 17); say("laps", c / 1.45 * tau / L, 54000)
 # holding-a-bead, one-crystal-two-speeds

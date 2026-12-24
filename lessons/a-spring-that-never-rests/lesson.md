@@ -82,6 +82,7 @@ It has three atoms, so several springs. A step up in bending takes light of 15 m
 
 A mass $m$ on a spring with frequency $\omega$ has
 $$\hat H=\frac{\hat p^2}{2m}+\frac12m\omega^2x^2 .$$
+The stiffness of the spring is $k=m\omega^2$.
 
 ### 2. Split it into two factors
 

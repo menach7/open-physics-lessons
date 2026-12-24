@@ -100,6 +100,8 @@ The parts without $r$ and with $r$ must agree separately:
 $$a=\frac{4\pi\varepsilon_0\hbar^2}{m_ee^2}=0.0529\ \text{nm},\qquad E=-\frac{\hbar^2}{2m_ea^2}=-13.6\ \text{eV}.$$
 Both the size and the energy of hydrogen come out of one line. The length $a$ is called the *Bohr radius*, and is also written $a_0$.
 
+The chance of finding the electron at a distance $r$ goes as $u^2$. Made to add up to one, it is $4x^2e^{-2x}$, with $x=r/a$.
+
 ### 5. All the others
 
 Far away $u\sim e^{-r/na}$ and close in $u\sim r^{\ell+1}$. In between comes a polynomial with $n-\ell-1$ zeros. It has to stop, or $u$ would blow up, and that fixes

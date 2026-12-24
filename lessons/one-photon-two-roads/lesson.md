@@ -188,11 +188,11 @@ $\varphi=2\pi\times158/633=1.57$, a quarter turn. $\cos^2(0.785)=0.50$. Half at 
 :::
 
 ::: txt
-**2.** A thin glass plate ($n=1.50$) in the upper road moves all photons to the other detector. What is the smallest thickness that does this?
+**2.** A thin glass plate ($n=1.50$) in the upper road moves all photons to the other detector. In glass the wave is $n$ times shorter, so a plate of thickness $t$ holds $(n-1)\,t/\lambda$ more waves than the same length of air. What is the smallest thickness that does this?
 
 <details><summary>Worked answer</summary>
 
-Glass of thickness $t$ holds $(n-1)\,t/\lambda$ more waves than air. This must be one half: $t=\lambda/(2(n-1))=633/1.00=633$ nm. That is about a hundred times thinner than a hair.
+There must be half a wave more: $t=\lambda/(2(n-1))=633/1.00=633$ nm. That is about a hundred times thinner than a hair.
 
 </details>
 :::

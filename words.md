@@ -91,6 +91,7 @@
 - Gradient force | holding-a-bead | The pull of light on a small bead towards the brightest place. | find: pulled to it
 - Ground state | why-a-small-box-has-steps | The lowest energy a system can have.
 - Hole | light-from-a-junction | An empty place in an almost full band. It moves like a positive charge.
+- Hund's rule | no-two-alike | Shapes of equal energy get one electron each first, all with the same spin.
 - Hysteresis | why-iron-remembers | The magnetism of iron depends on what happened to it before. | find: iron stays as it was
 - Identical particles | no-two-alike | Particles so alike that swapping them changes nothing you can measure.
 - Impedance matching | getting-all-the-power-across | Making two parts of a path fit, so that no power turns back where they join. | find: impedance matching

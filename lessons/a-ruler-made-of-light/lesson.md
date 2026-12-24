@@ -128,7 +128,7 @@ For this the comb must be an *octave* wide: its top at twice the frequency of it
 
 ### What this picture leaves out
 
-Whether the lines are in step: often they are not. Strong light also moves the ring's colours, and that can hold one short pulse together, a *soliton*. Then the comb reaches much farther than this simple rule says. Combs also come from lasers that make short pulses. The Nobel Prize in Physics 2005, a share of it to John Hall and Theodor Hänsch, was for work with those, not with rings.
+Whether the lines are in step: often they are not. Strong light also moves the ring's colours, and that can hold one short pulse together, a *soliton*. Then the comb reaches much farther than this simple rule says. Combs also come from lasers that make short pulses. The Nobel Prize in Physics 2005, a share of it to John Hall and Theodor Hänsch, was for work with those, not with rings. A loop of light can also feed [its own sound](../light-that-makes-its-own-sound/index.html), in rings too.
 
 ## Say it back
 

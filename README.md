@@ -4,7 +4,7 @@
 
 Short lessons on quantum physics, magnetism, light and sound, with pictures you can move. Free, with nothing to install and nothing collected about you.
 
-There are 61 lessons on seven paths:
+There are 62 lessons on seven paths:
 
 - **Follow the electron:** from a flash of light on metal to a wave that leaks through a wall.
 - **Follow the atom:** from one electron cloud to lamps, chips and lasers.

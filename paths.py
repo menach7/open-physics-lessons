@@ -90,5 +90,6 @@ PATHS = [
   ("light-you-can-hear", "A flash of light makes a drop give a click."),
   ("seeing-blood-with-sound", "Light finds the blood, sound draws where it is."),
   ("light-that-bounces-off-sound", "The glass hums, and light picks out one of its sounds."),
+  ("light-that-makes-its-own-sound", "Much light builds its own sound and is sent back."),
  ]),
 ]

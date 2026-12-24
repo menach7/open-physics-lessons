@@ -627,3 +627,7 @@ def t():      # stripes of sound, light in and an echo back
     s += stroke("M14 92q10 -18 20 0t20 0t20 0", R, 8) + stroke("M74 92l-12 -9M74 92l-12 9", R, 8)
     return s + stroke("M94 160q-10 -18 -20 0t-20 0t-20 0", C, 8) + stroke("M34 160l12 -9M34 160l12 9", C, 8)
 PICTURES["light-that-bounces-off-sound"] = t()
+def t():      # a loop with stripes of sound in it
+    s = stroke("M120 46a74 74 0 1 1 -.1 0", P, 8) + "".join(stroke(f"M{x} 98v44", C, 10) for x in (94, 120, 146))
+    return s + stroke("M120 46l-16 -12M120 46l-16 12", R, 8) + stroke("M120 194l16 -12M120 194l16 12", I, 8)
+PICTURES["light-that-makes-its-own-sound"] = t()

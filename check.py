@@ -581,6 +581,30 @@ say("25 MHz by stretch alone, millionths", 25 / 0.05, 500)
 say("problem 1: water at 532 nm, GHz", 2 * 1.333 * 1480 / 532e-9 / 1e9, 7.4)
 say("problem 2: 40 MHz of stretch, millionths", 40 / 0.05, 800)
 
+# light-that-makes-its-own-sound: g = 2.5e-11 m/W, A = 80 um^2, 0.2 dB/km, faint start 1e-9
+al = 0.2 * math.log(10) / 10
+leff = lambda km: (1 - math.exp(-al * km)) / al
+G = lambda mW, km: 2.5e-11 * mW * 1e-3 * leff(km) * 1e3 / 80e-12
+def back(g):
+    lo, hi = 0.0, 1.0
+    for _ in range(60):
+        r = (lo + hi) / 2
+        if r * (1 - r) / (math.expm1(g * (1 - r)) + 1 - r) > 1e-9: hi = r
+        else: lo = r
+    return lo
+th = lambda km: 21 * 80e-12 / (2.5e-11 * leff(km) * 1e3) * 1e3
+say("effective length of 20 km, km", leff(20), 13.1, 0.005)
+say("threshold, 20 km, mW", th(20), 5.1)
+say("threshold, 1 km, mW", th(1), 69)
+say("problem 2: effective length of 50 km, km", leff(50), 19.5, 0.005)
+say("problem 2: threshold of 50 km, mW", th(50), 3.4)
+say("share back at the threshold, 20 km", back(21), 0.12)
+say("share back at G = 40", back(40), 0.52, 0.02)
+say("share back at G = 60", back(60), 0.68)
+say("2 mW into 20 km: share back is tiny (1 = yes)", float(back(G(2, 20)) < 1e-5), 1)
+say("share of the energy kept by the sound, 1 part in", 193.4e12 / 10.85e9, 18000)
+say("half comes back at this power in 20 km, mW (inside the slider)", float(back(G(10, 20)) > 0.5), 1)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

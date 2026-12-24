@@ -45,6 +45,7 @@
 - Electromagnetic wave | what-waves-in-light | An electric and a magnetic field that keep each other going through space. Radio, light and X-rays are such waves. | find: two fields keep each other going
 - Electron pair (Cooper pair) | metal-without-resistance | Two electrons in a superconductor that act as one. All pairs share one wave. | find: a pair
 - Electron volt (eV) | light-comes-in-lumps | A small amount of energy: what an electron gains from 1 volt. $1.6\times10^{-19}$ joules.
+- Electrostriction | light-that-makes-its-own-sound | The squeeze that light itself puts on glass where the light is strong. | find: electrostriction
 - Energy step | why-a-small-box-has-steps | One of the energies that a trapped particle can have. Also called an energy level.
 - Entanglement | two-spins-one-answer | Two particles share one state, and neither has a state of its own.
 - Evanescent wave | light-that-cannot-get-out | The part of the light that leaks a short way out of glass and carries no energy away. | find: evanescent
@@ -137,6 +138,7 @@
 - Spontaneous emission | light-that-copies-itself | An atom drops and gives light by itself, at a random moment.
 - Standing wave | why-a-small-box-has-steps | A wave that stays in place and only grows and shrinks there.
 - State | two-ways-at-once | All there is to know about a quantum system at one moment.
+- Stimulated Brillouin scattering | light-that-makes-its-own-sound | Strong light building the sound that sends it back, until most of it returns. | find: stimulated Brillouin scattering
 - Stimulated emission | light-that-copies-itself | Passing light makes an atom drop and give an exact copy of it.
 - Strain | stretch-squeeze-and-slide | How much longer a bit of a thing gets, as a share of its length. A squeeze counts below zero. | find: strain
 - Strain gauge | stretch-squeeze-and-slide | A thin zigzag of metal, glued to a thing, whose resistance grows when the thing stretches. | find: strain gauge

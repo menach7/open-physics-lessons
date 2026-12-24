@@ -105,7 +105,7 @@ $$\Delta f\approx0.05\ \text{MHz}\times\varepsilon+1\ \text{MHz}\times\Delta T.$
 
 ### What this picture leaves out
 
-Both pitches come back at once, about equally strong, since warm glass hums in all directions. Sounds with other stripes send light sideways, out of the fibre. The echo is very weak, and its change of colour is far too small to see. The numbers differ a little from one kind of fibre to another. [A fibre that listens](../a-fibre-that-listens/index.html) follows quick shakes; this follows slow stretch and warmth.
+Both pitches come back at once, about equally strong, since warm glass hums in all directions. Sounds with other stripes send light sideways, out of the fibre. The echo is very weak, and its change of colour is far too small to see. The numbers differ a little from one kind of fibre to another. [A fibre that listens](../a-fibre-that-listens/index.html) follows quick shakes; this follows slow stretch and warmth. Send in much more light and it [makes its own sound](../light-that-makes-its-own-sound/index.html).
 
 ## Say it back
 

@@ -730,3 +730,8 @@ def t():      # one step on three cables: sharp, spread, settled
     s += stroke(line([(16 + 4 * i, 126 - 96 * math.erfc(4 * i / 110)) for i in range(53)]), R, 6)
     return s + stroke("M16 30L224 126", C, 4)
 PICTURES["settle-spread-or-travel"] = t()
+def t():      # a plucked corner and the round waves that build it
+    wave = lambda n, a, y: line([(20 + 4 * i, y - a * math.sin(n * math.pi * i / 50)) for i in range(51)])
+    s = stroke("M20 70L60 14L220 70", I, 6) + stroke(line([(20 + 4 * i, 70 - sum(2 * math.sin(n * math.pi * .2) / (n * n * math.pi ** 2 * .16) * math.sin(n * math.pi * i / 50) for n in (1, 2, 3)) * 56) for i in range(51)]), R, 4)
+    return s + stroke(wave(1, 26, 122), P, 4) + stroke(wave(2, 14, 122), C, 4)
+PICTURES["any-shape-from-simple-shapes"] = t()

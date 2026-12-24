@@ -989,6 +989,21 @@ say("E5: the solver on a long line agrees with erfc at 3000 km", _long[100], 0.1
 _end = _e5(2e-3 * 3e6 / 25, 4.0)
 say("E5: the solver settles to the straight line", float(max(abs(_end[i] - (6000 * (1 - i / 100) + 25) / 6025) for i in range(101)) < 0.01), 1)
 
+# any-shape-from-simple-shapes: sizes of the simple waves, the sum's error, the rod's times, the problems
+_b = lambda n, p: 2 * math.sin(n * math.pi * p) / (n * n * math.pi ** 2 * p * (1 - p))
+say("E6: middle, first wave", _b(1, .5), 0.81, 0.005)
+say("E6: middle, third wave", -_b(3, .5), 0.090, 0.005)
+say("E6: middle, fifth wave", _b(5, .5), 0.032, 0.02)
+for _n, _v in ((1, 0.74), (2, 0.30), (3, 0.134), (4, 0.047)): say("E6: one fifth along, wave %d" % _n, _b(_n, .2), _v, 0.02)
+say("E6: one fifth along, the fifth wave is missing", float(abs(_b(5, .2)) < 1e-12), 1)
+def _worst(N): return max(abs(sum(_b(n, .5) * math.sin(n * math.pi * i / 200) for n in range(1, N + 1)) - (i / 100 if i <= 100 else 2 - i / 100)) for i in range(201))
+say("E6: fewest waves within 2 percent, middle", min(N for N in range(1, 40) if _worst(N) < 0.02), 21, 1e-9)
+_tau = 0.01 / (math.pi ** 2 * 1.11e-4)
+say("E6: rod, first wave falls to 37 percent, s", _tau, 9.1, 0.01)
+say("E6: rod, third wave, s", _tau / 9, 1.0, 0.02)
+say("E6: problem 1", 4 / math.pi * (1 - 1 / 3 + 1 / 5), 1.10, 0.005)
+say("E6: problem 2, percent left", 100 * math.exp(-9), 0.012, 0.05)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

@@ -71,6 +71,7 @@
 - Flux | a-magnet-that-falls-slowly | How much of a field goes through a loop.
 - Flux quantum | metal-without-resistance | The smallest lump of magnetic field that a superconducting ring can hold, $h/2e$. | find: lumps
 - Focal length | how-a-lens-makes-a-picture | The distance behind a lens at which light from far away comes together.
+- Fourier series | any-shape-from-simple-shapes | A shape written as a sum of simple waves. | find: Fourier series
 - Fourier transform | how-long-light-remembers | A sum that says which steady waves a signal is made of. | find: Fourier transform
 - Frequency | light-comes-in-lumps | How many times something repeats in one second. Measured in hertz (Hz).
 - Frequency comb | a-ruler-made-of-light | Light made of many colours at exactly even steps in frequency, like the marks on a ruler. | find: comb
@@ -157,6 +158,7 @@
 - Second-harmonic generation | two-reds-make-a-green | Light of one frequency making light of twice that frequency in a lopsided crystal. | find: second-harmonic generation
 - Selection rule | which-jumps-shine | A rule that says which jumps in an atom can give light.
 - Semiconductor | why-metal-conducts | A crystal with a small gap. It conducts a little, and more when warm.
+- Separation of variables | any-shape-from-simple-shapes | Solving for the dependence on place and on time one at a time. | find: separation of variables
 - Shear | stretch-squeeze-and-slide | A slide of one layer past the next, which changes the angles of a square. | find: shear
 - Shear modulus | what-waves-in-sound | How hard a stuff resists a change of shape.
 - Shutter | one-giant-flash | Here: a switch between the mirrors that blocks or passes the light. | find: shutter

@@ -82,6 +82,7 @@ PATHS = [
   ("how-a-material-swallows-light", "Each slice takes the same share of the light."),
   ("how-long-light-remembers", "Stripes need two ways of almost the same length."),
   ("crystals-that-turn-light", "A thin sheet turns the swing of light."),
+  ("a-voltage-that-switches-light", "Delay one of two paths, and bright goes dark."),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),

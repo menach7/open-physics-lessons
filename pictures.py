@@ -648,3 +648,7 @@ def t():      # a straight swing in, a crystal sheet, a circle out
     s += stroke("M104 22h32v106h-32Z", C, 8) + stroke("M192 39a36 36 0 1 0 .1 0z", P, 8)
     return s + stroke("M64 75H96M144 75H148", I, 6)
 PICTURES["crystals-that-turn-light"] = t()
+def t():      # two arms of light with a metal strip between them
+    s = stroke("M16 75H60L90 42H150L180 75H224", R, 7) + stroke("M60 75L90 108H150L180 75", R, 7)
+    return s + stroke("M94 75H146", P, 16) + stroke("M120 75V136", P, 6)
+PICTURES["a-voltage-that-switches-light"] = t()

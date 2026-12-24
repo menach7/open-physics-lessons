@@ -642,6 +642,17 @@ say("half wave at 45: none", _det(45, 0.5) + 1, 1, 1e-9)
 say("Jones against the formula, 30 degrees, 0.1 wave", _det(30, 0.1), math.sin(math.radians(60)) ** 2 * math.sin(2 * math.pi * 0.1) ** 2, 1e-9)
 say("problem 1: half wave at 15, through the old filter", math.cos(math.radians(30)) ** 2, 0.75, 1e-9)
 
+# a-voltage-that-switches-light: V_pi = lam d / (n^3 r L); two arms give cos^2
+_vp = lambda L: 1550e-9 * 10e-6 / (2.14 ** 3 * 30.9e-12 * L)
+say("one arm, 2 cm, volts", _vp(0.02), 2.6, 0.02)
+say("both arms, volts", _vp(0.02) / 2, 1.3, 0.02)
+say("problem 1: 1 cm, volts", _vp(0.01), 5.1, 0.01)
+say("problem 2: a quarter of V_pi", math.cos(math.pi / 8) ** 2, 0.85, 0.01)
+say("two arms turned opposite ways, at 0.3 V_pi", abs((complex(math.cos(0.15 * math.pi), math.sin(0.15 * math.pi)) + complex(math.cos(0.15 * math.pi), -math.sin(0.15 * math.pi))) / 2) ** 2, math.cos(0.15 * math.pi) ** 2, 1e-9)
+
+# the picture: each arm is V / 4 V_pi waves late or early, so the two are half a wave apart at V_pi
+say("figure: waves between the arms at V_pi", 2 * float("s.V / (4 * VP)" in (pathlib.Path(__file__).resolve().parent / "lessons/a-voltage-that-switches-light/figure.js").read_text(encoding="utf-8")) / 4, 0.5, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

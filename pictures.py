@@ -699,3 +699,8 @@ def t():      # two layers of a chip on its block, light running between the end
     s += stroke(line([(x, 78 + 9 * math.sin(x / 7)) for x in range(42, 136, 2)]), R, 5)
     return s + stroke("M146 78L228 44M146 78L228 112M146 78H228", R, 5)
 PICTURES["a-laser-on-a-chip"] = t()
+def t():      # three layers, charges in the thin middle one, the light's hump across it
+    s = stroke("M20 34H150M20 116H150", P, 34, 0.45) + stroke("M20 75H150", R, 20, 0.55)
+    s += "".join(stroke(f"M{x} 75h0.1", I, 13) for x in (44, 76, 108, 138))
+    return s + stroke(line([(166 + 60 * math.exp(-((y - 75) / 26) ** 2), y) for y in range(14, 138, 2)]), R, 6) + stroke("M166 14V136", I, 4)
+PICTURES["light-held-in-a-sandwich"] = t()

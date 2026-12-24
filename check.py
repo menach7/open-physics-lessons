@@ -863,6 +863,28 @@ say("fig2: clear at the band edge at 1.3e18, not yet at 1.2e18", float(_edge(1.2
 _f13 = (pathlib.Path(__file__).resolve().parent / "lessons/a-laser-on-a-chip/figure.js").read_text(encoding="utf-8")
 say("figure: same threshold and slope", float("const ITH = 26.4, SLOPE = 1.04" in _f13), 1, 1e-9)
 
+# light-held-in-a-sandwich: light held, current needed, walls and efficiency
+_gam = lambda d: (lambda D: D * D / (2 + D * D))(2 * math.pi * d / 0.85 * math.sqrt(3.6 ** 2 - 3.4 ** 2))
+_J = lambda d: 1.602e-19 * d * 1e-4 / 2e-9 * (1.5e18 + 48 / (_gam(d) * 2.5e-16)) / 1e3
+say("share of light in 0.1 um", _gam(0.1), 0.28, 0.02)
+say("share of light in 0.2 um", _gam(0.2), 0.60, 0.01)
+say("current at 0.1 um, kA/cm2", _J(0.1), 1.76, 0.01)
+_best = min((d / 1000 for d in range(20, 501)), key=_J)
+say("best thickness, um", _best, 0.055, 0.03)
+say("current at 2 um, kA/cm2", _J(2), 27, 0.02)
+say("electron wall at 30 percent aluminium, eV", 0.79 * 0.3, 0.24, 0.02)
+say("walls add to the change of gap, eV per unit x", 0.79 + 0.46, 1.247, 0.01)
+say("196 below freezing is 77 K", 273.15 - 196, 77, 0.01)
+say("input at 60 mA, mW", 60 * (1.5 + 2 * 0.06), 97, 0.01)
+say("share out at 60 mA, percent", 35 / (60 * 1.62) * 100, 36, 0.01)
+say("share out at 100 mA, percent", 1.04 * (100 - 26.4) / (100 * 1.7) * 100, 45, 0.01)
+say("problem 1: D for 0.2 um", 2 * math.pi * 0.2 / 0.85 * math.sqrt(3.6 ** 2 - 3.4 ** 2), 1.75, 0.01)
+say("problem 2: share, percent", 50 / (80 * 1.7) * 100, 37, 0.01)
+say("problem 2: heat, mW", 80 * 1.7 - 50, 86, 0.01)
+say("first task reached at 0.17 um", float(_gam(0.17) >= 0.5 and _gam(0.1) < 0.5), 1, 1e-9)
+_f14 = (pathlib.Path(__file__).resolve().parent / "lessons/light-held-in-a-sandwich/figure.js").read_text(encoding="utf-8")
+say("figure: same index step and current numbers", float("N1 - (0.2 / 30) * al" in _f14 and "c * 48 / (share(d, al) * 2.5e-16)" in _f14 and "c * 1.5e18" in _f14), 1, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

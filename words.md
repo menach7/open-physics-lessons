@@ -137,6 +137,7 @@
 - Quality factor (Q) | light-in-circles | How well something keeps ringing. High Q means small loss. | find: number usually quoted
 - Quantum | light-comes-in-lumps | A smallest amount that cannot be divided. From the Latin word for "how much". | find: lumps
 - Quantum bit (qubit) | the-quantum-bit | Anything with two states that can also be in a mix of both. Reading it gives one plain bit.
+- Quantum well | light-held-in-a-sandwich | A layer so thin that an electron in it can have only certain energies. | find: quantum well
 - Radiation pressure | holding-a-bead | The push of light on whatever it hits. | find: pushes
 - Rayleigh scattering | a-fibre-that-listens | Light thrown off in all directions, some of it back, by unevenness far smaller than its wavelength. | find: Rayleigh scattering
 - Real image | how-a-lens-makes-a-picture | A picture that can be caught on a screen, because the light really meets there. | find: picture

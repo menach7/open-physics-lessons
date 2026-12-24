@@ -704,3 +704,8 @@ def t():      # three layers, charges in the thin middle one, the light's hump a
     s += "".join(stroke(f"M{x} 75h0.1", I, 13) for x in (44, 76, 108, 138))
     return s + stroke(line([(166 + 60 * math.exp(-((y - 75) / 26) ** 2), y) for y in range(14, 138, 2)]), R, 6) + stroke("M166 14V136", I, 4)
 PICTURES["light-held-in-a-sandwich"] = t()
+def t():      # a cable cut open, charged behind a front that runs to the right
+    s = stroke("M16 34H224M16 116H224", I, 9) + stroke("M16 75H224", P, 13)
+    s += "".join(stroke(f"M{x} 66V46M{x} 84V104", C, 6) for x in (34, 62, 90, 118))
+    return s + stroke("M140 22V128", R, 6, 1, ' stroke-dasharray="12 8"') + stroke("M150 56H200M184 44L204 56L184 68", R, 6)
+PICTURES["a-wave-on-a-wire"] = t()

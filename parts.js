@@ -136,6 +136,13 @@
       }
       for (const [x, v] of at) k.dot(x, v, 5, k.ink);
     },
+    /* A cable with a core inside a round shield, seen cut along its length from (x0, y) to (x1, y); r: half its width.
+       fill: the colour of what lies between core and shield, or nothing for air. */
+    coax(k, x0, x1, y, r, fill) {
+      if (fill) k.box(x0, y - r, x1 - x0, 2 * r, fill);
+      for (const v of [y - r, y + r]) k.line([[x0, v], [x1, v]], k.soft, 3.5);
+      k.line([[x0, y], [x1, y]], k.gold, 3);
+    },
     /* Where an enlarged view comes from: a frame from (l, t) to (r, b), and a line from its right corners to the points a and z. */
     frame(k, [l, t, r, b], a, z) {
       k.line([[r, t], a], k.soft, 1.5); k.line([[r, b], z], k.soft, 1.5);

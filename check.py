@@ -885,6 +885,21 @@ say("first task reached at 0.17 um", float(_gam(0.17) >= 0.5 and _gam(0.1) < 0.5
 _f14 = (pathlib.Path(__file__).resolve().parent / "lessons/light-held-in-a-sandwich/figure.js").read_text(encoding="utf-8")
 say("figure: same index step and current numbers", float("N1 - (0.2 / 30) * al" in _f14 and "c * 48 / (share(d, al) * 2.5e-16)" in _f14 and "c * 1.5e18" in _f14), 1, 1e-9)
 
+# a-wave-on-a-wire: speed and impedance of the cable, arrival times, drift, problems
+_L, _C = 250e-9, 100e-12
+say("speed, m/s", 1 / math.sqrt(_L * _C), 2.0e8, 0.002)
+say("impedance, ohms", math.sqrt(_L / _C), 50, 0.002)
+for _n, _e, _t in (("air", 1, 67), ("foam", 1.5, 82), ("solid", 2.25, 100)):
+    say("20 m with %s, ns" % _n, 20 / (2.998e8 / math.sqrt(_e)) * 1e9, _t, 0.01)
+say("9 V on 50 ohms, A", 9 / 50, 0.18, 1e-9)
+say("drift speed at 0.18 A in 0.8 mm2, um/s", 0.18 / (8.5e28 * 1.602e-19 * 0.8e-6) * 1e6, 17, 0.03)
+say("one tick of 3 GHz at 2e8 m/s, cm", 2.0e8 / 3e9 * 100, 6.7, 0.01)
+say("problem 1: 3 m of foam, ns", 3.0 / (3.0e8 / math.sqrt(1.5)) * 1e9, 12.3, 0.01)
+say("problem 2: speed, m/s", 1 / math.sqrt(300e-9 * 53e-12), 2.51e8, 0.01)
+say("problem 2: ohms", math.sqrt(300e-9 / 53e-12), 75, 0.01)
+say("fig2 task: speed kept", 1 / math.sqrt(500e-9 * 50e-12), 2.0e8, 0.002)
+say("fig2 task: ohms doubled", math.sqrt(500e-9 / 50e-12), 100, 0.002)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

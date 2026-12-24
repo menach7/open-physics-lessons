@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   const C = 2.998e8, LAM = 1.55e-6, FOUR = 4 * Math.LN2;
-  const HUES = ["#4b4bd6", "#2f86c9", "#2fa9a0", "#5ba84b", "#c9a227", "#d9772b", "#cc3f45"];
+  const HUES = ["#5858d9", "#2f86c9", "#2b9b93", "#549c45", "#a98821", "#d57226", "#cc3f45"];
   const T = 50, BAND = LAM * LAM * 0.441 / (C * T * 1e-12) * 1e9;      // a 50 ps flash and its band of colours, nm
   const width = (acc) => Math.hypot(T, acc * BAND);      // acc: the sorting so far, ps of delay for each nm
   const gauss = (t, w) => Math.exp(-FOUR * t * t / (w * w));

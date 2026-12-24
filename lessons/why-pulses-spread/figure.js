@@ -2,7 +2,7 @@
   "use strict";
   const PI = Math.PI, C = 2.998e8, LAM = 1.55e-6, FOUR = 4 * Math.LN2;
   const DISP = [17, 0, 0];      // ps of delay for each nm of wavelength and km of fibre; the two "0" kinds are within about 1
-  const HUES = ["#4b4bd6", "#2f86c9", "#2fa9a0", "#5ba84b", "#c9a227", "#d9772b", "#cc3f45"];
+  const HUES = ["#5858d9", "#2f86c9", "#2b9b93", "#549c45", "#a98821", "#d57226", "#cc3f45"];
   /* a flash T ps wide at half height holds a band of colours this wide, in nm, at half height */
   const band = (T) => LAM * LAM * 0.441 / (C * T * 1e-12) * 1e9;
   const after = (T, D, L) => Math.hypot(T, D * L * band(T));      // its width after L km

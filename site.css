@@ -53,11 +53,16 @@ mi.violet { color: var(--violet); } mi.cyan { color: var(--cyan); } mi.red { col
 .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(min(var(--col, 250px), 100%), calc(50% - 15px)), 1fr)); gap: 2px 30px; }
 .sliders.one { max-width: 560px; }
 .open > .fig .view canvas { margin-inline: auto; }
-.panel label { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--val); align-items: center; gap: 0 10px; }
-.panel label[hidden] { display: none; }
+.slider { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--val); align-items: center; gap: 0 10px; position: relative; }
+.slider[hidden] { display: none; }
+.slider[data-kept]::after { content: attr(data-kept); position: absolute; right: 0; bottom: calc(100% - 4px); padding: 2px 8px; border-radius: 6px; background: var(--ink); color: var(--paper); font-size: 14px; white-space: nowrap; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; }
 .buttons:first-child { margin-top: 2px; }
 .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* A value that can be typed looks like plain text until it is pointed at or tabbed to. */
+.val input.num { font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 0 0 0 4px; box-sizing: border-box; height: 24px; line-height: 22px; margin: -2px 0 -2px -7px; text-align: right; }      /* it hangs into the gap, so the column is as wide as for plain text */      /* little room on the right: "90%" stays one thing */
+.val input.num:hover { border-color: var(--soft); }
+.val input.num:focus { border-color: var(--violet); background: var(--paper); outline: 1px solid var(--violet); outline-offset: 0; }
 input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 28px; margin: 0; background: none; cursor: pointer; }
 input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--violet) var(--at, 0%), var(--soft) var(--at, 0%)); }
 input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--violet) var(--at, 0%), var(--soft) var(--at, 0%)); }
@@ -194,6 +199,6 @@ footer p { max-width: none; }
 @media (max-width: 900px) { .hero { display: block; } .welcome { position: static; width: auto; margin: 0 0 20px; padding: 0; } .hero #hero .view { height: auto; display: block; } .hero .panel { top: auto; bottom: 14px; right: auto; left: 14px; } }
 @media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .path p { font-size: 15px; } .hero .view canvas { width: 230%; margin-left: -130%; } .hero .view::before { content: none; } body { font-size: 17px; } h2 { margin-top: 52px; } .bar button { margin-left: 0; }
   .view { overflow-x: auto; padding: 14px; } .view canvas { width: 640px; } .view::before { content: "Slide the picture sideways, or turn your phone."; position: sticky; left: 0; display: block; width: max-content; font-size: 14px; color: var(--soft); }
-  .panel { padding-inline: 14px; } .sliders { grid-template-columns: minmax(0, 1fr); } .panel label { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name value" "slider slider"; } .panel label > span:first-child { grid-area: name; } .panel label .val { grid-area: value; } .panel label input { grid-area: slider; } input[type="range"] { height: 36px; } .next { flex-direction: column; gap: 16px; } }
+  .panel { padding-inline: 14px; } .sliders { grid-template-columns: minmax(0, 1fr); } .slider { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name value" "slider slider"; } .slider > label { grid-area: name; } .slider > .val { grid-area: value; } .slider > input { grid-area: slider; } input[type="range"] { height: 36px; } .next { flex-direction: column; gap: 16px; } }
 @media print { .view { background: none; padding: 0; } .bar, .skip, .row, .panel, .next, .hero .view, .go, .search, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; }
   .quiz summary { list-style: none; } }

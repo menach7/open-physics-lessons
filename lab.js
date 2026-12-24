@@ -127,12 +127,28 @@
     const f = l < 420 ? 0.55 + (l - 400) / 45 : l > 670 ? 1 - (l - 670) / 75 : 1; return `rgb(${[r, g, b].map((q) => Math.round(255 * q * f))})`;
   }
 
+  /* What show() writes, taken apart: what stands before the number, the number, and what stands after it (the unit). */
+  const NUMBER = /^(\D*?)([+−-]?\d+(?:[ \u00a0\u2009\u202f]\d{3})*(?:\.\d+)?)([\s\S]*)$/;
+  const read = (text) => { const m = NUMBER.exec(text); return m && { pre: m[1], text: m[2], post: m[3], num: +m[2].replace("−", "-").replace(/\s/g, ""), dec: (m[2].split(".")[1] || "").length }; };
+  const snap = (c, v) => { if (c.step) v = c.min + Math.round((v - c.min) / c.step) * c.step; return Math.min(c.max, Math.max(c.min, +v.toPrecision(12))); };
+  /* A slider's value can be typed where show() writes the value itself, or a fixed number of times it: this gives that number of
+     times, found by trying five places on the range. Where show() writes words or a bent scale it gives 0, and the value stays text. */
+  function factor(c, s) {
+    if (!c.show) return 1;
+    const at = [0, 0.23, 0.5, 0.77, 1].map((u) => snap(c, c.min + (c.max - c.min) * u)), q = at.map((v) => read(String(c.show(v, s))));
+    if (q.some((x) => !x)) return 0;
+    if (["pre", "post"].some((side) => new Set(q.map((x) => x[side])).size > 1 && q.some((x) => /\d/.test(x[side])))) return 0;
+    const far = Math.abs(at[0]) > Math.abs(at[4]) ? 0 : 4, rough = q[far].num / at[far], fits = (k) => q.every((x, i) => Math.abs(x.num - k * at[i]) <= 0.51 * 10 ** -x.dec + 1e-9);
+    for (let digits = 1; digits <= 6; digits++) { const k = +rough.toPrecision(digits); if (k && fits(k)) return k; }
+    return 0;
+  }
+
   window.Lab = function (id, o) {
     const host = document.getElementById(id), H = o.h || 500, tall = H + (o.foot ? 48 : 0), s = {}, shown = [], top = el("div", { className: "row" }), low = el("div", { className: "panel" });      // choices above the figure; sliders and buttons below
     const sliders = el("div", { className: "sliders" }), buttons = el("div", { className: "buttons" }), ranges = [], presses = [];
     const cv = el("canvas"), g = cv.getContext("2d"), lab = { id, s, o, draw, set }, view = el("div", { className: "view", tabIndex: 0 }, cv);
     const live = el("p", { className: "hide" }), tasks = (o.find || []).map(([text, test]) => ({ text, test, li: el("li", { textContent: text }) }));
-    let timer = 0; live.setAttribute("role", "status"); cv.setAttribute("role", "img"); view.setAttribute("role", "group"); view.setAttribute("aria-label", "Figure: " + (o.label || "interactive picture")); cv.style.aspectRatio = `${W} / ${tall}`;
+    let timer = 0, kept = ""; live.setAttribute("role", "status"); cv.setAttribute("role", "img"); view.setAttribute("role", "group"); view.setAttribute("aria-label", "Figure: " + (o.label || "interactive picture")); cv.style.aspectRatio = `${W} / ${tall}`;
     let t = 0, last = null, playing = !!o.animate && !still.matches, waiting = false;
     let now = null, from = null, ghost = null, p = 1, pace = 1, soft = out, seen = still.matches ? 1 : 0, looked = false;      // now: the list on screen; p: how far from the old picture to the new; seen: how much has been drawn in
 
@@ -144,9 +160,37 @@
         shown.push(() => { bs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === s[c.name]))); group.hidden = !!(c.when && !c.when(s)); });
       } else if (c.press) presses.push(el("button", { type: "button", textContent: c.label, onclick: () => { leave(0.6, flow); c.press(s); draw(); told(); } }));
       else {
-        const input = el("input", { type: "range", min: c.min, max: c.max, step: c.step || "any", value: c.value, oninput: () => set(c.name, +input.value, true) }), val = el("span", { className: "val" });
-        const wrap = el("label", {}, el("span", { textContent: c.label }), input, val); sliders.append(wrap); ranges.push([c, val]);
-        shown.push(() => { input.value = s[c.name]; input.style.setProperty("--at", 100 * (s[c.name] - c.min) / (c.max - c.min) + "%"); const v = String(c.show ? c.show(s[c.name], s) : s[c.name]); if (val.textContent !== v) { val.textContent = v; input.setAttribute("aria-valuetext", v); } wrap.hidden = !!(c.when && !c.when(s)); });
+        const uid = id + "-" + c.name, input = el("input", { type: "range", id: uid, min: c.min, max: c.max, step: c.step || "any", value: c.value, oninput: () => { note(); set(c.name, +input.value, true); } }), val = el("span", { className: "val" });
+        const name = el("label", { id: uid + "-name", htmlFor: uid, textContent: c.label }), wrap = el("div", { className: "slider" }, name, input, val); sliders.append(wrap);
+        /* The value as a field, with the words round the number outside it. */
+        const field = el("input", { type: "text", className: "num", autocomplete: "off", spellcheck: false }), pre = el("span"), unit = el("span", { id: uid + "-unit" });
+        field.setAttribute("aria-labelledby", uid + "-name"); field.setAttribute("aria-describedby", uid + "-unit"); ranges.push([c, val, field]);
+        let text = null, part = null, typing = false, fresh = false, timer = 0;
+        const note = (words) => { clearTimeout(timer); if (words) { wrap.dataset.kept = words; timer = setTimeout(() => { delete wrap.dataset.kept; }, 4000); } else delete wrap.dataset.kept; };
+        const back = () => { typing = false; if (part) field.value = part.text; };
+        /* Take what was typed: a comma is a point, the unit may be typed too, and the value keeps to the range and the steps. */
+        const take = () => {
+          if (!typing) return;
+          const k = factor(c, s), said = field.value.replace(/[−–—]/g, "-").replace(/,/g, ".").replace(/\s/g, ""), tail = part.post.replace(/\s/g, "");
+          const typed = tail && said.endsWith(tail) ? said.slice(0, -tail.length) : said;
+          if (!k || !/^[+-]?(\d+\.?\d*|\.\d+)$/.test(typed)) return back();
+          const [lo, hi] = [c.min, c.max].map((v) => read(String(c.show ? c.show(v, s) : v))).sort((a, b) => a.num - b.num);
+          if (+typed < lo.num - 1e-9 || +typed > hi.num + 1e-9) { kept = "Kept to " + lo.text + " to " + hi.text + hi.post + "."; note(kept); } else note();
+          typing = false; set(c.name, snap(c, +typed / k), true); back();
+        };
+        field.oninput = () => { typing = true; note(); };
+        field.onblur = take;
+        field.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); take(); field.select(); } else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); back(); field.select(); } };
+        field.onpointerdown = () => { fresh = document.activeElement !== field; };      // the first click takes the whole number
+        field.onmouseup = (e) => { if (fresh) { e.preventDefault(); field.select(); fresh = false; } };
+        shown.push(() => {
+          input.value = s[c.name]; input.style.setProperty("--at", 100 * (s[c.name] - c.min) / (c.max - c.min) + "%"); wrap.hidden = !!(c.when && !c.when(s));
+          const v = String(c.show ? c.show(s[c.name], s) : s[c.name]); if (v === text) return;
+          text = v; input.setAttribute("aria-valuetext", v); part = factor(c, s) ? read(v) : null;
+          if (!part) { typing = false; val.textContent = v; return; }
+          if (field.parentNode !== val) val.replaceChildren(pre, field, unit);
+          pre.textContent = part.pre; unit.textContent = part.post; field.inputMode = c.min < 0 ? "text" : "decimal"; if (!typing) field.value = part.text;
+        });
       }
     }
     if (o.animate) {
@@ -170,9 +214,12 @@
       if (!ranges.length) return;
       ask.font = "16px " + getComputedStyle(document.body).fontFamily;
       const wide = (q) => ask.measureText(q).width; let name = 0, value = 0;
-      for (const [c, val] of ranges) {
-        name = Math.max(name, wide(c.label));
-        for (let i = 0; i <= 40; i++) { let v = c.min + (c.max - c.min) * i / 40; if (c.step) v = c.min + Math.round((v - c.min) / c.step) * c.step; v = +v.toFixed(4); value = Math.max(value, wide(String(c.show ? c.show(v, s) : v))); }
+      for (const [c, , field] of ranges) {
+        name = Math.max(name, wide(c.label)); let number = 0;
+        for (let i = 0; i <= 40; i++) { let v = c.min + (c.max - c.min) * i / 40; if (c.step) v = c.min + Math.round((v - c.min) / c.step) * c.step; v = +v.toFixed(4);
+          const text = String(c.show ? c.show(v, s) : v), q = read(text); value = Math.max(value, wide(text));
+          if (q) number = Math.max(number, wide(q.text.replace(/\d/g, "0"))); }      // digits of one width, as they are shown
+        field.style.width = Math.ceil(number) + 7 + "px";
       }
       sliders.style.setProperty("--name", Math.ceil(name) + 2 + "px"); sliders.style.setProperty("--val", Math.ceil(value) + 6 + "px");
       sliders.style.setProperty("--col", Math.ceil(name + value) + 140 + "px");      // the narrowest column that leaves a slider worth having
@@ -191,7 +238,7 @@
     function leave(seconds, ease) { if (still.matches || document.hidden || seen < 1 || !now) return; from = now.map((q) => (q.t === "drawImage" && q.v[0].getContext ? { ...q, keep: copy(q.v[0]) } : q)); ghost = null; p = 0; pace = seconds; soft = ease; }
     function set(name, v, slide) { if (slide) leave(0.22, out); else leave(0.75, flow); s[name] = v; if (o.change) o.change(s, name); draw(); told(); }
     function told() { lab.used = true;                               // after a reader's change: tick tasks, then describe the new picture
-      let news = "";
+      let news = kept ? kept + " " : ""; kept = "";
       for (const q of tasks) if (!q.done && q.test(s)) { q.done = true; q.li.className = "done"; q.li.append(el("span", { className: "hide", textContent: " (done)" })); news += "Done: " + q.text + " "; }
       cv.setAttribute("aria-label", words()); clearTimeout(timer); timer = setTimeout(() => { live.textContent = news + (o.say ? o.say(s) : ""); }, 500);
     }

@@ -6,6 +6,7 @@
 - Amplitude | two-ways-at-once | The height of a wave. In quantum physics it can also turn, like a clock hand. Its square gives the chance.
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
 - Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel. | find: coated lens, coating
+- Attenuation | how-far-light-can-go | The loss of strength of a wave as it travels. | find: attenuation
 - Average, written ⟨x⟩ | how-still-waves-move | The sum of what many tries give, divided by their number. | find: average
 - Back voltage | one-machine-two-jobs | The voltage that a turning motor makes against its battery.
 - Band | why-metal-conducts | A range of energies that electrons in a crystal can have, made of very many steps close together.
@@ -41,6 +42,7 @@
 - Cutoff | waves-in-a-metal-pipe | The lowest frequency that travels along a pipe. | find: cutoff
 - Cyclotron | a-force-that-only-turns | A machine that speeds up particles while a magnetic field keeps them going round.
 - Decay length | through-the-wall | The distance over which a wave in a wall falls to about a third. | find: -
+- Decibel | how-far-light-can-go | A way of counting how many times less: 10 dB is ten times, 3 dB is half. | find: decibels
 - Diamagnetism | pulled-in-or-pushed-out | The weak push away from a magnet that every material feels.
 - Diffraction | squeeze-light-and-it-spreads | The spreading of a wave behind a gap or an edge.
 - Diffusion | settle-spread-or-travel | Spreading in which each place moves toward the average of its neighbours. | find: diffusion

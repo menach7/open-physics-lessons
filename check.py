@@ -1135,6 +1135,17 @@ say("E12: problem 1, km", 17 * 80 / 85, 16, 1e-9)
 say("E12: problem 2, GW", 2e-3 / 50e-15 / 1e9, 40, 1e-9)
 say("E12: problem 2, MW", 2e-3 / 200e-12 / 1e6, 10, 1e-9)
 
+# how-far-light-can-go: the loss curve of clean silica, decibels and the problems
+_al = lambda l: 0.8 / l ** 4 + 7.81e11 * math.exp(-48.48 / l)      # dB/km, l in micrometres
+say("E13: the bottom of the curve, um", min((i / 1000 for i in range(1200, 1701)), key=_al), 1.54, 0.008)
+say("E13: the loss there, dB/km", min(_al(i / 1000) for i in range(1200, 1701)), 0.16, 0.02)
+say("E13: rounded constants give the same bottom", (0.8 / 1.54 ** 4 + 7.8e11 * math.exp(-48.5 / 1.54)) / _al(1.54), 1, 0.02)
+say("E13: half left after, km, at 0.2 dB/km", 10 * math.log10(2) / 0.2, 15, 0.005)
+say("E13: left after 100 km at 0.2 dB/km", 10 ** (-0.2 * 100 / 10), 0.01, 1e-9)
+say("E13: after 30 km at 0.2 dB/km", 10 ** (-0.6), 0.25, 0.01)
+say("E13: problem 1, km", (10 * math.log10(1000) - 3) / 0.2, 135, 1e-9)
+say("E13: problem 2", 10 ** (-0.15 * 100 / 10), 0.032, 0.012)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

@@ -770,3 +770,9 @@ def t():      # a low wide flash with its colours apart, then a narrow tall one
     s += stroke(wide(14, 56), C, 7) + stroke(wide(56, 92), P, 7) + stroke(wide(92, 134), R, 7)
     return s + stroke(line([(148 + i, 124 - 96 * math.exp(-((i - 34) / 11) ** 2)) for i in range(0, 70, 2)]), I, 6)
 PICTURES["putting-a-pulse-back-together"] = t()
+def t():      # light that fades along a fibre, some of it thrown aside
+    s = stroke("M14 75H86", R, 12) + stroke("M86 75H158", R, 8) + stroke("M158 75H228", R, 4)
+    for x, up in ((48, -1), (78, 1), (112, -1), (146, 1), (182, -1)):
+        s += stroke(f"M{x} {75 + 14 * up}l16 {30 * up}", R, 4)
+    return s + stroke("M14 62H228", I, 3) + stroke("M14 88H228", I, 3)
+PICTURES["how-far-light-can-go"] = t()

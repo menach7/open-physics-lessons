@@ -16,19 +16,19 @@
     draw(k, s) {
       const x = 260, top = 110, bot = 440, r = 18 + 30 * s.R, g = k.g, el = (y, from, to, c, w) => { g.beginPath(); g.ellipse(x, y, r, r * 0.3, 0, from, to); g.strokeStyle = c; g.lineWidth = w; g.stroke(); };
       k.line([[x, 0], [x, top]], k.soft, 2);
-      for (let i = 0; i < 8; i++) { const y = 135 + 40 * i; g.beginPath(); g.ellipse(x, y, 120, 26, 0, Math.PI, 2 * Math.PI); g.strokeStyle = k.line_; g.lineWidth = 5; g.stroke(); }
+      for (let i = 0; i < 8; i++) Lab.parts.turn(k, x, 135 + 40 * i, 120, 26, false, 7);
       k.box(x - r, top, 2 * r, bot - top, k.wash); g.fillStyle = k.wash; g.beginPath(); g.ellipse(x, bot, r, r * 0.3, 0, 0, Math.PI); g.fill(); g.beginPath(); g.ellipse(x, top, r, r * 0.3, 0, 0, 2 * Math.PI); g.fill();
       k.line([[x - r, top], [x - r, bot]], k.soft, 2); k.line([[x + r, top], [x + r, bot]], k.soft, 2); el(top, 0, 2 * Math.PI, k.soft, 2); el(bot, 0, Math.PI, k.soft, 2);
       for (let j = 0; j < 6; j++) { const a = (s.f + 60 * j) * Math.PI / 180 - Math.PI / 2, X = x + r * Math.cos(a), dy = -r * 0.3 * Math.sin(a); if (Math.sin(a) < 0) k.line([[X, top + dy], [X, bot + dy]], j ? k.line_ : k.red, j ? 2 : 6); k.line([[x, top], [X, top + dy]], j ? k.line_ : k.red, j ? 1.5 : 5); }
-      for (let i = 0; i < 8; i++) { const y = 155 + 40 * i; g.beginPath(); g.ellipse(x, y - 20, 120, 26, 0, 0, Math.PI); g.strokeStyle = k.violet; g.globalAlpha = 0.55; g.lineWidth = 5; g.stroke(); g.globalAlpha = 1; }
+      for (let i = 0; i < 8; i++) Lab.parts.turn(k, x, 135 + 40 * i, 120, 26, true, 7);
       const one = 60 * kick(s.R, 1.92), S = -s.M, J = 70;
       k.text("angular momentum, up or down", 520, 70, { c: k.soft });
       [["electrons", S * J, k.cyan], ["rod and thread", (s.M + 1) * J, k.red]].forEach(([n, v, c], i) => { const X = 580 + 170 * i; k.text(n, X, 400, { align: "center" }); if (Math.abs(v) > 6) k.arrow(X, 230, X, 230 - v, c, 8); else k.dot(X, 230, 5, c); });
       k.line([[520, 230], [850, 230]], k.line_, 1.5); k.text("The sum stays the same.", 520, 440, { c: k.soft });
-      k.box(0, 500, 900, 56, k.wash); k.text("one reversal: " + kick(s.R, 1.92).toFixed(2) + "° per second", 24, 535); k.text("turned by " + Math.round(s.f) + "° on screen", 520, 535);
+      k.box(0, 500, 900, 56, k.wash); k.text("one reversal: " + kick(s.R, 1.92).toFixed(2) + "° per second", 24, 535, { bold: true }); k.text("turned by " + Math.round(s.f) + "° on screen", 520, 535);
     } });
 
-  Lab("fig2", { h: 400, label: "Size of the kick against the origin of the magnetism",
+  Lab("fig2", { h: 440, label: "Size of the kick against the origin of the magnetism",
     say: (s) => "If " + s.x + " percent of the magnetism came from electrons going round, the kick would be " + (1 + s.x / 100).toFixed(2) + " times that of pure spin. Iron measures 1.04.",
     find: [["Find the kick for magnetism that is half spin, half going round.", (s) => s.x === 50]],
    
@@ -36,6 +36,6 @@
     draw(k, s) {
       const p = k.plot({ x: 60, y: 50, w: 540, h: 270, xr: [0, 100], yr: [0, 2.1], xl: "share of the magnetism from electrons going round (%)", yl: "kick (pure spin = 1)", xt: [0, 50, 100], yt: [0, 1, 2] });
       p.curve((x) => 1 + x / 100); k.dot(p.X(4), p.Y(1.04), 9, k.red); k.text("iron, measured", p.X(4) + 16, p.Y(1.04) + 30); k.dot(p.X(s.x), p.Y(1 + s.x / 100), 8, k.violet);
-      k.text("kick: " + (1 + s.x / 100).toFixed(2), 640, 150, { bold: true, size: 24 }); k.text("g′ = " + (2 / (1 + s.x / 100)).toFixed(2), 640, 186);
+      k.box(0, 392, 900, 48, k.wash); k.text("kick: " + (1 + s.x / 100).toFixed(2), 24, 423, { bold: true }); k.text("g′ = " + (2 / (1 + s.x / 100)).toFixed(2), 300, 423);
     } });
 })();

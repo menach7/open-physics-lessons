@@ -17,10 +17,10 @@
     draw(k, s) {
       for (let x = 60; x < 880; x += 95) for (let y = 50; y < 370; y += 76) { const L = 46 * B(s, x); k.arrow(x - L / 2, y, x + L / 2, y, k.soft, 2.5); }
       const c = Math.cos(s.th), d = Math.sin(s.th), y = 220, g = k.g, N = [s.x + half * c, y - half * d], P = [s.x - half * c, y + half * d];
-      g.save(); g.translate(s.x, y); g.rotate(-s.th); k.box(-half, -17, half, 34, k.cyan); k.box(0, -17, half, 34, k.red); g.restore();
+      Lab.parts.magnet(k, s.x, y, 2 * half, 34, -s.th * 180 / Math.PI, Math.cos(s.th) > -0.9);      // turned right round, the forces run over the letters
       const f = 95; k.arrow(N[0], N[1], N[0] + f * B(s, N[0]), N[1], k.ink, 4); k.arrow(P[0], P[1], P[0] - f * B(s, P[0]), P[1], k.ink, 4);
       const net = B(s, N[0]) - B(s, P[0]);
-      k.box(0, 392, 900, 48, k.wash); k.text("turning push: " + Math.abs(B(s, s.x) * d).toFixed(2), 24, 423); k.text("net pull: " + (Math.abs(net) < 0.005 ? "none" : Math.abs(net).toFixed(2) + (net > 0 ? " to the right" : " to the left")), 450, 423);
+      k.box(0, 392, 900, 48, k.wash); k.text("turning push: " + Math.abs(B(s, s.x) * d).toFixed(2), 24, 423, { bold: true }); k.text("net pull: " + (Math.abs(net) < 0.005 ? "none" : Math.abs(net).toFixed(2) + (net > 0 ? " to the right" : " to the left")), 450, 423);
     } });
 
   Lab("fig2", { h: 400, label: "Turning and pulling against distance",

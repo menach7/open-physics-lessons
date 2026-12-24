@@ -51,6 +51,7 @@
 - Diffusion | settle-spread-or-travel | Spreading in which each place moves toward the average of its neighbours. | find: diffusion
 - Diode | light-from-a-junction | A part that lets current through one way only.
 - Dipole | which-jumps-shine | Two opposite charges, or two opposite poles, a little apart. | find: -
+- Dipole antenna | how-a-wire-sends-radio | A straight aerial in two halves, fed in the middle. | find: dipole antenna
 - Dispersion | why-glass-splits-colours | Different colours travel at different speeds in a material.
 - Dispersion-shifted fibre | why-pulses-spread | Fibre built so that flashes hardly spread at 1550 nm. | find: dispersion-shifted
 - Distributed acoustic sensing | a-fibre-that-listens | Using one optical fibre as a long row of microphones, by timing the faint echoes of flashes of light. | find: distributed acoustic sensing
@@ -169,6 +170,7 @@
 - Quantum bit (qubit) | the-quantum-bit | Anything with two states that can also be in a mix of both. Reading it gives one plain bit.
 - Quantum well | light-held-in-a-sandwich | A layer so thin that an electron in it can have only certain energies. | find: quantum well
 - Radiation pressure | holding-a-bead | The push of light on whatever it hits. | find: pushes
+- Radiation resistance | how-a-wire-sends-radio | The resistance that would use up as much power as the aerial sends out as waves. | find: radiation resistance
 - Rayleigh scattering | a-fibre-that-listens | Light thrown off in all directions, some of it back, by unevenness far smaller than its wavelength. | find: Rayleigh scattering
 - Real image | how-a-lens-makes-a-picture | A picture that can be caught on a screen, because the light really meets there. | find: picture
 - Reduced mass | a-spring-that-never-rests | The single mass that stands in for two bodies moving against each other. | find: one mass

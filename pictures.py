@@ -791,3 +791,11 @@ def t():      # a thin wave goes into a coil of fibre and comes out tall
         s += f'<circle cx="{x}" cy="75" r="30" fill="none" stroke="{I}" stroke-width="4"/>'
     return s + dot(122, 130, 9, P)
 PICTURES["a-fibre-that-feeds-the-light"] = t()
+def t():      # a straight aerial and the waves leaving it
+    s = stroke("M121 22V68", I, 6) + stroke("M121 82V128", I, 6)
+    for r, c in ((30, R), (58, C), (86, R)):
+        dx, dy = r * math.cos(0.6), r * math.sin(0.6)
+        for side in (1, -1):
+            s += stroke(f"M{121 + side * dx:.0f} {75 - dy:.0f}A{r} {r} 0 0 {1 if side > 0 else 0} {121 + side * dx:.0f} {75 + dy:.0f}", c, 4)
+    return s
+PICTURES["how-a-wire-sends-radio"] = t()

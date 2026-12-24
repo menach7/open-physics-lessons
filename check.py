@@ -1234,6 +1234,39 @@ _g = lambda p, nm: 25 / (1 + ((nm - 1545) / 24) ** 8) * (2 * p / (p + 10) - 1)
 say("E15: figure, no gain and no loss at 10 mW", float(abs(_g(10, 1550)) < 1e-9), 1, 1e-9)
 say("E15: figure, 16 dB can be reached", float(any(abs(_g(p, 1550) - 16) <= 0.6 for p in range(101))), 1, 1e-9)
 
+# how-a-wire-sends-radio: the thin-wire numbers, the pattern and the problems
+def _si(x, n=400):
+    f = lambda t: math.sin(t) / t if t else 1.0
+    h = x / n
+    return (f(0) + f(x) + sum((4 if i % 2 else 2) * f(i * h) for i in range(1, n))) * h / 3
+def _ci(x, n=400):
+    f = lambda t: (math.cos(t) - 1) / t if t else 0.0
+    h = x / n
+    return 0.5772156649 + math.log(x) + (f(0) + f(x) + sum((4 if i % 2 else 2) * f(i * h) for i in range(1, n))) * h / 3
+def _wire(L, f, a=0.001):
+    k = 2 * math.pi * f / 299.792; kl = k * L; s2 = max(math.sin(kl / 2) ** 2, 1e-4); g = 0.5772156649
+    Rm = 376.73 / (2 * math.pi) * (g + math.log(kl) - _ci(kl) + 0.5 * math.sin(kl) * (_si(2 * kl) - 2 * _si(kl)) + 0.5 * math.cos(kl) * (g + math.log(kl / 2) + _ci(2 * kl) - 2 * _ci(kl)))
+    Xm = 376.73 / (4 * math.pi) * (2 * _si(kl) + math.cos(kl) * (2 * _si(kl) - _si(2 * kl)) - math.sin(kl) * (2 * _ci(kl) - _ci(2 * kl) - _ci(2 * k * a * a / L)))
+    R, X = Rm / s2, Xm / s2
+    return R, X, 4 * 73 * R / ((R + 73) ** 2 + X ** 2)
+say("E16: half wave, ohm", _wire(299.792 / 200, 100)[0], 73, 0.003)
+_best = max(range(100, 201), key=lambda i: _wire(i / 100, 100)[2]) / 100
+say("E16: best length at 100 MHz, m", _best, 1.44, 0.011)
+say("E16: best length is a little under half a wave", _best / 1.499, 0.965, 0.006)
+say("E16: at 3 m almost nothing goes out", float(_wire(3.0, 100)[2] < 0.01), 1, 1e-9)
+_F = lambda L, th: (math.cos(math.pi * L * math.cos(th)) - math.cos(math.pi * L)) / math.sin(th)
+def _D(L, th, n=400):
+    h = math.pi / n
+    I = sum((4 if i % 2 else 2) * _F(L, i * h) ** 2 * math.sin(i * h) for i in range(1, n)) * h / 3
+    return 2 * _F(L, th) ** 2 / I
+say("E16: gain of a half wave", _D(0.5, math.pi / 2), 1.64, 0.003)
+say("E16: the most to the side is near 1.25 waves", max((i / 20 for i in range(2, 31)), key=lambda L: _D(L, math.pi / 2)), 1.25, 0.001)
+say("E16: short aerial, a tenth of a wave, ohm", 20 * math.pi ** 2 * 0.1 ** 2, 2.0, 0.015)
+say("E16: problem 1, half a wave at 433 MHz, cm", 100 * 299.792 / 433 / 2, 35, 0.012)
+say("E16: problem 2, share that goes out", 20 * math.pi ** 2 * 0.05 ** 2 / (20 * math.pi ** 2 * 0.05 ** 2 + 5), 0.09, 0.012)
+say("E16: quarter wave at 100 MHz, cm", 100 * 299.792 / 100 / 4, 75, 0.002)
+say("E16: and at 2.4 GHz, cm", 100 * 299.792 / 2400 / 4, 3, 0.05)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

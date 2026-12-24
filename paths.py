@@ -111,6 +111,7 @@ PATHS = [
   ("how-far-light-can-go", 'Why cables under the sea use invisible light.'),
   ("how-many-bits-fit", 'Why a fibre cannot flash ever faster.'),
   ("a-fibre-that-feeds-the-light", 'How light crosses an ocean without being read.'),
+  ("how-a-wire-sends-radio", 'Why an aerial has the length it has.'),
  ]),
  ("Follow the sound", "From squeezed glass to a fibre that hears footsteps.", [
   ("what-waves-in-sound", "Rock carries two kinds of sound. Air carries only one."),

@@ -65,7 +65,7 @@ A fibre laid along a pipeline can report digging or a leak anywhere along it. A 
 :::
 
 ::: txt
-Stretch the glass between two spots and the far echo has further to go. It comes back later by a tiny part of a wave: its arrow turns.
+Stretch the glass between two spots and the far echo has further to go. It comes back later by a tiny part of a wave: its arrow turns. Every echo from beyond the foot is late by the same amount. So the box compares each echo with one from a few metres nearer: only a pair with the foot between them sees a change.
 
 **Guess first.** The detector gets more or less light as the stretch grows. Can the brightness alone say how large the stretch is?
 
@@ -101,7 +101,7 @@ radians, 6.28 of them to a full turn. The 0.78 is there because stretched glass 
 
 ### What this picture leaves out
 
-Light is lost along the way, so far echoes are fainter. Some places happen to send back very little. A sound that meets the fibre from the side is felt much less than one that runs along it. The stretches of the walker, train and digger are drawn to show their shapes, not measured. The flash is shown some 200 000 times slower than real.
+Light is lost along the way, so far echoes are fainter. Some places happen to send back very little. A sound that meets the fibre from the side is felt much less than one that runs along it. The stretches of the walker, train and digger are drawn to show their shapes, not measured. The flash is shown some 200 000 times slower than real, and in the enlarged view some 20 million times.
 
 ## Say it back
 

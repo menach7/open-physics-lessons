@@ -478,6 +478,9 @@ def coupled(X, Y, n=2000):    # the two waves along the path, step by step (Rung
 for X, Y in ((0.5, 1.0), (math.pi / 2, 2.0), (2.0, 0.7)):
     say("bent share from the two waves, X %.2f Y %.1f" % (X, Y), coupled(X, Y), round(X**2 * math.sin(math.hypot(X, Y))**2 / (X**2 + Y**2), 4), 0.002)
 say("glass couples this many times less", 35 / 1.5, 23)
+for f, share in ((90e6, 0.92), (120e6, 0.02)):     # steering: the laser stays at the best slant for 80 MHz, full power
+    X, Y = math.pi / 2, math.pi * 0.020 * (lam6 * (f - 80e6) / (2 * ws) / 2.26) / (ws / f)
+    say("bent share at %d MHz, slant left at 80 MHz" % (f / 1e6), (X * math.sin(math.hypot(X, Y)) / math.hypot(X, Y))**2, share, 0.2)
 say("problem 1: angle at 200 MHz, degrees", math.degrees(lam6 * 200e6 / ws), 1.73)
 say("problem 2: share at a tenth of the full power", math.sin(math.pi / 2 * math.sqrt(0.1))**2, 0.23)
 

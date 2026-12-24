@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Hold a clear plastic fork between polarised sunglasses and a white computer or phone screen (LCD), and it lights up in colours. Two crossed filters let no light through. What does the plastic add?
+Look at a white computer or phone screen (LCD) through polarised sunglasses, and turn the screen or your head until it goes dark: its light is already polarised, so these are two crossed filters. Hold a clear plastic fork in between, and it lights up in colours. What does the plastic add?
 :::
 
 ## See it
@@ -33,11 +33,11 @@ Nothing. The ruler is stretched and squeezed along its length. Light swinging al
 
 </details>
 
-**One more guess.** The same bend, in a glass ruler. Brighter or darker?
+**One more guess.** The same turning push at the ends, now on a glass ruler. Brighter or darker?
 
 <details><summary>Check your guess</summary>
 
-Much darker. Glass answers a squeeze about 28 times more weakly than this plastic.
+Much darker. For the same stress, glass answers about 28 times more weakly than this plastic. (Glass is also far stiffer, so it would hardly curve: the picture draws its bend too large.)
 
 </details>
 :::

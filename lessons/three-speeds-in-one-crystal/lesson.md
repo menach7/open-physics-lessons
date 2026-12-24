@@ -23,7 +23,7 @@ Turn a piece of calcite and there is one direction in which nothing is seen doub
 :::
 
 ::: txt
-Geologists grind rock into a slice thinner than paper. They look at it between two crossed filters, with a lamp below. A clear grain that has two speeds of light shows a colour.
+Geologists grind rock into a slice thinner than paper. They look at it between two crossed filters, with a lamp below. A clear grain that has two speeds of light shows a colour: its two swings come out of step, so some light passes the second filter, more for some colours than others.
 
 At the right is a shape that stands for the grain: an egg. The light goes straight up through it. Tilt the table, and the egg tilts with the slice.
 

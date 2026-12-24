@@ -5,7 +5,7 @@ time: 25
 needs: what-waves-in-sound
 goals:
 - Say what strain is, and why turning a thing is not strain.
-- Say why any small change of shape is two stretches at right angles.
+- Say why any small change of shape of a flat sheet is two stretches at right angles.
 - Work out the stretch in any direction from three numbers.
 ---
 
@@ -136,7 +136,7 @@ A small circle becomes an oval, or a circle of another size. To draw the oval yo
 </details>
 
 ::: card
-Any small change of shape is a stretch or squeeze along two directions at right angles. Turning changes no shape.
+Any small change of shape of a flat sheet is a stretch or squeeze along two directions at right angles. A solid block has three. Turning changes no shape.
 :::
 
 ## Check yourself

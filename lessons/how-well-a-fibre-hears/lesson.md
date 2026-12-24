@@ -45,7 +45,7 @@ In rock: the wave goes faster, so it gets further in one swing.
 
 ## The physics
 
-**The flash sets the closest pair.** The fibre is read with short flashes. At any moment the echoes reaching the box come from a whole short piece of fibre, half as long as the flash itself. Two sounds closer than that blur into one.
+**The flash and the marks set the closest pair.** The fibre is read with short flashes. At any moment the echoes reaching the box come from a whole short piece of fibre, half as long as the flash itself. Two sounds closer than that blur into one. The same happens to two sounds closer than the two marks, because the box hears only the sum between them.
 
 **The marks set what is felt.** A short gauge length gives little stretch, so a faint signal. A longer one gives more, up to half a wave; when a whole wave fits, the signal is gone.
 
@@ -55,7 +55,7 @@ In rock: the wave goes faster, so it gets further in one swing.
 ::: fig
 <div id="fig2"></div>
 
-[What the box reads along 100 m of fibre when two sources shake the ground, one weak. The red bar is the piece of fibre heard at one moment, drawn to the same scale. A simple model, with made-up noise.]{.soft}
+[What the box reads along 100 m of fibre when two sources shake the ground, one weak. The red bar is the piece of fibre heard at one moment, drawn to the same scale. A simple model, with made-up noise. The marks are taken to be close together.]{.soft}
 :::
 
 ::: txt
@@ -122,11 +122,11 @@ A short flash separates places but adds noise. A wave that fits between the mark
 ## Check yourself
 
 ::: quiz
-The flash is made half as long. Two sources can be told apart when they are
+The flash is made half as long, and the marks are put half as far apart. Two sources can be told apart when they are
 
-- half as far apart. => The piece of fibre heard at once is half as long.
-- twice as far apart. -> A shorter flash separates better.
-- just as far apart. -> The flash sets the piece heard at once.
+- half as far apart. => The piece heard at once and the gap between the marks are both half as long.
+- twice as far apart. -> A shorter flash and closer marks separate better.
+- just as far apart. -> Both limits have been halved.
 :::
 
 ::: quiz
@@ -149,7 +149,7 @@ A longer fibre can follow
 
 ::::: two
 ::: txt
-**1.** Two sounds 2.0 m apart must be told apart. How long may the flash be?
+**1.** Two sounds 2.0 m apart must be told apart, with marks closer than that. How long may the flash be?
 
 <details><summary>Worked answer</summary>
 

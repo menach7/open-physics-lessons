@@ -51,7 +51,7 @@ It reads as at 0°. A quarter turn brings the cube pattern, seen face on, back t
 
 **A turn that is not noticed.** Turn a crystal in a way that leaves its atoms looking as before. Its table must stay as before. But the turn can change the sign of a slide, while a stretch keeps its sign. An entry that would link the two has to equal minus itself. It is zero.
 
-**Glass needs only two.** A pull along x is met with one difference of numbers. A pull at 45° is, for the crystal, mostly a slide, met with another number. In glass no turn matters, so the two answers must be equal. That ties the third number to the other two.
+**Glass needs only two.** Pull a cube crystal along an edge, and one pair of numbers in the table sets how far apart its two speeds move. Pull it at 45° to the edges, and for the crystal that is partly a slide, so a third number sets it. In glass no turn matters, so both pulls must give the same answer. That ties the third number to the other two.
 
 ::::: two
 ::: fig

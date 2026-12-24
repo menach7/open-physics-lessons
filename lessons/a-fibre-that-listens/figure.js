@@ -20,7 +20,7 @@
     find: [["Put the source where its echo takes 6.0 µs.", (s) => Math.abs(echo(s.x) - 6) <= 0.15], ["Make the walker cover 100 m in the minute.", (s) => s.src === 0 && s.v * 60 >= 100 - 1e-9]],
     controls: [{ name: "src", label: "Source", options: ["Walker", "Train", "Digging machine"], value: 0 },
       { name: "x", label: "Its place along the fibre", min: 50, max: 950, step: 5, value: 300, show: (v) => v + " m" },
-      { name: "v", label: "Walking speed", min: 0.5, max: 3, step: 0.1, value: 1.4, show: (v) => (+v).toFixed(1) + " m/s", when: (s) => s.src === 0 }],
+      { name: "v", label: "Walking speed", min: 0, max: 3, step: 0.1, value: 1.4, show: (v) => (+v).toFixed(1) + " m/s", when: (s) => s.src === 0 }],
     draw(k, s, t) {
       const src = SRC[s.src], tau = film(t), sp = src.speed(s), X = (z) => 90 + z * 0.33, xs = X(s.x), gy = 150;
       /* ---- the set-up ---- */
@@ -33,7 +33,7 @@
       if (at <= 1000) k.dot(X(at), 185, 7, RED(1));
       if (at >= s.x && at <= 2 * s.x) k.dot(X(2 * s.x - at), 185, 5, RED(0.6));
       if (s.src === 0) {                                          // walker
-        const st = Math.sin(2 * Math.PI * tau / 1.1) * 9;
+        const st = sp ? Math.sin(2 * Math.PI * tau / 1.1) * 9 : 0;
         k.dot(xs, gy - 52, 9, k.ink); k.line([[xs, gy - 44], [xs, gy - 22], [xs - st, gy]], k.ink, 3); k.line([[xs, gy - 22], [xs + st, gy]], k.ink, 3); k.line([[xs - 9, gy - 30], [xs, gy - 38], [xs + 9, gy - 30]], k.ink, 3);
       } else if (s.src === 1) {                                   // train, 100 m long
         for (let i = 0; i < 3; i++) { const x = xs - 33 + i * 23; k.box(x, gy - 30, 20, 22, k.violet, 0.9); k.dot(x + 5, gy - 5, 4, k.ink); k.dot(x + 15, gy - 5, 4, k.ink); }
@@ -46,7 +46,8 @@
       k.text(src.name, xs, 36, { align: "center", c: k.soft, size: 17 });
       Lab.parts.frame(k, [xs - 14, 170, xs + 14, 200], [466, 56], [466, 290]);
       /* ---- about 10 m of the fibre under the source, at this moment ---- */
-      const e = src.shake(tau), L0 = 466, R0 = 890, mid = 678;
+      const shake = s.src === 0 && !sp ? () => 0 : src.shake;      // a walker who stands still shakes nothing
+      const e = shake(tau), L0 = 466, R0 = 890, mid = 678;
       k.box(L0, 56, R0 - L0, 234, k.paper);
       const W = 372 * (1 + 0.07 * e), a = mid - W / 2;
       k.box(a, 84, W, 62, k.cyan, 0.16); k.line([[a, 84], [a + W, 84]], k.cyan, 2.5); k.line([[a, 146], [a + W, 146]], k.cyan, 2.5);
@@ -59,15 +60,15 @@
       k.text("how far it is stretched (drawn, not to scale)", L0 + 12, 174, { c: k.soft, size: 16 });
       const Y = (v) => 228 - v * 40, TX = (u) => L0 + 14 + u / 3 * 396;
       k.line([[TX(0), Y(0)], [TX(3), Y(0)]], k.soft, 1, [5, 5]);
-      k.line(Array.from({ length: 481 }, (_, i) => [TX(i / 160), Y(src.shake(i / 160))]), k.violet, 2.5);
-      k.dot(TX(tau % 3), Y(src.shake(tau % 3)), 6, k.violet);
+      k.line(Array.from({ length: 481 }, (_, i) => [TX(i / 160), Y(shake(i / 160))]), k.violet, 2.5);
+      k.dot(TX(tau % 3), Y(shake(tau % 3)), 6, k.violet);
       k.text("3 s", R0 - 12, 282, { align: "right", c: k.soft, size: 15 });
       k.line([[L0, 56], [R0, 56], [R0, 290], [L0, 290], [L0, 56]], k.ink, 2);
       /* ---- the record: place along the fibre across, time downwards ---- */
       const TY = (u) => 290 + u * 3.0;                              // 60 s is 180 px
       k.box(X(0), TY(0), 330, 180, k.paper);
       for (const [z, u] of NOISE) if (u <= tau) k.dot(X(z), TY(u), 1.3, k.line_);
-      if (s.src === 0) { for (let u = 0.12; u <= tau; u += 0.55) { const z = s.x + sp * u; if (z <= 1000) k.dot(X(z), TY(u), 2.2, k.violet); } }
+      if (s.src === 0) { for (let u = sp ? 0.12 : 99;  u <= tau; u += 0.55) { const z = s.x + sp * u; if (z <= 1000) k.dot(X(z), TY(u), 2.2, k.violet); } }
       else if (s.src === 1) { for (let u = 0; u <= tau; u += 0.4) { const z1 = Math.max(0, s.x + sp * u - 100), z2 = Math.min(1000, s.x + sp * u); if (z2 > z1) k.box(X(z1), TY(u), (z2 - z1) * 0.33, Math.min(1.4, TY(tau) - TY(u)) , k.violet, 0.85); } }
       else { for (let u = 0.1; u <= tau; u += 1.2) k.box(xs - 6, TY(u), 12, Math.min(2, TY(tau) - TY(u)), k.violet); }
       k.line([[X(0), TY(0)], [X(1000), TY(0)], [X(1000), TY(60)], [X(0), TY(60)], [X(0), TY(0)]], k.ink, 2);

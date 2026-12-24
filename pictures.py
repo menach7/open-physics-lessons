@@ -832,3 +832,7 @@ def t():      # a tight heap of parts
     return "".join(dot(x, y, r, red) for x, y in ((104, 52), (136, 60), (120, 104), (90, 84))) + "".join(
         stroke(f"M{x-r} {y}a{r} {r} 0 1 0 {2*r} 0a{r} {r} 0 1 0 {-2*r} 0Z", I, 4) for x, y in ((120, 78), (150, 90), (108, 26), (144, 30)))
 PICTURES["the-glue-in-the-middle"] = t()
+def t():      # a tipped balance: parts on the low pan, one atom on the high pan
+    return (stroke("M120 50V128M92 130H148", I, 6) + stroke("M34 66L206 34", I, 6) + stroke("M34 66L12 108H56ZM206 34L184 76H228Z", C, 3) +
+            dot(24, 97, 9, P) + dot(44, 97, 9, P) + dot(34, 82, 9, P) + dot(206, 64, 11, P))
+PICTURES["lighter-than-its-parts"] = t()

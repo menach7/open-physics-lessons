@@ -1413,6 +1413,23 @@ say("N2: two protons 2 fm apart (N)", 1.43996 * 1.602176634e-13 / 4 / 1e-15, 58,
 say("N2: problem 1, 4 fm (N)", 1.43996 * 1.602176634e-13 / 16 / 1e-15, 14, 0.04)
 say("N2: problem 2, lead-208 in all (MeV)", _gB(82, 126), 1630, 3e-3)
 
+# lighter-than-its-parts: missing masses from NIST's atomic masses, the shares of fuels, and both paper problems
+_mH, _mn, _mu, _mc2 = 1.00782503223, 1.00866491606, 931.49410372, 299792458.0 ** 2
+_mMiss = lambda Z, N, M: Z * _mH + N * _mn - M
+say("N3: helium's parts (u)", 2 * _mH + 2 * _mn, 4.03298, 1e-5)
+say("N3: missing in helium (u)", _mMiss(2, 2, 4.00260325413), 0.03038, 2e-3)
+say("N3: in MeV", _mMiss(2, 2, 4.00260325413) * _mu, 28.3, 2e-3)
+say("N3: share of helium", _mMiss(2, 2, 4.00260325413) / (2 * _mH + 2 * _mn), 0.0075, 5e-3)
+say("N3: one gram (J)", 1e-3 * _mc2, 9.0e13, 2e-3)
+say("N3: one gram (million kWh)", 1e-3 * _mc2 / 3.6e12, 25, 2e-3)
+say("N3: coal, share of coal and air", 393.51e3 / 0.044009 / _mc2, 1.0e-10, 0.01)
+say("N3: coal, mass per 44 g (kg)", 393.51e3 / _mc2, 4.4e-12, 0.01)
+say("N3: uranium, share", 200 / (235.0439301 * _mu), 0.0009, 0.02)
+say("N3: hydrogen to helium, share", 26.73 / (4 * _mH * _mu), 0.0071, 4e-3)
+say("N3: problem 1, carbon's parts (u)", 6 * _mH + 6 * _mn, 12.09894, 1e-6)
+say("N3: problem 1, MeV", _mMiss(6, 6, 12) * _mu, 92.2, 1e-3)
+say("N3: problem 2, battery (kg)", 15 * 3600 / _mc2, 6.0e-13, 3e-3)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

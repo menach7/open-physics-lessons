@@ -8,6 +8,7 @@
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
 - Anti-Stokes line | light-that-bounces-off-sound | Light sent back with a higher pitch than the light sent in.
 - Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel. | find: coated lens, coating
+- Atomic unit | lighter-than-its-parts | The unit u for the mass of atoms, about that of one proton or neutron. | find: atomic units
 - Attenuation | how-far-light-can-go | The loss of power of a wave as it travels. | find: attenuation
 - Average, written ⟨x⟩ | how-still-waves-move | The sum of what many tries give, divided by their number. | find: average
 - Back voltage | one-machine-two-jobs | The voltage that a turning motor makes against its battery.
@@ -133,6 +134,7 @@
 - Magnetic moment | a-current-is-a-magnet | The strength and direction of a small magnet or current loop.
 - Magnetic resonance | why-a-spin-goes-round | Turning spins over with a weak field that repeats at just the right rate. Hospitals use it to see inside the body. | find: MRI
 - Malus's rule | a-filter-that-lets-more-through | The light behind a polarising filter goes as the square of the cosine of the angle. | find: goes as the square
+- Mass defect | lighter-than-its-parts | How much less a bound thing weighs than its parts apart. | find: mass defect
 - Meissner effect | metal-without-resistance | A superconductor pushes out the magnetic field that was in it when it was warm.
 - MeV | the-glue-in-the-middle | A million electron volts, the usual unit of energy for one nucleus. | find: MeV
 - Mode | light-in-circles | One pattern of a wave that fits its place and keeps its shape. | find: -

@@ -66,11 +66,11 @@
     const wave = (lag) => Array.from({ length: 201 }, (_, i) => { const x = 482 + 396 * i / 200, through = Math.max(0, Math.min(1, (x - 590) / 180)); return [x, 336 - 40 * Math.sin(2 * Math.PI * ((x - 482) / 66 - lag * through))]; });
     const waves = R / GREEN, lag = sigma >= 0 ? waves : -waves;                       // stretched: the swing along the stretch is the slower, with more waves in the block; squeezed: the other way
     k.line(wave(-lag / 2), k.red, 6); k.line(wave(lag / 2), k.cyan, 2.5);
-    k.text("stress here: " + (Math.abs(sigma) / 1e6).toFixed(1) + " MPa", 680, 444, { align: "center", bold: true, size: 20 });
-    k.text("green comes out " + waves.toFixed(2) + " of a wave apart", 680, 470, { align: "center", size: 19 });
+    k.foot("stress here: " + (Math.abs(sigma) / 1e6).toFixed(1) + " MPa", "green comes out " + waves.toFixed(2) + " of a wave apart");
+
   }
 
-  Lab("fig1", { h: 480, label: "A bent clear ruler between two crossed filters, and a small block of it drawn large",
+  Lab("fig1", { h: 436, foot: true, label: "A bent clear ruler between two crossed filters, and a small block of it drawn large",
     say: (s) => { const sig = stress(s, s.y); return "A " + STUFF[s.m].name + " ruler bent with " + s.M.toFixed(1) + " newton metres, filters " + (s.a ? "along the ruler: all dark." : "at 45 degrees, " + (s.l ? "green light." : "white light.")) + " At the spot the stress is " + (Math.abs(sig) / 1e6).toFixed(1) + " megapascals, " + (sig > 0 ? "stretched." : sig < 0 ? "squeezed." : "neither."); },
     find: [["Get four dark lines on each side of the middle in green light.", (s) => s.a === 0 && s.l === 1 && late(STUFF[s.m].C, edge(s.M)) >= 4 * GREEN], ["Make all the light vanish by turning the filters.", (s) => s.a === 1 && s.M > 0]],
     controls: [{ name: "m", label: "Ruler", options: ["Plastic", "Glass"], value: 0 }, { name: "l", label: "Light", options: ["White", "Green"], value: 0 }, { name: "a", label: "Filters", options: ["At 45°", "Along"], value: 0 },

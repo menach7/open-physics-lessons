@@ -6,7 +6,7 @@
     for (let x = -3; x < 3; x += h) { const p = f(x), q = (f(x + h) - f(x - h)) / 2 / h; n += p * p; xx += x * x * p * p; kk += q * q; }
     return { f, dx: Math.sqrt(xx / n), dk: Math.sqrt(kk / n), speed: (k) => Math.exp(-2 * (s.w * k) ** 2) * (c ? Math.cos(k * c) ** 2 : 1) };
   }
-  Lab("fig1", { h: 560, label: "A wave in one place, and the speeds it is made of",
+  Lab("fig1", { h: 532, foot: true, label: "A wave in one place, and the speeds it is made of",
     say: (s) => { const q = look(s); return (s.two ? "Two lumps, each " : "One bell, ") + s.w.toFixed(2) + " nanometres wide. The place is uncertain by " + q.dx.toFixed(2) + " nanometres and the speed by " + (1000 * HM * q.dk).toFixed(0) + " kilometres per second. The product is " + (2 * q.dx * q.dk).toFixed(2) + " times the smallest possible."; },
     find: [["Settle the speed to within 200 km/s.", (s) => 1000 * HM * look(s).dk < 200], ["Make a product more than three times the smallest.", (s) => { const q = look(s); return 2 * q.dx * q.dk > 3; }]],
     controls: [{ name: "two", options: ["One bell", "Two lumps"], value: 0 }, { name: "w", label: "Width", min: 0.05, max: 0.4, step: 0.01, value: 0.15, show: (v) => v.toFixed(2) + " nm" }],
@@ -25,17 +25,17 @@
       // the electron of that atom: its speed, root mean square, is c / 137 = 2190 km/s
       const vh = V(2.19); k.line([[vh, 412], [vh, b]], k.red, 2, [5, 5]); k.text("hydrogen's electron:", vh, 380, { align: "center", size: 18 }); k.text("about 2200 km/s", vh, 403, { align: "center", size: 18 });
       k.text("speed (1000 km/s)", 882, b + 50, { c: k.soft, size: 18, align: "right" }); k.text("uncertain by " + (1000 * HM * q.dk).toFixed(0) + " km/s", 18, 350, { bold: true });
-      k.text("product: " + (2 * q.dx * q.dk).toFixed(2) + " × the smallest possible", 450, 545, { bold: true, size: 22, align: "center" });
+      k.foot("product: " + (2 * q.dx * q.dk).toFixed(2) + " × the smallest possible");
     } });
 
   const wide = (s) => Math.hypot(s.w, HM * s.t / 2 / s.w);
-  Lab("fig2", { h: 400, label: "A wave spreading as time goes by",
+  Lab("fig2", { h: 400, foot: true, label: "A wave spreading as time goes by",
     say: (s) => "It starts " + s.w.toFixed(2) + " nanometres wide. After " + s.t.toFixed(1) + " femtoseconds it is " + wide(s).toFixed(2) + " nanometres wide.",
     find: [["Find the start that is narrowest after 5 fs.", (s) => Math.abs(s.t - 5) < 0.06 && Math.abs(s.w - 0.54) < 0.035]],
     controls: [{ name: "w", label: "Width at the start", min: 0.1, max: 1.5, step: 0.02, value: 0.2, show: (v) => v.toFixed(2) + " nm" }, { name: "t", label: "Time", min: 0, max: 10, step: 0.1, value: 5, show: (v) => v.toFixed(1) + " fs" }],
     draw(k, s) {
       const p = k.plot({ x: 30, y: 60, w: 840, h: 250, xr: [-6, 6], yr: [0, 1.05], xl: "place (nm)", yl: "chance of finding the electron (each curve drawn to the same height)", xt: [-6, -4, -2, 0, 2, 4, 6] }), f = (w) => (x) => Math.exp(-x * x / 2 / w / w), w = wide(s);
       const pts = Array.from({ length: 401 }, (_, i) => { const x = -6 + i * 0.03; return [p.X(x), p.Y(f(w)(x))]; }); k.area([[30, p.Y(0)], ...pts, [870, p.Y(0)]], k.violet, 0.3); k.line(pts, k.violet, 3);
-      p.curve(f(s.w), k.soft, 2, [8, 6], 800); k.text("now " + w.toFixed(2) + " nm wide", 866, 92, { bold: true, size: 24, align: "right" });
+      p.curve(f(s.w), k.soft, 2, [8, 6], 800); k.foot("now " + w.toFixed(2) + " nm wide");
     } });
 })();

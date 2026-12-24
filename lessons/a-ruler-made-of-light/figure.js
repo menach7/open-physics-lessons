@@ -54,7 +54,7 @@
 
   /* fig3: comb teeth at FOFF + N FREP, and a laser of unknown colour. x: its frequency in GHz. */
   const near = (f) => { const N = Math.round((f - FOFF) / FREP); return { N, tooth: FOFF + N * FREP, beat: f - (FOFF + N * FREP) }; };
-  Lab("fig3", { h: 440, label: "A laser of unknown colour between the teeth of the comb",
+  Lab("fig3", { h: 440, foot: true, label: "A laser of unknown colour between the teeth of the comb",
     say: (s) => { const q = near(s.f); return "A rough meter reads " + (s.f / 1000).toFixed(3) + " terahertz. The beat with the nearest tooth is " + Math.abs(q.beat).toFixed(1) + " gigahertz." + (s.open ? " The nearest tooth is number " + q.N + "." : ""); },
     find: [["Put the laser on a tooth, so the beat all but vanishes.", (s) => Math.abs(near(s.f).beat) < 1], ["Find where the beat is as large as it can be.", (s) => Math.abs(near(s.f).beat) > 31.9]],
     controls: [{ name: "f", label: "Colour of the unknown laser", min: 193300, max: 193500, step: 0.1, value: 193417.5, show: (v) => "about " + (v / 1000).toFixed(3) + " THz" },
@@ -66,8 +66,8 @@
       k.line([[X(s.f), base], [X(s.f), 120]], k.red, 4);
       k.text("unknown laser", X(s.f), 108, { align: "center", c: k.red, bold: true });
       if (Math.abs(q.beat) > 0.05) { k.line([[X(q.tooth), 200], [X(s.f), 200]], k.ink, 2); for (const f of [q.tooth, s.f]) k.line([[X(f), 190], [X(f), 210]], k.ink, 2); }
-      k.text("beat " + Math.abs(q.beat).toFixed(1) + " GHz", x0, 34, { bold: true, size: 28 });
-      k.text("slow enough to count", x0, 62, { c: k.soft, size: 18 });
+      k.foot("beat " + Math.abs(q.beat).toFixed(1) + " GHz", ["slow enough to count", k.soft]);
+
       for (const f of [193300, 193400, 193500]) { k.line([[X(f), base], [X(f), base + 6]], k.soft, 1.5); k.text((f / 1000).toFixed(1), X(f), base + 28, { align: "center", c: k.soft, size: 18 }); }
       k.text("frequency (THz). Violet: the comb's teeth, 65.8 GHz apart", x1, base + 56, { align: "right", c: k.soft, size: 18 });
       k.text("tooth N is at 13.8 GHz + N × 65.8 GHz", x1, 34, { align: "right", bold: true });

@@ -57,11 +57,11 @@
     const out = (dx, dy, r, grow) => { const a = r + 6, b = r + 38, p = [cx + dx * a, cy + dy * a], q = [cx + dx * b, cy + dy * b]; if (grow) k.arrow(...p, ...q, k.ink, 3.5); else k.arrow(...q, ...p, k.ink, 3.5); };
     if (Math.abs(e) > 1e-9) { out(1, 0, R * fa, e > 0); out(-1, 0, R * fa, e > 0); out(0, 1, R * fb, e < 0); out(0, -1, R * fb, e < 0); }
     else k.text(s.P ? "the circle stays a circle" : "no weight, no change", 680, 404, { align: "center", bold: true, size: 20 });
-    k.text("along the bar: " + millionths(e) + " millionths", 890, 444, { align: "right", bold: true, size: 19 });
-    k.text("across it: " + millionths(-B.nu * e) + " millionths", 890, 468, { align: "right", c: k.soft, size: 18 });
+    k.foot("along the bar: " + millionths(e) + " millionths", ["across it: " + millionths(-B.nu * e) + " millionths", k.soft]);
+
   }
 
-  Lab("fig1", { h: 480, label: "A loaded bar with a strain gauge under it, and the gauge's spot drawn large",
+  Lab("fig1", { h: 450, foot: true, label: "A loaded bar with a strain gauge under it, and the gauge's spot drawn large",
     say: (s) => "A " + BAR[s.m].name + " bar carries " + s.P + " newtons. The gauge is " + s.x + " centimetres from the left wall. " + (Math.abs(strain(s)) < 1e-12 ? "The spot keeps its shape." : "Along the bar the spot is " + (strain(s) > 0 ? "stretched" : "squeezed") + " by " + millionths(Math.abs(strain(s))).slice(1) + " millionths, so the circle is an oval."),
     find: [["Find a spot where the loaded bar leaves the circle a circle.", (s) => s.P > 0 && Math.abs(strain(s)) < 1e-12], ["Find a spot where the underside is squeezed along the bar.", (s) => strain(s) < -1e-12]],
     controls: [{ name: "m", label: "Bar", options: ["Steel", "Aluminium", "Rubber"], value: 0 },

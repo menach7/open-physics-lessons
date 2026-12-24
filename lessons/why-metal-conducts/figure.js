@@ -98,8 +98,8 @@
     const name = (str, x, y, o) => k.text(str, x, y, { c: k.soft, size: 18, align: "center", ...o });
     name("lamp", 170, 30); name("current", 116, 268, { align: "left" }); name("battery", 170, 462); name("−", 112, 394, { c: k.ink, bold: true, size: 22 }); name("+", 228, 394, { c: k.ink, bold: true, size: 22 });
     name((s.m === 2 ? "pure silicon" : NAMES[s.m].toLowerCase()) + " rod", 280, 320, { align: "right", c: k.ink, bold: true }); name(s.m === 2 ? "in clamps, at " + s.c + " °C" : "in clamps", 280, 344, { align: "right" });
-    k.text(state(s), 170, 500, { align: "center", bold: true });
-    k.text(s.m === 0 ? "Its electrons are free to drift." : s.m === 1 ? "No electron is free to move." : glow(s) < 0.1 ? "Too few free electrons." : "Heat has freed many electrons.", 170, 526, { align: "center", c: k.soft, size: 18 });
+    k.foot(state(s), [s.m === 0 ? "Its electrons are free to drift." : s.m === 1 ? "No electron is free to move." : glow(s) < 0.1 ? "Too few free electrons." : "Heat has freed many electrons.", k.soft]);
+
     Lab.parts.frame(k, [290, 236, 318, 268], [X - R * 0.5, Y - R * 0.866], [X - R * 0.5, Y + R * 0.866]);
   }
 
@@ -116,7 +116,7 @@
     word(s.m === 1 ? "gap 9 eV" : "gap 1.1 eV", top - gap / 2 + 6, { bold: true });
   }
 
-  Lab("fig1", { h: 540, animate: true, label: "A rod of copper, glass or silicon in a lamp's circuit, and the atoms inside it",
+  Lab("fig1", { h: 514, foot: true, animate: true, label: "A rod of copper, glass or silicon in a lamp's circuit, and the atoms inside it",
     say: (s) => [
       "Copper rod. The lamp is bright: " + reads(s) + ". In the copper each atom has given one electron to the whole rod, and they drift towards the battery's plus end. Its ladder: one band, half full.",
       "Glass rod. The lamp stays dark: less than a millionth of a millionth of an ampere. Silicon and oxygen atoms in an irregular net. Every electron is held in a bond. Its ladder: a full band, a gap of about 9 electronvolts, an empty band.",
@@ -134,7 +134,7 @@
       ladder(k, s);
     } });
 
-  Lab("fig2", { h: 520, label: "Levels of a row of atoms spread into bands",
+  Lab("fig2", { h: 492, foot: true, label: "Levels of a row of atoms spread into bands",
     say: (s) => { const gap = A[1] - 2 * beta(1, s.a) - A[0] - 2 * beta(0, s.a); return s.N + (s.N === 1 ? " atom" : " atoms " + s.a.toFixed(3) + " nanometres apart") + ", " + (s.e ? "two electrons" : "one electron") + " from each. " + (s.N === 1 ? "Two sharp levels. " : "Each sharp level has become " + s.N + ". ") + (s.N < 8 ? "Too few atoms to call it a solid." : !s.e ? "The lower band is half full, so it conducts." : gap > 0 ? "The lower band is full, with a gap of " + gap.toFixed(1) + " electronvolts above it. It does not conduct." : "The two bands overlap, so it conducts."); },
     find: [["Build an insulator with a gap of more than 5 eV.", (s) => s.N >= 8 && s.e && A[1] - 2 * beta(1, s.a) - A[0] - 2 * beta(0, s.a) > 5], ["Make a solid conduct with two electrons from each atom.", (s) => s.N >= 8 && s.e && A[1] - 2 * beta(1, s.a) < A[0] + 2 * beta(0, s.a)]],
    
@@ -148,7 +148,7 @@
       all.forEach((E, i) => { const n = Math.max(0, Math.min(2, full - 2 * i)); k.line([[620, p.Y(E)], [820, p.Y(E)]], n ? k.red : k.soft, n ? (s.N > 12 ? 3 : 5) : 1.5); });
       k.text("filled", 830, p.Y(all[0]) + 6, { size: 17 }); k.text("empty", 830, p.Y(all[all.length - 1]) + 6, { size: 17, c: k.soft });
       const bottom2 = A[1] - 2 * beta(1, s.a), top1 = A[0] + 2 * beta(0, s.a), metal = s.e === 0 || bottom2 < top1;
-      k.text(s.N < 8 ? "Too few atoms to call it a solid" : metal ? "Free places right above: it conducts" : "Full band, gap of " + (bottom2 - top1).toFixed(1) + " eV: it does not", 450, 508, { align: "center", bold: true, size: 22 });
+      k.foot(s.N < 8 ? "Too few atoms to call it a solid" : metal ? "Free places right above: it conducts" : "Full band, gap of " + (bottom2 - top1).toFixed(1) + " eV: it does not");
     } });
 
   Lab("fig3", { h: 430, label: "Share of electrons that heat lifts across a gap",

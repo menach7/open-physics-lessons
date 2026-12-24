@@ -20,7 +20,7 @@
     else { for (let i = 0; i <= 240; i++) { const f = (i / 120 - 1) * span, v = line(s, f); top = Math.max(top, v); pts.push([f, v]); } for (const p of pts) p[1] /= top; }
     return pts; };
 
-  Lab("fig1", { h: 560, animate: true, label: "A gas lamp, a slit, a grating and a screen with one bright line; atoms flying and knocking in the lamp; the line of the whole gas",
+  Lab("fig1", { h: 560, foot: true, animate: true, label: "A gas lamp, a slit, a grating and a screen with one bright line; atoms flying and knocking in the lamp; the line of the whole gas",
     say: (s) => "A " + GAS[s.m].name + " lamp at " + s.T + " kelvin. The line is " + size(total(s)) + " wide.",
     find: [["Which gas gives the narrowest line? Choose it, at 300 K, with few atoms in it: a thin gas.", (s) => s.m === 3 && Math.abs(s.T - 300) <= 20 && +s.d < 0.15],
       ["A thin gas of sodium at 800 K gives a line about 2.2 GHz wide. Cool it until the line is half as wide.", (s) => s.m === 2 && +s.d < 0.15 && Math.abs(s.T - 200) <= 10]],
@@ -60,7 +60,7 @@
         const xs = Array.from({ length: 501 }, (_, n) => -span + 2 * span * n / 500).concat(Math.abs(f) <= span ? [f] : []).sort((a, b) => a - b);
         k.line(xs.map((x) => [g.X(x), g.Y(h * 0.45 * w * w / ((x - f) ** 2 + w * w))]), i > 4 ? k.violet : i < 4 ? k.red : k.soft, 1.2); }
       k.line(profile(s, span).map(([f, val]) => [g.X(f), g.Y(val)]), col(1), 4);
-      k.text("the line is " + size(W) + " wide", 685, 550, { align: "center", bold: true, size: 21 });
+      k.foot("the line is " + size(W) + " wide");
     } });
 
   /* ---- fig2: one atom's wave, dying and knocked ---- */

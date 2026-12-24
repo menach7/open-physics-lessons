@@ -67,7 +67,7 @@
     } });
 
   const g = (x) => (x < 1e-6 ? 1 : x / Math.expm1(x));
-  Lab("fig2", { h: 480, label: "The energy steps of one swing of light and how often each is found",
+  Lab("fig2", { h: 424, foot: true, label: "The energy steps of one swing of light and how often each is found",
     say: (s) => { const hf = HC / (1000 * 10 ** s.l), x = hf / (kB * s.T); return "Wavelength " + (10 ** s.l).toPrecision(2) + " micrometres, " + s.T + " kelvin. One step is " + x.toPrecision(2) + " times k T. The mean energy is " + (g(x) < 0.001 ? "less than 0.1" : (100 * g(x)).toFixed(g(x) < 0.1 ? 1 : 0)) + " percent of what the old theory says."; },
     find: [["Put a swing to sleep: less than 1% of the old value.", (s) => g(HC / (1000 * 10 ** s.l) / (kB * s.T)) < 0.01], ["Make the old theory right to within a tenth.", (s) => g(HC / (1000 * 10 ** s.l) / (kB * s.T)) > 0.9]],
     controls: [{ name: "l", label: "Wavelength", min: -0.5, max: 1.5, step: 0.01, value: 0.3, show: (v) => (10 ** v).toPrecision(2) + " µm" }, { name: "T", label: "Temperature", min: 1000, max: 12000, step: 50, value: 5750, show: (v) => v + " K" }],
@@ -76,8 +76,8 @@
       k.line([[80, 40], [80, 410]], k.soft, 2); [0, 1, 2, 3].forEach((v) => k.text(v, 66, Y(v) + 6, { align: "right", size: 17, c: k.soft })); k.text("energy (eV)", 40, 26, { size: 17, c: k.soft });
       for (let n = 0; n * hf < 3.65; n++) { const y = Y(n * hf), P = q * Math.exp(-n * x); k.line([[90, y], [400, y]], k.line_, hf < 0.12 ? 1 : 2); if (P > 0.0015) k.line([[92, y], [92 + 300 * P / Math.max(q, 0.0001) * Math.min(1, 0.35 + q), y]], k.violet, Math.max(2, Math.min(12, 60 * hf))); }
       k.line([[90, Y(kT)], [400, Y(kT)]], k.red, 2.5, [9, 7]); k.box(208, Y(kT) - 28, 192, 25, k.paper); k.text("old theory: mean = kT", 396, Y(kT) - 9, { align: "right", size: 17, c: k.red });
-      k.text("one step: " + (hf < 0.1 ? hf.toFixed(3) : hf.toFixed(2)) + " eV", 90, 450, { size: 19 });
+      k.foot("the lumps leave " + (g(x) < 0.001 ? "less than 0.1%" : (100 * g(x)).toFixed(g(x) < 0.1 ? 1 : 0) + "%"), "one step: " + (hf < 0.1 ? hf.toFixed(3) : hf.toFixed(2)) + " eV");
       const p = k.plot({ x: 500, y: 70, w: 360, h: 270, xr: [0, 8], yr: [0, 1.05], xl: "one step ÷ kT", yl: "mean energy ÷ kT", xt: [0, 2, 4, 6, 8], yt: [0, 0.5, 1] }); k.line([[500, p.Y(1)], [860, p.Y(1)]], k.red, 2, [9, 7]); p.curve(g, k.violet); k.dot(p.X(Math.min(8, x)), p.Y(g(x)), 9, k.violet);
-      k.text("the lumps leave " + (g(x) < 0.001 ? "less than 0.1%" : (100 * g(x)).toFixed(g(x) < 0.1 ? 1 : 0) + "%"), 680, 450, { align: "center", bold: true });
+
     } });
 })();

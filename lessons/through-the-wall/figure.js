@@ -18,7 +18,7 @@
   }
   const shape = (s, T) => { const P = XS.map(() => [0, 0]); for (const [E, f] of s.parts) { const c = Math.cos(E * T), d = -Math.sin(E * T); for (let i = 0; i < P.length; i++) { P[i][0] += f[i][0] * c - f[i][1] * d; P[i][1] += f[i][0] * d + f[i][1] * c; } } return P.map(([u, v]) => [u * s.norm, v * s.norm]); };
   const say = (T) => (T > 0.1 ? (100 * T).toFixed(0) + "% get through" : "about 1 in " + Number((1 / T).toPrecision(2)).toLocaleString("en") + " get through");
-  Lab("fig1", { h: 460, animate: true, label: "A wave meets a wall and a little goes through",
+  Lab("fig1", { h: 460, foot: true, animate: true, label: "A wave meets a wall and a little goes through",
     say: (s) => (s.one ? "One electron as a lump, sent at the wall again and again. Part of it turns back and part goes on. About " + Math.round(100 * s.above) + "% of it has more energy than the wall. " : "") + "Wall 5 electronvolts high and " + s.a.toFixed(2) + " nanometres thick. Electron energy " + s.E.toFixed(2) + " electronvolts. The wave fades inside the wall, and " + say(wave(s.E, s.a).T) + ".",
     find: [["Let at least half through with an energy of 3 eV.", (s) => Math.abs(s.E - 3) < 0.06 && wave(s.E, s.a).T >= 0.5], ["Let fewer than one in a million through.", (s) => wave(s.E, s.a).T < 1e-6]],
    
@@ -35,12 +35,12 @@
       if (s.one) {
         const P = shape(s, s.T), h = P.map(([u, v]) => u * u + v * v), over = h.reduce((q, v, i) => q + (XS[i] > s.a ? v : 0), 0) * 3.9 / 420; k.line([[0, y], [900, y]], k.line_, 1.5);
         const edge = h.map((v) => 78 * Math.sqrt(v)); k.area([...XS.map((x, i) => [X(x), y - edge[i]]), ...XS.map((x, i) => [X(x), y + edge[i]]).reverse()], k.cyan, 0.28); k.line(XS.map((x, i) => [X(x), y - 78 * P[i][0]]), k.violet, 3.5);
-        k.text(Math.round(100 * over) + "% of the lump is behind the wall", 24, 34, { bold: true }); k.text(Math.round(100 * s.above) + "% of it has an energy above the wall", 24, 62, { c: k.soft, size: 18 }); k.text("5 eV wall", X(s.a / 2), 442, { align: "center", c: k.soft, size: 18 }); k.text("time " + (0.6582 * s.T).toFixed(1) + " fs", 880, 34, { align: "right", c: k.soft }); return;
+         k.text("5 eV wall", X(s.a / 2), 442, { align: "center", c: k.soft, size: 18 }); k.foot(Math.round(100 * over) + "% of the lump is behind the wall", [Math.round(100 * s.above) + "% of it has an energy above the wall", k.soft], ["time " + (0.6582 * s.T).toFixed(1) + " fs", k.soft]); return;
       }
       k.area([[X(xs[0]), 410], ...xs.map((x) => { const [p, q] = w.at(x); return [X(x), 410 - 22 * (p * p + q * q)]; }), [X(xs[700]), 410]], k.cyan, 0.45);
       const f = cis(-3 * t); k.line([[0, y], [900, y]], k.line_, 1.5);
       k.line(xs.map((x) => [X(x), y - A * mul(w.at(x), f)[0]]), k.violet, 3.5);
-      k.text(say(w.T), 24, 34, { bold: true }); k.text("5 eV wall", X(s.a / 2), 442, { align: "center", c: k.soft, size: 18 }); k.arrow(24, 60, 104, 60, k.soft, 3);
+      k.foot(say(w.T)); k.text("5 eV wall", X(s.a / 2), 442, { align: "center", c: k.soft, size: 18 }); k.arrow(24, 60, 104, 60, k.soft, 3);
     } });
 
   Lab("fig2", { h: 440, label: "A tunnelling microscope: its tip over a metal surface, the gap enlarged, and the current against the gap",

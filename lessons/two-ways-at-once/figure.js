@@ -106,13 +106,13 @@
     } });
 
   const gapmm = (s) => 1.22643 / Math.sqrt(s.V) / s.d * 1000;           // stripe spacing in mm on a screen 1 m away
-  Lab("fig2", { h: 330, label: "Stripes on a screen one metre away",
+  Lab("fig2", { h: 330, foot: true, label: "Stripes on a screen one metre away",
     say: (s) => "Electrons pushed by " + s.V + " volts have a wavelength of " + (1226.43 / Math.sqrt(s.V)).toFixed(0) + " picometres. With slits " + s.d + " nanometres apart, the stripes are " + gapmm(s).toFixed(2) + " millimetres apart.",
     find: [["Make the stripes 1 mm apart, wide enough to see by eye.", (s) => Math.abs(gapmm(s) - 1) < 0.04], ["Double the voltage. By how much do the stripes close up?", (s) => s.V >= 1200]],
     controls: [{ name: "V", label: "Push on the electrons", min: 50, max: 3000, step: 10, value: 600, show: (v) => v + " V" }, { name: "d", label: "Slits apart", min: 100, max: 500, step: 2, value: 272, show: (v) => v + " nm" }],
     draw(k, s) {
       const w = gapmm(s), lam = 1.22643 / Math.sqrt(s.V), X = (x) => 450 + x * 105;            // x in mm, from -4 to 4
-      k.text("wavelength " + (1000 * lam).toFixed(0) + " pm", 30, 34, { bold: true }); k.text("stripes " + w.toFixed(2) + " mm apart", 870, 34, { bold: true, align: "right" });
+      k.text("wavelength " + (1000 * lam).toFixed(0) + " pm", 30, 34, { bold: true }); k.foot("stripes " + w.toFixed(2) + " mm apart");
       k.box(30, 60, 840, 150, k.wash);
       k.shade(X(-4), 60, X(4) - X(-4), 150, k.violet, (u) => { const x = 8 * u - 4; return sinc(Math.PI * a * x * 1e-3 / lam) ** 2 * (1 + Math.cos(2 * Math.PI * x / w)) / 2; }, 840, { on: k.wash });
       k.line([[30, 250], [870, 250]], k.soft, 1.5); for (let v = -4; v <= 4; v++) { k.line([[X(v), 244], [X(v), 256]], k.soft, 1.5); k.text(String(v), X(v), 280, { c: k.soft, size: 17, align: "center" }); }

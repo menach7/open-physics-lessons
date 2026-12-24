@@ -10,7 +10,7 @@
   const colour = (f) => (f > 0.02 ? "rgb(110, 90, 230)" : f < -0.02 ? "rgb(225, 60, 80)" : "rgb(140, 140, 170)");
   const words = (n) => (n === 0 ? "no colour: the laser is dark" : n === 1 ? "1 colour" : n + " colours");
 
-  Lab("fig1", { h: 560, animate: true, label: "A gas tube between two mirrors and a colour meter; the waves that fit between the mirrors; and the gain, the loss and the colours that fit",
+  Lab("fig1", { h: 546, foot: true, animate: true, label: "A gas tube between two mirrors and a colour meter; the waves that fit between the mirrors; and the gain, the loss and the colours that fit",
     say: (s) => "Mirrors " + s.L + " centimetres apart, gain " + (+s.r).toFixed(2) + " times the loss: " + words(lasing(s, +s.L).length) + ".",
     find: [["Make the laser shine in exactly one colour.", (s) => lasing(s, +s.L).length === 1],
       ["Make it shine in exactly four colours.", (s) => lasing(s, +s.L).length === 4]],
@@ -48,7 +48,7 @@
       k.line([[g.X(-2.5), g.Y(1)], [g.X(2.5), g.Y(1)]], k.ink, 2, [7, 5]); k.text("loss", g.X(2.45), g.Y(1) - 8, { align: "right", size: 16 });
       k.text("gas gain", g.X(-2.4), g.Y(2.85), { size: 16, c: k.soft });
       for (const f of run) { k.line([[g.X(f), g.Y(0)], [g.X(f), g.Y(+s.r * bell(f))]], colour(f), 4); k.dot(g.X(f), g.Y(+s.r * bell(f)), 5, colour(f)); }
-      k.text(words(run.length), 640, 550, { align: "center", bold: true, size: 21 });
+      k.foot(words(run.length));
     } });
 
   /* ---- fig2: what the light does to the gain ---- */
@@ -59,7 +59,7 @@
     const d = above.map((f) => r * bell(f) - 1);
     for (let n = 0; n < 30; n++) above.forEach((f, i) => { d[i] = Math.max(0, r * bell(f) - 1 - above.reduce((v, q, j) => v + (j === i ? 0 : d[j] * hole(f - q)), 0)); });
     return { run: above, gain: (f) => r * bell(f) - above.reduce((v, q, j) => v + d[j] * hole(f - q), 0) }; };
-  Lab("fig2", { h: 420, label: "The gain before and after the laser light has used it, for atoms that are all alike and for a gas",
+  Lab("fig2", { h: 398, foot: true, label: "The gain before and after the laser light has used it, for atoms that are all alike and for a gas",
     say: (s) => (s.kind ? "A gas" : "All atoms alike") + ", pumping " + (+s.r).toFixed(2) + ": " + words(state(s).run.length) + ".",
     find: [["With all atoms alike, pump to 2.5 or more, and count the colours.", (s) => s.kind === 0 && +s.r >= 2.5],
       ["In the gas, burn exactly three holes.", (s) => s.kind === 1 && state(s).run.length === 3]],
@@ -74,7 +74,7 @@
       g.curve(st.gain, "rgb(235, 130, 40)", 3.5, null, 800);
       k.line([[g.X(-2), g.Y(1)], [g.X(2), g.Y(1)]], k.ink, 2, [7, 5]); k.text("loss", g.X(1.96), g.Y(1) - 8, { align: "right", size: 16 });
       for (const f of st.run) { k.line([[g.X(f), g.Y(0)], [g.X(f), g.Y(1)]], colour(f), 4); k.dot(g.X(f), g.Y(1), 6, colour(f)); }
-      k.text(words(st.run.length), 450, 382, { align: "center", bold: true, size: 22 });
-      k.text("grey dashes: the gain with no laser light. orange: what is left while it shines", 450, 408, { align: "center", c: k.soft, size: 16 });
+      k.foot(words(st.run.length));
+      k.text("grey dashes: the gain with no laser light. orange: what is left while it shines", 450, 382, { align: "center", c: k.soft, size: 16 });
     } });
 })();

@@ -11,7 +11,7 @@
   const why = (a, b, p) => (a === b ? "One state on its own never leans: dark" : p.z ? "It shines: the centre goes up and down" : p.r ? "It shines: the centre goes round" :
     "Dark: " + (S[a][1] === S[b][1] ? "ℓ does not change" : Math.abs(S[a][1] - S[b][1]) > 1 ? "ℓ changes by two" : "m changes by two"));
 
-  Lab("fig1", { h: 520, animate: true, warm: 0.4, label: "Two angular states mixed, seen from the side and from above",
+  Lab("fig1", { h: 452, foot: true, animate: true, warm: 0.4, label: "Two angular states mixed, seen from the side and from above",
     say: (s) => names[s.a] + " mixed with " + names[s.b] + ". " + why(s.a, s.b, s.p) + ".",
     find: [["Find a pair whose centre goes round.", (s) => s.p.r !== 0], ["Find two different states that stay dark together.", (s) => s.a !== s.b && !s.p.z && !s.p.r]],
    
@@ -28,8 +28,7 @@
       const g = 260; if (p.z) k.arrow(225, y, 225, y - g * p.z * C, k.red, 6); else k.dot(225, y, 6);
       const w = Math.sign(p.dm) * W * t; if (p.r) k.arrow(675, y, 675 + g * p.r * Math.cos(w), y - g * p.r * Math.sin(w), k.red, 6); else k.dot(675, y, 6);
       k.text("From the side", 225, 28, { align: "center", c: k.soft }); k.text("From above", 675, 28, { align: "center", c: k.soft });
-      k.text(why(a, b, p), 450, 478, { align: "center", bold: true, size: 24 });
-      if (p.z || p.r) k.text("swing: " + Math.abs(p.z || p.r).toFixed(3) + " out of 1", 450, 508, { align: "center", c: k.soft });
+      k.foot(why(a, b, p), p.z || p.r ? ["swing: " + Math.abs(p.z || p.r).toFixed(3) + " out of 1", k.soft] : "");
     } });
 
   /* the polar light with its height. Green at about 100 to 150 km, red from 150 km up (atoptics.co.uk, "Glowing gases: aurorae");

@@ -13,7 +13,7 @@
   const hue = (f) => { const q = add(f).map((v, c) => v / white[c]), top = Math.max(...q); return `rgb(${q.map((v) => toScreen(v / top))})`; };
   const look = (h) => (h > 25 ? "nearly white" : h > 10 ? "yellowish white" : h > 3 ? "yellow to orange" : "orange to red");
 
-  Lab("fig1", { h: 640, label: "Sunlight crossing the air",
+  Lab("fig1", { h: 592, foot: true, label: "Sunlight crossing the air",
     say: (s) => "The Sun is " + s.h + " degrees above the horizon. Its light crosses " + air(s.h).toFixed(1) + " times as much air as from straight overhead. Still in the straight beam: " + pct(left(450, s.h)) + " of the blue at 450 nanometres and " + pct(left(650, s.h)) + " of the red at 650. The Sun looks " + look(s.h) + ". Light scattered to the side by one molecule looks pale blue.",
     find: [["Let only half of the blue at 450 nm come straight to you.", (s) => Math.abs(left(450, s.h) - 0.5) < 0.02], ["Leave less than 1% of that blue in the straight beam.", (s) => left(450, s.h) < 0.01]],
     controls: [{ name: "h", label: "Height of the Sun", min: 0, max: 90, step: 0.5, value: 60, show: (v) => v + "°" }],
@@ -23,18 +23,17 @@
       const at = (d) => [O[0] + up[0] * d, O[1] + up[1] * d], direct = hue((l) => left(l, s.h)), side = hue((l) => (550 / l) ** 4), P = at(L + 30);
       k.area([...top, ...ground.slice().reverse()], k.cyan, 0.16); k.line(top, k.cyan, 1.5, [6, 8]); k.line(ground, k.soft, 3); k.text("air", 596, 168, { c: k.cyan, align: "right" });
       k.line([P, at(L)], k.ink, 5); k.line([at(L), O], k.soft, 10); k.line([at(L), O], direct, 7); k.dot(P[0], P[1], 16, direct); k.ring(P[0], P[1], 16, k.soft, 1.5); k.dot(O[0], O[1], 7, k.ink); k.text("you", O[0], O[1] + 28, { align: "center" });
-      k.text("Air on the way: " + air(s.h).toFixed(1) + " × as much as straight up", 30, 350, { bold: true });
       [[direct, "the Sun,", "seen straight"], [side, "one molecule,", "seen from the side"]].forEach(([c, a, b], i) => { const y = 50 + 120 * i; k.box(616, y, 70, 70, c); k.line([[616, y], [686, y], [686, y + 70], [616, y + 70], [616, y]], k.soft, 1.5); k.text(a, 696, y + 30, { size: 19 }); k.text(b, 696, y + 56, { size: 19 }); });
       k.text("hue only, not brightness", 616, 290, { c: k.soft, size: 17 });
-      k.text("Still straight:  450 nm " + pct(left(450, s.h)) + ",  650 nm " + pct(left(650, s.h)), 450, 392, { align: "center", bold: true, size: 22 });
-      const p = k.plot({ x: 80, y: 440, w: 780, h: 140, xr: [393, 707], yr: [0, 1], xl: "wavelength (nm)", xt: [400, 450, 500, 550, 600, 650, 700] }), w = p.X(9) - p.X(0);
+      k.foot("Still straight:  450 nm " + pct(left(450, s.h)) + ",  650 nm " + pct(left(650, s.h)), "Air on the way: " + air(s.h).toFixed(1) + " × as much as straight up");
+      const p = k.plot({ x: 80, y: 392, w: 780, h: 140, xr: [393, 707], yr: [0, 1], xl: "wavelength (nm)", xt: [400, 450, 500, 550, 600, 650, 700] }), w = p.X(9) - p.X(0);
       for (let l = 400; l <= 700; l += 10) { const v = left(l, s.h), x = p.X(l) - w / 2; k.box(x, p.Y(1), w, p.Y(v) - p.Y(1), k.soft, 0.28); k.box(x, p.Y(v), w, p.Y(0) - p.Y(v), Lab.colour(l)); }
       for (const [v, n] of [[0, "0"], [0.5, "50%"], [1, "100%"]]) k.text(n, 70, p.Y(v) + 6, { c: k.soft, size: 17, align: "right" });
-      k.text("colour: still in the straight beam.  Grey: scattered away.", 80, 426, { c: k.soft, size: 18 });
+      k.text("colour: still in the straight beam.  Grey: scattered away.", 80, 378, { c: k.soft, size: 18 });
     } });
 
   const swing = (l) => 16 / (1 - (100 / l) ** 2), power = (l) => (700 / l) ** 4, pol = (a) => Math.sin(a * D) ** 2 / (1 + Math.cos(a * D) ** 2);
-  Lab("fig2", { h: 530, animate: true, label: "One molecule scattering light",
+  Lab("fig2", { h: 488, foot: true, animate: true, label: "One molecule scattering light",
     say: (s) => "Light of " + s.l + " nanometres shakes the electron. It is scattered " + power(s.l).toFixed(1) + " times as strongly as light of 700 nanometres. You look at " + s.a + " degrees from the beam. There the light is " + Math.round(100 * pol(s.a)) + " percent polarised.",
     find: [["Choose a colour that is scattered at least 5 times as strongly as 700 nm.", (s) => power(s.l) >= 5], ["Look from where the light is fully polarised.", (s) => s.a === 90]],
     controls: [{ name: "l", label: "Wavelength", min: 400, max: 700, step: 5, value: 600, show: (v) => v + " nm" }, { name: "a", label: "Angle you look from", min: 0, max: 180, step: 5, value: 40, show: (v) => v + "°" }],
@@ -51,6 +50,6 @@
       p.curve(power, k.gold); k.dot(p.X(s.l), p.Y(power(s.l)), 9, c); k.text(power(s.l).toFixed(1) + " × as much as 700 nm", 850, 90, { align: "right", bold: true });
       k.text("Light that reaches you, from the electron swinging", 30, 380, { bold: true });
       [["in and out of the page", 1], ["up and down the page", share]].forEach(([n, v], i) => { const y = 418 + 36 * i; k.text(n, 30, y, { size: 19 }); k.box(290, y - 16, 470, 20, k.wash); k.box(290, y - 16, 470 * v, 20, k.violet); k.text(v.toFixed(2), 780, y, { size: 19 }); });
-      k.text("Polarised: " + Math.round(100 * pol(s.a)) + "%", 30, 505, { bold: true, size: 26 });
+      k.foot("Polarised: " + Math.round(100 * pol(s.a)) + "%");
     } });
 })();

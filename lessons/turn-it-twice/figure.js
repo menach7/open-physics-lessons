@@ -15,7 +15,7 @@
       if (sg > 0) { const c = at(0, 0); k.dot(c[0], c[1], 7, k.paper); }
     }
   }
-  Lab("fig1", { h: 470, animate: true, label: "The same two turns in opposite order",
+  Lab("fig1", { h: 436, foot: true, animate: true, label: "The same two turns in opposite order",
     say: (s) => "Two boxes each make two turns of " + s.a + " degrees, in opposite order. They end up " + (apart(s.a * Math.PI / 180) * 180 / Math.PI).toFixed(1) + " degrees apart.",
     find: [["Make the two results less than 2° apart.", (s) => apart(s.a * Math.PI / 180) * 180 / Math.PI < 2]],
    
@@ -32,7 +32,7 @@
         k.text("First " + one + ", then " + two, cx, 30, { align: "center", bold: true });
         k.text(stage === "start" ? "" : stage === "result" ? "result" : "turning about the " + axis + " axis", cx, 420, { align: "center", c: k.soft });
       });
-      k.text("The two results are " + (apart(a) * 180 / Math.PI).toFixed(1) + "° apart", 450, 460, { align: "center", bold: true });
+      k.foot("The two results are " + (apart(a) * 180 / Math.PI).toFixed(1) + "° apart");
     } });
 
   Lab("fig2", { h: 400, label: "Mismatch against the size of the turns",

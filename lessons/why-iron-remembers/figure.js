@@ -9,7 +9,7 @@
     }
   }
   const field = (s) => (s.how ? 1.2 * Math.sin(s.ph) : s.h);
-  Lab("fig1", { h: 420, animate: true, warm: 0.6, label: "An iron bar in a coil over a flame, and a model of the patches inside it",
+  Lab("fig1", { h: 420, foot: true, animate: true, warm: 0.6, label: "An iron bar in a coil over a flame, and a model of the patches inside it",
     say: (s) => (s.how ? "The field is being swept back and forth." : "The field is " + s.h.toFixed(2) + ".") + " The temperature is " + s.T + " percent of the Curie temperature. On average the sheet is " + Math.round(100 * Math.abs(s.m)) + " percent " + (s.m >= 0 ? "up" : "down") + ". " + (s.T < 100 ? "Patches hold together." : s.T > 100 ? "There is no lasting order." : ""),
     find: [["Line up more than 90% and then keep it with the field at zero.", (s) => !s.how && Math.abs(s.h) < 0.01 && Math.abs(s.m) > 0.9], ["Sweep the field and draw an open loop.", (s) => s.how && s.T <= 85 && s.path.length > 600]],
    
@@ -49,13 +49,13 @@
       name("flame", BX - 36, 370, { align: "right" }); name(Math.round(K) + " K", BX, 406, { bold: true, c: k.ink, size: 20 });
       /* the model: the sheet of tiny magnets, and its average against the field */
       Lab.parts.frame(k, [BX - 24, 176, BX + 24, 214], [268, 8], [268, 412]);
-      k.line([[268, 8], [896, 8], [896, 412], [268, 412], [268, 8]], k.soft, 1.5);
+      k.line([[268, 8], [896, 8], [896, 346], [268, 346], [268, 8]], k.soft, 1.5);
       k.text("a model of the patches inside", 282, 36, { bold: true });
       k.box(282, 52, 384, 240, k.wash); k.g.fillStyle = k.violet; for (let i = 0; i < N; i++) if (s.a[i] > 0) k.g.fillRect(282 + (i % W) * 4, 52 + Math.floor(i / W) * 4, 4, 4);
       const p = k.plot({ x: 718, y: 62, w: 160, h: 230, xr: [-1.25, 1.25], yr: [-1.05, 1.05], xl: "field", yl: "magnetism", xt: [-1, 0, 1], yt: [-1, 0, 1] });
       k.line([[p.X(0), 62], [p.X(0), 292]], k.line_, 1.5); if (s.path.length > 1) k.line(s.path.map(([h, m]) => [p.X(h), p.Y(m)]), k.violet, 2.5);
       k.dot(p.X(h), p.Y(s.m), 8, k.red);
-      k.text("Average: " + (100 * Math.abs(s.m)).toFixed(0) + "% " + (Math.abs(s.m) < 0.005 ? "" : s.m > 0 ? "up" : "down"), 282, 366, { bold: true, size: 22 }); k.text(s.T < 100 ? "below the Curie temperature: patches hold together" : s.T > 100 ? "above it: no lasting order" : "right at the Curie temperature", 282, 394, { c: k.soft, size: 18 });
+      k.foot("Average: " + (100 * Math.abs(s.m)).toFixed(0) + "% " + (Math.abs(s.m) < 0.005 ? "" : s.m > 0 ? "up" : "down"), [s.T < 100 ? "below the Curie temperature: patches hold together" : s.T > 100 ? "above it: no lasting order" : "right at the Curie temperature", k.soft]);
     } });
 
   const exact = (t) => (t >= 1 ? 0 : (1 - Math.sinh(2 / (t * Tc)) ** -4) ** 0.125), mean = (t) => { if (t >= 1) return 0; let lo = 1e-6, hi = 1; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (Math.tanh(m / t) > m) lo = m; else hi = m; } return lo; };

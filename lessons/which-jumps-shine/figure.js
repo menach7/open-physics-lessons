@@ -11,7 +11,7 @@
   const why = (a, b, p) => (a === b ? "One state on its own never leans: dark" : p.z ? "It shines: the centre goes up and down" : p.r ? "It shines: the centre goes round" :
     "Dark: " + (S[a][1] === S[b][1] ? "ℓ does not change" : Math.abs(S[a][1] - S[b][1]) > 1 ? "ℓ changes by two" : "m changes by two"));
 
-  Lab("fig1", { h: 452, foot: true, animate: true, warm: 0.4, label: "Two angular states mixed, seen from the side and from above",
+  Lab("fig1", { split: 451, h: 452, foot: true, animate: true, warm: 0.4, label: "Two angular states mixed, seen from the side and from above",
     say: (s) => names[s.a] + " mixed with " + names[s.b] + ". " + why(s.a, s.b, s.p) + ".",
     find: [["Find a pair whose centre goes round.", (s) => s.p.r !== 0], ["Find two different states that stay dark together.", (s) => s.a !== s.b && !s.p.z && !s.p.r]],
    

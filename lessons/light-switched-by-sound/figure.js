@@ -65,7 +65,7 @@
     } });
 
   /* ---- fig2: the colour. Angles drawn far larger than real ---- */
-  Lab("fig2", { h: 420, foot: true, animate: true, label: "The arrows of light and sound close into a triangle, and the two beams beat on a detector",
+  Lab("fig2", { split: 451, h: 420, foot: true, animate: true, label: "The arrows of light and sound close into a triangle, and the two beams beat on a detector",
     say: (s) => "Sound of " + s.f + " megahertz running " + (s.a ? "away from" : "towards") + " the light makes the new beam " + (s.a ? "lower" : "higher") + " by " + s.f + " megahertz.",
     find: [["Make the light lower by 100 MHz.", (s) => s.a === 1 && s.f === 100]],
     controls: [{ name: "a", label: "Sound runs", options: ["Towards the light", "Away from it"], value: 0 },

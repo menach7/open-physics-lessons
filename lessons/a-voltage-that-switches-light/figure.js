@@ -61,7 +61,7 @@
   const BITS = [1, 0, 1, 1, 0];
   const volt = (s, bit) => +s.b + (bit ? 0.5 : -0.5) * s.sw;
   const light = (V) => Math.pow(Math.cos(Math.PI * V / (2 * VP)), 2);
-  Lab("fig2", { h: 470, label: "The curve of light against voltage, the voltage in time, and the light in time",
+  Lab("fig2", { split: 382, h: 470, label: "The curve of light against voltage, the voltage in time, and the light in time",
     say: (s) => "A 1 comes out " + Math.round(100 * light(volt(s, 1))) + " percent bright and a 0 " + Math.round(100 * light(volt(s, 0))) + " percent bright.",
     find: [["Write clean bits: every 1 bright and every 0 dark.", (s) => light(volt(s, 1)) > 0.97 && light(volt(s, 0)) < 0.03],
       ["Turn the message upside down: every 0 bright and every 1 dark.", (s) => light(volt(s, 0)) > 0.97 && light(volt(s, 1)) < 0.03]],

@@ -70,7 +70,7 @@
   /* ---- fig2: finding the tilt for a 5 mm crystal ---- */
   const L = 5000, angle = (s) => +s.c + +s.f;
   const out = (a) => { const x = 2 * Math.PI * (green(a) - N1) / 1.064 * L; return Math.abs(x) < 1e-6 ? 1 : (Math.sin(x) / x) ** 2; };
-  Lab("fig2", { h: 420, label: "The index of the infrared and of the green against the tilt, and the green from a 5 millimetre crystal near the crossing",
+  Lab("fig2", { split: 451, h: 420, label: "The index of the infrared and of the green against the tilt, and the green from a 5 millimetre crystal near the crossing",
     say: (s) => "Tilt " + angle(s).toFixed(3) + " degrees: " + Math.round(100 * out(angle(s))) + " percent of the most green.",
     find: [["Hit the peak: more than 95% of the most green.", (s) => out(angle(s)) > 0.95],
       ["Just off the peak, find a tilt where the green is gone again.", (s) => Math.abs(angle(s) - PEAK) < 0.2 && Math.abs(angle(s) - PEAK) > 0.04 && out(angle(s)) < 0.01]],

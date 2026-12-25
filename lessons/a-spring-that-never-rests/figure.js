@@ -31,7 +31,7 @@
     } });
 
   const eV = (m) => m[2] * 1.239842e-4, up = (s) => Math.exp(-eV(M[s.m]) / (8.61733e-5 * s.T));
-  Lab("fig2", { h: 440, label: "Molecules shared out among their steps",
+  Lab("fig2", { split: 526, h: 440, label: "Molecules shared out among their steps",
     say: (s) => { const m = M[s.m]; return m[0] + " at " + s.T + " kelvin. One step is " + eV(m).toFixed(3) + " electronvolts, or light of " + (1e4 / m[2]).toFixed(1) + " micrometres" + (s.m === 0 || s.m === 3 ? ", but it takes in none. " : ". ") + (100 * (1 - up(s))).toFixed(up(s) < 0.001 ? 2 : 0) + " percent are on the lowest step. The atoms tremble by " + (100 * jit(m) / m[3]).toFixed(1) + " percent of their distance."; },
     find: [["Find a molecule with a third of its members above the lowest step at room temperature.", (s) => Math.abs(s.T - 300) <= 20 && up(s) > 0.3], ["Heat carbon monoxide until one in ten has climbed.", (s) => s.m === 2 && Math.abs(up(s) - 0.1) < 0.012]],
     controls: [{ name: "m", label: "Molecule", options: M.map((q) => q[0]), value: 2 }, { name: "T", label: "Temperature", min: 20, max: 3000, step: 10, value: 300, show: (v) => v + " K" }],

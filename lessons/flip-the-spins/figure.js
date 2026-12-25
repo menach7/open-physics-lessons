@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   const kick = (R, g) => 4 * 1.7e6 / (g * 8.794e10 * 7870 * (R * 1e-3) ** 2) * 180 / Math.PI;       // degrees per second, radius in mm
-  Lab("fig1", { h: 560, animate: true, label: "An iron rod turns when its magnetism is reversed",
+  Lab("fig1", { h: 560, split: 512, animate: true, label: "An iron rod turns when its magnetism is reversed",
     say: (s) => "Rod of radius " + s.R.toFixed(1) + " millimetres, " + ["magnetised down", "magnetised up", "flipped in step with its swing"][s.how] + ". It is turned by " + Math.round(s.f) + " degrees on screen, sixty times more than in life. Whatever angular momentum the electrons lose, the rod and its thread gain.",
     find: [["Flip in step until the rod swings past 60°.", (s) => s.how === 2 && Math.abs(s.f) > 60]],
    
@@ -30,7 +30,7 @@
         const col = [1, 2, 0, 1, 2, 3, 0, 1, 2, 3, 1, 2][i], row = [0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3][i], X = cx - 54 + 36 * col, Y = cy - 54 + 36 * row, up = s.M < -1 + (turnAt + 0.5) / 6 ? 1 : -1;
         k.arrow(X, Y + 14 * up, X, Y - 14 * up, k.cyan, 4);
       });
-      k.text("a small piece, enlarged:", cx, 374, { align: "center", c: k.soft, size: 18 }); k.text("its electrons' spins", cx, 398, { align: "center", c: k.soft, size: 18 });
+      k.text("a small piece, enlarged:", cx - 10, 374, { align: "center", c: k.soft, size: 18 }); k.text("its electrons' spins", cx - 10, 398, { align: "center", c: k.soft, size: 18 });
       const one = 60 * kick(s.R, 1.92), S = -s.M, J = 70;
       k.text("angular momentum, up or down", 520, 70, { c: k.soft });
       [["electrons", S * J, k.cyan], ["rod and thread", (s.M + 1) * J, k.red]].forEach(([n, v, c], i) => { const X = 580 + 170 * i; k.text(n, X, 400, { align: "center" }); if (Math.abs(v) > 6) k.arrow(X, 230, X, 230 - v, c, 8); else k.dot(X, 230, 5, c); });

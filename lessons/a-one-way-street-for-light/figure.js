@@ -56,7 +56,7 @@
 
   /* ---- fig2: angle against field, and what leaks back (TGG) ---- */
   const ang = (s) => turn(0, +s.B, +s.L);
-  Lab("fig2", { h: 420, foot: true, label: "The turn against the field, and the share of light passing forward and leaking back",
+  Lab("fig2", { split: 451, h: 420, foot: true, label: "The turn against the field, and the share of light passing forward and leaking back",
     say: (s) => "Field " + (+s.B).toFixed(3) + " tesla, length " + s.L + " millimetres: turn " + ang(s).toFixed(1) + " degrees, leak back " + (100 * cos2(45 + ang(s))).toFixed(2) + " percent.",
     find: [["Let less than 0.1% of the light leak back.", (s) => cos2(45 + ang(s)) < 0.001],
       ["Do the same with a crystal 40 mm long.", (s) => +s.L === 40 && cos2(45 + ang(s)) < 0.001]],

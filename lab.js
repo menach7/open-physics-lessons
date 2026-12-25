@@ -5,6 +5,8 @@
    init(s): gives the figure a button that starts it from the beginning, "Start again" unless again: "..." names it.
    warm: seconds to run before the first picture. turn: true lets the reader turn a 3D picture by dragging or with the arrow keys (s.yaw, s.pitch).
    Every figure is 900 units wide. s holds the control values.
+   split: x, where nothing crosses the line x (a box along the foot may): on a phone the kit paints the picture twice, what is left
+   of x above and the rest below, each filling the width, instead of letting it slide sideways. Look at it at 390 px.
    The stage follows the page: light on a light page, dark on a dark page, white on paper. So take colours from k (k.ink, k.soft,
    k.paper, k.violet, ...), never fixed ones. A thing made of copper, aluminium, steel, glass, plastic or water takes that
    colour (k.copper) and its edge (k.copperEdge); a fixed colour is only for real light and for a stuff that has its own. Strips of real colour are areas (k.area), not lines:
@@ -29,7 +31,7 @@
   const PRINT = { paper: "#ffffff", ink: "#14162b", soft: "#565b73", line: "#d5d9e6", wash: "#f2f4fa", red: "#c4122f", cyan: "#007a9e", violet: "#4b3cc9", gold: "#8a6100", green: "#1d7a46",
     orange: "#a94f00", copper: "#c4763a", copperEdge: "#8a4f22", copperLit: "#ecaa72", aluminium: "#9aa3b5", aluminiumEdge: "#5d6579", steel: "#8a8f9e", steelEdge: "#4d5263",
     glass: "#007a9e", glassEdge: "#565b73", plastic: "#e3b44c", plasticEdge: "#8a6100", water: "#4aa3c9", waterEdge: "#1f6a8a" };
-  const still = matchMedia("(prefers-reduced-motion: reduce)"), clamp = (v) => Math.max(0, Math.min(1, v)), flow = (p) => p * p * p * (p * (6 * p - 15) + 10), out = (p) => 1 - (1 - p) ** 3;
+  const still = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width: 640px)"), clamp = (v) => Math.max(0, Math.min(1, v)), flow = (p) => p * p * p * (p * (6 * p - 15) + 10), out = (p) => 1 - (1 - p) ** 3;
   const LIGHT = { ...PRINT, paper: "#f4f6fc", wash: "#e6eaf6", line: "#ccd3e6" }, page = () => (document.documentElement.dataset.theme === "dark" ? STAGE : LIGHT);
   let colours = page();
   /* A pixel for painted pictures: the page's own stage colour, tinted by a (violet) and b (cyan), each 0 to 1. */
@@ -102,7 +104,8 @@
     return bands.get(q);
   }
   /* Paint a list. shown: 0 to 1 while a figure draws itself in, line by line. */
-  function paint(g, list, shown, old) {
+  function paint(g, list, shown, old, lo = 0, hi = W) {      // lo, hi: the part that is shown, where a phone shows the picture in two
+    const home = g.getTransform().e, whole = lo === 0 && hi === W;
     const N = list.length; let near = 1; const quiet = new Set([colours.ink, colours.soft, colours.line, colours.paper, colours.wash]), glow = colours === STAGE;
     const trace = (p, part = 1) => { const n = p.length, end = (n - 1) * part, whole = Math.floor(end); g.beginPath(); for (let i = 0; i <= whole; i++) i ? g.lineTo(p[i][0], p[i][1]) : g.moveTo(p[i][0], p[i][1]); if (whole < n - 1 && end > whole) { const a = p[whole], b = p[whole + 1], f = end - whole; g.lineTo(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f); } };
     const ink = (q, w = q.w) => { g.strokeStyle = q.c; g.lineWidth = w; g.setLineDash(q.dash || []); g.lineJoin = "round"; g.lineCap = q.dash && q.dash.length ? "butt" : "round"; };
@@ -121,7 +124,7 @@
       else if (q.t === "ring") { const go = () => g.stroke(); g.beginPath(); g.arc(p[0][0], p[0][1], Math.max(0, p[1][0]), 0, 7); halo(q, go); g.globalAlpha = q.a * near; ink(q); go(); }
       else if (q.t === "arrow") { const [[x0, y0], [xe, ye]] = p, x1 = x0 + (xe - x0) * near, y1 = y0 + (ye - y0) * near, L = Math.hypot(x1 - x0, y1 - y0); if (L < 1) return; const u = (x1 - x0) / L, v = (y1 - y0) / L, h = Math.min(4.2 * q.w, 0.6 * L), go = () => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 - u * h * 0.8, y1 - v * h * 0.8); g.stroke(); };
         halo(q, go); g.globalAlpha = q.a * near; ink(q); go(); g.fillStyle = q.c; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - u * h - v * h * 0.45, y1 - v * h + u * h * 0.45); g.lineTo(x1 - u * h * 0.78, y1 - v * h * 0.78); g.lineTo(x1 - u * h + v * h * 0.45, y1 - v * h - u * h * 0.45); g.fill(); }
-      else if (q.t === "text") { g.fillStyle = q.c; g.font = q.font + q.w.toFixed(1) + "px " + q.face; g.textAlign = q.align; let x = p[0][0]; const t = g.getTransform(); if (!t.b && !t.e) { const wide = g.measureText(q.s).width, left = x - wide * ({ right: 1, center: 0.5 }[q.align] || 0); x += Math.max(2, Math.min(left, W - 2 - wide)) - left; } g.fillText(q.s, x, p[0][1]); g.textAlign = "left"; }
+      else if (q.t === "text") { g.fillStyle = q.c; g.font = q.font + q.w.toFixed(1) + "px " + q.face; g.textAlign = q.align; let x = p[0][0]; const t = g.getTransform(); if (!t.b && Math.abs(t.e - home) < 0.5 && (whole || (x >= lo && x < hi))) { const wide = g.measureText(q.s).width, left = x - wide * ({ right: 1, center: 0.5 }[q.align] || 0); x += Math.max(lo + 2, Math.min(left, hi - 2 - wide)) - left; } g.fillText(q.s, x, p[0][1]); g.textAlign = "left"; }
       else if (q.t === "set") { g[q.n] = q.n === "globalAlpha" ? q.v * near : q.v; return; }
       else { if (shown < 1 && !/save|restore|clip|Path|rect$/.test(q.t)) g.globalAlpha = /Text$/.test(q.t) ? 1 : near; g[q.t](...q.v); if (q.t === "drawImage" && q.was && old < 1) { g.globalAlpha = 1 - old; g.drawImage(q.was, ...q.v.slice(1)); } if (/^(drawImage|fill|stroke)/.test(q.t)) g.globalAlpha = 1; return; }
       g.globalAlpha = 1; g.setLineDash([]);
@@ -239,7 +242,7 @@
     }
     /* On a computer the opening figure and all its controls fit on one screen: a short window gets the picture a little smaller. */
     function fit() {
-      cv.style.maxWidth = ""; if (!host.closest(".open") || !matchMedia("(min-width: 901px)").matches) return;
+      cv.style.maxWidth = ""; if (!phone.matches) cv.style.aspectRatio = `${W} / ${tall}`; if (!host.closest(".open") || !matchMedia("(min-width: 901px)").matches) return;
       const all = [...sliders.children], was = all.map((q) => q.hidden); all.forEach((q) => { q.hidden = false; });      // room for every slider, so that nothing moves later
       const over = Math.ceil((low.children.length ? low : view).getBoundingClientRect().bottom + scrollY) - innerHeight;
       all.forEach((q, i) => { q.hidden = was[i]; });
@@ -256,12 +259,21 @@
       cv.setAttribute("aria-label", words()); clearTimeout(timer); timer = setTimeout(() => { live.textContent = news + (o.say ? o.say(s) : ""); }, 500);
     }
     function draw() {
+      // on a phone a figure with `split` is painted twice, what is left of that line above and the rest below, each filling the width
+      const room = view.clientWidth - 28, two = !!o.split && phone.matches && room > 0 && room < 560; view.classList.toggle("two-up", two); if (!two) cv.style.aspectRatio = `${W} / ${tall}`;      // before the canvas is measured
       view.tabIndex = o.turn || view.scrollWidth > view.clientWidth + 1 ? 0 : -1;    // a stop for the Tab key only when it can slide sideways
-      const px = (Math.max(cv.clientWidth, cv.clientHeight * W / tall) || 700) / W, r = Math.min(3, (devicePixelRatio || 1)) * px, w = Math.round(W * r), h = Math.round(tall * r), k = kit(H, px);
+      const parts = two ? [[0, o.split], [o.split, W]] : [[0, W]], px = two ? room / Math.max(o.split, W - o.split) : (Math.max(cv.clientWidth, cv.clientHeight * W / tall) || 700) / W;
+      const dpr = Math.min(3, (devicePixelRatio || 1)), ups = two ? parts.map(([a, b]) => dpr * room / (b - a)) : [dpr * px], w = Math.round(two ? dpr * room : W * ups[0]), k = kit(H, px);
       o.draw(k, s, t); shown.forEach((f) => f()); sliders.classList.toggle("one", [...sliders.children].filter((q) => !q.hidden).length === 1);      // one slider alone takes the width
       let list = k.list; if (from && p < 1) { if (alike(from, list)) list = blend(from, list, soft(p)); else if (pace < 0.5) { from = null; p = 1; } else if (!ghost) ghost = copy(cv); }
+      // in two parts, a strip along the bottom that has no words for one of them is left out of it
+      const strip = two && list.find((q) => q.t === "box" && q.p[0][0] < 1 && q.p[1][0] > W - 2 && q.p[0][1] + q.p[1][1] > tall - 2);
+      const ends = parts.map(([a, b]) => (strip && !list.some((q) => q.t === "text" && q.p[0][1] > strip.p[0][1] && q.p[0][0] >= a && q.p[0][0] < b) ? strip.p[0][1] : tall));
+      const tops = ends.map((_, i) => ends.slice(0, i).reduce((n, v, j) => n + v * ups[j], 0)), h = Math.round(ends.reduce((n, v, i) => n + v * ups[i], 0));
+      if (two) cv.style.aspectRatio = `${w} / ${h}`;
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, tall); paint(g, list, seen, from ? soft(p) : 1);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
+      parts.forEach(([a, b], i) => { const u = ups[i]; g.save(); g.setTransform(u, 0, 0, u, -a * u, tops[i]); if (two) { g.beginPath(); g.rect(a, 0, b - a, ends[i]); g.clip(); } paint(g, list, seen, from ? soft(p) : 1, a, b); g.restore(); });
       if (ghost && p < 1) { const u = soft(p); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = u; g.globalCompositeOperation = "destination-in"; g.fillStyle = "#000"; g.fillRect(0, 0, w, h); g.globalCompositeOperation = "lighter"; g.globalAlpha = 1 - u; g.drawImage(ghost, 0, 0, w, h); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; }
       now = list; wake();
     }

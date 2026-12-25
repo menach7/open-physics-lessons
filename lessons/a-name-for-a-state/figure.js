@@ -15,7 +15,7 @@
 
   /* ---- fig1: the room and the diagram ---- */
   const lean = (s) => Math.cos((+s.a - +s.b) * RAD / 2);
-  Lab("fig1", { h: 430, foot: true, label: "On the left an electron with its spin arrow and a magnet turned to ask about one direction. On the right the same two states as arrows of length one, at half the angle",
+  Lab("fig1", { split: 457, h: 430, foot: true, label: "On the left an electron with its spin arrow and a magnet turned to ask about one direction. On the right the same two states as arrows of length one, at half the angle",
     say: (s) => "The spin leans " + s.a + " degrees and the magnet " + s.b + " degrees. In the diagram the two arrows are " + Math.abs(s.a - s.b) / 2 + " degrees apart, the number is " + num(lean(s)) + " and the chance of yes is " + chance(lean(s)) + ".",
     find: [["Find a chance of exactly one in four.", (s) => Math.abs(s.a - s.b) === 120],
       ["Find two states that never answer “yes” to each other.", (s) => Math.abs(s.a - s.b) === 180]],

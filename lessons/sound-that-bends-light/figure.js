@@ -65,7 +65,7 @@
 
   /* ---- fig2: why one angle. Tellurium dioxide at 80 MHz, a weak sound ---- */
   const C = STUFF[0], F = 80, WEAK = 0.1 * full(C), N = 24;
-  Lab("fig2", { h: 440, foot: true, label: "The share of light bent against the tilt of the beam, and the little reflections added as arrows",
+  Lab("fig2", { split: 481, h: 440, foot: true, label: "The share of light bent against the tilt of the beam, and the little reflections added as arrows",
     say: (s) => "At a tilt of " + (+s.o).toFixed(1) + " milliradians, " + (100 * share(C, F, WEAK, s.o / 1000)).toFixed(1) + " percent of the light is bent.",
     find: [["Find the first tilt where the arrows close up into a ring.", (s) => Math.abs(s.o) <= 8 && share(C, F, WEAK, s.o / 1000) < 0.0004]],
     controls: [{ name: "o", label: "Tilt", min: -12, max: 12, step: 0.1, value: 1.5, show: (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + " mrad" }],

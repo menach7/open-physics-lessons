@@ -47,7 +47,7 @@
     k.dot(X(s.T), y, 8, k.red);
   }
 
-  Lab("fig1", { h: 540, label: "A glowing thing, its light spread out by a prism onto detectors, and how much light there is at each wavelength",
+  Lab("fig1", { split: 424, h: 540, label: "A glowing thing, its light spread out by a prism onto detectors, and how much light there is at each wavelength",
     say: (s) => { const [n1, n2] = thing(s.T); return n1.replace("a", "A") + (n2 ? " " + n2 : "") + " at " + s.T + " kelvin. The peak is at " + Math.round(peak(s.T)) + " nanometres, " + (peak(s.T) > 700 ? "in the infrared" : peak(s.T) < 400 ? "in the ultraviolet" : "in the visible part") + ". The eye can see " + part(seen(s.T)) + " of the light. One square metre sends out " + power(s.T) + "." + (s.old ? " The old theory fits long waves and grows without end for short ones." : ""); },
     find: [["Put the peak in the middle of what the eye sees.", (s) => Math.abs(peak(s.T) - 550) < 12], ["Find how much of the light of a lamp wire (2800 K) you can see.", (s) => s.T === 2800], ["Find a temperature with less than a third of the light visible, but the peak in the ultraviolet.", (s) => s.T > 7300 && seen(s.T) < 0.333]],
     controls: [{ name: "old", options: ["With lumps", "Old theory, no lumps"], value: 0 }, { name: "T", label: "Temperature", min: 1000, max: 12000, step: 50, value: 1000, show: (v) => v + " K" }],
@@ -67,7 +67,7 @@
     } });
 
   const g = (x) => (x < 1e-6 ? 1 : x / Math.expm1(x));
-  Lab("fig2", { h: 429, foot: true, label: "The energy steps of one swing of light and how often each is found",
+  Lab("fig2", { split: 451, h: 429, foot: true, label: "The energy steps of one swing of light and how often each is found",
     say: (s) => { const hf = HC / (1000 * 10 ** s.l), x = hf / (kB * s.T); return "Wavelength " + (10 ** s.l).toPrecision(2) + " micrometres, " + s.T + " kelvin. One step is " + x.toPrecision(2) + " times k T. The mean energy is " + (g(x) < 0.001 ? "less than 0.1" : (100 * g(x)).toFixed(g(x) < 0.1 ? 1 : 0)) + " percent of what the old theory says."; },
     find: [["Put a swing to sleep: less than 1% of the old value.", (s) => g(HC / (1000 * 10 ** s.l) / (kB * s.T)) < 0.01], ["Make the old theory right to within a tenth.", (s) => g(HC / (1000 * 10 ** s.l) / (kB * s.T)) > 0.9]],
     controls: [{ name: "l", label: "Wavelength", min: -0.5, max: 1.5, step: 0.01, value: 0.3, show: (v) => (10 ** v).toPrecision(2) + " µm" }, { name: "T", label: "Temperature", min: 1000, max: 12000, step: 50, value: 5750, show: (v) => v + " K" }],

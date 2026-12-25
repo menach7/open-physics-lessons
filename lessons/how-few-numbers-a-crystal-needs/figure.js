@@ -110,7 +110,7 @@
     { count: 3, title: "a cube crystal", like: "like gallium arsenide: its three axes are alike", id: (i, j) => (i < 3 && j < 3 ? (i === j ? "p11" : "p12") : i === j ? "p44" : 0) },
     { count: 2, title: "glass", like: "the same after any turn at all", id: (i, j) => (i < 3 && j < 3 ? (i === j ? "p11" : "p12") : i === j ? "p44" : 0) }];
   const X = 92, Y = 74, S = 56;
-  Lab("fig2", { h: 440, label: "The table of 36 numbers, for materials with more and less symmetry",
+  Lab("fig2", { split: 451, h: 440, label: "The table of 36 numbers, for materials with more and less symmetry",
     say: (s) => "For " + KIND[s.m].title + " the table needs " + KIND[s.m].count + " different numbers.",
     find: [["Find the material that needs three different numbers.", (s) => s.m === 2]],
     controls: [{ name: "m", label: "Material", options: ["No symmetry", "Three axes", "Cube", "Glass"], value: 0 }],

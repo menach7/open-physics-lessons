@@ -17,7 +17,7 @@
     } });
 
   const x = (s) => 0.671714 * s.B / s.T;                                       // Bohr magneton / Boltzmann constant, in K per T
-  Lab("fig2", { h: 452, label: "A hundred small magnets between field and heat",
+  Lab("fig2", { split: 451, h: 452, label: "A hundred small magnets between field and heat",
     say: (s) => "Field " + s.B.toFixed(1) + " tesla, " + s.T + " kelvin. " + (50 * (1 + Math.tanh(x(s)))).toFixed(1) + " percent point along the field and the rest against it. The material has " + (100 * Math.tanh(x(s))).toFixed(1) + " percent of its greatest magnetism.",
     find: [["Get nine in ten to follow the field.", (s) => 50 * (1 + Math.tanh(x(s))) >= 90], ["See how little happens at 300 K, even at 10 T.", (s) => s.T >= 295 && s.B === 10]],
     controls: [{ name: "B", label: "Field", min: 0, max: 10, step: 0.1, value: 1, show: (v) => v.toFixed(1) + " T" }, { name: "T", label: "Temperature", min: 1, max: 300, step: 1, value: 20, show: (v) => v + " K" }],

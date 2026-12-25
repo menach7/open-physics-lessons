@@ -14,7 +14,7 @@
   const many = (n, one) => n + " " + one + (n === 1 ? "" : "s");
 
   /* ---- fig1: build a nucleus ---- */
-  Lab("fig1", { h: 430, foot: true, label: "On the left a nucleus built of the chosen protons and neutrons. On the right bars for the energy of the glue, and for what the push of the protons and an uneven mix take away, for each part",
+  Lab("fig1", { split: 409, h: 430, foot: true, label: "On the left a nucleus built of the chosen protons and neutrons. On the right bars for the energy of the glue, and for what the push of the protons and an uneven mix take away, for each part",
     say: (s) => { const q = shares(+s.Z, +s.N); return name(+s.Z, +s.N) + ": " + many(+s.Z, "proton") + " and " + many(+s.N, "neutron") + ". For each part the glue gives " + num(q.glue) + " MeV, the push takes " + num(q.push) + ", the uneven mix takes " + num(q.mix) + ". " + (q.all > 0 ? "It holds with " + num(q.all) + " MeV for each part" + (q.pair >= 0.1 ? ", with " + num(q.pair) + " of that for pairs." : ".") : +s.Z + +s.N < 2 ? "One part alone has nothing to hold on to." : "It comes apart."); },
     find: [["Build one that holds with more than 8.8 MeV for each part.", (s) => shares(+s.Z, +s.N).all > 8.8],
       ["Take only protons, ten or more. What happens?", (s) => +s.N === 0 && +s.Z >= 10]],

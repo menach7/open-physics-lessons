@@ -21,7 +21,7 @@
     g.restore();
     Lab.parts.glass(k, top);
   }
-  Lab("fig1", { h: 520, label: "A word seen twice through calcite",
+  Lab("fig1", { split: 455, h: 520, label: "A word seen twice through calcite",
     say: (s) => { const a = Math.sin((s.p - s.c) * D) ** 2; return "The crystal is turned to " + s.c + " degrees. One image stays and the other sits on a circle around it. " + (s.f ? "Through the filter at " + s.p + " degrees, the image that stays has " + Math.round(100 * a) + " percent of its light and the other " + Math.round(100 - 100 * a) + " percent." : "Both are equally bright."); },
     find: [["Make one of the two images vanish.", (s) => s.f && Math.abs(Math.sin(2 * (s.p - s.c) * D)) < 0.01], ["Put the moving image exactly below the other.", (s) => s.c === 270]],
    
@@ -39,8 +39,8 @@
       });
       g.restore();
       onPage(k, a, ex, ey, strength, block);
-      if (s.f) { g.save(); g.translate(455, 100); g.rotate(-s.p * D); k.ring(0, 0, 38, k.soft, 2); for (let y = -24; y <= 24; y += 12) k.line([[-Math.sqrt(1300 - y * y), y], [Math.sqrt(1300 - y * y), y]], k.soft, 1.5); g.restore(); k.text("filter", 455, 164, { align: "center", c: k.soft, size: 18 }); }
-      k.box(0, 472, 900, 48, k.wash); k.dot(34, 496, 8, k.violet); k.text("stays: " + (100 * (s.f ? I[0] : 1)).toFixed(0) + "%", 52, 503, { bold: true }); k.dot(334, 496, 8, k.red); k.text("walks: " + (100 * (s.f ? I[1] : 1)).toFixed(0) + "%", 352, 503, { bold: true });
+      if (s.f) { g.save(); g.translate(80, 100); g.rotate(-s.p * D); k.ring(0, 0, 38, k.soft, 2); for (let y = -24; y <= 24; y += 12) k.line([[-Math.sqrt(1300 - y * y), y], [Math.sqrt(1300 - y * y), y]], k.soft, 1.5); g.restore(); k.text("filter", 80, 164, { align: "center", c: k.soft, size: 18 }); }
+      k.box(0, 472, 900, 48, k.wash); k.dot(34, 496, 8, k.violet); k.text("stays: " + (100 * (s.f ? I[0] : 1)).toFixed(0) + "%", 52, 503, { bold: true }); k.dot(268, 496, 8, k.red); k.text("walks: " + (100 * (s.f ? I[1] : 1)).toFixed(0) + "%", 286, 503, { bold: true });
     } });
 
   Lab("fig2", { h: 500, label: "The oval that gives the two indices",

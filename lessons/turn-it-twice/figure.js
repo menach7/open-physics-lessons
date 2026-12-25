@@ -15,7 +15,7 @@
       if (sg > 0) { const c = at(0, 0); k.dot(c[0], c[1], 7, k.paper); }
     }
   }
-  Lab("fig1", { h: 436, foot: true, animate: true, label: "The same two turns in opposite order",
+  Lab("fig1", { split: 451, h: 436, foot: true, animate: true, label: "The same two turns in opposite order",
     say: (s) => "Two boxes each make two turns of " + s.a + " degrees, in opposite order. They end up " + (apart(s.a * Math.PI / 180) * 180 / Math.PI).toFixed(1) + " degrees apart.",
     find: [["Make the two results less than 2° apart.", (s) => apart(s.a * Math.PI / 180) * 180 / Math.PI < 2]],
    

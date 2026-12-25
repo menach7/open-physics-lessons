@@ -40,7 +40,7 @@
   }
   function fill(Z) { let left = Z; const n = {}; for (const [q, b] of S) { n[q] = Math.min(left, 2 * b); left -= n[q]; } if (Z === 24 || Z === 29) { n["4s"]--; n["3d"]++; } return n; }
   const arrows = (n, b) => Array.from({ length: b }, (_, i) => +(i < n) + +(i < n - b)), lone = (Z) => { const n = fill(Z); return S.reduce((s, [q, b]) => s + arrows(n[q], b).filter((x) => x === 1).length, 0); };
-  Lab("fig1", { h: 560, label: "Electrons filling the places of an atom, and the element as you would meet it",
+  Lab("fig1", { split: 451, h: 560, label: "Electrons filling the places of an atom, and the element as you would meet it",
     say: (s) => { const n = fill(s.Z); return names[s.Z - 1] + ", " + s.Z + (s.Z > 1 ? " electrons: " : " electron: ") + S.filter(([q]) => n[q]).map(([q]) => n[q] + " in " + q).join(", ") + ". " + lone(s.Z) + " unpaired. Pulling off the loosest takes " + I[s.Z - 1].toFixed(1) + " electronvolts. At room temperature: " + SEEN[s.Z - 1][2] + "."; },
     find: [["Find the element here that gives up an electron most easily.", (s) => s.Z === 19], ["Find an atom with six lonely arrows.", (s) => lone(s.Z) === 6]],
     controls: [{ name: "Z", label: "Electrons", min: 1, max: 36, step: 1, value: 2 }, { label: "Add one", press(s) { s.Z = s.Z % 36 + 1; } }],
@@ -58,7 +58,7 @@
   const N = 160, buf = Object.assign(document.createElement("canvas"), { width: N, height: N }), bg = buf.getContext("2d"), img = bg.createImageData(N, N), kinds = ["Two different particles", "Electrons, same spin", "Like photons"], far = [0.32, 0.41, 0.2];
   function paint(s) { const f = (n, x) => Math.SQRT2 * Math.sin(n * Math.PI * x), d = img.data, sg = [0, -1, 1][s.q];
       for (let j = 0, i = 0; j < N; j++) for (let m = 0; m < N; m++, i++) { const x = (m + 0.5) / N, y = 1 - (j + 0.5) / N, a = f(1, x) * f(2, y), b = f(2, x) * f(1, y), P = sg ? (a + sg * b) ** 2 / 2 : (a * a + b * b) / 2, u = Math.min(1, Math.sqrt(P / 5)); Lab.tone(d, 4 * i, u, 0); } bg.putImageData(img, 0, 0); }
-  Lab("fig2", { h: 470, label: "Where two particles are found together",
+  Lab("fig2", { split: 454, h: 470, label: "Where two particles are found together",
     say: (s) => kinds[s.q] + ". Their typical distance is " + far[s.q] + " of the width of the box. " + ["They can be at the same place.", "They are never at the same place.", "They are found together more often than chance alone would give."][s.q],
     find: [["Find the kind that is never at the same place.", (s) => s.q === 1]],
     controls: [{ name: "q", options: kinds, value: 0 }],

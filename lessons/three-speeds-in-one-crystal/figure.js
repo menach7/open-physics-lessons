@@ -101,7 +101,7 @@
     return [1, -1].map((g) => [0, 1, 2].map((j) => Math.cos(V) * ALONG[2][j] + g * Math.sin(V) * ALONG[0][j])); };
   const between = (n) => { const V = angleV(n) / D; return Math.min(2 * V, 180 - 2 * V); };
 
-  Lab("fig2", { h: 480, turn: true, label: "A ball of directions for light, dark where nothing is seen double",
+  Lab("fig2", { split: 499, h: 480, turn: true, label: "A ball of directions for light, dark where nothing is seen double",
     say: (s) => { const L = lines(s), n = axesOf(s); return L.length === 0 ? "Every direction is dark: one speed in all of them." : L.length === 1 ? "One line through the ball is dark." : "Two dark lines cross the ball, " + between(n).toFixed(0) + " degrees apart."; },
     find: [["Merge the two dark lines into one.", (s) => s.m === 2 && lines(s).length === 1]],
     controls: [{ name: "m", label: "Crystal", options: ["Glass", "Calcite", "Choose the middle index"], value: 2 },

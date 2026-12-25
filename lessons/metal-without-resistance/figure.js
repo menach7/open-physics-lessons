@@ -28,7 +28,7 @@
     } });
 
   const ONE = 26.33, held = (s) => Math.round(s.B / ONE);
-  Lab("fig2", { h: 450, animate: true, label: "A superconducting ring cooled in a field",
+  Lab("fig2", { split: 451, h: 450, animate: true, label: "A superconducting ring cooled in a field",
     say: (s) => { const x = s.B / ONE, n = held(s); return "Cooled in " + s.B + " microtesla, which is " + x.toFixed(2) + " lumps. The ring holds " + n + ". " + (Math.abs(n - x) < 0.03 ? "It needs no current." : "It makes a current that " + (n > x ? "adds " : "removes ") + Math.abs(n - x).toFixed(2) + " of a lump."); },
     find: [["Catch exactly 3 lumps.", (s) => held(s) === 3], ["Find a field other than zero at which the ring needs no current.", (s) => s.B > 0 && Math.abs(held(s) - s.B / ONE) < 0.03]],
     controls: [{ name: "B", label: "Field while it cools", min: 0, max: 130, step: 0.5, value: 40, show: (v) => v + " µT" }],

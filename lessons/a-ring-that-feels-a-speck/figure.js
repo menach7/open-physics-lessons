@@ -14,7 +14,7 @@
   const W1 = widthAt(1e8);
   const widths = (r) => (more(r) > 0.1 ? W1.toFixed(1) + " and " + (W1 + more(r)).toFixed(1) : "about " + W1.toFixed(1));   // the dip that stays, then the one that moves
 
-  Lab("fig1", { h: 500, foot: true, animate: true, label: "A laser, a fibre, a ring with one speck on its rim and a detector; the ring enlarged, and the light left in the fibre",
+  Lab("fig1", { split: 427, h: 500, foot: true, animate: true, label: "A laser, a fibre, a ring with one speck on its rim and a detector; the ring enlarged, and the light left in the fibre",
     say: (s) => (s.wave ? "The wave with a node at the speck." : "The wave with its crest at the speck.") + (s.r ? " The speck has a radius of " + s.r + " nanometres. The two dips are " + mhz(split(s.r)) + " apart and " : " There is no speck: one dip, ") + widths(s.r) + " megahertz wide.",
     find: [["Make the two dips just separate.", (s) => s.r >= 43 && s.r <= 57]],
     controls: [{ name: "wave", options: ["Crest at the speck", "Node at the speck"], value: 0 },

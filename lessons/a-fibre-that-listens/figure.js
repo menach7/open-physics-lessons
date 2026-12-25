@@ -85,7 +85,7 @@
 
   /* ---- fig2: two spots 10 m apart ---- */
   const light = (d) => (1 + Math.cos(RAD * d)) / 2;
-  Lab("fig2", { h: 418, foot: true, label: "Two spots in the fibre ten metres apart: stretching the glass between them turns the far echo's wave and changes the light on the detector",
+  Lab("fig2", { split: 451, h: 418, foot: true, label: "Two spots in the fibre ten metres apart: stretching the glass between them turns the far echo's wave and changes the light on the detector",
     say: (s) => "A stretch of " + s.d + " nanometres turns the far echo by " + (RAD * s.d / (2 * Math.PI)).toFixed(2) + " of a turn. The detector gets " + Math.round(100 * light(s.d)) + " percent of its most.",
     find: [["Turn the arrow exactly once.", (s) => Math.abs(s.d - 677) <= 4], ["With a stretch over 500 nm, match the light of 100 nm.", (s) => s.d > 500 && Math.abs(Math.cos(RAD * s.d) - Math.cos(RAD * 100)) < 0.04]],
     controls: [{ name: "d", label: "Stretch between the spots", min: 0, max: 1000, step: 1, value: 100, show: (v) => v + " nm" }],

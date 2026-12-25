@@ -59,7 +59,7 @@
   /* ---- fig2: how much comes out green ---- */
   const Pof = (s) => Math.pow(10, +s.u), G = (P) => P * share(P), gain = (s) => G(2 * Pof(s)) / G(Pof(s));
   const watts = (P) => (P < 9.95 ? P.toFixed(1) : P.toFixed(0)) + " W";
-  Lab("fig2", { h: 440, animate: true, label: "Photons going into the crystal, two infrared for each green; the share turned green, and the green power, against the infrared power",
+  Lab("fig2", { split: 481, h: 440, animate: true, label: "Photons going into the crystal, two infrared for each green; the share turned green, and the green power, against the infrared power",
     say: (s) => watts(Pof(s)) + " of infrared in, " + Math.round(100 * share(Pof(s))) + " percent comes out green. Twice the power gives " + gain(s).toFixed(1) + " times the green.",
     find: [["Turn at least half of the infrared into green.", (s) => share(Pof(s)) >= 0.5],
       ["Find a power where twice as much gives nearly four times the green: 3.8 or more.", (s) => gain(s) >= 3.8]],

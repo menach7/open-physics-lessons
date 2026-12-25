@@ -78,7 +78,7 @@
   };
   const signed = (v) => (Math.abs(v) < 0.5 ? "0" : (v > 0 ? "+" : "−") + count(Math.abs(v)));
 
-  Lab("fig2", { h: 470, label: "A square with a grid and a circle, strained and turned, and the stretches and slide of a small square in it",
+  Lab("fig2", { split: 451, h: 470, label: "A square with a grid and a circle, strained and turned, and the stretches and slide of a small square in it",
     say: (s) => { const m = main(s), [x, y, g] = seen(s); return "In millionths: the small square at " + s.a + " degrees has stretches " + signed(x) + " and " + signed(y) + " and a slide " + signed(g) + ". The main stretches are " + signed(m.one) + " and " + signed(m.two) + "."; },
     find: [["Turn the small square until it does not slide.", (s) => Math.abs(s.g) >= 100 && Math.abs(seen(s)[2]) < 6], ["Move the block without changing its shape.", (s) => s.sx === 0 && s.sy === 0 && s.g === 0 && s.w !== 0]],
     controls: [{ name: "sx", label: "Stretch sideways", min: -400, max: 400, step: 50, value: 300, show: (v) => signed(v) + " millionths" },

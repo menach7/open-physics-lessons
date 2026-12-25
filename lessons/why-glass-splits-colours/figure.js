@@ -37,7 +37,7 @@
     } });
 
   const S = 1.263, L0 = 100, idx = (l) => Math.sqrt(1 + S * l * l / (l * l - L0 * L0));
-  Lab("fig2", { h: 460, animate: true, label: "An electron on a spring and the index it gives",
+  Lab("fig2", { split: 406, h: 460, animate: true, label: "An electron on a spring and the index it gives",
     say: (s) => "Light of " + s.l + " nanometres pushes the charge. The index is " + idx(s.l).toFixed(3) + ". It rises as the wavelength comes down towards the charge's own rhythm at 100 nanometres.",
     find: [["Push close enough to the charge's own rhythm to get an index above 2.", (s) => idx(s.l) > 2]],
    

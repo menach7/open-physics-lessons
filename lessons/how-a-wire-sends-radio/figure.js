@@ -66,7 +66,7 @@
   const norm = new Map();
   const D = (L, th) => { const key = L.toFixed(2); if (!norm.has(key)) norm.set(key, simp((t) => Math.pow(F(L, t), 2) * Math.sin(t), 0, PI)); return 2 * Math.pow(F(L, th), 2) / norm.get(key); };
 
-  Lab("fig2", { h: 420, foot: true, turn: true, label: "The strength sent in each direction by a straight aerial, as a shape in space around the wire and as a slice through it",
+  Lab("fig2", { split: 451, h: 420, foot: true, turn: true, label: "The strength sent in each direction by a straight aerial, as a shape in space around the wire and as a slice through it",
     say: (s) => "An aerial " + (+s.L).toFixed(2) + " waves long sends " + D(+s.L, PI / 2).toFixed(1) + " times as much to the side as something that sends the same everywhere.",
     find: [["Find the length that sends most to the side.", (s) => Math.abs(+s.L - 1.25) <= 0.051],
       ["Make the pattern break into several beams.", (s) => +s.L >= 1.34]],

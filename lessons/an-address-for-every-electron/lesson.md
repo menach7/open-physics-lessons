@@ -19,13 +19,13 @@ On a chart, arsenic is written [Ar] 4s² 3d¹⁰ 4p³. What does this say, and w
 ::: fig
 <div id="fig1"></div>
 
-[Top: the electrons of one element, in full and in short. The shading is the same in both lines. Below: a flat slice of one cloud of the chosen part, drawn for a lone electron and scaled to fit, and one box for each cloud of that kind.]{.soft}
+[Top: the electrons of one element, in full and in short. The shading is the same in both lines. Below: a flat slice of one cloud of the chosen part, drawn for a lone electron and scaled to fit, and one box for each cloud of that kind. The shaded parts of the full line are the ones the shaded bracket stands for.]{.soft}
 :::
 
 ::: txt
 An address says city, street and house. An electron's address says which *shell* it is in, how far out, then what kind of cloud it has, and the small raised number says how many live there. So 4p³ reads: "four p, three": shell 4, kind p, three electrons.
 
-Each piece such as 4p³ is one *part* (books say *subshell*). The list of all parts is the atom's *electron configuration*. It is how a chemist sees at a glance which electrons sit outermost.
+Each shell and kind together, such as 4p, is one *part* (books say *subshell*); 4p³ says that three electrons are in it. The list of all parts, with their numbers, is the atom's *electron configuration*. It is how a chemist sees at a glance which electrons sit outermost.
 
 **Guess first.** Sodium is [Ne] 3s¹. What could [Ne] stand for?
 
@@ -43,13 +43,13 @@ Move the slider, then step back through the parts with *previous part*.
 
 **Number, letter, count.** The number is the shell. The letter is the kind of cloud, met in [The shape of an atom](../the-shape-of-an-atom/index.html). Each kind has a fixed number of clouds, s one, p three, d five, f seven. They need not look alike, and [each cloud holds two](../no-two-alike/index.html).
 
-**The bracket saves writing.** The *noble gases*, helium, neon, argon, krypton, end a row of the table: every part they have begun is full. Their symbol in brackets stands for all their electrons.
+**The bracket saves writing.** The *noble gases*, helium, neon, argon, krypton, xenon and radon, end a row of the table: every part they have begun is full. Their symbol in brackets stands for all their electrons.
 
 **Why letters?** Long ago, people sorted the lines in the light of atoms into families and named them *sharp*, *principal*, *diffuse* and *fundamental*. In each family the falling electron starts from one kind of cloud, so the first letter became the name of that kind. The names are rarely met now, but the first letters stayed. After f the alphabet goes on: g, h.
 
 ### Where it is used
 
-In a sodium street lamp a 3s electron is lifted to 3p. When it falls back it gives the yellow light of 589 nm. Iron is [Ar] 4s² 3d⁶: its 3d boxes hold four arrows without a partner, which is where [the story of iron's magnet](../why-iron-remembers/index.html) begins. Erbium is [Xe] 6s² 4f¹². In glass it has lost three electrons, both from 6s and one from 4f. The eleven left in 4f [make light stronger in long fibres](../a-fibre-that-feeds-the-light/index.html).
+In a sodium street lamp a 3s electron is lifted to 3p. When it falls back it gives the yellow light of 589 nm. Iron is [Ar] 4s² 3d⁶: its 3d boxes hold four arrows without a partner, which is where [the story of iron's magnet](../why-iron-remembers/index.html) begins. Erbium is [Xe] 6s² 4f¹². In glass it has lost three electrons, both from 6s and one from 4f. A pump laser lifts the eleven left in 4f, as a group, to a state of higher energy, and [passing light makes them fall and copy it](../a-fibre-that-feeds-the-light/index.html).
 
 ## The table is an address book
 
@@ -182,7 +182,7 @@ Krypton has 36. Then $2+10+2=14$ more, 50 in all: **tin**.
 
 - NIST, [Atomic Spectra Database, ionization energies](https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=H-Er+I&units=1&format=0&order=0&at_num_out=on&el_name_out=on&shells_out=on&submit=Retrieve+Data). The measured filling of elements 1 to 54, and of erbium.
 - Wikipedia, [Electron configuration](https://en.wikipedia.org/wiki/Electron_configuration). The notation, the letters' origin, the bracket, the order of 4s and 3d, and sodium's 589 nm.
-- Wikipedia, [Sharp series](https://en.wikipedia.org/wiki/Sharp_series), [Principal series](https://en.wikipedia.org/wiki/Principal_series_(spectroscopy)), [Diffuse series](https://en.wikipedia.org/wiki/Diffuse_series) and [Fundamental series](https://en.wikipedia.org/wiki/Fundamental_series). The kind of cloud each family of lines comes from.
+- Wikipedia, [Sharp series](https://en.wikipedia.org/wiki/Sharp_series), [Principal series](https://en.wikipedia.org/wiki/Principal_series_(spectroscopy)), [Diffuse series](https://en.wikipedia.org/wiki/Diffuse_series) and [Fundamental series](https://en.wikipedia.org/wiki/Fundamental_series). The two kinds of cloud between which each family's electron moves.
 - Wikipedia, [Optical amplifier](https://en.wikipedia.org/wiki/Optical_amplifier) and [Lanthanide](https://en.wikipedia.org/wiki/Lanthanide). The erbium ion in glass, and its eleven electrons in 4f.
 - Wikipedia, [Block of the periodic table](https://en.wikipedia.org/wiki/Block_(periodic_table)). The names sharp to fundamental, and no element yet with g electrons.
 - OpenStax, *Chemistry 2e*, [section 6.4](https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations). Which electrons iron loses first.

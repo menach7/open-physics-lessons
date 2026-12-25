@@ -91,9 +91,9 @@ One gram of radium-226, with $T=1600$ years, has $3.7\times10^{10}$ each second.
 ::: txt
 ### 3. How ragged
 
-A count that is a matter of chance wanders by about its square root. For $N$ atoms the share left wanders by about
-$$\frac1{\sqrt N}.$$
-With 400 atoms that is about 5%; with a gram of anything it is far too little to see.
+A count that is a matter of chance wanders by about its square root. In a whole run the share left strays from the law by about
+$$\frac1{\sqrt N}$$
+at its furthest. With 400 atoms that is about 5%; with a gram of anything it is far too little to see.
 
 ### 4. The same law with dice
 
@@ -104,7 +104,7 @@ $$\frac{\ln 2}{\ln(6/5)}=3.8\ \text{throws}.$$
 
 ### What this picture leaves out
 
-What an atom changes into is drawn as an empty ring and then forgotten. It may be radioactive too. A real counter misses many of the rays. And rays from such atoms can harm living cells: how much depends on the kind of ray, how many there are and where the atoms sit, which the next lesson takes up.
+What an atom changes into is drawn as an empty ring and then forgotten. It may be radioactive too. A real counter misses many of the rays. And rays from such atoms can harm living cells: how much depends on the kind of ray, how many there are and where the atoms sit. [Three ways to fall apart](../three-ways-to-fall-apart/index.html) takes this up.
 
 ## Say it back
 

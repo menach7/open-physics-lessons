@@ -15,7 +15,7 @@
 
   /* ---- fig1: build a nucleus ---- */
   Lab("fig1", { h: 430, foot: true, label: "On the left a nucleus built of the chosen protons and neutrons. On the right bars for the energy of the glue, and for what the push of the protons and an uneven mix take away, for each part",
-    say: (s) => { const q = shares(+s.Z, +s.N); return name(+s.Z, +s.N) + ": " + many(+s.Z, "proton") + " and " + many(+s.N, "neutron") + ". For each part the glue gives " + num(q.glue) + " MeV, the push takes " + num(q.push) + ", the uneven mix takes " + num(q.mix) + ". " + (q.all > 0 ? "It holds with " + num(q.all) + " MeV for each part." : +s.Z + +s.N < 2 ? "One part alone has nothing to hold on to." : "It comes apart."); },
+    say: (s) => { const q = shares(+s.Z, +s.N); return name(+s.Z, +s.N) + ": " + many(+s.Z, "proton") + " and " + many(+s.N, "neutron") + ". For each part the glue gives " + num(q.glue) + " MeV, the push takes " + num(q.push) + ", the uneven mix takes " + num(q.mix) + ". " + (q.all > 0 ? "It holds with " + num(q.all) + " MeV for each part" + (q.pair >= 0.1 ? ", with " + num(q.pair) + " of that for pairs." : ".") : +s.Z + +s.N < 2 ? "One part alone has nothing to hold on to." : "It comes apart."); },
     find: [["Build one that holds with more than 8.8 MeV for each part.", (s) => shares(+s.Z, +s.N).all > 8.8],
       ["Take only protons, ten or more. What happens?", (s) => +s.N === 0 && +s.Z >= 10]],
     controls: [{ name: "Z", label: "Protons", min: 1, max: 100, step: 1, value: 6 }, { name: "N", label: "Neutrons", min: 0, max: 150, step: 1, value: 6 }],
@@ -41,7 +41,7 @@
       row(86, "glue between neighbours: " + num(glue), glue, k.violet, 0);
       row(160, "push of the protons takes: " + num(q.push), Math.min(q.push, 24), k.red, 0);
       row(234, "an uneven mix takes: " + num(q.mix), Math.min(q.mix, 24), k.gold, 0);
-      row(326, A < 2 ? "one part alone: nothing to hold on to" : q.all > 0 ? "what is left holds it: " + num(q.all) : "nothing left: it comes apart", Math.max(0, Math.min(q.all, 24)), k.ink, 0);
+      row(326, A < 2 ? "one part alone: nothing to hold on to" : q.all > 0 ? "what is left holds it: " + num(q.all) + (q.pair >= 0.1 ? " (with " + num(q.pair) + " for pairs)" : q.pair <= -0.1 ? " (less " + num(-q.pair) + " for odd ones)" : "") : "nothing left: it comes apart", Math.max(0, Math.min(q.all, 24)), k.ink, 0);
       k.line([[x0, 286], [right, 286]], k.soft, 1.5, [4, 4]);
       k.line([[x0, 56], [x0, 366]], k.soft, 2);
       k.foot(A < 2 ? "one part alone" : q.all > 0 ? "holds with " + num(q.all) + " MeV for each part" : "it comes apart", name(Z, N), A > 1 && q.all > 0 ? "in all " + (q.all * A < 100 ? num(q.all * A) : Math.round(q.all * A)) + " MeV" : "");

@@ -41,7 +41,7 @@ Press the button, then work out the energy. Try carbon and iron too.
 
 ## The physics
 
-**Mass counts energy.** A thing that has given energy away is lighter. A thing that has taken energy in is heavier. The sum of the two is $E=mc^2$, where $c$ is the speed of light.
+**Mass counts energy.** A thing that has given energy away is lighter. A thing that has taken energy in is heavier. One rule covers both: $E=mc^2$, where $c$ is the speed of light.
 
 **Nothing is destroyed.** The light and motion that leave carry the missing mass with them. Catch them all in a closed box, and the box weighs what it did before.
 
@@ -102,7 +102,7 @@ Carbon and oxygen give 393.5 kJ for every 44 g of carbon dioxide made. That is a
 
 ### What this picture leaves out
 
-The energy does not all leave as light: much of it starts as the motion of what is made, and leaves later as heat. The electrons are held to their atoms with a little energy too, so small beside a nucleus's that it does not show here. And matter with antimatter is no fuel: making antimatter costs far more than it gives back.
+The energy does not all leave as light: much of it starts as the motion of what is made, and leaves later as heat. The electrons are held to their atoms with a little energy too, so small beside a nucleus's that it does not show here. And matter with antimatter is no fuel: making antimatter costs far more than it gives back. The second figure splits every uranium atom and counts all the heat. A real power station uses up only a small part of its fuel, and turns about a third of the heat into electricity.
 
 ## Say it back
 
@@ -175,6 +175,7 @@ $6\times1.007825+6\times1.008665=12.09894$ u, so **0.09894 u** is missing: $0.09
 - NIST, [Atomic weights and isotopic compositions](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl). The atomic masses.
 - NIST, [neutron mass](https://physics.nist.gov/cgi-bin/cuu/Value?mnu) and [the energy of one atomic unit](https://physics.nist.gov/cgi-bin/cuu/Value?muc2mev).
 - NIST Chemistry WebBook, [carbon dioxide](https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Mask=1). The heat of burning carbon.
+- Wikipedia, [Burnup](https://en.wikipedia.org/wiki/Burnup). How little of the fuel a power station uses up, and the third of its heat that becomes electricity.
 
 ## Go further
 

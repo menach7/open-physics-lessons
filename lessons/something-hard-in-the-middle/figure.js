@@ -44,7 +44,7 @@
       const F = [190, 215], rs = 112, on = (deg) => [F[0] + rs * Math.cos(deg * DEG), F[1] - rs * Math.sin(deg * DEG)];
       k.text("the set-up", 16, 28, { bold: true });
       k.line(Array.from({ length: 61 }, (_, i) => on(-156 + 312 * i / 60)), k.soft, 7);
-      k.text("screen", F[0], F[1] - rs - 14, { c: k.soft, size: 17, align: "center" });
+      k.text("screen", on(-50)[0] + 8, on(-50)[1] + 18, { c: k.soft, size: 17 });
       k.box(14, F[1] - 24, 56, 48, k.soft, 0.55); k.line([[14, F[1] - 24], [70, F[1] - 24], [70, F[1] - 5], [52, F[1] - 5], [52, F[1] + 5], [70, F[1] + 5], [70, F[1] + 24], [14, F[1] + 24], [14, F[1] - 24]], k.ink, 2);
       k.text("source", 42, F[1] + 48, { c: k.soft, size: 17, align: "center" });
       k.line([[52, F[1]], F], k.gold, 2, [6, 5]);

@@ -19,7 +19,7 @@ Protons push each other away, hard. So why does a nucleus not burst?
 ::: fig
 <div id="fig1"></div>
 
-[Left: a nucleus of your choosing. The balls are only a picture. Right: how much holds each proton or neutron, and how much the push and an uneven mix take away, worked out with a formula that is poor for the lightest nuclei.]{.soft}
+[Left: a nucleus of your choosing. The balls are only a picture. Right: how much holds each proton or neutron, and how much the push and an uneven mix take away, worked out with a formula that is poor for the lightest nuclei. Pairs of protons, and of neutrons, hold a little better still, and the last bar counts that too.]{.soft}
 :::
 
 ::: txt
@@ -31,7 +31,7 @@ A nucleus has such a tape: the *strong force*. It pulls protons and neutrons tog
 
 <details><summary>Check your guess</summary>
 
-No. Every proton pushes every other one, right across the nucleus, while the glue holds only neighbours. Neutrons add glue without adding push.
+No. The push takes 6.6 of the glue's 10.0 MeV, and a second cost is far larger: a nucleus of one kind only. Protons and neutrons [fill their places two by two](../no-two-alike/index.html), so with no neutrons the protons must take high places. That costs 23.7.
 
 </details>
 
@@ -44,6 +44,8 @@ Build some. Start with carbon, 6 and 6.
 **The glue is short.** Each part holds only the parts that touch it. So the glue for each part stays much the same, however large the nucleus grows.
 
 **The push is long.** Every proton pushes all the others. Each new proton meets more of them, so large nuclei need extra neutrons, and at last nothing holds them for long. That is why the table of elements ends.
+
+**A mix holds best.** Light nuclei hold best with as many neutrons as protons. In heavy ones the push shifts the balance towards more neutrons.
 
 **Binding energy.** The energy you would have to pay to take a nucleus apart is its *binding energy*. It is not stored inside, waiting to come out: a nucleus that holds better has *less* energy than its parts apart. It is counted in *MeV*, million electron volts, about a million times the energy in one chemical step of one atom.
 

@@ -63,7 +63,7 @@
       /* the chosen part: a cloud, and a box for each cloud of this shape */
       cloud(p); k.g.drawImage(buf, 24, 208, 262, 262);
       k.line([[24, 208], [286, 208], [286, 470], [24, 470], [24, 208]], k.line_, 1.2);
-      k.text("one cloud of kind " + label(p), 155, 492, { align: "center", c: k.soft, size: 15 });
+      k.text("one cloud of part " + label(p), 155, 492, { align: "center", c: k.soft, size: 15 });
       const boxes = 2 * p.l + 1, bx = 360;
       k.text("shell " + p.n + ", kind " + "spdf"[p.l], bx, 248, { size: 28, bold: true });
       k.text("room for " + room(p.l) + ", " + p.k + " here", bx, 286, { size: 22 });

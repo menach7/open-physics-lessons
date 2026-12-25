@@ -1438,6 +1438,17 @@ say("N4: throws to take out half the dice", math.log(2) / math.log(6 / 5), 3.8, 
 say("N4: problem 1, radon after two half-lives", 2 ** (-7.64 / 3.82), 0.25, 1e-9)
 say("N4: problem 2, one part in 1024", math.log2(1024), 10, 1e-9)
 
+# three-ways-to-fall-apart: bending in 0.1 T, which way, and gamma behind lead and water (NIST, between 0.6 and 0.8 MeV)
+def _n5_r(T, mc2, q, B=0.1): return math.sqrt((T + mc2) ** 2 - mc2 ** 2) * 1e6 / (q * 299792458 * B)
+def _n5_half(a, b, rho): return math.log(2) / (a * (b / a) ** (math.log(0.662 / 0.6) / math.log(0.8 / 0.6)) * rho)
+say("N5: beta of 1 MeV in 0.1 T, radius (m)", _n5_r(1.0, 0.510999, 1), 0.047, 0.01)
+say("N5: alpha of 5 MeV in 0.1 T, radius (m)", _n5_r(5.0, 3727.379, 2), 3.2, 0.01)
+say("N5: field into the page, positive charge going right is pushed up (+1)", -(1 * -1), 1, 1e-9)
+say("N5: half-thickness of lead at 0.662 MeV (cm)", _n5_half(0.1248, 0.0887, 11.348), 0.55, 0.01)
+say("N5: half-thickness of water at 0.662 MeV (cm)", _n5_half(0.08956, 0.07865, 1.0), 8.1, 0.01)
+say("N5: problem 1, lead for one eighth (mm)", 3 * 5.5, 16.5, 1e-9)
+say("N5: problem 2, uranium-238 after an alpha, particles", 238 - 4, 234, 1e-9)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

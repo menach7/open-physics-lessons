@@ -17,6 +17,7 @@
 - Beam splitter | one-photon-two-roads | A half-mirror. It lets through half of the light and reflects the other half.
 - Beer-Lambert law | how-a-material-swallows-light | Each equal slice of a material takes the same share of the light that reaches it. | find: Beer-Lambert law
 - Bell's limit | two-spins-one-answer | The best match that any plan made in advance could give. Entangled pairs go past it. | find: certain limits
+- Beta ray | three-ways-to-fall-apart | A fast electron thrown out as a neutron in a nucleus turns into a proton. | find: beta ray
 - Biaxial | three-speeds-in-one-crystal | Having two directions in which light is not split into two speeds. | find: biaxial
 - Binding energy | the-glue-in-the-middle | The energy you would have to pay to take a thing apart into its parts. | find: binding energy
 - Birefringence | one-crystal-two-speeds | A crystal in which light has two speeds, depending on the direction in which it vibrates.
@@ -96,6 +97,7 @@
 - Frequency comb | a-ruler-made-of-light | Light made of many colours at exactly even steps in frequency, like the marks on a ruler. | find: comb
 - Fresnel equations | how-much-comes-back | The rules for how much light a surface sends back and lets through. | find: Fresnel equations
 - Gain | which-colours-a-laser-picks | How strongly a material makes passing light stronger. | find: Gain
+- Gamma ray | three-ways-to-fall-apart | Light of very high energy, given out by a nucleus. | find: gamma ray
 - Gate | the-quantum-bit | One step that turns a quantum bit in a fixed way.
 - Gauge length | how-well-a-fibre-hears | The length of fibre between the two marks whose echoes are compared. | find: gauge length
 - Generator | one-machine-two-jobs | A machine that turns motion into electricity.
@@ -146,6 +148,7 @@
 - Nanometre (nm) | why-a-small-box-has-steps | A millionth of a millimetre. An atom is a few tenths of that wide.
 - Natural broadening | why-a-line-is-never-sharp | The width of a line that comes from each atom shining only for a short time.
 - Network analyser | how-to-use-a-smith-chart | An instrument that sends a signal in, measures what comes back at each frequency, and can draw it on a Smith chart. | find: network analyser
+- Neutrino | three-ways-to-fall-apart | A particle with no charge that goes through nearly everything. | find: neutrino
 - Noble-gas shorthand | no-two-alike | A short list of an atom's electrons: the filled ones are named by the noble gas that has just those. | find: noble-gas shorthand
 - Node | the-shape-of-an-atom | A place where a standing wave is always zero.
 - Nucleus | something-hard-in-the-middle | The tiny, heavy, positively charged middle of an atom, made of protons and neutrons. | find: nucleus

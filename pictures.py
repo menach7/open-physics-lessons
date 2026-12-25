@@ -842,3 +842,7 @@ def t():      # a box of atoms, half of them changed
     return "".join((stroke(f"M{x-10} {y}a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", I, 3) if i in gone else dot(x, y, 11, P))
                    for i, (x, y) in enumerate((36 + 28 * c, 33 + 28 * d) for d in range(4) for c in range(7)))
 PICTURES["nobody-knows-which-one-is-next"] = t()
+def t():      # one source, three ways
+    return (stroke("M45 75Q120 68 205 42", C, 4) + stroke("M45 75h160", I, 3) + stroke("M45 75Q125 82 165 128", P, 5)
+            + stroke("M135 24v102", I, 4) + dot(40, 75, 14, P))
+PICTURES["three-ways-to-fall-apart"] = t()

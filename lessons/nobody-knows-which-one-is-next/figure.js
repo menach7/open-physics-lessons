@@ -10,7 +10,7 @@
     return Array.from({ length: n }, () => -Math.log2(rnd()));
   }
   /* name, half-life, unit */
-  const KINDS = [["iodine-131", 8.02, "days"], ["radon-222", 3.82, "days"], ["carbon-14", 5730, "years"]];
+  const KINDS = [["iodine-131", 8.02, "days"], ["radon-222", 3.82, "days"], ["carbon-14", 5700, "years"]];
   const when = (s, x) => { const [, T, unit] = KINDS[s.kind], v = x * T; return (unit === "years" ? spaced(Math.round(v / 10) * 10) : v.toFixed(1)) + " " + unit; };
 
   /* ---- fig1: a box of 400 atoms ---- */
@@ -40,7 +40,7 @@
       k.box(460, 58, 206, 90, k.paper); k.line([[460, 58], [666, 58], [666, 148], [460, 148], [460, 58]], k.ink, 2);
       k.text("counter: clicks", 563, 82, { c: k.soft, size: 17, align: "center" });
       k.text(String(N - n), 563, 130, { size: 40, bold: true, align: "center" });
-      const C = [780, 100], hand = (x / 5) * 2 * Math.PI;
+      const C = [780, 100], hand = (x / 6) * 2 * Math.PI;
       k.ring(C[0], C[1], 46, k.ink, 2);
       k.line([C, [C[0] + 36 * Math.sin(hand), C[1] - 36 * Math.cos(hand)]], k.ink, 3); k.dot(C[0], C[1], 4, k.ink);
       k.text("clock", 780, 172, { c: k.soft, size: 17, align: "center" });

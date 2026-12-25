@@ -19,7 +19,7 @@ Tiny fast particles are shot at a leaf of gold. Nearly all go straight through. 
 ::: fig
 <div id="fig1"></div>
 
-[Left, seen from above: a source, a thin gold leaf, and a screen that shows where each particle lands. The real screen was a small one, turned round the leaf. Right: one gold nucleus and one particle, to scale. The balls are only a picture of the nucleus. The atom around it is some 20 000 times wider and could not be drawn here.]{.soft}
+[Left, seen from above: a source, a thin gold leaf, and a screen that shows where each particle lands. The real screen was a small one, turned round the leaf. Right: one gold nucleus and one particle, to scale. The balls are only a picture of the nucleus. The atom around it is some 20 000 times wider and could not be drawn here. Distances are in femtometres (fm), a millionth of a millionth of a millimetre. Energies are in MeV, a million electron volts.]{.soft}
 :::
 
 ::: txt
@@ -43,7 +43,7 @@ Move the aim, then change the energy.
 
 **Nearly empty.** Almost every particle goes through with only a slight turn. An atom is mostly empty, as far as an alpha particle can tell.
 
-**A few come back.** To turn a fast, heavy particle right round takes a very strong push, and so a lot of charge squeezed into a very small place. Spread through the whole atom, the same charge could never do it.
+**A few come back.** To turn a fast, heavy particle right round takes a very strong push, and so a lot of charge squeezed into a very small place. Spread through the whole atom, the same charge could never do it. The thing that pushes must also be heavy. A light one would be knocked away, and the particle would fly on.
 
 **The nucleus.** So all the positive charge and nearly all the weight of an atom sit in a tiny middle, the *nucleus*. It is made of *protons*, which carry the positive charge, and *neutrons*, which carry none.
 
@@ -67,7 +67,7 @@ Send more and more, and watch the right half of the graph fill.
 
 ### Where it is used
 
-The same bounce is used today to find out what a material is made of. Particles come back from different kinds of atom with different energies, so their energies show which atoms are there, and how deep. This is *Rutherford backscattering*, used on thin films, also ones built of several layers.
+The same bounce is used today to find out what a material is made of. Particles come back from different kinds of atom with different energies, so their energies show which atoms are there, and how deep. This is *Rutherford backscattering*, used to find what lies at which depth, also in many layers.
 :::
 :::::
 
@@ -79,7 +79,7 @@ The same bounce is used today to find out what a material is made of. Particles 
 
 All the energy of motion $E$ becomes energy of the push. The particle has charge $2e$ and gold has $79e$, so it stops at the distance $D$ where
 $$E=\frac{k\,(2e)(79e)}{D},\qquad D=\frac{2\cdot 79\,ke^2}{E}.$$
-With $ke^2=1.44$ MeV fm and $E=5$ MeV: $D=45.5$ fm. One fm, a *femtometre*, is a millionth of a millionth of a millimetre. A gold nucleus reaches only about 7 fm from its middle. The particle never touches it.
+Here $e$ is the charge of one proton and $k$ the constant of the electric push. With $ke^2=1.44$ MeV fm and $E=5$ MeV: $D=45.5$ fm. One fm, a *femtometre*, is a millionth of a millionth of a millimetre. A gold nucleus reaches only about 7 fm from its middle. The particle never touches it.
 
 ### 2. Aim and angle
 
@@ -99,7 +99,7 @@ Gold has $n=5.9\times10^{28}$ atoms in a cubic metre. For $t=0.4$ µm the share 
 
 The number arriving on a small patch of screen falls steeply with the angle, as
 $$\frac{1}{\sin^4(\theta/2)} .$$
-A patch at 30° gets 194 times as many as the same patch at 150°. Geiger and Marsden counted flashes and found this law.
+A patch at 30° gets 194 times as many as the same patch at 150°. Rutherford worked out this law in 1911 from the idea of a tiny charged middle. Geiger and Marsden counted flashes at many angles, and in 1913 showed that it holds.
 :::
 :::::
 
@@ -177,7 +177,7 @@ Twice as many nuclei lie in the way, so twice the share: about **one in 13 000**
 - Wikipedia, [Atomic nucleus](https://en.wikipedia.org/wiki/Atomic_nucleus). How small the nucleus is beside the atom.
 - Wikipedia, [Alpha particle](https://en.wikipedia.org/wiki/Alpha_particle). Their usual energy, about 5 MeV.
 - Wikipedia, [Gold](https://en.wikipedia.org/wiki/Gold). Its density and the size of its atom.
-- Wikipedia, [Rutherford backscattering spectrometry](https://en.wikipedia.org/wiki/Rutherford_backscattering_spectrometry). The use for layers and thin films.
+- Wikipedia, [Rutherford backscattering spectrometry](https://en.wikipedia.org/wiki/Rutherford_backscattering_spectrometry). The use for finding what lies at which depth, also in many layers.
 
 ## Go further
 

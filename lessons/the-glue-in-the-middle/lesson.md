@@ -81,7 +81,7 @@ A power station that splits uranium moves from the far right of the curve toward
 
 With $A$ parts, $Z$ of them protons, the binding energy in MeV is close to
 $$B=15.75A-17.8A^{2/3}-0.711\frac{Z(Z-1)}{A^{1/3}}-23.7\frac{(A-2Z)^2}{A}\pm\frac{11.18}{\sqrt A}.$$
-The first term is glue, one share for each part. The second takes back the glue that parts on the surface miss. The third is the push of every proton on every other. The fourth is the cost of an uneven mix: protons and neutrons [fill their places two by two](../no-two-alike/index.html), and a lopsided nucleus must use higher ones. The last is a small bonus when both numbers are even, and a cost when both are odd.
+The first term is glue, one share for each part. The second takes back the glue that parts on the surface miss. The third is the push of every proton on every other. The fourth is the cost of an uneven mix: protons and neutrons [fill their places two by two](../no-two-alike/index.html), and a lopsided nucleus must use higher ones. The last is a small bonus when both numbers are even, and a cost when both are odd. With one even and one odd it is nothing.
 
 ### 2. How hard is the push?
 
@@ -101,6 +101,8 @@ For each part, the formula and the measured value in MeV:
 | uranium-235 | 7.64 | 7.59 |
 | lead-208 | 7.86 | 7.87 |
 | helium-4 | 5.7 | 7.07 |
+
+The number after a name counts the parts.
 
 It does well for heavy nuclei and fails for helium, which is held much harder than a drop of so few parts would be.
 :::

@@ -30,10 +30,10 @@
   /* ---- fig1: one particle and one nucleus ---- */
   Lab("fig1", { h: 430, foot: true, animate: true,
     label: "On the left, alpha particles from a source hit a thin gold leaf inside a ring of screen. On the right, one of them passing one gold nucleus, much enlarged",
-    say: (s) => "A " + s.E + " MeV alpha particle aimed " + s.b + " femtometres off the middle of a gold nucleus is turned by " + Math.round(turnOf(+s.b, +s.E)) + " degrees. It comes no closer than " + Math.round(nearest(+s.b, +s.E)) + " femtometres.",
+    say: (s) => "An alpha particle of " + s.E + " MeV, aimed " + s.b + " femtometres off the middle of a gold nucleus is turned by " + Math.round(turnOf(+s.b, +s.E)) + " degrees. It comes no closer than " + Math.round(nearest(+s.b, +s.E)) + " femtometres.",
     find: [["Send one straight back.", (s) => +s.b === 0],
       ["Find the aim that turns it by 90°.", (s) => Math.abs(turnOf(+s.b, +s.E) - 90) < 1.5]],
-    controls: [{ name: "b", label: "Aim, off centre", min: 0, max: 200, step: 1, value: 60, show: (v) => v + " fm" },
+    controls: [{ name: "b", label: "Aim, off centre", min: 0, max: 180, step: 1, value: 60, show: (v) => v + " fm" },
       { name: "E", label: "Energy", min: 3, max: 8, step: 0.5, value: 5, show: (v) => v + " MeV" }],
     draw(k, s, t) {
       const b = +s.b, E = +s.E, th = turnOf(b, E), R = 210, O = [640, 215], m = 0.9, Rf = R / m;      // m: units of the drawing to one fm
@@ -98,7 +98,7 @@
   const EDGES = Array.from({ length: 19 }, (_, i) => i * 10), STEPS = Array.from({ length: 17 }, (_, i) => 2 + i / 4), MANY = STEPS.map((x) => Math.round(10 ** x));
   let counted = null;
   function count() {      // one run of particles by chance; the tallies at each step of the slider are kept, so more only adds
-    let seed = 7;
+    let seed = 321;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, tally = new Array(18).fill(0), far = over(10);
     counted = []; let n = 0;
     for (const N of MANY) {

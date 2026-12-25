@@ -8,7 +8,7 @@
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.
 - Anti-Stokes line | light-that-bounces-off-sound | Light sent back with a higher pitch than the light sent in.
 - Antireflection coating | colours-of-a-soap-film | A thin layer on glass that makes two reflections cancel. | find: coated lens, coating
-- Atomic unit | lighter-than-its-parts | The unit u for the mass of atoms, about that of one proton or neutron. | find: atomic units
+- Atomic mass unit | lighter-than-its-parts | The unit u for the mass of atoms, about that of one proton or neutron. | find: atomic mass units
 - Attenuation | how-far-light-can-go | The loss of power of a wave as it travels. | find: attenuation
 - Average, written ⟨x⟩ | how-still-waves-move | The sum of what many tries give, divided by their number. | find: average
 - Back voltage | one-machine-two-jobs | The voltage that a turning motor makes against its battery.

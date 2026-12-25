@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Nobody can tell when one atom will change. So how can we be sure that half of a gram of iodine-131 is gone after eight days?
+Nobody can tell when one atom will change. So how can we be sure that half of the atoms in a gram of iodine-131 have changed after eight days?
 :::
 
 ## See it
@@ -19,19 +19,19 @@ Nobody can tell when one atom will change. So how can we be sure that half of a 
 ::: fig
 <div id="fig1"></div>
 
-[Four hundred atoms, drawn as dots. Filled: not yet changed. Open: changed. A ring marks one that changed a moment ago. The counter counts every change; a real one catches only part of them.]{.soft}
+[Four hundred atoms, drawn as dots. Filled: not yet changed. Open: changed. A ring marks one that changed in the last twentieth of a half-life. The counter counts every change; a real one catches only part of them.]{.soft}
 :::
 
 ::: txt
 Make popcorn. Nobody can say which grain pops next. But everyone knows roughly when the pan is done.
 
-Some atoms have a nucleus that does not last. One day it changes into another and throws something out. We call such atoms *radioactive*, and the change their *decay*. The time in which half of them change is the *half-life*.
+Some atoms have a nucleus that does not last. One day it changes into another and throws something out: a small fast piece, or light of very high energy. These are called *rays*. We call such atoms *radioactive*, and the change their *decay*. The time in which half of them change is the *half-life*.
 
 **Guess first.** An atom of iodine-131 has lasted a year. Is it now more likely to change than a fresh one?
 
 <details><summary>Check your guess</summary>
 
-No. It has exactly the same chance. An atom does not age.
+No. It has exactly the same chance. A grain of corn in a hot pan does become due. An atom never does: it does not age.
 
 </details>
 
@@ -41,9 +41,9 @@ Move the time. Then throw again and compare.
 
 ## The physics
 
-**Chance, atom by atom.** Each atom has the same chance to change in each second, whatever its past. Nothing tells which goes next. Warming it, squeezing it or binding it into a molecule changes this hardly at all.
+**Chance, atom by atom.** Each atom of one kind has the same chance to change in each second, whatever its past. Nothing tells which goes next. Warming it, squeezing it or binding it into a molecule changes this hardly at all.
 
-**Law, for the crowd.** With very many atoms the chances even out. Half are gone after one half-life, half of the rest after the next, and so on: a half, a quarter, an eighth.
+**Law, for the crowd.** With very many atoms the chances even out. Half are gone after one half-life, half of the rest after the next, and so on: a half, a quarter, an eighth. The changed atoms are still there, as another kind: iodine-131 becomes xenon.
 
 **Not half a lifetime.** A half-life is not half the life of each atom. Some change in the first second, and a few last ten half-lives.
 
@@ -51,7 +51,7 @@ Move the time. Then throw again and compare.
 ::: fig
 <div id="fig2"></div>
 
-[One run by chance, against the smooth law. Choose how many atoms take part, and try several runs.]{.soft}
+[One run by chance, against the smooth law. Choose how many atoms take part, and try several runs. The 2% is a share of all the atoms at the start.]{.soft}
 :::
 
 ::: txt
@@ -67,7 +67,7 @@ Find how many atoms it takes to stay close to the curve.
 
 ### Where it is used
 
-Hospitals use iodine-131 to treat the thyroid gland. What the body does not pass out halves every eight days, so after a month under a tenth of it is left. The same rule tells the age of old bones.
+The thyroid gland gathers iodine from the blood, so hospitals can use iodine-131 to treat it: the rays act mostly there. Most of the iodine leaves the body in the first days. In what stays, half of the atoms change every eight days. The same rule tells the age of old bones.
 :::
 :::::
 
@@ -108,7 +108,7 @@ What an atom changes into is drawn as an empty ring and then forgotten. It may b
 
 ## Say it back
 
-Why is it sure that half of a gram is gone in eight days, when no single atom is sure to do anything?
+Why is it sure that half of the atoms in a gram have changed in eight days, when no single atom is sure to do anything?
 
 <details><summary>One possible answer</summary>
 
@@ -117,7 +117,7 @@ A gram holds an enormous number of atoms, each with the same chance. The chances
 </details>
 
 ::: card
-Each radioactive atom has the same chance to change at every moment, and does not age. With very many atoms, half are gone after one half-life, a quarter after two, an eighth after three.
+Atoms of one kind all have the same chance to change, at every moment, and do not age. With very many atoms, half are gone after one half-life, a quarter after two, an eighth after three.
 :::
 
 ## Check yourself
@@ -173,7 +173,7 @@ $1024=2^{10}$, so **ten** half-lives.
 ## Sources
 
 - Wikipedia, [Radioactive decay](https://en.wikipedia.org/wiki/Radioactive_decay). Chance, no ageing, half-life, and what hardly changes it.
-- Wikipedia, [Iodine-131](https://en.wikipedia.org/wiki/Iodine-131), [Radon-222](https://en.wikipedia.org/wiki/Radon-222), [Radium-226](https://en.wikipedia.org/wiki/Radium-226). The half-lives, and iodine's use for the thyroid.
+- Wikipedia, [Iodine-131](https://en.wikipedia.org/wiki/Iodine-131), [Radon-222](https://en.wikipedia.org/wiki/Radon-222), [Radium-226](https://en.wikipedia.org/wiki/Radium-226). The half-lives, iodine's use for the thyroid and the xenon it becomes.
 - Wikipedia, [Radiocarbon dating](https://en.wikipedia.org/wiki/Radiocarbon_dating). The half-life of carbon-14.
 - Wikipedia, [Geiger counter](https://en.wikipedia.org/wiki/Geiger_counter). What the clicks count.
 

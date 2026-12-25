@@ -25,7 +25,7 @@ Weigh a helium atom. Weigh the parts it is made of. The parts are heavier. What 
 ::: txt
 Think of a loan paid back. When the parts joined, they gave energy away, and energy has weight. The one who paid is now lighter.
 
-Atoms are weighed in *atomic units*, written u: about the weight of one proton or neutron.
+Atoms are weighed in *atomic mass units*, written u: about the weight of one proton or neutron.
 
 **Guess first.** You join two hydrogen atoms and two neutrons into one helium atom. Is it heavier, lighter or the same?
 
@@ -51,7 +51,7 @@ Press the button, then work out the energy. Try carbon and iron too.
 ::: fig
 <div id="fig2"></div>
 
-[How much of the fuel's mass leaves as energy. For coal the oxygen it burns with is counted too. For antimatter the amount is matter and antimatter together.]{.soft}
+[How much of the fuel's mass leaves as energy. For coal the oxygen it burns with is counted too. For antimatter the amount is matter and antimatter together. Here helium is made from four hydrogen atoms, as in the Sun. Two of them must become neutrons, which are a little heavier, so the share is 0.71% and not 0.75%.]{.soft}
 :::
 
 ::: txt
@@ -90,7 +90,7 @@ $$\Delta m=4.03298-4.00260=0.03038\ \text{u}.$$
 ::: txt
 ### 3. In the units of nuclei
 
-One atomic unit is worth 931.5 MeV, so
+One atomic mass unit is worth 931.5 MeV, so
 $$E=0.03038\times931.5=28.3\ \text{MeV},$$
 or 0.75% of the whole mass. That is the energy that would pull a helium nucleus apart again.
 
@@ -102,7 +102,7 @@ Carbon and oxygen give 393.5 kJ for every 44 g of carbon dioxide made. That is a
 
 ### What this picture leaves out
 
-The energy does not all leave as light: much of it starts as the motion of what is made, and leaves later as heat. The electrons are held to their atoms with a little energy too, so small beside a nucleus's that it does not show here. And matter with antimatter is no fuel: making antimatter costs far more than it gives back. The second figure splits every uranium atom and counts all the heat. A real power station uses up only a small part of its fuel, and turns about a third of the heat into electricity.
+The energy does not all leave as light: much of it starts as the motion of what is made, and leaves later as heat. The electrons are held to their atoms with a little energy too, so small beside a nucleus's that it changes at most the last digit here. And matter with antimatter is no fuel: making antimatter costs far more than it gives back. The second figure splits every uranium atom and counts all the heat. A real power station uses up only a small part of its fuel, and turns about a third of the heat into electricity.
 
 ## Say it back
 
@@ -125,7 +125,7 @@ A helium atom is lighter than its parts because
 
 - energy left when they joined, and took its mass along. => Mass and energy are booked together.
 - one neutron was used up in joining. -> Both neutrons are still there.
-- the parts are squeezed and so weigh less. -> Squeezing alone changes no weight; giving away energy does.
+- the parts are squeezed and so weigh less. -> Squeezing takes work, and that would add weight, not take it away. Giving away energy makes them lighter.
 :::
 
 ::: quiz
@@ -141,7 +141,7 @@ Which gives the most energy from one gram?
 
 - hydrogen joining to helium. => 0.71% of the mass, against 0.09% for splitting uranium.
 - uranium splitting. -> It gives about an eighth of that.
-- coal burning. -> About a hundred million times less.
+- coal burning. -> About twenty million times less.
 :::
 
 ## Try it on paper
@@ -173,8 +173,8 @@ $6\times1.007825+6\times1.008665=12.09894$ u, so **0.09894 u** is missing: $0.09
 - Wikipedia, [Mass–energy equivalence](https://en.wikipedia.org/wiki/Mass%E2%80%93energy_equivalence). Bound things weigh less, nothing is destroyed, and antimatter.
 - Wikipedia, [Nuclear binding energy](https://en.wikipedia.org/wiki/Nuclear_binding_energy). The mass defect, measured with mass spectrometers.
 - NIST, [Atomic weights and isotopic compositions](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl). The atomic masses.
-- NIST, [neutron mass](https://physics.nist.gov/cgi-bin/cuu/Value?mnu) and [the energy of one atomic unit](https://physics.nist.gov/cgi-bin/cuu/Value?muc2mev).
-- NIST Chemistry WebBook, [carbon dioxide](https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Mask=1). The heat of burning carbon.
+- NIST, [neutron mass](https://physics.nist.gov/cgi-bin/cuu/Value?mnu) and [the energy of one atomic mass unit](https://physics.nist.gov/cgi-bin/cuu/Value?muc2mev).
+- NIST Chemistry WebBook, [carbon dioxide](https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Mask=1). The heat of making carbon dioxide from carbon and oxygen (listed as its heat of formation).
 - Wikipedia, [Burnup](https://en.wikipedia.org/wiki/Burnup). How little of the fuel a power station uses up, and the third of its heat that becomes electricity.
 
 ## Go further

@@ -10,7 +10,7 @@
   /* ---- fig1: the balance ---- */
   Lab("fig1", { h: 420, foot: true, animate: true,
     label: "A balance. On the left the loose parts of an atom: hydrogen atoms and neutrons. On the right the same parts, which can be joined into one atom; then light flies off and that pan rises",
-    say: (s) => { const a = ATOMS[s.a]; return a[1] + " hydrogen atoms and " + a[2] + " neutrons weigh " + parts(a).toFixed(5) + " atomic units. " + (s.joined ? "Joined into one " + a[0] + " atom they weigh " + a[3].toFixed(5) + ": " + missing(a).toFixed(5) + " is missing." : "They are not yet joined, and the balance is level."); },
+    say: (s) => { const a = ATOMS[s.a]; return a[1] + " hydrogen atoms and " + a[2] + " neutrons weigh " + parts(a).toFixed(5) + " atomic mass units. " + (s.joined ? "Joined into one " + a[0] + " atom they weigh " + a[3].toFixed(5) + ": " + missing(a).toFixed(5) + " is missing." : "They are not yet joined, and the balance is level."); },
     find: [["Join them. Which side is lighter now?", (s) => s.joined],
       ["Work out the energy that left, and set your answer to it.", (s) => s.joined && Math.abs(+s.E - MEV(ATOMS[s.a])) <= 1]],
     controls: [{ name: "a", label: "Atom", options: ["helium", "carbon", "iron"], value: 0 },
@@ -65,15 +65,17 @@
 
   /* ---- fig2: what share of the weight can be had ---- */
   /* share of the mass that leaves as energy: coal with its oxygen (393.5 kJ for 44 g), uranium-235 (200 MeV), hydrogen to helium (26.7 MeV), matter with antimatter */
-  const FUELS = [["coal, burning (air counted in)", 393.5e3 / 0.044 / C2, "1 in 10 000 million"], ["uranium, splitting", 200 / (235.04 * UMEV), "0.09%"],
+  const FUELS = [["coal, burning (with its oxygen)", 393.5e3 / 0.044 / C2, "1 in 10 000 million"], ["uranium, splitting", 200 / (235.04 * UMEV), "0.09%"],
     ["hydrogen, joining to helium", 26.73 / (4 * H * UMEV), "0.71%"], ["matter meeting antimatter", 1, "all of it"]];
   const DAY = 1e6;      // the town: a million kWh each day
   const kwh = (s) => 10 ** +s.g * 1e-3 * FUELS[s.p][1] * C2 / 3.6e6;
   const round2 = (v) => +v.toPrecision(2);
   const words = (v) => (v >= 1e12 ? spaced(round2(v / 1e12)) + " million million" : v >= 1e9 ? round2(v / 1e9) + " thousand million" : v >= 1e6 ? round2(v / 1e6) + " million" : v >= 100 ? spaced(round2(v)) : v >= 0.01 ? String(round2(v)) : "under 0.01");
   const weight = (g) => (g >= 1e6 ? spaced(round2(g / 1e6)) + " tonnes" : g >= 1000 ? spaced(round2(g / 1000)) + " kg" : g >= 1 ? round2(g) + " g" : round2(g * 1000) + " mg");
+  /* coal is 12 of the 44 parts that burn, its oxygen 32: both in the unit the whole amount is given in */
+  const split = (g) => { const u = g >= 1e6 ? 1e6 : g >= 1000 ? 1000 : g >= 1 ? 1 : 0.001; return " (" + spaced(round2(g * 12 / 44 / u)) + " of coal, " + spaced(round2(g * 32 / 44 / u)) + " of oxygen)"; };
   Lab("fig2", { h: 380, foot: true, label: "Bars on a scale of ten times steps for the share of the mass that leaves as energy: burning coal, splitting uranium, joining hydrogen and matter meeting antimatter",
-    say: (s) => weight(10 ** +s.g) + " used in " + FUELS[s.p][0] + " gives " + words(kwh(s)) + " kilowatt hours: " + words(kwh(s) / DAY) + " days for a town that uses a million a day.",
+    say: (s) => { const m = weight(10 ** +s.g), d = words(kwh(s) / DAY); return [m + " of coal with its oxygen, burned,", m + " of uranium, split,", m + " of hydrogen, joined to helium,", m + " of matter and antimatter, meeting,"][s.p] + " gives " + words(kwh(s)) + " kilowatt hours. That runs the town for " + d + (d === "1" ? " day." : " days."); },
     find: [["Run the town for one day on uranium.", (s) => s.p === 1 && Math.abs(kwh(s) / DAY - 1) < 0.1],
       ["Now run it for one day on coal.", (s) => s.p === 0 && Math.abs(kwh(s) / DAY - 1) < 0.1]],
     controls: [{ name: "p", label: "Fuel", options: ["coal", "uranium", "hydrogen", "antimatter"], value: 1 },
@@ -92,6 +94,6 @@
       k.line([[x0, 50], [x0, 300]], k.soft, 2);
       k.text("The town uses a million kWh each day.", 16, 362, { c: k.soft, size: 17 });
       const days = kwh(s) / DAY;
-      k.foot(weight(10 ** +s.g) + " gives " + words(kwh(s)) + " kWh", "the town runs for " + words(days) + (days > 0.95 && days < 1.05 ? " day" : " days"));
+      k.foot(weight(10 ** +s.g) + (s.p === 0 ? split(10 ** +s.g) : "") + " gives " + words(kwh(s)) + " kWh", "the town runs for " + words(days) + (days > 0.95 && days < 1.05 ? " day" : " days"));
     } });
 })();

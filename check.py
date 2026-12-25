@@ -1430,6 +1430,8 @@ say("N3: problem 1, carbon's parts (u)", 6 * _mH + 6 * _mn, 12.09894, 1e-6)
 say("N3: problem 1, MeV", _mMiss(6, 6, 12) * _mu, 92.2, 1e-3)
 say("N3: problem 2, battery (kg)", 15 * 3600 / _mc2, 6.0e-13, 3e-3)
 
+# lighter-than-its-parts, quiz 3: from one gram, joining hydrogen against burning coal (without counting its oxygen)
+say("N3: hydrogen to helium over coal, per gram of fuel", (26.73 / (4 * 1.00782503 * 931.494) * 299792458 ** 2) / (393.5e3 / 0.012), 2e7, 0.04)
 # nobody-knows-which-one-is-next: halving, the dice, and a gram of radium
 say("N4: iodine left after 30 days", 2 ** (-30 / 8.02), 0.075, 6e-3)
 say("N4: radium-226, changes each second in one gram", math.log(2) / (1600 * 3.15576e7) * 6.02214076e23 / 226.0254, 3.7e10, 0.015)

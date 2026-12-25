@@ -16,6 +16,7 @@ A mistake or an unclear sentence? Open an issue and say which lesson and what is
 | `problems.md`, `projects.md`, `teach.md`, `about.md` | Four of the pages. The list of small experiments is collected from the **Do:** lines of the lessons |
 | `build.py` | Makes all the `.html` files and `find.js`, the words the home page search looks in. Do not edit those by hand |
 | `check.py` | Works out the numbers again, and checks links and structure |
+| `scripts/check-site.mjs` | Checks the built pages, also in a browser. See **Rebuild** |
 
 ## Rebuild
 
@@ -30,6 +31,18 @@ python3 check.py
 ```
 
 `python3 check.py links` also opens every outside link.
+
+`check.py` is about the physics and the lessons. `scripts/check-site.mjs` is about the built pages (it needs [Node](https://nodejs.org)):
+
+```bash
+node scripts/check-site.mjs
+```
+
+```bash
+node scripts/check-site.mjs --browser
+```
+
+The first looks for broken links inside the site, a word written twice, a project without its picture and a figure with two start buttons. The second also opens every page in Chrome, Chromium or Edge: errors in the console, the menu in one row, no sideways scroll on a phone, a name for every slider, typed values kept to the range, and the first picture drawn at once. It says so if it finds no browser.
 
 ## Rules for a lesson
 
